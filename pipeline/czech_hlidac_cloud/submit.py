@@ -42,7 +42,7 @@ def main() -> None:
     account = os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT')
     parser.add_argument("--account", default=account, required=not account)
     args = parser.parse_args()
-    assert_data_plane_idle(PROJECT, REGION)
+    assert_data_plane_idle(PROJECT, REGION, account=args.account)
     with tempfile.TemporaryDirectory(prefix="czech-hlidac-inventory-submit-") as temporary:
         source = Path(temporary)
         build_bundle(source)
