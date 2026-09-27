@@ -28,3 +28,10 @@
 @media(max-width:600px){.psd-range-handle{width:26px}.psd-range-handle:after{left:10px}}
 
 .psd-plot-year{font:700 140px Arial,sans-serif;fill:#171918;opacity:.065;pointer-events:none}.psd-plot-unit-block{stroke:#63711c;stroke-width:1}
+
+/* Reserve inspection space outside the plot so pointer/keyboard/touch values never obscure the data. */
+.psd-plot-inspection{min-height:calc(44px + var(--inspection-rows,1)*32px);margin-top:10px}
+.psd-plot-inspection .psd-plot-tooltip{position:static;width:100%;max-width:100%;box-shadow:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.psd-plot-inspection .psd-plot-tooltip>strong{grid-column:1/-1}
+.psd-plot-inspection .psd-plot-tooltip>span{min-width:0}
+@media(max-width:600px){.psd-plot-inspection{min-height:calc(44px + var(--inspection-fields,1)*32px)}.psd-plot-inspection .psd-plot-tooltip{grid-template-columns:minmax(0,1fr)}}
