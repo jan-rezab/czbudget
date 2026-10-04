@@ -4,7 +4,7 @@ steps:
   entrypoint: python3
   secretEnv: [UN_COMTRADE_API_KEY]
   env: [BUILD_ID=$BUILD_ID, PYTHONUNBUFFERED=1]
-  args: [pipeline/oil_pivot_2025/worker.py, --loader-sha, '${_LOADER_SHA}']
+  args: [pipeline/oil_pivot_2025/worker.py, --phase, prepare, --raw-run, '${_RAW_RUN}', --loader-sha, '${_LOADER_SHA}']
 availableSecrets:
   secretManager:
   - versionName: projects/$PROJECT_ID/secrets/un-comtrade-api-key-02/versions/latest
@@ -18,3 +18,4 @@ timeout: 1800s
 queueTtl: 600s
 substitutions:
   _LOADER_SHA: ''
+  _RAW_RUN: ''
