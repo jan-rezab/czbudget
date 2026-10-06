@@ -89,3 +89,20 @@ button.psd-funding-node:hover{border-color:#8b8d83;box-shadow:0 5px 18px #171918
 @media(max-width:1000px){.psd-funding-heads,.psd-funding-map{column-gap:6%}.psd-funding-node{padding:12px}.psd-funding-amount{font-size:24px}.psd-funding-route strong{font-size:20px}}
 @media(max-width:650px){.psd-funding-heads{display:none}.psd-funding-map{display:flex;flex-direction:column;gap:22px}.psd-funding-map .psd-funding-paths,.psd-funding-routing{display:none}.psd-funding-lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.psd-funding-node{min-height:112px}.psd-funding-amount{font-size:23px}.psd-funding-lane[data-flow-lane="recipient"]{padding-top:20px;border-top:1px solid #d2ccc1}.psd-funding-inspection{min-height:0}.psd-funding-node.is-muted{opacity:.65}}
 @media(prefers-reduced-motion:reduce){button.psd-funding-node{transition:none}.psd-funding-particle{display:none}}
+
+/* Directed circuit: qualitative edges, never a size encoding. */
+.psd-circuit{color:#b2b9aa;background:#18221e;position:relative;overflow:hidden;border-radius:10px}
+.psd-circuit-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#6c786b #18221e}
+.psd-circuit svg{display:block;width:100%;height:auto;min-width:780px;font-family:Arial,Helvetica,sans-serif}
+.psd-circuit-boundary{fill:#202b2380;stroke:#819077;stroke-opacity:.5;stroke-dasharray:5 6;stroke-width:1}
+.psd-circuit-border{stroke:#8e9e91;stroke-dasharray:2 7;stroke-opacity:.38}
+.psd-circuit-boundary-label{fill:#b6c5ac;font:10px monospace;letter-spacing:1.5px;text-transform:uppercase}
+.psd-circuit-node{cursor:pointer;transition:opacity .18s}.psd-circuit-node>rect{fill:#26332b;stroke:#63765a;stroke-width:1}
+.psd-circuit-node.is-external>rect{fill:#263b40;stroke:#79b6c5}
+.psd-circuit-node:hover>rect,.psd-circuit-node:focus>rect,.psd-circuit-node.is-selected>rect{stroke:#d8e38c;stroke-width:2;fill:#33442d}
+.psd-circuit-node:focus{outline:none}.psd-circuit-node.is-muted{opacity:.45}
+.psd-circuit-code{fill:#a5b593;font:9px monospace;letter-spacing:.5px}.psd-circuit-name{fill:#f7f5e9;font-weight:600;font-size:18px;letter-spacing:-.4px}.psd-circuit-caption{fill:#b5c0ae;font-size:9.5px}.psd-circuit-dot{fill:#bfcc69}.psd-circuit-node.is-external .psd-circuit-dot{fill:#82bed0}
+.psd-circuit-hit{stroke:transparent;stroke-width:18;fill:none;cursor:pointer}.psd-circuit-line{stroke:var(--circuit-color);stroke-width:1.55;fill:none;opacity:.6;pointer-events:none}
+.psd-circuit-particle{fill:var(--circuit-color);pointer-events:none}.psd-circuit-edge{cursor:pointer;transition:opacity .2s}.psd-circuit-edge.is-muted{opacity:.09}.psd-circuit-edge:hover,.psd-circuit-edge:focus{opacity:1;outline:none}.psd-circuit-edge:hover .psd-circuit-line,.psd-circuit-edge:focus .psd-circuit-line,.psd-circuit-edge.is-selected .psd-circuit-line{stroke-width:2.8;opacity:1}
+.psd-circuit-edge-label{opacity:0;pointer-events:none}.psd-circuit-edge-label.is-shown,.psd-circuit-edge:hover .psd-circuit-edge-label,.psd-circuit-edge:focus .psd-circuit-edge-label{opacity:1}.psd-circuit-edge-label rect{fill:#18221e;stroke:var(--circuit-color);stroke-opacity:.2}.psd-circuit-edge-label text{fill:var(--circuit-color);font-size:10px}
+@media(prefers-reduced-motion:reduce){.psd-circuit *{transition:none}}
