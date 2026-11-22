@@ -166,6 +166,35 @@ test("annual statements follow the page year and reconcile their controls", asyn
   await expectNoRawDownloads(page);
 });
 
+test("Prague boroughs link to their own budgets, CityVizor years and payer contracts", async ({ page }) => {
+  await fixtureCity(page, { records: false });
+  const borough = (national_id, name) => ({ national_id, name: `Městská část ${name}`, legal_form_native: "Městská část, městský obvod", region: "CZ0100" });
+  const roster = [borough("00240281", "Praha-Klánovice"), borough("00231312", "Praha 14"), borough("00063410", "Praha 1"), borough(PRAHA.ico, "Praha")];
+  await page.route("**/api/v1/public-entities?*", route => route.fulfill({ json: { data: roster, meta: { total: roster.length, next_cursor: null } } }));
+  const profile = (id, ico, slug, available_years) => ({ key: `cityvizor.praha.eu/${id}`, ico, type: "municipality", instance: "https://cityvizor.praha.eu", profile_url: `https://cityvizor.praha.eu/${slug}`, available_years });
+  await page.route("**/public-data/cityvizor/index", route => route.fulfill({ json: { complete: true, release_id: "fixture", profiles: [
+    profile(4, PRAHA.ico, "magistrat", [2024, 2025]), profile(5, "00063410", "praha1", [2024, 2025]), profile(28, null, "praha14", [2025]),
+  ] } }));
+  await open(page, "/praha-budget.html?lang=cs#boroughs");
+  const section = page.locator("#boroughs");
+  const rows = section.locator("tbody tr");
+  await expect(rows).toHaveCount(3);
+  await expect(section.getByRole("heading")).toHaveText("Městské části Prahy");
+  const search = section.getByRole("searchbox");
+  await search.fill("00063410");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().getByRole("rowheader")).toContainText("Praha 1");
+  await expect(section.getByRole("link", { name: "MONITOR 2025" })).toHaveAttribute("href", /00063410\/rozpocet\/souhrnny\?obdobi=2512/);
+  await expect(section.getByRole("link", { name: "Hlídač státu" })).toHaveAttribute("href", /icoplatce%3A00063410$/);
+  await search.fill("Praha 14");
+  await expect(section.getByRole("link", { name: "CityVizor 2025" })).toHaveAttribute("href", /profile=cityvizor.praha.eu%2F28.*year=2025/);
+  await page.locator("#budget-year").selectOption("2024");
+  await expect(section.getByRole("link", { name: "Procházet jiné roky" })).toHaveAttribute("href", "/cityvizor/?profile=cityvizor.praha.eu%2F28&lang=cs");
+  await search.fill("praha klanovice");
+  await expect(rows.first()).toContainText("Bez profilu v tomto archivu");
+  await expect(section.getByRole("link", { name: "MONITOR 2024" })).toHaveAttribute("href", /00240281\/rozpocet\/souhrnny\?obdobi=2412/);
+});
+
 test("view, stage, search and year keep the selected budget boundary", async ({ page }) => {
   await fixtureCity(page);
   await open(page);

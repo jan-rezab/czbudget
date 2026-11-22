@@ -38,6 +38,7 @@
   const views = ['services', 'cost', 'revenue'], recordTabs = ['statements', 'projects', 'ledger', 'it', 'companies'];
   const state = { year: Number(query.get('year')) || null, unit: query.get('unit') === 'per-capita' ? 'per-capita' : 'total', currency: ['EUR', 'USD'].includes(query.get('currency')) ? query.get('currency') : 'CZK', trend: query.get('trend') === 'split' ? 'split' : 'balance', stage: 'actual', view: views.includes(query.get('view')) ? query.get('view') : 'services', group: query.get('group') || '', purpose: query.get('purpose') || null, records: recordTabs.includes(query.get('records')) ? query.get('records') : 'statements', ledgerPurpose: null, ledgerKind: 'payments', ledgerPage: 0, projectService: 'all', project: query.get('project') || null, projectTab: 'invoices', projectVendor: null, detail: null, payments: null, context: null, livingCost: null, overview: null, request: 0 };
   const itState = { profiles: [], key: null, item: 'it', result: null, loaded: false, loading: false, vendor: null, page: 0, request: 0, error: null, started: false };
+  let boroughDirectory = null;
   const itLabels = { 'it': ['All identified IT · five codes', 'Veškeré doložitelné IT · pět položek'], '5168': ['Data processing & ICT services', 'Zpracování dat a ICT služby'], '5042': ['Software usage fees', 'Odměny za užití programů'], '5172': ['Small software purchases', 'Programové vybavení pod limitem'], '6111': ['Software capital assets', 'Programové vybavení · investice'], '6125': ['Computing equipment', 'Výpočetní technika'], '5162': ['Telecommunications · separate', 'Elektronické komunikace · samostatně'] };
   const chartControllers = new Map();
   let chartReady = false, statements = null, nodes = [], fxData = null;
@@ -88,7 +89,7 @@
   // ---------------------------------------------------------------- shell
   function shell() {
     const c = city(), hasRecords = !!records(), years = state.overview.history.map(row => row.year);
-    const navItems = [['overview', T('Overview', 'Přehled')], ['spending', T('Where the money goes', 'Kam jdou peníze')], ...(hasRecords ? [['records', T('Records', 'Záznamy')]] : []), ...(ext()?.connectedResults ? [['connections', T('Connections and coverage', 'Vazby a pokrytí')]] : []), ['outcomes', T('Local life', 'Místní život')], ['evidence', T('Sources', 'Zdroje')]];
+    const navItems = [['overview', T('Overview', 'Přehled')], ...(ext()?.boroughs ? [['boroughs', T('Prague boroughs', 'Městské části')]] : []), ['spending', T('Where the money goes', 'Kam jdou peníze')], ...(hasRecords ? [['records', T('Records', 'Záznamy')]] : []), ...(ext()?.connectedResults ? [['connections', T('Connections and coverage', 'Vazby a pokrytí')]] : []), ['outcomes', T('Local life', 'Místní život')], ['evidence', T('Sources', 'Zdroje')]];
     const scopeNote = ext()?.scopeNote?.[lang] || T('The municipality’s own budget as reported to the Ministry of Finance, after consolidation.', 'Vlastní rozpočet obce vykázaný Ministerstvu financí, po konsolidaci.');
     app.innerHTML = `
       <header class="pb-head"><div class="pb-shell">
@@ -111,6 +112,7 @@
           <div id="trajectory-chart"></div>
           <p class="pb-note" id="change-story"></p>
         </div>`)}
+      ${ext()?.boroughs ? boroughsShell() : ''}
       ${section('spending', T('Where the money goes', 'Kam jdou peníze'), T('Choose an area to see the budget lines inside it. Every line is one reported classification code; the areas add up to the total.', 'Vyberte oblast a uvidíte rozpočtové řádky uvnitř. Každý řádek je jeden vykázaný kód klasifikace; oblasti dávají dohromady celek.'), `
         <div class="pb-toolbar">
           <div class="pb-segmented" role="group" aria-label="${T('Split the budget by', 'Rozdělit rozpočet podle')}" id="spending-view">${[['services', T('By service', 'Podle služeb')], ['cost', T('By type of cost', 'Podle druhu výdaje')], ['revenue', T('Revenue', 'Příjmy')]].map(([id, label]) => `<button type="button" data-view="${id}">${label}</button>`).join('')}</div>
@@ -137,6 +139,49 @@
       if(row) activate(nodes[Number(row.dataset.sourceNode)]);
       if(event.target.closest('[data-source-load]')) loadPayments();
     });
+  }
+
+  function boroughsShell() {
+    return section('boroughs', T('Prague boroughs', 'Městské části Prahy'), T('Each borough reports under its own IČO. Open its budget in MONITOR, browse available CityVizor records, or find contracts in Hlídač státu.', 'Každá městská část vykazuje pod vlastním IČO. Otevřete její rozpočet v MONITORU, dostupné záznamy CityVizoru nebo smlouvy v Hlídači státu.'), `
+      <label class="pb-field"><span>${T('Find a borough by name or IČO', 'Hledat městskou část podle názvu nebo IČO')}</span><input id="borough-search" type="search" disabled></label>
+      <p class="pb-note" id="borough-status" role="status">${T('Loading boroughs…', 'Načítají se městské části…')}</p>
+      <div class="pb-table-wrap pb-scroll" id="borough-results" role="region" tabindex="0" aria-labelledby="boroughs-title" hidden><table id="borough-table" class="pb-table"><thead><tr><th scope="col">${T('Borough', 'Městská část')}</th><th scope="col">${T('Official budget', 'Oficiální rozpočet')}</th><th scope="col">CityVizor</th><th scope="col">${T('Contracts · all years', 'Smlouvy · všechny roky')}</th></tr></thead><tbody></tbody></table></div>
+      <p class="pb-note">${link(ext().boroughs.officialDirectory, T('Official borough directory', 'Oficiální seznam městských částí'))}</p>`);
+  }
+
+  function renderBoroughs() {
+    if (!boroughDirectory) return;
+    const { boroughs, cityvizorReleaseId } = boroughDirectory;
+    const normalize = value => value.toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '').replace(/[-\s]+/g, ' ').trim();
+    const query = normalize($('#borough-search').value);
+    const matches = boroughs.filter(borough => normalize(`${borough.name} ${borough.ico}`).includes(query));
+    const published = boroughs.filter(borough => borough.profile?.available_years?.includes(state.year)).length;
+    const coverage = cityvizorReleaseId
+      ? T(`CityVizor records for ${state.year} are available for ${published} of ${boroughs.length} listed boroughs.`, `Záznamy CityVizoru za rok ${state.year} jsou dostupné pro ${published} z ${boroughs.length} uvedených městských částí.`)
+      : T('CityVizor coverage is temporarily unavailable.', 'Pokrytí CityVizoru je dočasně nedostupné.');
+    $('#borough-status').textContent = `${T(`Showing ${matches.length} of ${ext().authorities.districtCount} boroughs.`, `Zobrazeno ${matches.length} z ${ext().authorities.districtCount} městských částí.`)} ${coverage}`;
+    $('#borough-table tbody').innerHTML = matches.map(borough => {
+      const { ico: boroughIco, name: boroughName, profile } = borough;
+      const hasYear = profile?.available_years?.includes(state.year);
+      const recordsUrl = profile && `/cityvizor/?${new URLSearchParams({ profile: profile.key, lang, ...(hasYear ? { year: state.year } : {}) })}`;
+      const cityvizor = profile
+        ? `<a href="${esc(recordsUrl)}">${hasYear ? `CityVizor ${state.year}` : T('Browse other years', 'Procházet jiné roky')}</a>`
+        : cityvizorReleaseId ? T('No profile in this archive', 'Bez profilu v tomto archivu') : '—';
+      const contracts = `https://www.hlidacstatu.cz/hledatSmlouvy?q=${encodeURIComponent(`icoplatce:${boroughIco}`)}`;
+      return `<tr><th scope="row">${esc(boroughName)}<small>IČO ${esc(boroughIco)}</small></th><td>${link(Data.monitorUrl(boroughIco, state.year), `MONITOR ${state.year}`)}</td><td>${cityvizor}</td><td>${link(contracts, 'Hlídač státu')}</td></tr>`;
+    }).join('') || `<tr><td colspan="4">${T('No borough matches your search.', 'Hledání neodpovídá žádná městská část.')}</td></tr>`;
+  }
+
+  async function loadBoroughs() {
+    try {
+      boroughDirectory = await client.loadBoroughs();
+      boroughDirectory.boroughs.sort((a, b) => a.name.localeCompare(b.name, 'cs', { numeric: true }));
+      $('#borough-search').disabled = false;
+      $('#borough-results').hidden = false;
+      renderBoroughs();
+    } catch {
+      $('#borough-status').textContent = T('The borough list is temporarily unavailable. Use the official directory below.', 'Seznam městských částí je dočasně nedostupný. Použijte níže uvedený oficiální seznam.');
+    }
   }
 
   function recordsShell() {
@@ -175,6 +220,7 @@
     $('#spending-view').addEventListener('click', event => { const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; state.group = ''; state.purpose = null; writeURL(); renderSpending(); } });
     $('#budget-stage').addEventListener('change', event => { state.stage = event.target.value; renderSpending(); });
     $('#budget-search').addEventListener('input', () => renderSpending());
+    $('#borough-search')?.addEventListener('input', renderBoroughs);
     $('#spending-path').addEventListener('click', event => { const up = event.target.closest('[data-path]'); if (up) { state.group = up.dataset.path === 'root' ? '' : state.group; state.purpose = null; $('#budget-search').value = ''; writeURL(); renderSpending(); } });
     $('#budget-table').addEventListener('click', event => { const row = event.target.closest('[data-node]'); if (row) activate(nodes[Number(row.dataset.node)]); });
     $('#purpose-detail').addEventListener('click', event => {
@@ -230,6 +276,7 @@
     state.year = year; $('#budget-year').value = year; $('#budget-year').dispatchEvent(new Event('input', { bubbles: true }));
     state.detail = null; state.payments = null; state.ledgerPage = 0; state.project = null;
     writeURL(); renderOverview(); renderSpending(); renderContext(); renderLivingCost(); renderEvidence();
+    renderBoroughs();
     if (ext()?.connectedResults) { organizationState.request++; organizationState.result = null; organizationState.error = null; organizationState.loading = false; renderConnections(); }
     if (records()) { statements?.select(year); renderRecords(); if (itState.started) selectIT(); }
     const token = ++state.request;
@@ -705,7 +752,8 @@
     const detail = selectYear(state.year);
     const context = client.loadContext().then(value => { state.context = value; $('#context-series').innerHTML = value.series.map(series => `<option value="${esc(series.id)}">${esc(name(series))}</option>`).join(''); renderContext(); renderEvidence(); }).catch(() => { $('#context-series').innerHTML = `<option>${T('Unavailable', 'Nedostupné')}</option>`; $('#context-series').disabled = true; state.context = { unavailable: true }; $('#context-detail').innerHTML = `<p id="association-status" role="status">${T('Local indicators are unavailable for this municipality. No other place or estimate has been substituted.', 'Místní ukazatele pro tuto obec nejsou dostupné. Jiné místo ani odhad nebyl dosazen.')}</p>`; renderEvidence(); });
     const livingCost = ext()?.livingCostApi ? client.loadLivingCost().then(value => { state.livingCost = value; renderLivingCost(); }).catch(() => { state.livingCost = { status: 'unavailable' }; renderLivingCost(); }) : Promise.resolve();
-    await Promise.allSettled([detail, context, livingCost]); app.dataset.loaded = 'true';
+    const boroughs = ext()?.boroughs ? loadBoroughs() : Promise.resolve();
+    await Promise.allSettled([detail, context, livingCost, boroughs]); app.dataset.loaded = 'true';
     let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderTrajectory(); renderSpending(); renderContext(); }, 160); });
   } catch (error) {
     fatal(T('This budget could not be opened.', 'Rozpočet se nepodařilo otevřít.'), `${T('The published data is unavailable for this IČO. Nothing old, partial or invented has been substituted.', 'Publikovaná data pro toto IČO nejsou dostupná. Nic starého, neúplného ani vymyšleného nebylo dosazeno.')} ${link(`https://monitor.statnipokladna.gov.cz/ucetni-jednotka/${ico}/prehled`, T('Official accounts', 'Oficiální výkazy'))}`);
