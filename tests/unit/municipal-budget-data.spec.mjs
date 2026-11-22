@@ -98,6 +98,32 @@ test('a municipality without records loads its overview and reports records as n
   await assert.rejects(() => client.loadPayments(2025), /no records profile/);
 });
 
+test('borough links use the official identities and preserve the roster without CityVizor', async () => {
+  const borough = (national_id, name, region = 'CZ0100') => ({ national_id, name, region, legal_form_native: 'Městská část, městský obvod' });
+  const roster = [borough('00063410', 'Městská část Praha 1'), borough('00231312', 'Městská část Praha 14'), borough('00240281', 'Městská část Praha-Klánovice'), borough('00063461', 'Městská část Praha 2', 'CZ0642')];
+  const profile = (id, ico, profile_url) => ({ key: `cityvizor.praha.eu/${id}`, ico, profile_url, instance: 'https://cityvizor.praha.eu', type: 'municipality', available_years: [2025] });
+  const exactMatch = profile(5, '00063410');
+  const confirmedMatch = profile(28, null, 'https://cityvizor.praha.eu/praha14');
+  const registry = { data: roster, meta: { total: roster.length, next_cursor: null } };
+  function createClient(directory, source = registry) {
+    return data.createClient({ ico: PRAHA, fetch: async url => {
+      if (url.startsWith('/api/v1/public-entities?')) return json(source);
+      if (url === data.PATHS.cityvizorIndex) return directory ? json({ complete: true, release_id: 'r1', profiles: directory }) : { ok: false, status: 503 };
+      if (url.includes('/municipal-history/')) return json({ municipality: { national_id: PRAHA }, series: [{ year: 2025 }] });
+      if (url.includes('/entities/')) return json({ entity: { national_id: PRAHA } });
+      return json({ municipality_profiles: [] });
+    } });
+  }
+  const result = await createClient([profile(4, PRAHA), exactMatch, confirmedMatch, { ...profile(24, null), name: 'Praha-Klánovice' }]).loadBoroughs();
+  assert.deepEqual(result.boroughs.map(row => [row.ico, row.profile?.key]), [['00063410', exactMatch.key], ['00231312', confirmedMatch.key], ['00240281', undefined]]);
+  const conflicting = await createClient([{ ...confirmedMatch, ico: '12345678' }]).loadBoroughs();
+  assert.equal(conflicting.boroughs[1].profile, null);
+  const unavailable = await createClient(null).loadBoroughs();
+  assert.equal(unavailable.cityvizorReleaseId, null);
+  assert.equal(unavailable.boroughs.length, 3);
+  await assert.rejects(() => createClient([], { ...registry, meta: { total: 101, next_cursor: '100' } }).loadBoroughs(), /Incomplete borough registry/);
+});
+
 test('a failed detail publication remains unavailable, while the full-year published breakdown survives', async () => {
   const client = data.createClient({ ico: PRAHA, fetch: async url => {
     if (url.includes('/municipal-history/')) return json({ municipality: { national_id: PRAHA }, series: [{ year: 2025 }] });
