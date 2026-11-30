@@ -188,3 +188,31 @@ for(const lang of ['en','cs']) test(`${lang} migrated narratives are stories whi
   await page.goto(`/deep-dives/money/cze/?lang=${lang}`);
   await expect(page.locator('psd-site-header [data-global-nav="stories"]')).toHaveClass(/active/);
 });
+
+test('USAID five-year story switches claims and years, keeps chart rails and fits mobile',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/stories/where-did-usaid-money-go/?lang=en');
+  await expect(page.locator('#usaid-claims-explorer')).toHaveAttribute('data-ready','true');
+  await expect(page.locator('#usaid-year-explorer')).toHaveAttribute('data-ready','true');
+  await expect(page.locator('[data-chart-slug]')).toHaveCount(4);
+  await page.locator('[data-claim-btn="israel"]').click();
+  await expect(page.locator('[data-claim-panel="israel"]')).toBeVisible();
+  await page.locator('[data-year-btn="2023"]').click();
+  await expect(page.locator('[data-year-panel="2023"]')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('[data-claim-btn="israel"]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-year-btn="2023"]')).toHaveAttribute('aria-pressed','true');
+  await page.locator('#usaid-story-5yr-accounts [data-action="table"]').click();
+  await expect(page.locator('#usaid-story-5yr-accounts .psd-chart-panel')).toContainText('37.95');
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  expect(errors).toEqual([]);
+});
+
+test('USAID story tables and charts survive without JavaScript',async({browser})=>{
+  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
+  await page.goto('/stories/where-did-usaid-money-go/');
+  await expect(page.locator('.chart-fallback')).toHaveCount(4);
+  await expect(page.locator('#usaid-story-5yr-accounts')).toContainText('37.95');
+  await context.close();
+});
