@@ -1,0 +1,35 @@
+.usaid-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 8px}
+.usaid-kpi{background:#faf7ef;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.usaid-kpi-label{font:700 10px/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.usaid-kpi-value{font:700 28px/1.1 Georgia,serif;margin:0 0 6px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.usaid-kpi-value.is-red{color:var(--red)}
+.usaid-kpi-value.is-olive{color:var(--olive)}
+.usaid-kpi-note{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+
+.usaid-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.usaid-tabs button{border:1px solid var(--line);background:#faf7ef;color:var(--ink);font:600 13px/1.2 Arial,Helvetica,sans-serif;padding:8px 12px;border-radius:5px;cursor:pointer;text-align:left;transition:background .12s,color .12s,border-color .12s}
+.usaid-tabs button[aria-pressed="true"]{background:var(--ink);color:#faf7ef;border-color:var(--ink)}
+.usaid-tabs button:hover:not([aria-pressed="true"]){border-color:var(--ink)}
+.usaid-tabs button:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+
+.usaid-claim-card{background:#faf7ef;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.usaid-claim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.usaid-claim-meta{margin:0;padding:0;list-style:none;font-size:13.5px}
+.usaid-claim-meta li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e4dfd3;padding:6px 0}
+.usaid-claim-meta span{color:var(--muted)}
+.usaid-claim-meta strong{text-align:right}
+.usaid-verdict{background:#f1ede3;border-left:3px solid var(--red);padding:12px 14px;border-radius:0 4px 4px 0;font-size:14px;line-height:1.55}
+.usaid-verdict-tag{font:700 10px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--red);margin:0 0 5px}
+.usaid-verdict p{margin:0}
+
+.usaid-figure-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#faf7ef}
+.usaid-download-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 4px;font-size:12.5px;color:var(--muted)}
+.usaid-download-row a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.usaid-year-panel[hidden]{display:none}
+.story-body code,.story-body #story-sources li,.story-body #story-sources a{overflow-wrap:anywhere;word-break:break-word}
+
+@media(max-width:680px){
+  .usaid-kpis,.usaid-claim-grid{grid-template-columns:1fr}
+  .usaid-tabs button{padding:7px 10px;font-size:12px}
+  .story-body .example strong{white-space:normal}
+}

@@ -58,6 +58,14 @@ export default [
     "takeawayCs": "Prozkoumejte předpoklady a citlivost odděleně od pozorovaných ekonomických dat."
   },
   {
+    slug:'where-did-usaid-money-go',status:'published',format:'story',
+    title:'Where did USAID money actually go? Five years of data behind a viral chart.',
+    description:'Three viral charts name Ukraine, Jordan and Israel as #1. Five fiscal years of USAspending and U.S. Treasury records show why none of them measure the same thing.',
+    date:'2026-11-30',updated:'2026-11-30',minutes:5,topic:'U.S. foreign assistance',author:'Public Spending Data',language:'en',featured:false,
+    takeaway:'New USAID awards fell 95.9% after its July 2025 closure; 81.4% of its 5-year Ukraine total went via the World Bank.',
+    edition:'Editorial snapshot · USAspending.gov API & U.S. Treasury MTS Table 5 · FY 2022–FY 2026 · Extracted 30 November 2026. Not a live tracker.',
+  },
+  {
     slug:'the-world-is-having-fewer-children',status:'published',format:'story',
     title:'The world is having fewer children. What changes next?',
     titleCs:'Ve světě se rodí méně dětí. Co se změní dál?',

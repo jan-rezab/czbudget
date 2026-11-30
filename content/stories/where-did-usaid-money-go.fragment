@@ -1,0 +1,281 @@
+<link rel="stylesheet" href="/stories/usaid-funding.css">
+<div class="usaid-kpis" aria-label="Five-year headline indicators">
+  <div class="usaid-kpi">
+    <p class="usaid-kpi-label">New USAID awards · FY 2023 → FY 2026</p>
+    <p class="usaid-kpi-value is-red">−95.9%</p>
+    <p class="usaid-kpi-note">Fell from <strong>$37.95B</strong> to <strong>$1.55B</strong> after USAID ceased operations on 1 July 2025.</p>
+  </div>
+  <div class="usaid-kpi">
+    <p class="usaid-kpi-label">Ukraine USAID via World Bank (5-yr)</p>
+    <p class="usaid-kpi-value is-olive">81.4%</p>
+    <p class="usaid-kpi-note"><strong>$30.21B</strong> of $37.10B went to one account (IBRD PEACE trust fund) for civilian payrolls.</p>
+  </div>
+  <div class="usaid-kpi">
+    <p class="usaid-kpi-label">USAID share of U.S. federal outlays</p>
+    <p class="usaid-kpi-value">0.16%</p>
+    <p class="usaid-kpi-note"><strong>$12.18B</strong> of $7.40T in FY 2026 (down from <strong>0.62%</strong> at its FY 2023 peak).</p>
+  </div>
+</div>
+
+<section class="section" id="three-viral-charts">
+  <p class="chapter">01 · Anatomy of a viral thread</p>
+  <h2>Three real government charts. Three different “#1” countries. Zero shared definitions.</h2>
+  <p>On 29 November 2026, a viral post on X (2.7 million views) shared a Statista bar chart titled <em>“Where USAID Is Going”</em> showing <strong>Ukraine at $16,021M</strong>. Top replies fired back with two competing charts from the same federal transparency ecosystem — one naming <strong>Jordan</strong> as #1 in 2025, another naming <strong>Israel</strong> at <strong>$263.6B</strong>.</p>
+  <p>Every chart came from U.S. government reporting. Yet none of the three participants was comparing the same agency, the same fiscal year, or the same kind of spending.</p>
+
+  <div id="usaid-claims-explorer">
+    <div class="usaid-tabs" hidden role="group" aria-label="Viral thread claims">
+      <button type="button" data-claim-btn="statista" aria-pressed="true">Post 1 · Statista (#1 Ukraine)</button>
+      <button type="button" data-claim-btn="jordan" aria-pressed="false">Reply 1 · 2025 screenshot (#1 Jordan)</button>
+      <button type="button" data-claim-btn="israel" aria-pressed="false">Reply 2 · 1946–2023 (#1 Israel)</button>
+    </div>
+
+    <div class="usaid-claim-card" data-claim-panel="statista">
+      <div class="usaid-claim-grid">
+        <ul class="usaid-claim-meta">
+          <li><span>Agency scope</span><strong>USAID only (civilian aid)</strong></li>
+          <li><span>Time period</span><strong>FY 2023 (Oct 2022 – Sep 2023)</strong></li>
+          <li><span>Accounting basis</span><strong>Disbursements (ForeignAssistance.gov)</strong></li>
+          <li><span>Headline claim</span><strong>Ukraine #1 at $16,021M</strong></li>
+        </ul>
+        <div class="usaid-verdict">
+          <p class="usaid-verdict-tag">Real FY 2023 data — framed in present tense 17 months after closure</p>
+          <p>The figures match FY 2023 ForeignAssistance.gov disbursements, not “Where USAID Is Going” in late 2026. USAID officially ceased operations on 1 July 2025, new prime awards fell <strong>95.9%</strong> by FY 2026 ($1.55B vs. $37.95B), and <strong>87.7% ($14.40B)</strong> of FY 2023 Ukraine USAID awards went to a single World Bank wartime payroll pass-through (PEACE), not routine development projects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="usaid-claim-card" data-claim-panel="jordan">
+      <div class="usaid-claim-grid">
+        <ul class="usaid-claim-meta">
+          <li><span>Agency scope</span><strong>USAID only — during post-freeze wind-down</strong></li>
+          <li><span>Time period</span><strong>Post-dismantling snapshot (FY 2025/2026)</strong></li>
+          <li><span>Accounting basis</span><strong>Net obligations (incl. cancellations)</strong></li>
+          <li><span>Headline claim</span><strong>Jordan #1 (~$197M); Humanitarian $710M</strong></li>
+        </ul>
+        <div class="usaid-verdict">
+          <p class="usaid-verdict-tag">Shows a dismantled agency — does not prove FY 2023 was “a lie”</p>
+          <p>The reply’s ForeignAssistance.gov screenshot visibly contains negative funding-account bars (−$25.7M, −$29.1M = mass deobligations), Administrative Costs ($550M) nearly matching Humanitarian aid ($710M), and the <strong>U.S. Department of State ($664M)</strong> as USAID’s #1 partner as balances were transferred out. Across <em>all</em> U.S. agencies in FY 2025 disbursements, Ukraine remained #1 ($6.75B), Israel #2 ($3.31B), and Jordan #3 ($1.65B).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="usaid-claim-card" data-claim-panel="israel">
+      <div class="usaid-claim-grid">
+        <ul class="usaid-claim-meta">
+          <li><span>Agency scope</span><strong>ALL U.S. agencies (DoD + State + USAID)</strong></li>
+          <li><span>Time period</span><strong>78-year cumulative total (1946–2023)</strong></li>
+          <li><span>Accounting basis</span><strong>Cumulative obligations (constant USD)</strong></li>
+          <li><span>Headline claim</span><strong>Israel #1 at $263.6B (10.5%)</strong></li>
+        </ul>
+        <div class="usaid-verdict">
+          <p class="usaid-verdict-tag">Wrong agency, wrong aid type, wrong timeframe</p>
+          <p>Israel is indeed #1 cumulatively since 1946 across all U.S. foreign assistance — because of decades of military financing (Foreign Military Financing via State and Defense; <strong>99.8%</strong> of Israel’s FY 2025 U.S. aid was military). Inside USAID itself, Israel received just <strong>$44.9M</strong> in FY 2023 prime awards (0.12% of USAID) and <strong>$89M</strong> across all five fiscal years FY 2022–FY 2026 combined.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="five-year-total">
+  <p class="chapter">02 · Five years of USAID funding</p>
+  <h2>Peak, freeze, and wind-down: FY 2022 through FY 2026.</h2>
+  <p>Stepping back to five complete U.S. fiscal years (FY 2022–FY 2026) resolves the confusion immediately. Across those five years, USAID recorded <strong>$125.99 billion</strong> in gross cash outlays across all federal accounts and <strong>$118.55 billion</strong> in new prime award obligations.</p>
+  <p>Following the January 2025 funding freeze and mass award terminations, USAID officially ceased operations on <strong>1 July 2025</strong>. New award obligations dropped from <strong>$37.95B</strong> in FY 2023 to <strong>$1.55B</strong> in FY 2026 (−95.9%). Cash outlays declined more slowly — to <strong>$12.18B</strong> in FY 2026 — because the Treasury continues liquidating prior-year legal commitments during wind-down.</p>
+
+  <figure id="usaid-story-5yr-accounts">
+    <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/01-usaid-5yr-total-by-account.png?v=20261130" alt="Stacked column chart showing five years of USAID gross outlays by program account from FY 2022 ($30.6B) to FY 2023 peak ($37.9B) down to FY 2026 ($12.2B), with a dashed red line showing new prime award obligations collapsing 95.9% from $37.9B to $1.55B." width="1960" height="1180" loading="eager">
+    <div class="usaid-download-row">
+      <a href="/stories/where-did-usaid-money-go/charts/01-usaid-5yr-total-by-account.png?v=20261130" download="psd-usaid-5yr-total-by-account.png">Download PNG (2×)</a>
+    </div>
+    <figcaption>USAID gross outlays across all federal accounts (bars) vs. new prime award obligations (red line), FY 2022–FY 2026. Share of federal outlays is calculated against U.S. Treasury MTS Table 5 Total Outlays.</figcaption>
+    <details class="chart-fallback" data-story-table="usaid-story-5yr-accounts" data-chart-title="USAID funding by federal account and share of U.S. federal outlays, FY 2022–FY 2026" data-chart-source="{&quot;extracted&quot;:&quot;2026-11-30&quot;,&quot;edition&quot;:&quot;Editorial snapshot, 30 November 2026&quot;,&quot;next_release&quot;:&quot;Not automatically updated; later observations require editorial review.&quot;,&quot;name&quot;:&quot;USAspending.gov API &amp; U.S. Treasury Monthly Treasury Statement&quot;,&quot;url&quot;:&quot;https://api.usaspending.gov/api/v2/agency/072/federal_account/&quot;,&quot;table&quot;:&quot;Agency 072 federal_account gross_outlay_amount; spending_over_time prime awards; MTS Table 5 Total Outlays&quot;,&quot;vintage&quot;:&quot;outturn&quot;,&quot;definition&quot;:&quot;Nominal USD billions, U.S. fiscal years (Oct 1–Sep 30). Share column is USAID all-account gross outlays divided by Treasury MTS Table 5 Total Outlays.&quot;,&quot;excludes&quot;:&quot;Non-USAID foreign assistance accounts administered by Defense, State or Treasury.&quot;,&quot;caveat&quot;:&quot;FY 2025–2026 outlays exceed new award obligations because Treasury continues liquidating prior-year commitments during agency wind-down.&quot;}">
+      <summary>Read the 5-year USAID funding table and source notes</summary>
+      <div class="table-scroll">
+        <table>
+          <caption>USAID funding by account &amp; share of U.S. federal outlays, FY 2022–FY 2026 (nominal USD billions)</caption>
+          <thead>
+            <tr><th scope="col">Fiscal year</th><th scope="col">New awards</th><th scope="col">Gross outlays</th><th scope="col">ESF</th><th scope="col">Disaster</th><th scope="col">Development</th><th scope="col">Operating</th><th scope="col">Federal outlays</th><th scope="col">USAID share</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>FY 2022</td><td>36.13</td><td>30.59</td><td>18.37</td><td>5.31</td><td>2.87</td><td>1.87</td><td>6,271.5</td><td>0.49%</td></tr>
+            <tr><td>FY 2023</td><td>37.95</td><td>37.87</td><td>21.07</td><td>9.26</td><td>3.37</td><td>2.09</td><td>6,134.4</td><td>0.62%</td></tr>
+            <tr><td>FY 2024</td><td>30.31</td><td>23.66</td><td>9.52</td><td>6.39</td><td>3.55</td><td>2.30</td><td>6,751.6</td><td>0.35%</td></tr>
+            <tr><td>FY 2025</td><td>12.61</td><td>21.69</td><td>9.21</td><td>5.77</td><td>2.57</td><td>1.84</td><td>7,010.0</td><td>0.31%</td></tr>
+            <tr><td>FY 2026</td><td>1.55</td><td>12.18</td><td>3.66</td><td>5.91</td><td>0.25</td><td>0.75</td><td>7,395.8</td><td>0.16%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Sources: USAspending.gov API (Agency 072 all federal accounts &amp; prime awards) and U.S. Treasury Monthly Treasury Statement Table 5 (Total Outlays). Extracted 2026-11-30.</p>
+    </details>
+  </figure>
+
+  <div class="example">Even at its FY 2023 wartime peak, USAID was <strong>0.62%</strong> of the U.S. federal budget.<small>By FY 2026 it fell to 0.16% ($12.18B out of $7,395.8B) — while Department of Defense military outlays reached $916.8B (75× larger).</small></div>
+</section>
+
+<section class="section" id="civilian-vs-military">
+  <p class="chapter">03 · Agency &amp; program split</p>
+  <h2>Civilian foreign aid collapsed. Military financing did not.</h2>
+  <p>USAID is not U.S. foreign aid. In U.S. Treasury Monthly Treasury Statement (MTS Table 5) outlays, civilian economic aid and military security assistance moved in opposite directions between FY 2023 and FY 2026.</p>
+  <p>Outlays from the <strong>Economic Support Fund</strong> fell <strong>−91%</strong> ($21.07B to $1.94B) and direct USAID accounts fell <strong>−53%</strong> ($15.48B to $7.35B). Over the same span, <strong>Foreign Military Financing</strong> — the State and Defense channel that funds Israel ($3.3B/yr baseline MOU plus emergency supplementals) and Egypt (~$1.3B/yr) — spiked to <strong>$11.58B</strong> in FY 2024 and ended FY 2026 at <strong>$8.51B</strong> (+24% vs. FY 2023).</p>
+
+  <figure id="usaid-story-5yr-channels">
+    <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/02-us-foreign-aid-channels-5yr.png?v=20261130" alt="Line chart of U.S. Treasury MTS Table 5 net outlays from FY 2022 to FY 2026 comparing Department of State ($28.8B in FY26), Foreign Military Financing ($8.5B, +24% vs FY23), USAID Direct Accounts ($7.3B, -53% vs FY23), and Economic Support Fund ($1.9B, -91% vs FY23)." width="1960" height="1120" loading="lazy">
+    <div class="usaid-download-row">
+      <a href="/stories/where-did-usaid-money-go/charts/02-us-foreign-aid-channels-5yr.png?v=20261130" download="psd-us-foreign-aid-channels-5yr.png">Download PNG (2×)</a>
+    </div>
+    <figcaption>U.S. Treasury Monthly Treasury Statement (MTS Table 5) September full-year net outlays, FY 2022–FY 2026. In MTS reporting, Economic Support Fund outlays appear separately from direct USAID accounts even though USAID implemented most ESF programs.</figcaption>
+    <details class="chart-fallback" data-story-table="usaid-story-5yr-channels" data-chart-title="U.S. Treasury net outlays by international-affairs channel, FY 2022–FY 2026" data-chart-source="{&quot;extracted&quot;:&quot;2026-11-30&quot;,&quot;edition&quot;:&quot;Editorial snapshot, 30 November 2026&quot;,&quot;next_release&quot;:&quot;Not automatically updated; later observations require editorial review.&quot;,&quot;name&quot;:&quot;U.S. Treasury, Monthly Treasury Statement&quot;,&quot;url&quot;:&quot;https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/&quot;,&quot;table&quot;:&quot;MTS Table 5 (mts_table_5), September FYTD net outlays (current_fytd_net_outly_amt)&quot;,&quot;vintage&quot;:&quot;outturn&quot;,&quot;definition&quot;:&quot;Nominal USD billions, full-year net cash outlays by Treasury classification.&quot;,&quot;excludes&quot;:&quot;Department of Defense direct military procurement and Ukraine Security Assistance Initiative accounts outside International Assistance Programs.&quot;,&quot;caveat&quot;:&quot;Department of State total outlays include diplomatic operations and embassy security in addition to foreign assistance.&quot;}">
+      <summary>Read the 5-year Treasury channel table and source notes</summary>
+      <div class="table-scroll">
+        <table>
+          <caption>U.S. Treasury MTS Table 5 net outlays by channel, FY 2022–FY 2026 (nominal USD billions)</caption>
+          <thead>
+            <tr><th scope="col">Fiscal year</th><th scope="col">Dept. of State</th><th scope="col">Economic Support Fund</th><th scope="col">USAID Direct</th><th scope="col">Foreign Military Financing</th><th scope="col">Total Int’l Assistance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>FY 2022</td><td>33.23</td><td>18.41</td><td>10.36</td><td>6.75</td><td>35.81</td></tr>
+            <tr><td>FY 2023</td><td>33.00</td><td>21.07</td><td>15.48</td><td>6.87</td><td>36.05</td></tr>
+            <tr><td>FY 2024</td><td>37.02</td><td>9.46</td><td>12.19</td><td>11.58</td><td>35.79</td></tr>
+            <tr><td>FY 2025</td><td>28.36</td><td>7.48</td><td>11.37</td><td>6.90</td><td>17.29</td></tr>
+            <tr><td>FY 2026</td><td>28.83</td><td>1.94</td><td>7.35</td><td>8.51</td><td>20.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Source: U.S. Treasury Fiscal Data API, Monthly Treasury Statement Table 5 (September FYTD net outlays, FY 2022–FY 2026). Extracted 2026-11-30.</p>
+    </details>
+  </figure>
+
+  <div class="example">Where did surviving civilian programs go? <strong>The Department of State.</strong><small>In USAspending.gov prime awards, State Department obligations rose from $13.99B (FY 2025) to <strong>$26.15B (FY 2026)</strong> — with DR Congo jumping to $2.32B, Ethiopia jumping 105× from $10.2M to $1.07B, and Ukraine rising from $174.3M to $920.5M.</small></div>
+</section>
+
+<section class="section" id="year-by-year-countries">
+  <p class="chapter">04 · Year by year, FY 2022–FY 2026</p>
+  <h2>Where USAID money actually went — every single year.</h2>
+  <p>Looking at all five fiscal years side by side shows why freezing FY 2023 in time distorts the story. Across FY 2022–FY 2026, Ukraine received <strong>$37.10B</strong> in USAID prime awards — but <strong>$30.21B (81.4%)</strong> went to one multilateral account, the <strong>World Bank PEACE Multi-Donor Trust Fund</strong>, reimbursing wartime salaries for teachers, healthcare workers, first responders, and civil servants. Outside that budget-support pass-through, USAID’s core country footprint remained concentrated in chronic humanitarian and global-health hubs: Ethiopia ($3.77B), Kenya ($3.40B), Nigeria ($2.72B), and DR Congo ($2.63B).</p>
+
+  <div id="usaid-year-explorer">
+    <div class="usaid-tabs" hidden role="group" aria-label="Select USAID fiscal year chart">
+      <button type="button" data-year-btn="all5" aria-pressed="true">All 5 years (side-by-side)</button>
+      <button type="button" data-year-btn="2022" aria-pressed="false">FY 2022</button>
+      <button type="button" data-year-btn="2023" aria-pressed="false">FY 2023 (Viral year)</button>
+      <button type="button" data-year-btn="2024" aria-pressed="false">FY 2024</button>
+      <button type="button" data-year-btn="2025" aria-pressed="false">FY 2025</button>
+      <button type="button" data-year-btn="2026" aria-pressed="false">FY 2026</button>
+      <button type="button" data-year-btn="cum5" aria-pressed="false">5-Year Cumulative</button>
+    </div>
+
+    <figure id="usaid-story-year-by-year">
+      <div class="usaid-year-panel" data-year-panel="all5">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/04-usaid-year-by-year-5panel.png?v=20261130" alt="Five-panel side-by-side comparison of the top 8 foreign countries receiving USAID prime awards in FY 2022, FY 2023, FY 2024, FY 2025, and FY 2026, highlighting the World Bank PEACE share of Ukraine funding and the FY 2026 post-closure drop." width="2640" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/04-usaid-year-by-year-5panel.png?v=20261130" download="psd-usaid-year-by-year-5panel.png">Download 5-year poster PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="2022">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/05-usaid-fy2022.png?v=20261130" alt="Top 10 foreign countries by USAID prime awards in FY 2022: Ukraine $10.09B (84% World Bank PEACE), Nigeria $1.33B, Ethiopia $1.33B, Kenya $1.16B, Afghanistan $816M." width="1840" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/05-usaid-fy2022.png?v=20261130" download="psd-usaid-fy2022.png">Download FY 2022 chart PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="2023">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/05-usaid-fy2023.png?v=20261130" alt="Top 10 foreign countries by USAID prime awards in FY 2023 (the viral Statista year): Ukraine $16.42B (88% World Bank PEACE), Ethiopia $1.13B, Somalia $894M, Kenya $822M, Nigeria $775M." width="1840" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/05-usaid-fy2023.png?v=20261130" download="psd-usaid-fy2023.png">Download FY 2023 chart PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="2024">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/05-usaid-fy2024.png?v=20261130" alt="Top 10 foreign countries by USAID prime awards in FY 2024: Ukraine $5.97B (65% World Bank PEACE), DR Congo $1.06B, Ethiopia $1.04B, Kenya $858M, Afghanistan $691M, Gaza Strip $626M." width="1840" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/05-usaid-fy2024.png?v=20261130" download="psd-usaid-fy2024.png">Download FY 2024 chart PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="2025">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/05-usaid-fy2025.png?v=20261130" alt="Top 10 foreign countries by USAID prime awards in FY 2025 (freeze and July 2025 closure): Ukraine $4.02B (85% World Bank PEACE), Kenya $502M, Gaza Strip $399M, Lebanon $239M, Ethiopia $190M." width="1840" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/05-usaid-fy2025.png?v=20261130" download="psd-usaid-fy2025.png">Download FY 2025 chart PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="2026">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/05-usaid-fy2026.png?v=20261130" alt="Top 10 foreign countries by USAID prime awards in FY 2026 (post-closure ledger, $1.55B total): Ukraine $602M (0% World Bank PEACE), Gaza Strip $231M, Ethiopia $88M, DR Congo $85M, South Sudan $80M." width="1840" height="1240" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/05-usaid-fy2026.png?v=20261130" download="psd-usaid-fy2026.png">Download FY 2026 chart PNG (2×)</a></div>
+      </div>
+      <div class="usaid-year-panel" data-year-panel="cum5">
+        <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/03-usaid-5yr-cumulative-top10.png?v=20261130" alt="Five-year cumulative Top 10 foreign countries by USAID prime awards (FY 2022–FY 2026), stacked by fiscal year: Ukraine $37.10B, Ethiopia $3.77B, Kenya $3.40B, Nigeria $2.72B, DR Congo $2.63B." width="1960" height="1220" loading="lazy">
+        <div class="usaid-download-row"><a href="/stories/where-did-usaid-money-go/charts/03-usaid-5yr-cumulative-top10.png?v=20261130" download="psd-usaid-5yr-cumulative-top10.png">Download 5-year cumulative PNG (2×)</a></div>
+      </div>
+
+      <figcaption>Top foreign countries by USAID prime award obligations (Place of Performance), FY 2022–FY 2026. Excludes prime awards coded to United States domestic HQ ($10.5B over 5 years) and Switzerland multilateral HQs ($6.0B; GAVI, Global Fund, Geneva UN).</figcaption>
+      <details class="chart-fallback" data-story-table="usaid-story-year-by-year" data-chart-title="Top 10 foreign countries by USAID prime awards, FY 2022–FY 2026 (USD millions)" data-chart-source="{&quot;extracted&quot;:&quot;2026-11-30&quot;,&quot;edition&quot;:&quot;Editorial snapshot, 30 November 2026&quot;,&quot;next_release&quot;:&quot;Not automatically updated; later observations require editorial review.&quot;,&quot;name&quot;:&quot;USAspending.gov API&quot;,&quot;url&quot;:&quot;https://api.usaspending.gov/api/v2/search/spending_by_category/country/&quot;,&quot;table&quot;:&quot;Awarding Agency = Agency for International Development; Place of Performance country, FY 2022–FY 2026&quot;,&quot;vintage&quot;:&quot;outturn&quot;,&quot;definition&quot;:&quot;Nominal USD millions, prime award obligations by place-of-performance country.&quot;,&quot;excludes&quot;:&quot;Awards coded to United States domestic HQ ($10.5B) and Switzerland multilateral HQs ($6.0B), plus non-award interagency transfers.&quot;,&quot;caveat&quot;:&quot;USAspending prime award obligations differ from ForeignAssistance.gov disbursements in timing and treatment of direct cash transfers such as Jordan.&quot;}">
+        <summary>Read the 5-year top-10 country table and source notes</summary>
+        <div class="table-scroll">
+          <table>
+            <caption>Top 10 foreign countries by USAID prime awards, FY 2022–FY 2026 (USD millions)</caption>
+            <thead>
+              <tr><th scope="col">Country</th><th scope="col">FY 2022</th><th scope="col">FY 2023</th><th scope="col">FY 2024</th><th scope="col">FY 2025</th><th scope="col">FY 2026</th><th scope="col">5-yr total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ukraine</td><td>10,090</td><td>16,419</td><td>5,973</td><td>4,019</td><td>602</td><td>37,103</td></tr>
+              <tr><td>Ethiopia</td><td>1,327</td><td>1,125</td><td>1,040</td><td>190</td><td>88</td><td>3,771</td></tr>
+              <tr><td>Kenya</td><td>1,162</td><td>822</td><td>858</td><td>502</td><td>56</td><td>3,400</td></tr>
+              <tr><td>Nigeria</td><td>1,330</td><td>775</td><td>529</td><td>88</td><td>0</td><td>2,722</td></tr>
+              <tr><td>DR Congo</td><td>739</td><td>670</td><td>1,065</td><td>70</td><td>85</td><td>2,629</td></tr>
+              <tr><td>Afghanistan</td><td>816</td><td>746</td><td>691</td><td>8</td><td>0</td><td>2,260</td></tr>
+              <tr><td>Somalia</td><td>788</td><td>894</td><td>457</td><td>105</td><td>1</td><td>2,245</td></tr>
+              <tr><td>Syria</td><td>809</td><td>720</td><td>496</td><td>28</td><td>0</td><td>2,053</td></tr>
+              <tr><td>South Sudan</td><td>570</td><td>547</td><td>481</td><td>107</td><td>80</td><td>1,784</td></tr>
+              <tr><td>Sudan</td><td>396</td><td>527</td><td>618</td><td>190</td><td>0</td><td>1,730</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Source: USAspending.gov API (Awarding Agency = Agency for International Development, Place of Performance country, FY 2022–FY 2026). Extracted 2026-11-30.</p>
+      </details>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="where-wires-land">
+  <p class="chapter">05 · Who actually receives the wire</p>
+  <h2>Four out of five USAID prime dollars land first at U.S. headquarters.</h2>
+  <p>Country bar charts imply cash is wired directly to foreign governments. In reality, across every single fiscal year from FY 2022 through FY 2026, <strong>78.6% to 89.0%</strong> of USAID prime award obligations went to organizations headquartered inside the <strong>United States</strong> — including the World Bank in Washington, D.C., UN World Food Programme, U.S. contractors (Chemonics, DAI, RTI, Palladium), and U.S. nonprofits (FHI 360, Catholic Relief Services). Of the $16.42B performed in Ukraine in FY 2023, only <strong>$6.0M</strong> went to prime recipients headquartered in Ukraine.</p>
+
+  <figure id="usaid-story-wire-hq">
+    <img class="usaid-figure-img" src="/stories/where-did-usaid-money-go/charts/06-usaid-wire-destinations-5yr.png?v=20261130" alt="100% stacked column chart showing that 78.6% to 89.0% of USAID prime award obligations went to U.S.-headquartered recipients every year from FY 2022 through FY 2026." width="1960" height="1040" loading="lazy">
+    <div class="usaid-download-row">
+      <a href="/stories/where-did-usaid-money-go/charts/06-usaid-wire-destinations-5yr.png?v=20261130" download="psd-usaid-wire-destinations-5yr.png">Download PNG (2×)</a>
+    </div>
+    <figcaption>Share of annual USAID prime award obligations by recipient headquarters country, FY 2022–FY 2026.</figcaption>
+    <details class="chart-fallback" data-story-table="usaid-story-wire-hq" data-chart-title="USAID prime awards by recipient headquarters country, FY 2022–FY 2026" data-chart-source="{&quot;extracted&quot;:&quot;2026-11-30&quot;,&quot;edition&quot;:&quot;Editorial snapshot, 30 November 2026&quot;,&quot;next_release&quot;:&quot;Not automatically updated; later observations require editorial review.&quot;,&quot;name&quot;:&quot;USAspending.gov API&quot;,&quot;url&quot;:&quot;https://api.usaspending.gov/api/v2/search/spending_by_geography/&quot;,&quot;table&quot;:&quot;scope=recipient_location, geo_layer=country, Awarding Agency = Agency for International Development&quot;,&quot;vintage&quot;:&quot;outturn&quot;,&quot;definition&quot;:&quot;Nominal USD billions and share of total prime award obligations by prime recipient headquarters country.&quot;,&quot;excludes&quot;:&quot;Sub-awards made downstream by U.S. or multilateral prime recipients.&quot;,&quot;caveat&quot;:&quot;Recipient headquarters records where the legal prime awardee is domiciled, not where aid goods or services are ultimately delivered.&quot;}">
+      <summary>Read the recipient-headquarters table and source notes</summary>
+      <div class="table-scroll">
+        <table>
+          <caption>USAID prime awards by recipient headquarters country, FY 2022–FY 2026 (USD billions)</caption>
+          <thead>
+            <tr><th scope="col">Fiscal year</th><th scope="col">U.S. HQ ($B)</th><th scope="col">U.S. HQ share</th><th scope="col">Switzerland HQ ($B)</th><th scope="col">All other ($B)</th><th scope="col">Total ($B)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>FY 2022</td><td>28.39</td><td>78.6%</td><td>4.95</td><td>2.79</td><td>36.13</td></tr>
+            <tr><td>FY 2023</td><td>33.78</td><td>89.0%</td><td>1.68</td><td>2.49</td><td>37.95</td></tr>
+            <tr><td>FY 2024</td><td>24.21</td><td>79.9%</td><td>3.23</td><td>2.87</td><td>30.31</td></tr>
+            <tr><td>FY 2025</td><td>10.29</td><td>81.6%</td><td>1.43</td><td>0.89</td><td>12.61</td></tr>
+            <tr><td>FY 2026</td><td>1.36</td><td>87.7%</td><td>0.00</td><td>0.19</td><td>1.55</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Source: USAspending.gov API (spending_by_geography, scope=recipient_location, Awarding Agency = USAID, FY 2022–FY 2026). Extracted 2026-11-30.</p>
+    </details>
+  </figure>
+</section>
+
+<div class="bottom-line">
+  <p class="chapter">The bottom line</p>
+  <h2>Four checks before sharing any foreign-aid chart.</h2>
+  <p><strong>1. Check the year:</strong> FY 2023 was USAID’s wartime peak; the agency ceased operations on 1 July 2025 and new prime awards fell 95.9% by FY 2026.</p>
+  <p><strong>2. Check the agency:</strong> USAID handled civilian aid. Military aid to Israel and Egypt flows via State and Defense (FMF), which stood at $8.51B in FY 2026.</p>
+  <p><strong>3. Check obligations vs. outlays vs. deobligations:</strong> Shutdown snapshots show negative cancellations and State Department balance transfers that distort rankings.</p>
+  <p><strong>4. Check the denominator:</strong> USAID was 0.62% of U.S. federal outlays at its FY 2023 peak and 0.16% in FY 2026.</p>
+</div>
+
+<section class="section" id="story-sources">
+  <p class="chapter">06 · Sources and coverage</p>
+  <h2>Read the primary records behind every chart.</h2>
+  <ul>
+    <li><a href="https://api.usaspending.gov/">USAspending.gov REST API (U.S. Department of the Treasury)</a> — Agency 072 (USAID) federal accounts (<code>/api/v2/agency/072/federal_account/</code>), prime award totals (<code>/api/v2/search/spending_over_time/</code>), place-of-performance countries (<code>/api/v2/search/spending_by_category/country/</code>), top recipients, and recipient HQ geography for FY 2022–FY 2026 (retrieved 30 November 2026).</li>
+    <li><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/">U.S. Treasury Fiscal Data — Monthly Treasury Statement (MTS Table 5)</a> — September full-year FYTD net outlays for FY 2022–FY 2026 covering Total Outlays, Department of Defense—Military Programs, Department of State, International Assistance Programs, Economic Support Fund, Foreign Military Financing, and direct USAID accounts (retrieved 30 November 2026).</li>
+    <li><a href="https://www.foreignassistance.gov/">ForeignAssistance.gov</a> (cross-agency context via <a href="https://www.pewresearch.org/">Pew Research Center</a> and <a href="https://usafacts.org/">USAFacts</a>) — FY 2023 all-agency disbursements (~$71.9B), FY 2025 all-agency disbursements (~$47.3B; Ukraine $6.75B, Israel $3.31B [99.8% military], Jordan $1.65B), and 1946–2023 cumulative all-agency obligations via Congressional Research Service / CFR.</li>
+    <li><a href="https://www.gao.gov/">U.S. Government Accountability Office (GAO)</a> — USAID operational closure on 1 July 2025 and transfer of surviving portfolios to the Department of State.</li>
+  </ul>
+  <p>This story is a dated editorial snapshot extracted on 30 November 2026. It is not a live tracker. USAspending.gov prime award obligations and Treasury MTS net cash outlays measure distinct accounting stages and are kept separate throughout.</p>
+</section>
+<script src="/stories/chart-rails.js" defer></script>
+<script src="/stories/usaid-funding.js" defer></script>
