@@ -168,8 +168,8 @@ test("the closing chart splits the alliance budget between the US and the rest",
   await page.goto("/deep-dives/defense/?lang=en&code=CZE", { waitUntil: "networkidle" });
   const section = page.locator("#us-share");
   await expect(section).toHaveCount(1);
-  // It is the last thing on the page, after the method block.
-  await expect(page.locator("main > section").last()).toHaveAttribute("id", "us-share");
+  await expect(page.locator("main > section:has(.defense-chart-card)").last()).toHaveAttribute("id", "us-share");
+  await expect(page.locator("#us-share + #method")).toHaveCount(1);
   await expect(section.locator(".share-area.us")).toHaveCount(1);
   await expect(section.locator(".share-area.others")).toHaveCount(1);
   await expect(section.locator(".share-key")).toHaveText([/United States/, /Other members/]);
