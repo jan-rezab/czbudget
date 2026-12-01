@@ -49,6 +49,32 @@ test("a full metric ranks, and missing values sort last without a rank", async (
   expect(numeric).toEqual(sorted);
 });
 
+test("the October WEO keeps dated actuals, estimates and excluded fiscal perimeters distinct", async ({ page }) => {
+  const observation = (country_code, weo_year, value_pct_gdp, status, source_government_perimeter) => ({
+    country_code, indicator: "GGX_NGDP", weo_year, value_pct_gdp, status, source_government_perimeter,
+  });
+  await page.route("**/data/countries/imf-weo-fiscal-2026-10.v1.json", (route) => route.fulfill({ json: {
+    source: { edition: "October 2026", url: "https://data.imf.org/Datasets/WEO" },
+    period: { weo_years: [2025, 2026] },
+    rows: [
+      observation("CZE", 2025, 43.1, "actual", "Central Government; Local Government"),
+      observation("CZE", 2026, 42.9, "imf_estimate", "Central Government; Local Government"),
+      observation("POL", 2026, 49.2, "imf_estimate", "Central Government"),
+    ],
+  } }));
+  await openCompare(page);
+  const year = page.locator("#year-select");
+  const czech = page.locator("#compare-result li", { has: page.locator('a[href*="czechia"]') });
+  const polish = page.locator("#compare-result li", { has: page.locator('a[href*="poland"]') });
+  await expect(year).toHaveValue("2025");
+  await expect(czech.locator(".cmp-chip")).toHaveText("skutečnost");
+  await year.selectOption("2026");
+  await expect(czech.locator(".cmp-chip")).toHaveText("odhad MMF");
+  await expect(polish.locator(".cmp-absent")).toHaveText("jiný nebo neurčený rozsah vlády");
+  await expect(polish.locator(".cmp-value")).toHaveText("—");
+  await expect(page.locator("#compare-provenance")).toContainText("October 2026");
+});
+
 test("the explorer can switch to Top 20 and build a custom country set", async ({ page }) => {
   await openCompare(page);
   await page.locator("#year-select").selectOption("2024");
