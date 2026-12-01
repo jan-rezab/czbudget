@@ -51,6 +51,7 @@ test("a full metric ranks, and missing values sort last without a rank", async (
 
 test("the explorer can switch to Top 20 and build a custom country set", async ({ page }) => {
   await openCompare(page);
+  await page.locator("#year-select").selectOption("2024");
   await page.locator("#comparison-view").selectOption("large");
   await expect(page.locator("#compare-result .cmp-row")).toHaveCount(20);
   // The datalist and the "N × years" figure both come from the sovereign benchmark

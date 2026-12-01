@@ -64,5 +64,38 @@
     document.querySelector("#intervention-overview").innerHTML=data.interventions.map(event=>`<article class="intervention-card"><time datetime="${event.date}">${event.date}</time><div><span>${typeName[event.type]}</span><h3>${label(event,"title")}</h3><p>${label(event,"detail")}</p><a href="${event.source}" target="_blank" rel="noopener">${copy.source} ↗</a></div></article>`).join("");
     document.querySelector("#money-sources").innerHTML=data.sources.map(source=>`<a href="${source.url}" target="_blank" rel="noopener"><strong>${source.name}</strong><span>${source[`note_${lang}`]||source.note_en} ↗</span></a>`).join("");
   }
-  fetch(`${assetRoot}data/money-reports/${root}.v1.json`).then(response=>{if(!response.ok)throw new Error(response.status);return response.json()}).then(render).catch(error=>{document.querySelector("#money-kpis").innerHTML=`<div class="money-empty">${copy.loadError} ${error.message}</div>`});
+  const updatePath = "data/economy/money-stock-policy-rates-2026-10.v1.json";
+
+  function applyMonthlyUpdate(data, update) {
+    const czech = data.country.code === "CZE";
+    const seriesKeys = { currency: ["cash"], m1: ["m1"], m2: czech ? ["m2"] : ["m2", "broad"], m3: ["broad"], policy_rate: ["policy_rate"] };
+    const updates = new Map();
+    for (const row of update?.rows || []) {
+      if (row.country !== data.country.code || !Number.isFinite(row.value)) continue;
+      const divisor = { CZK_million: 1e6, USD_billion: 1e3, percent: 1 }[row.unit];
+      if (!divisor) continue;
+      for (const key of seriesKeys[row.measure] || []) {
+        if (!updates.has(key)) updates.set(key, new Map(data.series[key]));
+        updates.get(key).set(row.period, row.value / divisor);
+      }
+    }
+    for (const [key, values] of updates) data.series[key] = [...values].sort(([a],[b]) => a.localeCompare(b));
+    if (updates.size) data.sources.push({
+      name: lang === "en" ? "Monthly money stocks and policy rates · latest release" : "Měsíční peněžní zásoba a sazby · nejnovější vydání",
+      url: `${assetRoot}${updatePath}`,
+      note_en: "Monthly stock and rate observations. Growth and the price series retain their own source periods.",
+      note_cs: "Měsíční stavy a sazby. Tempa růstu a cenové řady mají vlastní období podle zdroje.",
+    });
+    return data;
+  }
+
+  async function load(path) {
+    const response = await fetch(assetRoot + path);
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }
+  Promise.all([
+    load(`data/money-reports/${root}.v1.json`),
+    load(updatePath).catch(() => null),
+  ]).then(([data, update]) => render(applyMonthlyUpdate(data, update))).catch(error=>{document.querySelector("#money-kpis").innerHTML=`<div class="money-empty">${copy.loadError} ${error.message}</div>`});
 })();

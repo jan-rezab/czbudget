@@ -21,15 +21,35 @@
   set('datasets-definition',t('Každý soubor zachovává svůj rozsah, období a finanční fázi. Původní tabulky mohou obsahovat součty i jejich podrobnosti; nejsou určeny k plošnému sčítání.','Each file retains its scope, period and financial stage. Native tables can contain both totals and their components; summing every row would double count.'));
   set('coverage-back',t('Pokrytí a metodika','Coverage and methodology'));
   const link=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;return a;};
+  function showCashHistory(card, release) {
+    const details=document.createElement('details'), summary=document.createElement('summary');
+    const container=document.createElement('div'), table=document.createElement('table');
+    summary.textContent=t('Měsíční plnění 2025–2026 · mld. Kč','Monthly execution 2025–2026 · CZK bn');
+    container.className='source-table-wrap';
+    const header=table.createTHead().insertRow();
+    for (const label of [t('Období','Period'),t('Příjmy','Revenue'),t('Výdaje','Expenditure'),t('Saldo','Balance')]) {
+      const th=document.createElement('th');th.scope='col';th.textContent=label;header.append(th);
+    }
+    const number=new Intl.NumberFormat(en?'en-GB':'cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+    const body=table.createTBody();
+    for (const row of release.rows.slice().reverse()) {
+      const cells=body.insertRow();
+      cells.insertCell().textContent=row.period;
+      for (const value of [row.revenue_ytd_bn_czk,row.expenditure_ytd_bn_czk,row.balance_ytd_bn_czk]) {
+        cells.insertCell().textContent=Number.isFinite(value)?number.format(value):'—';
+      }
+    }
+    container.append(table);details.append(summary,container);card.append(details);
+  }
   const datasets=[
     ['Kontrola obecních součtů','Municipal reconciliation','czech-municipal-reconciliation.v1.json','Kontrola všech obcí vůči čerstvému exportu MONITOR včetně zdrojových rozdílů.','All municipalities checked against a fresh MONITOR export, including source discrepancies.'],
-    ['Měsíční rozpočet MF','MF monthly budget','czech-mf-monthly-2026.v1.json','Kumulované plnění roku 2026; budoucí měsíce zůstávají prázdné.','Cumulative 2026 execution; future months remain missing.'],
+    ['Měsíční rozpočet MF','MF monthly budget','monitor-2026/state-budget-cash.v1.json','Kumulované pokladní plnění státního rozpočtu.','Cumulative state-budget cash execution.'],
     ['Zaměstnanci státu','State employees','czech-mf-employment-2025.v1.json','Skutečnost 2025 a původní rozpočtové fáze; rozsah státem regulovaných platů.','2025 actuals and native budget stages; state-regulated-pay perimeter.'],
     ['Rozpočty MF','MF budgets','czech-mf-budget-detail.v1.json','Skutečnost, schválený rozpočet a návrh odděleně; původní přílohy.','Actuals, approved budget and proposal kept separate; native annexes.'],
     ['Účetní závěrky ČEZ 2025','ČEZ 2025 financial statements','cez-issuer-2025.v1.json','Skupinové a individuální účetní závěrky odděleně; původní ESEF kontexty.','Group and individual financial statements kept separate; native ESEF contexts.'],
     ['Historie okruhu konsolidace','Consolidation perimeter history','czech-mf-perimeter-history.v1.json','Skutečný seznam 2020, deklarované registry 2016–2023 a změny odděleně; mezery přiznány.','Actual 2020 list, declared 2016–2023 registers and changes kept separate; gaps disclosed.'],
     ['Konsolidované účty','Consolidated accounts','czech-consolidated-accounts.v1.json','Účetní výkazy 2016–2024 a původní okruh konsolidace 2024.','2016–2024 financial statements and the native 2024 consolidation perimeter.'],
-    ['MONITOR 2026','MONITOR 2026','czech-monitor-2026.v1.json','FINM2026 včetně partnerů transferů; nejde o všeobecný registr faktur.','FINM2026 including transfer partners; not a universal invoice register.'],
+    ['MONITOR 2026','MONITOR 2026','monitor-2026/current.v1.json','Kumulované plnění podle FINM2026 včetně vykázaných partnerů transferů.','Cumulative FINM2026 execution, including reported transfer counterparties.'],
     ['Dotace MONITOR','MONITOR grants','czech-monitor-grants.v1.json','Měsíční záznamy vyplacených dotací a návratných výpomocí.','Monthly paid grants and repayable assistance records.'],
     ['DotaceEU','DotaceEU','czech-dotaceeu-operations.v1.json','Projekty a zakázky; stejné projekty se mohou opakovat.','Projects and procurements; project rows may repeat.'],
     ['IS ReD','IS ReD','czech-isred-grants.v1.json','Pět hlavních tabulek: příjemci, dotace, rozhodnutí, období a poskytovatelé.','Five core tables: recipients, grants, decisions, annual periods and providers.'],
@@ -48,7 +68,22 @@
     ['Kontroly NKÚ','NKÚ audits','czech-nku.v1.json','Výběrové kontroly a kontrolované osoby; nikoli plošná míra pochybení.','Selective audits and audited entities; not a national wrongdoing rate.']
   ];
   const cards=document.getElementById('source-datasets');
-  for(const [cs,english,path,csNote,enNote] of datasets){const card=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.append(link(t(cs,english),'/data/'+path));p.textContent=t(csNote,enNote);card.append(h,p);cards.append(card);}
+  for(const [cs,english,path,csNote,enNote] of datasets){
+    const card=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');
+    const url='/data/'+path, download=link(t(cs,english),url);
+    h.append(download);p.textContent=t(csNote,enNote);card.append(h,p);cards.append(card);
+    if(path.startsWith('monitor-2026/')){
+      card.id=path.endsWith('current.v1.json')?'municipal-execution':'state-cash-execution';
+      fetch(url).then(response=>{if(!response.ok)throw new Error(response.status);return response.json();}).then(release=>{
+        const period=release.latest_actual_period || release.period_end?.slice(0,7);
+        if(period)p.textContent+=t(` Poslední skutečnost: ${period}.`,` Latest actuals through ${period}.`);
+        if(Array.isArray(release.rows))showCashHistory(card,release);
+        if(release.href?.startsWith('/data/monitor-2026/')){
+          card.append(link(t('Otevřít index platného vydání ↗','Open the current release index ↗'),release.href));
+        }
+      }).catch(()=>{});
+    }
+  }
   let data,limit=30;
   document.getElementById('city-search').value=new URLSearchParams(location.search).get('ico')||'';
   const format=n=>n.toLocaleString(en?'en-GB':'cs-CZ');
