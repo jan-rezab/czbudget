@@ -63,6 +63,7 @@
       actual: "skutečnost", imf_estimate: "odhad MMF", source_status_unresolved: "stav nejasný",
       provisional_actual: "předběžná skutečnost", provisional: "předběžný údaj", estimate: "odhad",
       fiscalScope: "Údaje MMF se zveřejněným pokrytím ústřední a místní vlády, bez veřejných korporací. Odhady a nejasný stav jsou označeny.",
+      outsideFiscalScope: "jiný nebo neurčený rozsah vlády",
       latestMacro: "Tento ukazatel je v historické řadě dostupný do roku 2024.",
     },
     en: {
@@ -114,6 +115,7 @@
       actual: "actual", imf_estimate: "IMF estimate", source_status_unresolved: "status unresolved",
       provisional_actual: "provisional actual", provisional: "provisional", estimate: "estimate",
       fiscalScope: "IMF observations with reported central and local government coverage, excluding public corporations. Estimates and unresolved status are labelled.",
+      outsideFiscalScope: "different or unspecified government coverage",
       latestMacro: "This indicator is available through 2024 in the historical series.",
     },
   };
@@ -136,9 +138,10 @@
     health: "data/economy/oecd-health-gdp-share-2025.v1.json",
     hdi: "data/economy/undp-hdi-composites-2025.v1.json",
   };
-  const fiscalRows = new Map(), eurostatRows = new Map(), healthRows = new Map(), hdiRows = new Map();
+  const fiscalRows = new Map(), fiscalExcluded = new Set(), eurostatRows = new Map(), healthRows = new Map(), hdiRows = new Map();
   let fiscalPack, eurostatPack, healthPack, hdiPack;
-  const fiscalRow = (code, metric, year) => fiscalRows.get(`${code}/${fiscalIndicators[metric]}/${year}`);
+  const fiscalKey = (code, metric, year) => `${code}/${fiscalIndicators[metric]}/${year}`;
+  const fiscalRow = (code, metric, year) => fiscalRows.get(fiscalKey(code, metric, year));
   const fiscalYear = (key, year) => Object.hasOwn(fiscalIndicators, key) && fiscalPack?.period.weo_years.includes(year);
   window.PSDCompareFiscal = { row: fiscalRow, hasYear: fiscalYear };
 
@@ -337,11 +340,12 @@
 
   function rowHTML(code, metric, max, rank) {
     const value = valueFor(code, metric);
+    const absent = fiscalExcluded.has(fiscalKey(code, metric.metric_code, state.year)) ? t().outsideFiscalScope : t().missing;
     const width = Number.isFinite(value) && max > 0
       ? Math.max(Math.abs(value) / max * 100, 0.6) : 0;
     const bar = Number.isFinite(value)
       ? `<span class="cmp-track"><span class="cmp-fill${metric.alt_colour ? " is-alt" : ""}" style="width:${width.toFixed(1)}%"></span></span>`
-      : `<span class="cmp-absent">${esc(t().missing)}</span>`;
+      : `<span class="cmp-absent">${esc(absent)}</span>`;
     return `<li class="cmp-row">
       <span class="cmp-rank">${rank ? String(rank).padStart(2, "0") : ""}</span>
       <span class="cmp-name">${flag(code)}<a href="${profileHref(code)}">${esc(countryName(code))}</a>${chipFor(code, metric)}</span>
@@ -673,10 +677,13 @@
   function addPublishedMetrics(releases) {
     [fiscalPack, eurostatPack, healthPack, hdiPack] = releases;
     for (const row of fiscalPack?.rows || []) {
+      if (!row.country_code) continue;
       const tiers = (row.source_government_perimeter || "").split("; ");
       const coversGovernment = tiers.includes("Central Government") && tiers.includes("Local Government") &&
         tiers.every((tier) => ["Central Government", "State Government", "Local Government", "Social Security Funds"].includes(tier));
-      if (coversGovernment) fiscalRows.set(`${row.country_code}/${row.indicator}/${row.weo_year}`, row);
+      const key = `${row.country_code}/${row.indicator}/${row.weo_year}`;
+      if (coversGovernment) fiscalRows.set(key, row);
+      else if (Number.isFinite(row.value_pct_gdp)) fiscalExcluded.add(key);
     }
     const addMetric = (metric) => registry.metrics.push({ unit: "pct_gdp", polarity: "neutral", comparability: "full", ...metric });
     if (eurostatPack) {
