@@ -3,33 +3,49 @@
   const copy = {
     cs:{eyebrow:"Report / Obrana",titleLead:"Výdaje",titleEm:"na obranu",intro:"Všech 32 členů NATO vedle Ruska, Číny a Ukrajiny. V dolarech, v podílu na HDP a v čase od roku 1990.",countryLabel:"Země",countryProfile:"Otevřít celý profil země",blocksNav:"Bloky",compareNav:"Žebříček",trajectoryNav:"Vývoj",detailNav:"Detail země",linesNav:"Rozpočtové řádky",methodNav:"Metodika",
       blocksKicker:"Kolik to je",blocksTitle:"Jeden blok je jedna miliarda dolarů",blocksIntro:"Vojenské výdaje za zvolený rok v běžných cenách a tržních kurzech. Uvnitř NATO je vidět každý členský stát jako vlastní úsek.",yearLabel:"Rok",playLabel:"Přehrát roky",pauseLabel:"Zastavit",includeUS:"Počítat i Spojené státy",
-      blocksNote:"Jeden blok odpovídá miliardě dolarů v běžných cenách a tržních kurzech daného roku. Odstíny modré oddělují sousední země, identitu nese popisek a legenda. Součet bloků je zaokrouhlený, čísla v záhlaví jsou přesná.",exchangeNote:"Tržní kurzy podhodnocují nákupní sílu zemí s nižšími cenami. Ruské a čínské výdaje by v paritě kupní síly byly výrazně vyšší; SIPRI takový přepočet nezveřejňuje.",
+      blocksNote:"Jeden blok odpovídá miliardě dolarů v běžných cenách a tržních kurzech daného roku. Odstíny modré oddělují sousední země, identitu nese popisek a legenda. Počty bloků jsou zaokrouhlené na celé miliardy.",exchangeNote:"Tržní kurzy podhodnocují nákupní sílu zemí s nižšími cenami. Ruské a čínské výdaje by v paritě kupní síly byly výrazně vyšší; SIPRI takový přepočet nezveřejňuje.",
       natoLabel:"NATO",allNato:"Všichni členové NATO",natoNoUS:"Členové NATO bez USA",natoNoUSShort:"NATO bez USA",shareNav:"Podíl USA",shareKicker:"Podíl USA",shareTitle:"Kolik z výdajů NATO připadá na Spojené státy",shareIntro:"Rozdělení celkových vojenských výdajů aliance mezi Spojené státy a zbývající členské státy, rok po roce.",usShareLabel:"Podíl USA",usSpendLabel:"Spojené státy",othersLabel:"Ostatní členové",shareHigh:"Nejvyšší podíl",shareNote:"Běžné ceny a tržní kurzy. Součet je vždy sto procent výdajů aliance v daném roce; osa proto vede od nuly do sta.",ofNato:"z NATO",blockUnit:"bloků",otherMembers:"Ostatní členové",underOneBlock:"pod jednu miliardu dolarů",memberStates:"členských států",legendTitle:"Členské státy NATO, od největšího",legendTitleNoUS:"Členské státy NATO bez USA, od největšího",selectedCountry:"Vybraná země",
-      compareKicker:"Žebříček zemí",compareTitle:"Všech 32 členů NATO a šest zemí mimo alianci",compareIntro:"Přepněte měřítko. Podíl na HDP nese závazky NATO, absolutní částky ukazují váhu, přepočet na obyvatele a podíl na výdajích státu ukazují zátěž.",
+      compareKicker:"Žebříček zemí",compareTitle:"Všech 32 členů NATO a šest zemí mimo alianci",compareIntro:"Výdaje lze porovnat v dolarech, na obyvatele nebo jako podíl na HDP či výdajích státu.",
       trajectoryKicker:"Od roku 1990",trajectoryTitle:"NATO, Rusko, Čína a Ukrajina v čase",trajectoryIntro:"Stálé ceny roku 2024 odstraňují inflaci i pohyb kurzů, takže roky jsou srovnatelné mezi sebou. Vybraná země se přidá jako samostatná linka.",trajectoryNote:"Agregáty NATO počítají dnešních 32 členů zpětně.",completeFrom:"Všech 32 zemí vykazuje od roku",hiddenSeries:"Vypnuto v legendě, aby ostatní linky zůstaly čitelné:",mConst:"Stálé ceny",
       detailKicker:"Detail země",detailTitle:"v čase a v rozpočtu",trendKicker:"Historie",trendTitle:"Vojenské výdaje jako % HDP",trendNote:"Změna v čase používá jednu harmonizovanou řadu. Mezery nejsou nuly.",
       linesKicker:"Původní rozpočet",linesTitle:"Rozpočtové řádky až do nejnižší dostupné úrovně",searchLabel:"Hledat v rozpočtu",shownLabel:"Zobrazeno",codeHeader:"Kód",parentHeader:"Program / kapitola",lineHeader:"Rozpočtový řádek",classHeader:"Klasifikace",amountHeader:"Částka",
-      methodKicker:"Co lze srovnávat",methodTitle:"Harmonizované srovnání a národní detail",methodIntro:"Historické řady používají metodiku SIPRI do roku 2025. Přehled za rok 2026 používá odhady NATO a národní rozpočty. Rozsah národních rozpočtů se mezi zeměmi liší.",
-      methodCompare:"Databáze vojenských výdajů, vydání z dubna 2026. Pět ukazatelů pro 1949–2025; pracujeme s roky od 1990.",methodNato:"Hagský závazek: 3,5 % HDP na jádrové obranné potřeby a až 1,5 % na širší bezpečnost do roku 2035.",nationalTitle:"Národní rozpočty",methodNational:"Nejjemnější legálně a veřejně dostupná strojově čitelná vrstva, kterou máme pro danou zemi staženou.",
-      natoMembers:"Členové NATO",otherCountries:"Mimo NATO",targetLabel:"NATO 3,5 %",chartNote:"SIPRI a NATO používají odlišné definice; cílové čáry jsou kontext, nikoli verdikt o plnění.",
+      methodKicker:"Co lze srovnávat",methodTitle:"Metodika a zdroje",methodIntro:"Historické řady vycházejí ze SIPRI do roku 2025. Srovnání za rok 2026 kombinuje odhady NATO, národní rozpočty a nezávislé odhady. Hvězdička označuje údaj SIPRI za rok 2025.",
+      methodRussiaTitle:"Rusko",
+      methodChinaTitle:"Čína",
+      methodRussiaLink:"SIPRI · říjnový odhad ruských výdajů na rok 2026",
+      methodChinaLink:"Čínské ministerstvo obrany · rozpočet na rok 2026",
+      methodChinaHistory:"SIPRI · světové vojenské výdaje 2025, tabulka 1",
+      methodChinaIiss:"IISS · rozsah čínských obranných výdajů",
+      methodImfLink:"MMF · World Economic Outlook, duben 2026",
+      methodRussia:"Říjnová analýza SIPRI odhaduje celkové vojenské výdaje Ruska v roce 2026 na zhruba 17 bilionů rublů, včetně výdajů mimo kapitolu obrany. Při kurzu odvozeném z dubnové predikce MMF (83,80 RUB/USD) jde přibližně o 203 miliard dolarů.",methodChina:"Čína na rok 2026 vyčlenila 1,94 bilionu jüanů na obranu, zhruba 277 miliard dolarů při kurzu odvozeném z dubnové predikce MMF. Poslední širší odhad SIPRI činí 336 miliard dolarů za rok 2025. Zahrnuje také výdaje mimo oficiální rozpočet, například na ozbrojenou policii a vojenský výzkum.",
+      methodCompare:"Databáze vojenských výdajů, vydání z dubna 2026. Pět ukazatelů pro 1949–2025; pracujeme s roky od 1990.",methodNato:"Červená čára vyznačuje dřívější hranici NATO ve výši 2 % HDP. V Haagu se spojenci zavázali do roku 2035 vydávat 5 % HDP ročně, z toho nejméně 3,5 % na obranu a až 1,5 % na širší obranu a bezpečnost.",nationalTitle:"Národní rozpočty",methodNational:"Nejjemnější legálně a veřejně dostupná strojově čitelná vrstva, kterou máme pro danou zemi staženou.",
+      natoMembers:"Členové NATO",otherCountries:"Mimo NATO",benchmarkLabel:"Dřívější hranice NATO",benchmarkNote:"Červená čára označuje dřívější hranici NATO ve výši 2 % HDP.",
       axisCapped:"Osa je kvůli čitelnosti zastropovaná; hodnoty nad strop jsou vypsané celé.",gdpShare:"vojenské výdaje / HDP",budgetTotal:"součet zobrazených řádků",budgetPeriod:"období rozpočtu",noLines:"Žádný řádek neodpovídá hledání.",loadError:"Data obranného profilu se nepodařilo načíst.",nato:"NATO",notNato:"mimo NATO",noBudget:"Pro tuto zemi zatím nemáme stažený strojově čitelný rozpočtový zdroj. Mezinárodní ukazatele výše platí i tak.",
       mGdp:"% HDP",mAbs:"Dolary",mCapita:"Na obyvatele",mGovt:"% výdajů státu",perPerson:"na obyvatele",ofGovt:"z výdajů státu",
-      outlookNote:"Rok 2026 zahrnuje odhady jádrových výdajů NATO a národní rozpočty s různým rozsahem. * = údaj SIPRI za rok 2025, pokud pro daný ukazatel chybí hodnota za rok 2026.",outlookSources:"Odhady NATO pro rok 2026 ↗",natoEstimate:"odhad NATO",nationalBudget:"národní rozpočet",nationalEstimate:"rozpočtový odhad",nationalActual:"vykázaná skutečnost",fallback:"údaj SIPRI za rok 2025",estimate:"odhad SIPRI",uncertain:"vysoce nejistý údaj",since:"v NATO od",noArmy:"Island nemá stálou armádu; SIPRI vykazuje nulu.",
+      outlookNote:"Rok 2026 zahrnuje odhady NATO, národní rozpočty a nezávislé odhady s různým rozsahem. * = údaj SIPRI za rok 2025, pokud pro daný ukazatel chybí hodnota za rok 2026.",outlookSources:"Odhady NATO pro rok 2026 ↗",natoEstimate:"odhad NATO",nationalBudget:"národní rozpočet",nationalEstimate:"rozpočtový odhad",nationalActual:"vykázaná skutečnost",fallback:"údaj SIPRI za rok 2025",estimate:"odhad SIPRI",uncertain:"vysoce nejistý údaj",since:"v NATO od",noArmy:"Island nemá stálou armádu; SIPRI vykazuje nulu.",
       caveatsTitle:"Co tato čísla neříkají",caveat1Title:"Kurzy, ne kupní síla",caveat2Title:"Definice se liší",caveat2:"SIPRI počítá vojenské výdaje po své vlastní definici. NATO, národní rozpočty a zákon o státním rozpočtu se s ní nekryjí. Číslo z jedné vrstvy nelze dosadit do druhé.",caveat3Title:"Odhady jsou označené",caveat3:"Modře tištěné hodnoty ve zdroji jsou odhady SIPRI, červeně tištěné jsou vysoce nejisté. Označení cestuje s čísly až do grafů a popisků.",caveat4Title:"Výdaje nejsou schopnosti",caveat4:"Rozpočet neměří výcvik, zásoby munice, stav techniky ani to, co armáda dokáže. Stejná částka koupí v každé zemi jiné množství sil."},
     en:{eyebrow:"Report / Defense",titleLead:"Defense",titleEm:"spending",intro:"All 32 NATO members next to Russia, China and Ukraine. In dollars, as a share of GDP, and over time since 1990.",countryLabel:"Country",countryProfile:"Open full country profile",blocksNav:"Blocks",compareNav:"Ranking",trajectoryNav:"Over time",detailNav:"Country detail",linesNav:"Budget lines",methodNav:"Method",
       blocksKicker:"The size of it",blocksTitle:"One block is one billion dollars",blocksIntro:"Military spending in the selected year, at current prices and market exchange rates. Inside NATO every member state is its own visible section.",yearLabel:"Year",playLabel:"Play the years",pauseLabel:"Stop",includeUS:"Count the United States",
-      blocksNote:"One block is a billion dollars at the prices and market exchange rates of that year. The blue steps separate neighbouring countries; identity comes from the labels and the legend. Block counts are rounded, the figures in the headers are exact.",exchangeNote:"Market exchange rates understate what a dollar buys in cheaper economies. Russian and Chinese spending would be markedly higher at purchasing-power parity, which SIPRI does not publish.",
+      blocksNote:"One block is a billion dollars at the prices and market exchange rates of that year. The blue steps separate neighbouring countries; identity comes from the labels and the legend. Block counts are rounded to whole billions.",exchangeNote:"Market exchange rates understate what a dollar buys in cheaper economies. Russian and Chinese spending would be markedly higher at purchasing-power parity, which SIPRI does not publish.",
       natoLabel:"NATO",allNato:"All NATO members",natoNoUS:"NATO members without the US",natoNoUSShort:"NATO without the US",shareNav:"US share",shareKicker:"The American share",shareTitle:"How much of NATO spending is the United States",shareIntro:"The alliance\u2019s whole military budget split between the United States and the other member states, year by year.",usShareLabel:"US share",usSpendLabel:"United States",othersLabel:"Other members",shareHigh:"Highest share",shareNote:"Current prices and market exchange rates. The two bands always sum to the whole alliance budget for that year, which is why the axis runs from zero to a hundred.",ofNato:"of NATO",blockUnit:"blocks",otherMembers:"Other members",underOneBlock:"under one billion dollars",memberStates:"member states",legendTitle:"NATO member states, largest first",legendTitleNoUS:"NATO member states without the US, largest first",selectedCountry:"Selected country",
-      compareKicker:"Country ranking",compareTitle:"All 32 NATO members and six countries outside the alliance",compareIntro:"Switch the measure. The GDP share carries the NATO commitments, absolute dollars show weight, per-person and government-share figures show the burden.",
+      compareKicker:"Country ranking",compareTitle:"All 32 NATO members and six countries outside the alliance",compareIntro:"Compare spending in dollars, per person, or as a share of GDP or government spending.",
       trajectoryKicker:"Since 1990",trajectoryTitle:"NATO, Russia, China and Ukraine over time",trajectoryIntro:"Constant 2024 prices strip out inflation and exchange-rate moves, so the years can be compared with each other. The selected country joins as its own line.",trajectoryNote:"NATO aggregates apply today's 32 members backwards.",completeFrom:"All 32 report from",hiddenSeries:"Switched off in the legend so the other lines stay readable:",mConst:"Constant prices",
       detailKicker:"Country detail",detailTitle:"over time and in the budget",trendKicker:"History",trendTitle:"Military expenditure as % of GDP",trendNote:"The time series uses one harmonised measure. Gaps are not zeroes.",
       linesKicker:"Native budget",linesTitle:"Budget lines down to the lowest available level",searchLabel:"Search the budget",shownLabel:"Showing",codeHeader:"Code",parentHeader:"Programme / chapter",lineHeader:"Budget line",classHeader:"Classification",amountHeader:"Amount",
-      methodKicker:"What is comparable",methodTitle:"The harmonised comparison and the national detail",methodIntro:"Historical series follow SIPRI through 2025. The 2026 comparison uses NATO estimates and national budgets. National budget coverage varies by country.",
-      methodCompare:"The military expenditure database, April 2026 edition. Five measures covering 1949–2025; we use the years from 1990.",methodNato:"The Hague commitment: 3.5% of GDP for core defense and up to 1.5% for broader security by 2035.",nationalTitle:"National budgets",methodNational:"The finest legal, public and machine-readable layer currently downloaded for each country.",
-      natoMembers:"NATO members",otherCountries:"Outside NATO",targetLabel:"NATO 3.5%",chartNote:"SIPRI and NATO use different definitions; the markers are context, not a compliance ruling.",
+      methodKicker:"What is comparable",methodTitle:"Methodology and sources",methodIntro:"Historical data through 2025 come from SIPRI. The 2026 comparison draws on NATO estimates, national budgets and independent estimates. An asterisk marks a 2025 SIPRI figure.",
+      methodRussiaTitle:"Russia",
+      methodChinaTitle:"China",
+      methodRussiaLink:"SIPRI · October estimate for Russia in 2026",
+      methodChinaLink:"China Ministry of National Defense · 2026 budget",
+      methodChinaHistory:"SIPRI · World Military Expenditure 2025, Table 1",
+      methodChinaIiss:"IISS · scope of Chinese defense spending",
+      methodImfLink:"IMF · World Economic Outlook, April 2026",
+      methodRussia:"SIPRI’s October analysis estimates about 17 trillion rubles in Russian military spending in 2026, including spending outside the defense chapter. At 83.80 RUB per USD, implied by the IMF’s April GDP forecasts, that is about $203 billion.",methodChina:"China budgeted 1.94 trillion yuan for defense in 2026, about $277 billion at the rate implied by the IMF’s April GDP forecasts. SIPRI’s latest broader estimate is $336 billion for 2025. It includes spending outside the published defense budget, such as armed police and military research.",
+      methodCompare:"The military expenditure database, April 2026 edition. Five measures covering 1949–2025; we use the years from 1990.",methodNato:"The red line marks NATO’s historical 2% of GDP benchmark. The Hague commitment is 5% of GDP annually by 2035, with at least 3.5% for core defense and up to 1.5% for broader defense and security.",nationalTitle:"National budgets",methodNational:"The finest legal, public and machine-readable layer currently downloaded for each country.",
+      natoMembers:"NATO members",otherCountries:"Outside NATO",benchmarkLabel:"Historical NATO benchmark",benchmarkNote:"The red line marks NATO’s historical 2% of GDP benchmark.",
       axisCapped:"The axis is capped for readability; values above the cap are printed in full.",gdpShare:"military expenditure / GDP",budgetTotal:"sum of displayed lines",budgetPeriod:"budget period",noLines:"No budget line matches the search.",loadError:"Defense profile data could not be loaded.",nato:"NATO",notNato:"non-NATO",noBudget:"No machine-readable budget source is downloaded for this country yet. The international measures above still apply.",
       mGdp:"% of GDP",mAbs:"Dollars",mCapita:"Per person",mGovt:"% of state spending",perPerson:"per person",ofGovt:"of state spending",
-      outlookNote:"The 2026 view uses NATO core spending estimates and national budgets with varying coverage. * = SIPRI figure for 2025 where the 2026 measure is unavailable.",outlookSources:"NATO 2026 estimates ↗",natoEstimate:"NATO estimate",nationalBudget:"national budget",nationalEstimate:"budget estimate",nationalActual:"reported outturn",fallback:"2025 SIPRI figure",estimate:"SIPRI estimate",uncertain:"highly uncertain figure",since:"in NATO since",noArmy:"Iceland has no standing army; SIPRI reports zero.",
+      outlookNote:"The 2026 view uses NATO estimates, national budgets and independent estimates with varying coverage. * = SIPRI figure for 2025 where the 2026 measure is unavailable.",outlookSources:"NATO 2026 estimates ↗",natoEstimate:"NATO estimate",nationalBudget:"national budget",nationalEstimate:"budget estimate",nationalActual:"reported outturn",fallback:"2025 SIPRI figure",estimate:"SIPRI estimate",uncertain:"highly uncertain figure",since:"in NATO since",noArmy:"Iceland has no standing army; SIPRI reports zero.",
       caveatsTitle:"What these figures do not say",caveat1Title:"Exchange rates, not purchasing power",caveat2Title:"The definitions differ",caveat2:"SIPRI counts military spending on its own definition. NATO, national budgets and the budget act do not line up with it. A number from one layer cannot be dropped into another.",caveat3Title:"Estimates are flagged",caveat3:"Values printed blue in the source are SIPRI estimates, red ones are highly uncertain. The flag travels with the number into the charts and readouts.",caveat4Title:"Spending is not capability",caveat4:"A budget does not measure training, ammunition stocks, the state of the equipment or what an army can do. The same sum buys a different force in every country."}
   }[lang];
   document.querySelectorAll("[data-defense-copy]").forEach(node => { const value = copy[node.dataset.defenseCopy]; if (value) node.textContent = value; });
@@ -152,12 +168,12 @@
     const single = (code, key) => {
       const item = byCode(code);
       const point = observation(item, "current_usd", state.year);
-      return {id:key, label:name(item), total:point.value, fallback:point.fallback, colour:BLOC_COLOUR[key],
+      return {id:key, label:name(item), flag:item.flag, total:point.value, fallback:point.fallback, colour:BLOC_COLOUR[key],
         entries:point.value > 0 ? [{code, label:name(item), ...point, item}] : []};
     };
     // Ukraine sits next to the alliance it is supplied by; Russia and China follow.
     return [
-      {id:"nato", label:state.includeUS ? copy.allNato : copy.natoNoUS, colour:BLOC_COLOUR.nato,
+      {id:"nato", label:state.includeUS ? copy.allNato : copy.natoNoUS, flag:"nato", colour:BLOC_COLOUR.nato,
        total:natoEntries.reduce((sum, entry) => sum + entry.value, 0),
        members:members.member_count, entries:natoEntries},
       single("UKR", "ukraine"), single("RUS", "russia"), single("CHN", "china"),
@@ -315,12 +331,18 @@
     const meta = $("#blocks-meta");
     meta.replaceChildren(...[
       {value:String(state.year), label:copy.yearLabel},
-      ...blocs.map(bloc => ({value:blocReadout(bloc), label:bloc.label})),
+      ...blocs.map(bloc => ({value:blocReadout(bloc), label:bloc.label, flag:bloc.flag})),
     ].map(cell => {
       const box = document.createElement("div");
       const value = document.createElement("strong"); value.textContent = cell.value;
       const text = document.createElement("span"); text.textContent = cell.label;
-      box.append(value, text);
+      if (cell.flag) {
+        const flag = document.createElement("img");
+        flag.src = `../../assets/flags/${cell.flag}.svg`;
+        flag.alt = "";
+        text.prepend(flag);
+      }
+      box.append(text, value);
       return box;
     }));
   }
@@ -437,12 +459,12 @@
     if (over) fill.classList.add("over");
     track.append(fill);
     if (measure === "gdp_share") {
-      for (const [marker, name_] of [[comparison.commitments.legacy_nato_floor_pct_gdp, "floor"], [comparison.commitments.nato_core_pct_gdp_2035, "target"]]) {
-        const tick = document.createElement("b");
-        tick.className = `defense-target-tick ${name_}`;
-        tick.style.left = `${marker / scale * 100}%`;
-        track.append(tick);
-      }
+      const benchmark = comparison.commitments.legacy_nato_floor_pct_gdp;
+      const tick = document.createElement("b");
+      tick.className = "defense-target-tick";
+      tick.style.left = `${benchmark / scale * 100}%`;
+      tick.setAttribute("aria-hidden", "true");
+      track.append(tick);
     }
     const readout = document.createElement("strong");
     readout.textContent = readoutFor(measure, point);
@@ -482,7 +504,7 @@
       host.append(group);
     }
     const capped = cap && values.some(value => value > cap);
-    $("#comparison-note").textContent = [isOutlook(state.year) ? copy.outlookNote : copy.chartNote,
+    $("#comparison-note").textContent = [measure === "gdp_share" ? copy.benchmarkNote : "", isOutlook(state.year) ? copy.outlookNote : "",
       capped ? copy.axisCapped : "", copy.noArmy].filter(Boolean).join(" ");
     renderRankingMeta();
   }
@@ -495,7 +517,7 @@
       {value:String(state.year), label:copy.yearLabel},
       {value:gdp(nato), label:`${copy.natoLabel} · ${copy.mGdp}`},
       {value:gdp(europe), label:`${copy.natoNoUSShort} · ${copy.mGdp}`},
-      {value:percent(comparison.commitments.nato_core_pct_gdp_2035, 1), label:copy.targetLabel},
+      {value:percent(comparison.commitments.legacy_nato_floor_pct_gdp, 0), label:copy.benchmarkLabel},
     ].map(cell => {
       const box = document.createElement("div");
       const value = document.createElement("strong"); value.textContent = cell.value;
