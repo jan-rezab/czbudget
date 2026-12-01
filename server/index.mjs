@@ -376,6 +376,15 @@ export async function handler(request, response) {
       if (request.method === 'HEAD') { response.writeHead(200, {'Content-Type': 'application/json; charset=utf-8'}); return response.end(); }
       return sendJSON(response, 200, value, {}, url.pathname);
     }
+    if (url.pathname === '/data/defense-outlook.v1.json') {
+      if (!['GET', 'HEAD'].includes(request.method)) throw new AssetError(405, 'method_not_allowed');
+      try {
+        return sendJSON(response, 200, await staticAssets.readJSON(url.pathname), {'Cache-Control': 'public, max-age=60, must-revalidate'});
+      } catch (error) {
+        if (!(error instanceof AssetError) || error.status !== 404) throw error;
+        return sendJSON(response, 200, null, {'Cache-Control': 'no-store'});
+      }
+    }
     if (ASSET_PATH.test(url.pathname)) return await staticAssets.serve(request, response, url.pathname);
     if (url.pathname === '/mini-reports' || url.pathname.startsWith('/mini-reports/') || url.pathname === '/api/mini-reports' || url.pathname.startsWith('/api/mini-reports/')) {
       response.setHeader('Cache-Control', 'no-store');

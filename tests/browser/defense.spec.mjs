@@ -5,6 +5,53 @@ const setYear = (page, year) => page.locator("#blocks-year").evaluate((input, va
   input.dispatchEvent(new Event("input", { bubbles: true }));
 }, year);
 
+test.beforeEach(async ({ page }) => {
+  await page.route("**/data/defense-outlook.v1.json", route => route.fulfill({ json: null }));
+});
+
+test("2026 outlook marks measure-specific fallbacks and keeps history readable", async ({ page }) => {
+  await page.route("**/data/defense-outlook.v1.json", route => route.fulfill({ json: {
+    schema_version: "defense-outlook.v1",
+    year: 2026,
+    aggregates: {
+      nato_total: { current_usd: 1550000, gdp_share: 3.1 },
+      nato_europe_canada: { current_usd: 545000, gdp_share: 2.8 },
+    },
+    countries: {
+      USA: {
+        measures: { current_usd: 1005000, gdp_share: 3.2 },
+        status: "nato_estimate",
+        sources: [{ title: "Test NATO source", url: "https://example.com/nato" }],
+      },
+      POL: { measures: { current_usd: 54500, gdp_share: 4.7 }, status: "nato_estimate" },
+      CHN: { measures: { current_usd: 280000 }, status: "national_budget" },
+    },
+  } }));
+  for (const [lang, heading, markers] of [
+    ["en", "2026", ["NATO estimate", "2025 SIPRI figure"]],
+    ["cs", "2026", ["odhad NATO", "údaj SIPRI za rok 2025"]],
+  ]) {
+    await page.goto(`/deep-dives/defense/?lang=${lang}&code=USA`, { waitUntil: "networkidle" });
+    await expect(page.locator("#blocks-year-value")).toHaveText(heading);
+    await expect(page.locator("#comparison-note")).toContainText("* =");
+    await expect(page.locator("#blocks-note")).toContainText("* =");
+    const american = page.locator('.defense-rank-row[data-code="USA"]');
+    const iceland = page.locator('.defense-rank-row[data-code="ISL"]');
+    await expect(american.locator("strong")).not.toContainText("*");
+    await expect(iceland.locator("strong")).toContainText("*");
+    await expect(iceland.locator("strong")).toHaveAttribute("title", `2025 · ${markers[1]}`);
+    await expect(page.locator("#defense-kpis article").first()).toContainText(markers[0]);
+    await expect(page.locator("#defense-kpis article").nth(2)).toContainText(markers[1]);
+    await expect(page.locator("#trend-latest")).toContainText("2025");
+    await expect(page.locator("#national-sources")).toContainText("Test NATO source");
+    await expect(page.locator("#defense-blocks figure").nth(1).locator("figcaption > span")).toContainText("*");
+    await expect(page.locator("#defense-blocks figure").nth(3).locator("figcaption > span")).not.toContainText("*");
+    await setYear(page, 2025);
+    await expect(page.locator("#blocks-year-value")).toHaveText("2025");
+    await expect(iceland.locator("strong")).not.toContainText("*");
+  }
+});
+
 test("defense blocks compare NATO with Russia, China and Ukraine", async ({ page }) => {
   const response = await page.goto("/deep-dives/defense/?lang=en&code=CZE", { waitUntil: "networkidle" });
   expect(response?.ok()).toBeTruthy();
