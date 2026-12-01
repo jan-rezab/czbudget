@@ -1,7 +1,7 @@
 (() => {
   const assetRoot = new URL(".", document.currentScript.src).href;
   const params = new URLSearchParams(location.search);
-  const state = {data:null, country:params.get("code") || "CZE", year:Number(params.get("year")) || 2024, sort:"net", direction:-1};
+  const state = {data:null, country:params.get("code") || "CZE", year:Number(params.get("year")) || null, sort:"net", direction:-1};
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
   const copy = {
@@ -11,7 +11,7 @@
   Object.assign(copy.cs, {
     breakdownIntro: "Rozklikněte okruh na fondy a programy. U každého vidíte běžné výdaje a NextGenerationEU zvlášť; jejich součet tvoří částku okruhu.",
     programme: "Fond / program", regular: "Běžné výdaje EU", total: "Celkem", share: "Podíl v okruhu",
-    detailHint: "Fondy a programy", detailUnits: "Částky v mil. EUR, běžné ceny", detailUnavailable: "Podrobný rozpad podle současných výdajových okruhů je dostupný pro roky 2021–2024. Vyberte rok nahoře.",
+    detailHint: "Fondy a programy", detailUnits: "Částky v mil. EUR, běžné ceny", detailUnavailable: "Pro tento rok zdroj neuvádí podrobný rozpad.",
     detailSource: "Zdroj: Evropská komise · DG Budget", downloadDetail: "Stáhnout programy CSV", workbook: "Zdrojový Excel ↗",
     detailMethod: "Součty obsahují pouze nejnižší vykázané položky, bez opětovného přičtení mezisoučtů. Jde o výdaje přiřazené zemi, nikoli seznam projektů nebo příjemců.",
     sourceCells: "Buňky ve zdroji", noProgrammes: "Zdroj zde neuvádí podrobnější rozpad.",
@@ -28,7 +28,7 @@
   Object.assign(copy.en, {
     breakdownIntro: "Expand a heading to see funds and programmes. Regular EU spending and NextGenerationEU are shown separately; together they add up to the heading total.",
     programme: "Fund / programme", regular: "Regular EU spending", total: "Total", share: "Share of heading",
-    detailHint: "Funds and programmes", detailUnits: "EUR million, current prices", detailUnavailable: "The detailed breakdown using current spending headings is available for 2021–2024. Select a year above.",
+    detailHint: "Funds and programmes", detailUnits: "EUR million, current prices", detailUnavailable: "The source provides no detailed breakdown for this year.",
     detailSource: "Source: European Commission · DG Budget", downloadDetail: "Download programmes CSV", workbook: "Source workbook ↗",
     detailMethod: "Totals use only the lowest reported rows, without adding intermediate subtotals again. These are country-attributed expenditures, not a list of projects or beneficiaries.",
     sourceCells: "Source cells", noProgrammes: "The source provides no further breakdown here.",
@@ -56,6 +56,7 @@
   const country = () => state.data.countries.find((item) => item.iso3 === state.country) || state.data.countries[0];
   const rowFor = (item, year=state.year) => item.series.find((row) => row.year === year);
   const selectedRow = () => rowFor(country());
+  const workbookForYear = () => state.data.sourcesByYear?.[state.year] || state.data.sources;
   const updateUrl = () => {const url=new URL(location.href);url.searchParams.set("code",state.country);url.searchParams.set("year",state.year);url.searchParams.set("lang",lang());history.replaceState({},"",url)};
 
   function translate(){
@@ -133,14 +134,14 @@
       return `<details class="eu-programme-group" data-heading="${esc(item.code)}"${openCodes.has(item.code)?" open":""}><summary class="breakdown-row" data-eu-breakdown-code="${esc(item.code)}">${heading}</summary><div class="eu-programme-content"><p>${esc(t("detailUnits"))} · ${esc(countryName(country()))} · ${state.year}</p><div class="eu-programme-scroll" tabindex="0" role="region" aria-label="${esc(item[`label_${lang()}`])}"><table><caption class="eu-programme-caption">${esc(item[`label_${lang()}`])}</caption><thead><tr><th scope="col">${esc(t("programme"))}</th><th scope="col">${esc(t("regular"))}</th><th scope="col">NextGenerationEU</th><th scope="col">${esc(t("total"))}</th><th scope="col">${esc(t("share"))}</th></tr></thead><tbody>${programmes.map((p)=>`<tr><th scope="row">${esc(p[`label_${lang()}`])}<small>${esc(p.code)} · ${esc(t("sourceCells"))}: ${esc(Object.values(p.source_cells||{}).join(" + "))}</small></th><td>${number(p.mff_spending_m_eur)}</td><td>${number(p.ngeu_spending_m_eur)}</td><td><strong>${number(p.amount_m_eur)}</strong></td><td>${item.amount_m_eur?new Intl.NumberFormat(locale(),{style:"percent",maximumFractionDigits:1}).format(p.amount_m_eur/item.amount_m_eur):"—"}</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">${esc(t("total"))}</th><td>${number(item.mff_spending_m_eur)}</td><td>${number(item.ngeu_spending_m_eur)}</td><td>${number(item.amount_m_eur)}</td><td>100 %</td></tr></tfoot></table></div></div></details>`;
     }).join(""):`<p>${esc(t("detailUnavailable"))}</p>`;
     $("#ngeu-value").textContent=money(row?.ngeu_spending_m_eur);
-    $("#eu-programme-source").href=state.data.sources.download_url;
+    $("#eu-programme-source").href=workbookForYear().download_url;
     $("#eu-programme-provenance").textContent=`${t("detailSource")} · ${state.year} · ${t("detailUnits")}`;
     $("#eu-programme-download").hidden=!items.some((item)=>item.programmes?.length);
   }
 
   function downloadProgrammes(){
     const fields=["country","year","heading_code","programme_code","programme","regular_m_eur","ngeu_m_eur","total_m_eur","source_cells","source_url"];
-    const rows=(selectedRow()?.spending_breakdown||[]).flatMap((h)=>(h.programmes||[]).map((p)=>[state.country,state.year,h.code,p.code,p[`label_${lang()}`],p.mff_spending_m_eur,p.ngeu_spending_m_eur,p.amount_m_eur,Object.values(p.source_cells).join(" + "),state.data.sources.download_url]));
+    const rows=(selectedRow()?.spending_breakdown||[]).flatMap((h)=>(h.programmes||[]).map((p)=>[state.country,state.year,h.code,p.code,p[`label_${lang()}`],p.mff_spending_m_eur,p.ngeu_spending_m_eur,p.amount_m_eur,Object.values(p.source_cells).join(" + "),workbookForYear().download_url]));
     const csv=[fields,...rows].map((row)=>row.map((cell)=>`"${String(cell).replace(/"/g,'""')}"`).join(",")).join("\r\n");
     const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
     const a=document.createElement("a");a.href=url;a.download=`eu-programmes-${state.country}-${state.year}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -171,12 +172,18 @@
 
     const scope=row.outside_country_view_breakdown;
     $("#eu-scope-breakdown").innerHTML=`<dl><div><dt>${esc(t("nonEuSpending"))}</dt><dd>${money(scope.non_eu_spending_m_eur)}</dd></div><div><dt>${esc(t("otherGeography"))}</dt><dd>${money(scope.other_geographic_spending_m_eur)}</dd></div><div><dt>${esc(t("otherEarmarked"))}</dt><dd>${money(scope.non_ngeu_earmarked_spending_m_eur)}</dd></div><div><dt>${esc(t("ngeuOutside"))}</dt><dd>${money(scope.ngeu_not_attributed_to_eu27_m_eur)}</dd></div>${scope.eu27_collective_allocation_m_eur?`<div><dt>${esc(t("eu27Collective"))}</dt><dd>${money(scope.eu27_collective_allocation_m_eur)}</dd></div>`:""}<div class="total"><dt>${esc(t("outsideCountryView"))}</dt><dd>${money(row.outside_country_view_m_eur)}</dd></div></dl>`;
-    $("#eu-balance-workbook-source").href=state.data.sources.download_url;
+    $("#eu-balance-workbook-source").href=workbookForYear().download_url;
     $("#eu-annual-accounts-source").href=state.data.sources.annual_accounts_url;
     $("#eu-eca-source").href=state.data.sources.eca_report_url;
   }
 
-  function render(){translate();renderSelectors();renderHero();renderHistory();renderBreakdown();renderComparison();renderReconciliation();updateUrl()}
+  function render(){
+    translate();renderSelectors();renderHero();renderHistory();renderBreakdown();renderComparison();renderReconciliation();
+    document.querySelectorAll('[data-eu-copy="historyKicker"]').forEach((node) => { node.textContent = `${state.data.period.first}–${state.data.period.last}`; });
+    document.querySelectorAll('[data-eu-copy="sourceName"], #eu-balance-workbook-source').forEach((node) => { node.textContent = workbookForYear().title; });
+    $("#eu-source-link").href = workbookForYear().page_url;
+    updateUrl();
+  }
   $("#eu-programme-download").addEventListener("click",downloadProgrammes);
   $("#eu-country").addEventListener("change",(event)=>{state.country=event.target.value;const item=country();state.year=Math.min(state.data.period.last,Math.max(item.member_since,state.year));render()});
   $("#eu-year").addEventListener("change",(event)=>{state.year=Number(event.target.value);render()});
@@ -190,5 +197,34 @@
   $("#eu-breakdown-bars").addEventListener("focusin",(event)=>{const row=event.target.closest("[data-eu-breakdown-code]");if(!row)return;const rect=row.getBoundingClientRect();showBreakdownTooltip(row.dataset.euBreakdownCode,Math.min(innerWidth-24,rect.right),rect.top)});
   $("#eu-breakdown-bars").addEventListener("focusout",hideTooltip);
   addEventListener("psdlanguagechange",()=>{if(state.data)render()});
-  fetch(`${assetRoot}data/eu-budget-flows.v1.json`).then((response)=>{if(!response.ok)throw new Error(response.status);return response.json()}).then((data)=>{state.data=data;if(!data.countries.some((item)=>item.iso3===state.country))state.country="CZE";state.year=Math.min(state.year,data.period.last);$("#eu-source-link").href=data.sources.page_url;render()}).catch((error)=>{console.error("EU budget flows",error);document.querySelector("main").insertAdjacentHTML("afterbegin",`<p class="eu-load-error">${esc(t("loadError"))}</p>`)});
+  async function load(path) {
+    const response = await fetch(assetRoot + path);
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }
+
+  Promise.all([
+    load("data/eu-budget-flows.v1.json"),
+    load("data/economy/eu-budget-flows-2025.v1.json").catch(() => null),
+  ]).then(([historical, latest]) => {
+    state.data = historical;
+    if (latest?.period.first > historical.period.last) {
+      const newerCountries = new Map(latest.countries.map((country) => [country.iso3, country]));
+      state.data = {
+        ...historical,
+        period: { ...historical.period, last: latest.period.last },
+        countries: historical.countries.map((country) => ({
+          ...country, series: [...country.series, ...(newerCountries.get(country.iso3)?.series || [])],
+        })),
+        eu_reconciliation: [...historical.eu_reconciliation, ...latest.eu_reconciliation],
+        sourcesByYear: Object.fromEntries(latest.eu_reconciliation.map((row) => [row.year, latest.sources])),
+      };
+    }
+    if (!state.data.countries.some((item) => item.iso3 === state.country)) state.country = "CZE";
+    state.year = Math.min(state.year ?? state.data.period.last, state.data.period.last);
+    render();
+  }).catch((error) => {
+    console.error("EU budget flows", error);
+    document.querySelector("main").insertAdjacentHTML("afterbegin",`<p class="eu-load-error">${esc(t("loadError"))}</p>`);
+  });
 })();

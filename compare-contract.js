@@ -60,6 +60,10 @@
       breakYear: (y) => `zlom ${y}`,
       loading: "Načítám…",
       failed: "Data srovnání se nepodařilo načíst.",
+      actual: "skutečnost", imf_estimate: "odhad MMF", source_status_unresolved: "stav nejasný",
+      provisional_actual: "předběžná skutečnost", provisional: "předběžný údaj", estimate: "odhad",
+      fiscalScope: "Údaje MMF se zveřejněným pokrytím ústřední a místní vlády, bez veřejných korporací. Odhady a nejasný stav jsou označeny.",
+      latestMacro: "Tento ukazatel je v historické řadě dostupný do roku 2024.",
     },
     en: {
       perimeter: "Perimeter",
@@ -107,6 +111,10 @@
       breakYear: (y) => `break ${y}`,
       loading: "Loading…",
       failed: "The comparison data could not be loaded.",
+      actual: "actual", imf_estimate: "IMF estimate", source_status_unresolved: "status unresolved",
+      provisional_actual: "provisional actual", provisional: "provisional", estimate: "estimate",
+      fiscalScope: "IMF observations with reported central and local government coverage, excluding public corporations. Estimates and unresolved status are labelled.",
+      latestMacro: "This indicator is available through 2024 in the historical series.",
     },
   };
 
@@ -115,7 +123,24 @@
     pct_share: { cs: "% výdajů", en: "% of spending" },
     pct: { cs: "%", en: "%" },
     intl_dollar: { cs: "mez. dolary", en: "int'l dollars" },
+    index: { cs: "index 0–1", en: "index 0–1" },
   };
+
+  const fiscalIndicators = {
+    expenditure_pct_gdp: "GGX_NGDP", revenue_pct_gdp: "GGR_NGDP",
+    balance_pct_gdp: "GGXCNL_NGDP", gross_debt_pct_gdp: "GGXWDG_NGDP",
+  };
+  const paths = {
+    imf: "data/countries/imf-weo-fiscal-2026-10.v1.json",
+    eurostat: "data/countries/eurostat-government-finance-2025-2026.v1.json",
+    health: "data/economy/oecd-health-gdp-share-2025.v1.json",
+    hdi: "data/economy/undp-hdi-composites-2025.v1.json",
+  };
+  const fiscalRows = new Map(), eurostatRows = new Map(), healthRows = new Map(), hdiRows = new Map();
+  let fiscalPack, eurostatPack, healthPack, hdiPack;
+  const fiscalRow = (code, metric, year) => fiscalRows.get(`${code}/${fiscalIndicators[metric]}/${year}`);
+  const fiscalYear = (key, year) => Object.hasOwn(fiscalIndicators, key) && fiscalPack?.period.weo_years.includes(year);
+  window.PSDCompareFiscal = { row: fiscalRow, hasYear: fiscalYear };
 
   const state = {
     lang: (window.PSDLanguage && window.PSDLanguage.current()) ||
@@ -172,6 +197,7 @@
 
   function format(value, metric) {
     if (!Number.isFinite(value)) return "—";
+    if (metric.unit === "index") return value.toLocaleString(locale(), { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     if (metric.dataset === "oecd") {
       const nativeUnit = metric[`unit_${state.lang}`] || "";
       const digits = nativeUnit === "0–1" ? 3 : (Math.abs(value) >= 100 ? 0 : 1);
@@ -196,8 +222,12 @@
   // which does not name an owner stays unresolved rather than being guessed either way.
   const PUBLIC_CLASSES = ["state", "regional", "municipal", "subnational_unspecified", "public_autonomous"];
 
+  const eurostatPeriod = (metric) => state.year === 2025 ? "2025" : state.year === 2026 ? `2026-${metric.quarter}` : null;
+  const eurostatRow = (code, metric) => eurostatRows.get(`${code}/${metric.indicator}/${eurostatPeriod(metric)}`);
+
   function valueFor(code, metric) {
     if (metric.dataset === "sovereign") {
+      if (fiscalYear(metric.metric_code, state.year)) return fiscalRow(code, metric.metric_code, state.year)?.value_pct_gdp ?? null;
       const s = seriesByCode.get(code);
       const m = s && s.metrics && s.metrics[metric.metric_code];
       if (!m || !Array.isArray(m.values)) return null;
@@ -230,6 +260,9 @@
       const observation = oecd.countries && oecd.countries[code] && oecd.countries[code].comparison && oecd.countries[code].comparison[metric.metric_code];
       return observation && Number.isFinite(observation.value) ? observation.value : null;
     }
+    if (metric.dataset === "eurostat") return eurostatRow(code, metric)?.value_pct_gdp ?? null;
+    if (metric.dataset === "oecd_health") return healthRows.get(code)?.value ?? null;
+    if (metric.dataset === "undp") return hdiRows.get(code) ?? null;
     return null;
   }
 
@@ -263,6 +296,9 @@
     else if (metric.dataset === "sha") codes = Object.keys(sha);
     else if (metric.dataset === "cofog") codes = Object.keys(cofog);
     else if (metric.dataset === "oecd") codes = Object.keys(oecd.countries || {});
+    else if (metric.dataset === "eurostat") codes = [...new Set([...eurostatRows.keys()].map((key) => key.split("/")[0]))];
+    else if (metric.dataset === "oecd_health") codes = Array.from(healthRows.keys());
+    else if (metric.dataset === "undp") codes = Array.from(hdiRows.keys());
     else codes = Array.from(countriesByCode.keys());
     return codes.filter((code) => countriesByCode.has(code));
   }
@@ -276,6 +312,16 @@
   };
 
   function chipFor(code, metric) {
+    if (fiscalYear(metric.metric_code, state.year)) {
+      const row = fiscalRow(code, metric.metric_code, state.year);
+      return Number.isFinite(row?.value_pct_gdp) ? `<span class="cmp-chip" title="${esc(row.source_government_perimeter)}">${esc(t()[row.status])}</span>` : "";
+    }
+    if (metric.dataset === "eurostat") {
+      const row = eurostatRow(code, metric);
+      return Number.isFinite(row?.value_pct_gdp) ? `<span class="cmp-chip">${esc(`${row.period} · ${t()[row.status]}`)}</span>` : "";
+    }
+    if (metric.dataset === "oecd_health") return `<span class="cmp-chip">${esc(t()[healthRows.get(code)?.status])}</span>`;
+    if (metric.dataset === "undp") return "";
     if (metric.dataset === "oecd") {
       const observation = oecd.countries?.[code]?.comparison?.[metric.metric_code];
       return observation?.year ? `<span class="cmp-chip">${esc(observation.year)}</span>` : "";
@@ -354,6 +400,7 @@
 
   function sourceFor(metric) {
     if (metric.dataset === "sovereign") {
+      if (fiscalYear(metric.metric_code, state.year)) return { title: `IMF WEO · ${fiscalPack.source.edition}`, url: fiscalPack.source.url, data: paths.imf };
       const source = sovereignMeta.source || {};
       return { title: `${source.provider || "IMF"} · ${source.dataset || metric.source_label}`, url: source.download_page || source.url, data: "lib/data/sovereign-benchmark.v1.json" };
     }
@@ -372,6 +419,13 @@
       const source = oecd.sources?.[metric.source_id] || {};
       return { title: source.title || metric.source_label, url: source.url, data: "data/oecd-key-metrics.v1.json" };
     }
+    if (metric.dataset === "eurostat") {
+      const source = eurostatPack.sources[state.year === 2026 ? metric.quarterly : metric.annual];
+      const period = eurostatPeriod(metric);
+      return { title: `Eurostat ESA 2010${period ? ` · ${period}` : ""}`, url: source?.release_url || source?.url, data: paths.eurostat };
+    }
+    if (metric.dataset === "oecd_health") return { title: "OECD Health Statistics · 2025", url: healthPack.source.url, data: paths.health };
+    if (metric.dataset === "undp") return { title: "UNDP Human Development Report 2026 · HDI 2025", url: "https://hdr.undp.org/data-center/documentation-and-downloads", data: paths.hdi };
     return { title: metric.source_label, url: `methodology.html?lang=${state.lang}#sources`, data: "data/compare-metrics.v1.json" };
   }
 
@@ -382,7 +436,7 @@
     const source = sourceFor(metric);
     root.innerHTML = `<header><span>${esc(t().sourcePath)}</span><strong>${esc(pick(metric, "label"))}</strong></header><ol>
       <li><span>01</span><div><b>${esc(t().originalSource)}</b><strong>${esc(source.title)}</strong>${source.url ? `<a href="${esc(source.url)}" target="_blank" rel="noreferrer">${esc(t().openSource)}</a>` : ""}</div></li>
-      <li><span>02</span><div><b>${esc(t().transform)}</b><strong>${esc(pick(metric, "boundary"))}</strong><small>${esc(t().transformCopy)}</small></div></li>
+      <li><span>02</span><div><b>${esc(t().transform)}</b><strong>${esc(boundaryFor(metric))}</strong><small>${esc(t().transformCopy)}</small></div></li>
       <li><span>03</span><div><b>${esc(t().publishedData)}</b><strong>${esc(metric.metric_code)}</strong><a href="${esc(source.data)}" target="_blank" rel="noreferrer">${esc(t().openData)}</a></div></li>
     </ol>`;
   }
@@ -421,6 +475,8 @@
     }));
   }
 
+  const boundaryFor = (metric) => fiscalYear(metric.metric_code, state.year) ? t().fiscalScope : pick(metric, "boundary");
+
   function renderContract() {
     if (!contractRoot) return;
     const m = currentMetric();
@@ -429,7 +485,7 @@
     const unit = m.dataset === "oecd" ? m[`unit_${state.lang}`] : (units[m.unit] ? units[m.unit][state.lang] : m.unit);
     const source = m.fixed_year
       ? `${m.source_label} · ${t().fixedYear(m.fixed_year)}`
-      : m.source_label;
+      : sourceFor(m).title;
     const field = (label, value, extra = "") =>
       `<div class="cmp-field${extra}"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
     contractRoot.innerHTML =
@@ -437,7 +493,7 @@
       field(t().unit, esc(unit)) +
       field(t().source, esc(source)) +
       field(t().rendersAs, esc(rendersAs)) +
-      field(t().boundary, esc(pick(m, "boundary")), " is-wide");
+      field(t().boundary, esc(boundaryFor(m)), " is-wide");
   }
 
   function renderRefusal(metric) {
@@ -468,6 +524,7 @@
         if (Number.isFinite(valueFor(code, metric))) rank += 1;
         return rowHTML(code, metric, max, Number.isFinite(valueFor(code, metric)) ? rank : 0);
       }).join("")}</ol>` +
+      (metric.dataset === "sovereign" && !Object.hasOwn(fiscalIndicators, metric.metric_code) && state.year > 2024 ? `<p class="cmp-note">${esc(t().latestMacro)}</p>` : "") +
       (pick(metric, "note") ? `<p class="cmp-note">${esc(pick(metric, "note"))}</p>` : "");
   }
 
@@ -613,6 +670,71 @@
 
   resultRoot.innerHTML = `<p class="cmp-note">${esc(t().loading)}</p>`;
 
+  function addPublishedMetrics(releases) {
+    [fiscalPack, eurostatPack, healthPack, hdiPack] = releases;
+    for (const row of fiscalPack?.rows || []) {
+      const tiers = (row.source_government_perimeter || "").split("; ");
+      const coversGovernment = tiers.includes("Central Government") && tiers.includes("Local Government") &&
+        tiers.every((tier) => ["Central Government", "State Government", "Local Government", "Social Security Funds"].includes(tier));
+      if (coversGovernment) fiscalRows.set(`${row.country_code}/${row.indicator}/${row.weo_year}`, row);
+    }
+    const addMetric = (metric) => registry.metrics.push({ unit: "pct_gdp", polarity: "neutral", comparability: "full", ...metric });
+    if (eurostatPack) {
+      const codes = new Map(sovereignMeta.countries.map((country) => [country.iso2?.toUpperCase(), country.country_code]));
+      codes.set("EL", "GRC");
+      for (const row of eurostatPack.rows) {
+        const code = codes.get(row.geo_code);
+        if (row.geography_type === "member_state" && code) eurostatRows.set(`${code}/${row.indicator}/${row.period}`, row);
+      }
+      const fiscalMetrics = [
+        ["TR", "Příjmy", "Revenue", "gov_10a_main"], ["TE", "Výdaje", "Expenditure", "gov_10a_main"],
+        ["B9", "Saldo", "Balance", "gov_10dd_edpt1"], ["GD", "Dluh", "Debt", "gov_10dd_edpt1"],
+      ];
+      for (const [indicator, cs, en, annual] of fiscalMetrics) {
+        addMetric({ metric_code: `eurostat_${indicator}`, perimeter: "general_government", dataset: "eurostat", indicator, quarter: "Q2",
+          annual, quarterly: indicator === "GD" ? "gov_10q_ggdebt" : "gov_10q_ggnfa", signed: indicator === "B9",
+          label_cs: `${cs} · Eurostat`, label_en: `${en} · Eurostat`,
+          boundary_cs: "EU-27, sektor S.13. Rok 2025 je roční. Rok 2026 ukazuje předběžnou skutečnost za 2. čtvrtletí. Dluh je stav na konci čtvrtletí vůči HDP za poslední čtyři čtvrtletí.",
+          boundary_en: "EU-27, sector S.13. 2025 is annual. 2026 shows provisional Q2 actuals. End-quarter debt is measured against GDP over the preceding four quarters.",
+        });
+      }
+    }
+    if (healthPack) {
+      for (const row of healthPack.observations) {
+        const value = row.value_pct_gdp == null ? null : Number(row.value_pct_gdp);
+        healthRows.set(row.country, { value, status: row.source_status === "P" ? "provisional" : "estimate" });
+      }
+      addMetric({ metric_code: "health_che_oecd_2025", perimeter: "health_accounts", dataset: "oecd_health", source_label: "OECD Health Statistics", fixed_year: 2025,
+        label_cs: "Běžné výdaje na zdravotnictví · 2025", label_en: "Current health expenditure · 2025",
+        boundary_cs: "Běžné výdaje na zdravotnictví v % HDP, všechny režimy financování. Zdroj zveřejnil předběžné údaje a odhady.",
+        boundary_en: "Current health expenditure as a share of GDP across all financing schemes. The source reports provisional values and estimates.",
+      });
+    }
+    if (hdiPack) {
+      for (const row of hdiPack.geographies) {
+        if (row.geography_kind === "country_or_area") {
+          const value = row.observations.hdi.value;
+          hdiRows.set(row.code, value == null ? null : Number(value));
+        }
+      }
+      addMetric({ metric_code: "undp_hdi_2025", perimeter: "macro", dataset: "undp", unit: "index", source_label: "UNDP HDR 2026", fixed_year: 2025,
+        label_cs: "Index lidského rozvoje · 2025", label_en: "Human Development Index · 2025",
+        boundary_cs: "Kompozitní index UNDP: zdraví, vzdělání a životní úroveň.",
+        boundary_en: "UNDP composite index of health, education and living standards.",
+      });
+    }
+    const yearSelect = document.querySelector("#year-select");
+    const years = [...new Set([...(fiscalPack?.period.weo_years || []), ...(eurostatPack ? [2025, 2026] : [])])].sort((a, b) => b - a);
+    for (const year of years.slice().reverse()) yearSelect.prepend(new Option(String(year), String(year)));
+    if (!Array.from(yearSelect.options).some((option) => option.value === "2024")) {
+      for (let year = 2024; year >= 2005; year--) yearSelect.add(new Option(String(year), String(year)));
+    }
+    const requestedYear = Number(new URLSearchParams(location.search).get("year"));
+    state.year = years.includes(requestedYear) || (requestedYear >= 2005 && requestedYear <= 2024) ? requestedYear : years.includes(2025) ? 2025 : 2024;
+    yearSelect.value = String(state.year);
+    yearSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
   Promise.all([
     PSDData.loadJson("data/compare-metrics.v1.json"),
     PSDData.loadJson("data/health-system-assignments.v1.json"),
@@ -622,7 +744,8 @@
     PSDData.loadJson("data/hospital-ownership.v1.json"),
     PSDData.loadJson("data/country-provider-networks.v1.json"),
     PSDData.loadJson("data/oecd-key-metrics.v1.json"),
-  ]).then(([metricRegistry, systemAssignments, sovereign, health, functional, ownershipData, networkData, oecdData]) => {
+    Promise.all(Object.values(paths).map((path) => PSDData.loadJson(path, {timeoutMs: 3000}).catch(() => null))),
+  ]).then(([metricRegistry, systemAssignments, sovereign, health, functional, ownershipData, networkData, oecdData, releases]) => {
     registry = metricRegistry;
     assignments = systemAssignments;
     sovereignMeta = sovereign;
@@ -650,8 +773,7 @@
       source_label: "OECD", label_cs: contract.label_cs, label_en: contract.label_en, boundary_cs: contract.boundary_cs, boundary_en: contract.boundary_en,
     }));
 
-    const yearSelect = document.querySelector("#year-select");
-    if (yearSelect && yearSelect.value) state.year = Number(yearSelect.value);
+    addPublishedMetrics(releases);
     const coverage = document.querySelector("#comparison-coverage-count");
     if (coverage) {
       const years = sovereign.period && sovereign.period.year_count ? sovereign.period.year_count : 20;
