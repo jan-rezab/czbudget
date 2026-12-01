@@ -7,15 +7,15 @@
   <meta name="description" content="Military spending of all 32 NATO members next to Russia, China and Ukraine, in dollars and as a share of GDP, with historical data from 1990 and a 2026 comparison.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/defense/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/defense/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/defense/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../defense-deep-dive.css?v=20260918-blocks">
-  <script src="../../deep-dives.js?v=d8127453cf6c1c3849df250e3fdcbcb2cadb163e6dc24c1841bb49db9b6f93a6" defer></script><script src="../../defense-deep-dive.js?v=9c051793a17c51b753754db3a45b2342a2ab91018b28ff03fe0bda89de065d06" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../defense-deep-dive.css?v=1f90c6973aa92f63e0b31d0a9bff8a8b830f27349aef1888c9b4220347bd7558">
+  <script src="../../deep-dives.js?v=d8127453cf6c1c3849df250e3fdcbcb2cadb163e6dc24c1841bb49db9b6f93a6" defer></script><script src="../../defense-deep-dive.js?v=946b121d23db2492b92f9da1b7e2f893ecbc1b072eb08d834b66b3d21ba0f943" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="deep-dives-page defense-page">
   <psd-site-header></psd-site-header>
   <main id="top">
     <section class="deep-hero deep-topic-hero defense-hero" id="overview"><div><h1><span data-defense-copy="titleLead">Výdaje</span> <em data-defense-copy="titleEm">na obranu</em></h1><p data-defense-copy="intro">Všech 32 členů NATO vedle Ruska, Číny a Ukrajiny. V dolarech, v podílu na HDP a v čase od roku 1990.</p></div><div class="deep-hero-aside deep-filter-panel"><label><span data-defense-copy="countryLabel">Země</span><select id="deep-dive-country" data-country-codes="USA,BEL,CAN,DNK,FRA,ISL,ITA,LUX,NLD,NOR,PRT,GBR,GRC,TUR,DEU,ESP,CZE,HUN,POL,BGR,EST,LVA,LTU,ROU,SVK,SVN,ALB,HRV,MNE,MKD,FIN,SWE,RUS,CHN,UKR,JPN,BRA,CHE"></select></label><div class="deep-country-readout"><b id="deep-dive-country-code">USA</b><strong id="deep-dive-country-name">Spojené státy</strong><a id="deep-dive-country-profile" href="/countries/united-states?lang=cs" data-defense-copy="countryProfile">Otevřít celý profil země</a></div></div></section>
-    <nav class="deep-topic-rail" aria-label="Defense sections" data-sticky-filter="#deep-dive-country" data-sticky-filter-kind="country"><a href="#blocks" data-defense-copy="blocksNav">Bloky</a><a href="#ranking" data-defense-copy="compareNav">Žebříček</a><a href="#trajectory" data-defense-copy="trajectoryNav">Vývoj</a><a href="#country-detail" data-defense-copy="detailNav">Detail země</a><a href="#budget-lines" data-defense-copy="linesNav">Rozpočtové řádky</a><a href="#method" data-defense-copy="methodNav">Metodika</a><a href="#us-share" data-defense-copy="shareNav">Podíl USA</a></nav>
+    <nav class="deep-topic-rail" aria-label="Defense sections" data-sticky-filter="#deep-dive-country" data-sticky-filter-kind="country"><a href="#blocks" data-defense-copy="blocksNav">Bloky</a><a href="#ranking" data-defense-copy="compareNav">Žebříček</a><a href="#trajectory" data-defense-copy="trajectoryNav">Vývoj</a><a href="#country-detail" data-defense-copy="detailNav">Detail země</a><a href="#budget-lines" data-defense-copy="linesNav">Rozpočtové řádky</a><a href="#us-share" data-defense-copy="shareNav">Podíl USA</a><a href="#method" data-defense-copy="methodNav">Metodika</a></nav>
 
     <section class="defense-section defense-blocks-section" id="blocks">
       <header class="defense-section-heading"><div><span data-defense-copy="blocksKicker">Kolik to je</span><h2 data-defense-copy="blocksTitle">Jeden blok je jedna miliarda dolarů</h2></div><p data-defense-copy="blocksIntro">Vojenské výdaje za zvolený rok v běžných cenách a tržních kurzech. Uvnitř NATO je vidět každý členský stát jako vlastní úsek.</p></header>
@@ -65,12 +65,6 @@
       <div class="defense-table-wrap" tabindex="0" role="region" aria-labelledby="budget-lines-title"><table><thead><tr><th data-defense-copy="codeHeader">Kód</th><th data-defense-copy="parentHeader">Program / kapitola</th><th data-defense-copy="lineHeader">Rozpočtový řádek</th><th data-defense-copy="classHeader">Klasifikace</th><th data-defense-copy="amountHeader">Částka</th></tr></thead><tbody id="defense-lines-body"></tbody></table></div>
     </section>
 
-    <section class="defense-section defense-method-section" id="method">
-      <header class="defense-section-heading"><div><span data-defense-copy="methodKicker">Co lze srovnávat</span><h2 data-defense-copy="methodTitle">Harmonizované srovnání a národní detail</h2></div><p data-defense-copy="methodIntro">Historické řady používají metodiku SIPRI do roku 2025. Přehled za rok 2026 používá odhady NATO a národní rozpočty. Rozsah národních rozpočtů se mezi zeměmi liší.</p></header>
-      <div class="defense-method-grid"><article><b>01</b><h3>SIPRI</h3><p data-defense-copy="methodCompare">Databáze vojenských výdajů, vydání z dubna 2026. Pět ukazatelů pro 1949–2025; pracujeme s roky od 1990.</p><a id="comparison-source" target="_blank" rel="noopener">SIPRI ↗</a></article><article><b>02</b><h3>NATO</h3><p data-defense-copy="methodNato">Hagský závazek: 3,5 % HDP na jádrové obranné potřeby a až 1,5 % na širší bezpečnost do roku 2035.</p><a id="nato-source" target="_blank" rel="noopener">NATO ↗</a><a id="outlook-sources" href="https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf" target="_blank" rel="noopener" data-defense-copy="outlookSources" hidden>Zdroje pro rok 2026</a></article><article><b>03</b><h3 data-defense-copy="nationalTitle">Národní rozpočty</h3><p data-defense-copy="methodNational">Nejjemnější legálně a veřejně dostupná strojově čitelná vrstva, kterou máme pro danou zemi staženou.</p><div id="national-sources"></div></article></div>
-      <div class="defense-caveats" id="defense-caveats"></div>
-    </section>
-
     <section class="defense-section defense-share-section" id="us-share">
       <header class="defense-section-heading"><div><span data-defense-copy="shareKicker">Podíl USA</span><h2 data-defense-copy="shareTitle">Kolik z výdajů NATO připadá na Spojené státy</h2></div><p data-defense-copy="shareIntro">Rozdělení celkových vojenských výdajů aliance mezi Spojené státy a zbývající členské státy, rok po roce.</p></header>
       <div class="defense-chart-card">
@@ -80,6 +74,27 @@
         <p class="defense-chart-note" id="share-note"></p>
       </div>
     </section>
+    <section class="defense-section defense-method-section" id="method">
+      <header class="defense-section-heading"><div><span data-defense-copy="methodKicker">Co lze srovnávat</span><h2 data-defense-copy="methodTitle">Metodika a zdroje</h2></div><p data-defense-copy="methodIntro">Historické řady používají metodiku SIPRI do roku 2025. Přehled za rok 2026 používá odhady NATO a národní rozpočty. Rozsah národních rozpočtů se mezi zeměmi liší.</p></header>
+      <div class="defense-method-grid"><article><b>01</b><h3>SIPRI</h3><p data-defense-copy="methodCompare">Databáze vojenských výdajů, vydání z dubna 2026. Pět ukazatelů pro 1949–2025; pracujeme s roky od 1990.</p><a id="comparison-source" target="_blank" rel="noopener">SIPRI ↗</a></article><article><b>02</b><h3>NATO</h3><p data-defense-copy="methodNato">Hagský závazek: 3,5 % HDP na jádrové obranné potřeby a až 1,5 % na širší bezpečnost do roku 2035.</p><a id="nato-source" target="_blank" rel="noopener">NATO ↗</a><a id="outlook-sources" href="https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf" target="_blank" rel="noopener" data-defense-copy="outlookSources" hidden>Zdroje pro rok 2026</a></article><article><b>03</b><h3 data-defense-copy="nationalTitle">Národní rozpočty</h3><p data-defense-copy="methodNational">Nejjemnější legálně a veřejně dostupná strojově čitelná vrstva, kterou máme pro danou zemi staženou.</p><div id="national-sources"></div></article></div>
+      <div class="defense-method-estimates">
+        <article>
+          <h3 data-defense-copy="methodRussiaTitle">Rusko</h3>
+          <p data-defense-copy="methodRussia"></p>
+          <a data-defense-copy="methodRussiaLink" href="https://www.sipri.org/commentary/topical-backgrounder/2026/military-spending-russias-draft-federal-budget-2027-2029">SIPRI · říjnový odhad ruských výdajů na rok 2026</a>
+        </article>
+        <article>
+          <h3 data-defense-copy="methodChinaTitle">Čína</h3>
+          <p data-defense-copy="methodChina"></p>
+          <a data-defense-copy="methodChinaLink" href="https://eng.mod.gov.cn/2025xb/P/16447711.html">Čínské ministerstvo obrany · rozpočet na rok 2026</a>
+          <a data-defense-copy="methodChinaHistory" href="https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf#page=2">SIPRI · světové vojenské výdaje 2025, tabulka 1</a>
+          <a data-defense-copy="methodChinaIiss" href="https://www.iiss.org/online-analysis/military-balance/2026/03/chinas-national-party-congress-2026-defence-remains-a-priority-amid-fiscal-challenges/">IISS · rozsah čínských obranných výdajů</a>
+        </article>
+      </div>
+      <a class="defense-method-imf" data-defense-copy="methodImfLink" href="https://www.imf.org/en/Publications/WEO/weo-database/2026/April">MMF · World Economic Outlook, duben 2026</a>
+      <div class="defense-caveats" id="defense-caveats"></div>
+    </section>
+
   </main>
   <footer><div><span>Public Spending Data</span><small>Defense spending · SIPRI, NATO and national budgets</small></div><a href="#top">↑</a></footer>
   <div class="defense-tooltip" id="defense-tooltip" role="status" aria-live="polite" hidden></div>

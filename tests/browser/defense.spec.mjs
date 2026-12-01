@@ -56,6 +56,10 @@ test("defense blocks compare NATO with Russia, China and Ukraine", async ({ page
   const response = await page.goto("/deep-dives/defense/?lang=en&code=CZE", { waitUntil: "networkidle" });
   expect(response?.ok()).toBeTruthy();
 
+  await expect(page.locator("#blocks-meta img")).toHaveCount(4);
+  expect(await page.locator("#blocks-meta img").evaluateAll(images =>
+    images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+  await expect(page.locator("main > section").last()).toHaveAttribute("id", "method");
   await expect(page.locator(".defense-bloc")).toHaveCount(4);
   const captions = page.locator(".defense-bloc figcaption strong");
   await expect(captions).toHaveText(["All NATO members", "Ukraine", "Russia", "China"]);
@@ -111,7 +115,11 @@ test("the ranking lists all 32 members and switches measure", async ({ page }) =
   await expect(groups.first().locator(".defense-rank-row")).toHaveCount(32);
   await expect(groups.nth(1).locator(".defense-rank-row")).toHaveCount(6);
   await expect(groups.first().locator(".defense-rank-row").first()).toContainText("Poland");
-  await expect(page.locator(".defense-target-tick")).not.toHaveCount(0);
+  await expect(page.locator(".defense-target-tick")).toHaveCount(38);
+  const marker = groups.first().locator(".defense-target-tick").first();
+  const cap = 6;
+  expect(await marker.evaluate(element => parseFloat(element.style.left))).toBeCloseTo(2 / cap * 100);
+  await expect(page.locator("#comparison-note")).toContainText("historical 2% of GDP benchmark");
 
   await page.locator("#ranking-modes button", { hasText: "Dollars" }).click();
   await expect(groups.first().locator(".defense-rank-row").first()).toContainText("United States");
