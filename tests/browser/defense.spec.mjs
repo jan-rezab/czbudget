@@ -83,11 +83,20 @@ test("every block run carries a hover readout and a legend entry", async ({ page
   await expect(legend).toHaveCount(await page.locator(".defense-bloc").first().locator("path").count());
   await expect(page.locator("#blocks-legend h3")).toContainText("member states");
 
-  // Scrolling hides the tooltip on purpose, so let the smooth scroll settle before pointing.
-  const grid = page.locator(".defense-bloc").first().locator("svg");
-  await grid.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
-  await grid.hover({ position: { x: 60, y: 20 } });
+  const americanBlocks = page.locator('.defense-bloc svg path[data-code="USA"]');
+  // Use the center of a painted U.S. block in the current viewBox. A fixed
+  // viewport offset can land in a gap and a scroll can dismiss the tooltip.
+  await americanBlocks.evaluate(path => {
+    const [, x, y, size] = /^M(\d+),(\d+)h(\d+)/.exec(path.getAttribute("d"));
+    const grid = path.ownerSVGElement;
+    const rect = grid.getBoundingClientRect();
+    const view = grid.viewBox.baseVal;
+    path.dispatchEvent(new PointerEvent("pointermove", {
+      bubbles: true,
+      clientX: rect.left + (Number(x) + Number(size) / 2) * rect.width / view.width,
+      clientY: rect.top + (Number(y) + Number(size) / 2) * rect.height / view.height,
+    }));
+  });
   const tooltip = page.locator("#defense-tooltip");
   await expect(tooltip).toBeVisible();
   await expect(tooltip.locator(".tip-head")).toContainText("2025");

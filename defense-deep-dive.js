@@ -294,14 +294,14 @@
         if (!run) { hideTooltip(); highlight(null, svg); return; }
         highlight(run.code, svg);
         const gdp = observation(run.item, "gdp_share", state.year);
-        const rows = [
+        const tooltipRows = [
           {head:true, label:`${run.label} · ${run.year}`, value:""},
           {colour:run.colour, label:run.note || MEASURE_LABEL.current_usd, value:readoutFor("current_usd", run)},
           {label:copy.blockUnit, value:integer(run.blocks)},
           {label:MEASURE_LABEL.gdp_share, value:readoutFor("gdp_share", gdp)},
         ];
-        if (natoTotal > 0 && !run.fallback) rows.splice(3, 0, {label:copy.ofNato, value:percent(run.value / natoTotal * 100, 1)});
-        showTooltip(event, rows);
+        if (natoTotal > 0 && !run.fallback) tooltipRows.splice(3, 0, {label:copy.ofNato, value:percent(run.value / natoTotal * 100, 1)});
+        showTooltip(event, tooltipRows);
       });
       svg.addEventListener("pointerleave", () => { hideTooltip(); highlight(null, svg); });
     }
