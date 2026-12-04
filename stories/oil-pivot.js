@@ -34,6 +34,7 @@
  }catch(error){console.warn('2025 annual data unavailable; verified history retained.',error.message);}
  data=sets[mode];
  const annualEdition=()=>sets.annual[0].year+'–'+sets.annual.at(-1).year;
+ const monthlyEdition=sets.monthly[0].year+'–'+sets.monthly.at(-1).year;
  const existing=null;
  let index=existing?.design==='oil-charts'&&Number.isInteger(existing.observation)?Math.max(0,Math.min(data.length-1,existing.observation)):0;
  let selected=existing?.design==='oil-charts'&&['china','india','eu'].includes(existing.destination)?existing.destination:null,compare=false,playing=false,raf=0,timer=0,current={...data[index]},rotation=[],W=0,H=0,moving=false,map,projection,geo,land,grid,flows=[],ghosts=[],underlays=[],nodes=[],labels=[],particles=[],arrows=[],leaders=[],worldLand,halo;
@@ -128,7 +129,18 @@
    const plot=window.PSDPlot.render(chart,{type:'line',height:230,title:r.name+' · Russian-origin crude imports',unit:'Thousand tonnes / day',yDomain:{min:0,max:400,ticks:[0,100,200,300,400]},rows:data.map(d=>({...d,label:d.year})),fields:[{key:r.key,label:r.name,color:r.color,format:(v,row)=>v.toFixed(3)+(row.estimated.includes(r.key)?'*':'')}],playhead:0,onSelect:row=>choose(data.findIndex(d=>d.period===row.period))});
     trendPanels.push({r,value,plot,panel});
   });
-  window.PSDChart.register({slug:'oil-pivot-'+mode,el:host,title:'Russian-origin crude imports',accessor:window.PSDPlot.model({type:'line',rows:data.map(d=>({...d,label:d.year})),fields:series.map(r=>({key:r.key,label:r.name}))}).accessor,source:{name:'Published UN Comtrade observations',url:'https://publicspendingdata.org/api/v1/trade/energy/flows?product=petroleum&frequency='+data[0].frequency+'&period='+data[0].period,table:'HS 270900 · importer-reported Russian origin',extracted:mode==='annual'&&sets.annual.at(-1).source?.snapshot_as_of?sets.annual.at(-1).source.snapshot_as_of.slice(0,10):'2026-09-21',edition:mode==='annual'?annualEdition():'October 2025–July 2026',definition:'Net weight kg / calendar days / 1,000,000; thousand tonnes per day.',caveat:'EU-27 is an available-route subtotal. Missing is not zero. * denotes source-estimated weight. Monthly is India only; August is excluded.',vintage:'outturn'},exports:['csv','png'],embeddable:false});
+  const latest=data.at(-1),annual=mode==='annual';
+  const source={
+   name:'Published UN Comtrade observations',
+   url:'https://publicspendingdata.org/api/v1/trade/energy/flows?product=petroleum&frequency='+latest.frequency+'&period='+latest.period,
+   table:'HS 270900 · importer-reported Russian origin',
+   extracted:annual?(latest.source?.snapshot_as_of?.slice(0,10)||'2026-09-21'):root.dataset.monthlySnapshot,
+   edition:annual?annualEdition():monthlyEdition,
+   definition:'Net weight kg ÷ calendar days ÷ 1,000,000, in thousand tonnes per day.',
+   caveat:annual?'EU-27 sums available route weights. Missing routes are unavailable. * denotes source-estimated weight.':'Monthly coverage is limited to Russian-origin crude reported by India.',
+   vintage:'outturn',
+  };
+  window.PSDChart.register({slug:'oil-pivot-'+mode,el:host,title:'Russian-origin crude imports',accessor:window.PSDPlot.model({type:'line',rows:data.map(d=>({...d,label:d.year})),fields:series.map(r=>({key:r.key,label:r.name}))}).accessor,source,exports:['csv','png'],embeddable:false});
   $('oa-trend-scope').textContent=mode==='annual'?'Three destinations · one scale':'India only · monthly observations';paintTrends();
  }
  function paintTrends(){
@@ -140,7 +152,9 @@
  let playhead=index,anchorPosition=index,startedAt=0,localInteraction=false;
  function playerLabel(){
   $('oa-play-label').textContent=playing?'Pause':phase||playhead>index?'Resume':index===data.length-1?'Replay':'Play entire story';
-  $('oa-play-status').textContent=(mode==='annual'?annualEdition()+' · '+((sets.annual.length-1)*5)+' seconds':'Oct 2025–Jul 2026 · 27 seconds')+(reduced.matches?' · reduced camera motion':'');
+  const edition=mode==='annual'?annualEdition():monthlyEdition;
+  const seconds=(data.length-1)*segmentDuration()/1000;
+  $('oa-play-status').textContent=edition+' · '+seconds+' seconds'+(reduced.matches?' · reduced camera motion':'');
   setIcon(playing);root.toggleAttribute('data-playing',playing);$('oa-next').hidden=mode!=='annual'||index!==data.length-1||playing||!!phase;
  }
  function stop(){playing=false;running=false;cancelAnimationFrame(raf);playerLabel();drawGeometry();}
@@ -234,7 +248,6 @@
  reduced.addEventListener('change',()=>{if(phase)renderSeek(phase.elapsed);else renderPosition(playhead);playerLabel();});
  const requestedPeriod=new URL(location.href).searchParams.get('period');const requestedIndex=data.findIndex(d=>String(d.period)===requestedPeriod);if(requestedIndex>=0){index=requestedIndex;playhead=index;current={...data[index]};pose={...shots[index]};}
  const description=$('oa-map-desc');if(description)description.textContent=description.textContent.replace('2020–2024',annualEdition());
- const edition=document.querySelector('.story-edition');if(edition&&sets.annual.length>5)edition.textContent='Updated 4 October 2026 · Annual: '+annualEdition()+' · EU-27 reported subtotal · Monthly India: October 2025–July 2026.';
  modeControls();
 
  new ResizeObserver(()=>render()).observe(root.querySelector('.oa-map-frame'));render();syncText();paintReadouts();playerLabel();

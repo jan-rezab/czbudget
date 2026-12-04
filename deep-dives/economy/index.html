@@ -10,6 +10,8 @@
   <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../economy-deep-dive.css?v=20260826-global">
   <script src="../../chart-runtime.js?v=20260921-shared" defer></script><script src="../../economy-deep-dive.js?v=20260921-shared" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+
+  <style>html[lang="en"] [data-report-lang="cs"], html:not([lang="en"]) [data-report-lang="en"] { display: none; }</style>
 </head>
 <body class="deep-dives-page economy-page">
   <psd-site-header></psd-site-header>
@@ -32,6 +34,7 @@
 
     <section class="economy-section explorer-section" id="explorer">
       <div class="deep-section-heading"><div><span class="kicker" data-econ-copy="explorerKicker">Zdrojové řady</span><h2 data-econ-copy="explorerTitle">Více měření téhož ukazatele</h2></div><p data-econ-copy="explorerIntro">Filtr zachovává frekvenci, transformaci a sezónní očištění. Právě tyto rozdíly musí budoucí report uvádět.</p></div>
+      <p id="oecd-gdp-coverage"><span data-report-lang="cs">Řada OECD pro mezičtvrtletní růst reálného HDP v tomto průzkumníku obsahuje údaje za 3. čtvrtletí 2026 pro 13 ze 17 ověřovaných ekonomik. Tři údaje jsou předběžné. Pro Brazílii, Řecko, Norsko a Ukrajinu v tomto vydání údaj chybí.</span><span data-report-lang="en">The OECD quarter-on-quarter real GDP growth series in this explorer includes Q3 2026 for 13 of the 17 economies checked. Three observations are provisional. Brazil, Greece, Norway and Ukraine have no Q3 observation in this release.</span> <a href="https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/BRA+CHE+CZE+DEU+DNK+ESP+FIN+FRA+GBR+GRC+JPN+NLD+NOR+POL+SWE+UKR+USA.Q.B1GQ_Q.GR._T.Y.G1?startPeriod=2026-Q3&amp;endPeriod=2026-Q3">OECD KEI · 2026-Q3 ↗</a></p>
       <div class="explorer-controls"><label><span data-econ-copy="indicatorLabel">Ukazatel</span><select id="economy-indicator"></select></label><label><span data-econ-copy="seriesLabel">Varianta řady</span><select id="economy-series"></select></label></div>
       <div class="explorer-chart-card"><div class="chart-head"><div><h3 id="explorer-title">—</h3><span id="explorer-unit">—</span></div><b id="explorer-latest">—</b></div><div id="explorer-chart" class="economy-line-chart"></div><div class="series-meta" id="series-meta"></div></div>
     </section>

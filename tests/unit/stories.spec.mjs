@@ -37,7 +37,7 @@ test('published articles, index, RSS and sitemap agree; drafts stay private',asy
 test('the full story preserves seven readable chart tables and source caveats',async()=>{
   const html=await read('stories/tariffs-went-up-did-america-win/index.html');
   assert.equal([...html.matchAll(/data-story-table=/g)].length,7);
-  for(const text of ['not proof of why','include estimates','not a pre-tariff baseline','Not a live tracker','current_month_net_rcpt_amt','October–August']) assert.ok(html.includes(text),text);
+  for(const text of ['not proof of why','include estimates','not a pre-tariff baseline','full fiscal years, October–September','current_month_net_rcpt_amt','May–October 2026']) assert.ok(html.includes(text),text);
   assert.ok((await read('robots.txt')).includes('/stories/sitemap.xml'));
 });
 test('editorial output and checks are wired into release verification',async()=>{
@@ -54,7 +54,9 @@ test('oil editorial evidence keeps grains separate and excludes unsupported peri
   const values=id=>JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]);
   const annual=values('oa-data'),monthly=values('oa-months');
   assert.deepEqual(annual.map(d=>d.period),['2020','2021','2022','2023','2024']);
-  assert.equal(monthly.length,10);assert.equal(monthly.at(-1).period,'202607');
+  assert.equal(monthly.length,11);assert.equal(monthly.at(-1).period,'202608');
+  assert.equal(monthly.at(-1).india,8796132088/31/1000000);
+  assert.match(html,/data-monthly-snapshot="2026-12-01"/);
   assert.ok(monthly.every(d=>d.frequency==='M'&&d.china===null&&d.eu===null));
   assert.ok(annual.every(d=>d.frequency==='A'&&d.euReporting<=27));
   assert.match(html,/EU-27 is the sum of available/);
