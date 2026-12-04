@@ -85,10 +85,11 @@ test('oil story plays through, keeps its clock when expanded and separates month
   await expect(page.locator('#oa-continue-monthly')).toBeVisible();await expect(page.locator('#oa-map-year')).toHaveText('2024');
   await page.locator('#oa-continue-monthly').click();await page.clock.runFor(2000);
   await expect(atlas).toHaveAttribute('data-view','monthly');await expect(page.locator('.oa-trend-panel')).toHaveCount(1);
-  await expect(page.locator('[data-year]')).toHaveCount(10);await expect(page.locator('[data-year]').last()).toHaveText('Jul 2026');
+  await expect(page.locator('[data-year]')).toHaveCount(11);await expect(page.locator('[data-year]').last()).toHaveText('Aug 2026');
+  await expect(page.locator('#oa-play-status')).toContainText('Oct 2025–Aug 2026 · 30 seconds');
   await expect(page.locator('[data-country="china"]')).toBeDisabled();
-  await page.clock.fastForward(29000);await expect(page.locator('#oa-map-year')).toHaveText('Jul 2026');
-  await page.locator('[data-action="table"]').click();await expect(page.locator('.psd-chart-panel')).toContainText('369.');
+  await page.clock.fastForward(32000);await expect(page.locator('#oa-map-year')).toHaveText('Aug 2026');
+  await page.locator('[data-action="table"]').click();await expect(page.locator('.psd-chart-panel')).toContainText('283.746');
   expect(errors).toEqual([]);
 });
 
