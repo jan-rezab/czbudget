@@ -435,13 +435,25 @@ test("homepage defaults every independently rendered module to English", async (
   await expect(page.locator('[data-lang="en"]')).toHaveClass(/active/);
   await expect(page.locator('[data-i18n="hero1"]')).toHaveText("Follow public money");
   await expect(page.locator("#category-comparison-root")).toContainText("Spending by category");
+  await expect(page.locator("#category-comparison-root")).toContainText("Categories inside one national budget.");
   await expect(page.locator("#category-comparison-root")).toContainText("Country profile");
+  await expect(page.locator(".category-ranking")).toContainText("Social protection");
+  await expect(page.locator(".category-ranking")).not.toContainText("Finland");
+  await expect(page.locator(".category-ranking")).not.toContainText("United Kingdom");
   await expect(page.locator("#category-comparison-root")).not.toContainText("Výdaje podle kategorií");
+  await expect(page.locator("#hero-primary")).toContainText("Compare countries");
+  await expect(page.locator("#hero-primary")).toHaveAttribute("href", /comparison\.html\?lang=en/);
+  await page.locator("#home-search-input").fill("health");
+  await expect(page.locator("#home-search-results")).toContainText("Health");
   await expect(page.locator("#homepage-health-performance-root")).toContainText("Health-system performance");
   await expect(page.locator(".glorious-footer .footer-hlidac img")).toHaveAttribute("alt", "Hlídač státu");
 
   await page.locator('[data-lang="cs"]').click();
   await expect(page.locator("#category-comparison-root")).toContainText("Výdaje podle kategorií");
+  await expect(page.locator("#category-comparison-root")).toContainText("Kategorie uvnitř jednoho státního rozpočtu.");
+  await expect(page.locator("#hero-primary")).toContainText("Český státní rozpočet");
+  await expect(page.locator("#hero-primary")).toHaveAttribute("href", /cesky-rozpocet\.html\?lang=cs/);
+  await expect(page.locator("[data-i18n='pathPaid']")).toHaveText("Kdo peníze dostal");
   await expect(page.locator("#homepage-health-performance-root")).toContainText("Výkon zdravotních systémů");
 
   await page.locator('[data-lang="en"]').click();
