@@ -391,9 +391,16 @@ test("homepage overview scales with the current country coverage", async ({ page
   await expect(page.locator("#country-count")).toHaveText(String(countryRegistry.countries.length));
   await expect(page.locator("#year-count")).toHaveText("20");
   await expect(page.locator("#hero-chart-note")).toContainText("Top 20 · consolidated general government");
-  await expect(page.locator(".category-summary article").nth(1).locator("strong")).toHaveText("33.1 %");
-  await expect(page.locator(".category-summary article").nth(2)).toContainText("17 / 17");
-  await expect(page.locator(".home-path-grid > a")).toHaveCount(3);
+  // Native budget lines stay inside one country. The old 33.1% / 17-country median
+  // ranked unlike accounting boundaries and is no longer the homepage contract.
+  await expect(page.locator(".category-boundary")).toContainText("Czechia · 2026");
+  await expect(page.locator(".category-boundary")).toContainText("Approved state-budget expenditure by chapter");
+  await expect(page.locator(".category-summary article").nth(0).locator("strong")).toHaveText("Social protection · 43.5 %");
+  await expect(page.locator(".category-summary article").nth(1).locator("strong")).toHaveText("0.4 %");
+  await expect(page.locator(".category-ranking")).not.toContainText("Finland");
+  await expect(page.locator(".category-ranking")).not.toContainText("United Kingdom");
+  await expect(page.locator(".home-path-grid > a")).toHaveCount(4);
+  await expect(page.locator(".home-path-grid")).toContainText("Who was paid");
   await expect(page.locator(".home-path-grid")).not.toContainText("Czech state budget");
 });
 
