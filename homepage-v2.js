@@ -44,6 +44,8 @@ Object.assign(I.cs,{explorerView:"Pohled",selectedCountries:"Moje země",compare
 Object.assign(I.en,{explorerView:"View",selectedCountries:"My countries",compareCopy:"Choose a metric, year and your own set of countries. Every view shows its definition, comparison boundary and path back to the original source."});
 Object.assign(I.cs,{coverageLimit:"Položkové rozpočty obcí jsou publikované jen pro část zemí. Přesný rozsah, nenahrané zdroje a vrstvy pouze ve skladu ukazuje stránka Pokrytí."});
 Object.assign(I.en,{coverageLimit:"Itemized municipal budgets are published for only some countries. The Coverage page shows the exact scope, sources not yet loaded and warehouse-only layers."});
+Object.assign(I.cs,{heroCta:"Český státní rozpočet",pathPaidTag:"Česko",pathPaid:"Kdo peníze dostal",pathPaidCopy:"Zveřejněné platby, dotace a smlouvy. Smlouvy zatím jen pro Plzeň, ŘSD a Správu železnic. Vrstvy se nesčítají.",homeSearchLabel:"Hledat obec, zemi nebo report",homeSearchPlaceholder:"Říčany, Česko, důchody…",searchEmpty:"Nic neodpovídá.",searchCountry:"Země",searchReport:"Report",searchPlace:"Stránka",searchMunicipality:"Obec"});
+Object.assign(I.en,{pathPaidTag:"Czechia",pathPaid:"Who was paid",pathPaidCopy:"Published payments, grants and contracts. Contracts so far cover Plzeň, the Road and Motorway Directorate and the Railway Administration. The layers are not added together.",homeSearchLabel:"Find a municipality, country or report",homeSearchPlaceholder:"Prague, Czechia, pensions…",searchEmpty:"Nothing matches.",searchCountry:"Country",searchReport:"Report",searchPlace:"Page",searchMunicipality:"Municipality"});
 const keys=["expenditure_pct_gdp","revenue_pct_gdp","balance_pct_gdp","primary_balance_pct_gdp","gross_debt_pct_gdp","real_gdp_growth_pct","unemployment_pct","inflation_pct"];
 const flagCodes={CZE:"cz",DEU:"de",DNK:"dk",FIN:"fi",FRA:"fr",GBR:"gb",POL:"pl",SWE:"se",CHE:"ch",UKR:"ua",USA:"us",BRA:"br",ESP:"es",JPN:"jp",NLD:"nl",NOR:"no",GRC:"gr"};
 const meta=code=>state.data.countries.find(x=>x.country_code===code),series=code=>state.data.series.find(x=>x.country_code===code);
@@ -73,7 +75,15 @@ function translate(){
   document.querySelector('meta[property="og:description"]')?.setAttribute("content",state.lang==="en"?"Public budgets in context.":"Veřejné rozpočty v souvislostech.");
   if($("#metric-select")){$("#metric-select").innerHTML=keys.map(k=>`<option value="${k}">${I[state.lang].metricLabels[k]}</option>`).join("");$("#metric-select").value=state.metric}
   if(state.data&&$("#benchmark-country")){$("#benchmark-country").innerHTML=countries().map(c=>`<option value="${c.country_code}">${name(c)}</option>`).join("");$("#benchmark-country").value=state.benchmark}
-  document.querySelectorAll('a[href^="cesky-rozpocet.html"]').forEach(a=>a.href=`cesky-rozpocet.html?lang=${state.lang}`);document.querySelectorAll('a[href^="eu-capitals.html"]').forEach(a=>a.href=`eu-capitals.html?lang=${state.lang}`);document.querySelectorAll('a[href^="cz/mesta/"]').forEach(a=>a.href=`cz/mesta/?lang=${state.lang}`);document.querySelectorAll('a[href^="municipalities/"]').forEach(a=>a.href=`municipalities/?lang=${state.lang}`);document.querySelectorAll('a[href^="deep-dives/"]').forEach(a=>a.href=`deep-dives/?lang=${state.lang}`);document.querySelectorAll('a[href^="comparison.html"]').forEach(a=>a.href=`comparison.html?lang=${state.lang}`);
+  document.querySelectorAll('a[href^="cesky-rozpocet.html"]').forEach(a=>a.href=`cesky-rozpocet.html?lang=${state.lang}`);document.querySelectorAll('a[href^="eu-capitals.html"]').forEach(a=>a.href=`eu-capitals.html?lang=${state.lang}`);document.querySelectorAll('a[href^="cz/mesta/"]').forEach(a=>a.href=`cz/mesta/?lang=${state.lang}`);document.querySelectorAll('a[href^="municipalities/"]').forEach(a=>a.href=`municipalities/?lang=${state.lang}`);document.querySelectorAll('a[href^="deep-dives/"]').forEach(a=>a.href=`deep-dives/?lang=${state.lang}`);document.querySelectorAll('a[href^="comparison.html"]').forEach(a=>a.href=`comparison.html?lang=${state.lang}`);document.querySelectorAll('a[href^="czech-sources.html"]').forEach(a=>a.href=`czech-sources.html?lang=${state.lang}`);document.querySelectorAll('a[href^="cityvizor/"]').forEach(a=>a.href=`cityvizor/?lang=${state.lang}`);document.querySelectorAll('a[href^="methodology.html"]').forEach(a=>a.href=`methodology.html?lang=${state.lang}`);
+  const primary=$("#hero-primary");
+  if(primary)primary.href=state.lang==="cs"?`cesky-rozpocet.html?lang=cs`:`comparison.html?lang=en`;
+  const searchInput=$("#home-search-input");
+  if(searchInput){
+    searchInput.placeholder=I[state.lang].homeSearchPlaceholder||"";
+    if(searchInput.value.trim().length>=2)runSearch(searchInput.value);
+    else{const box=$("#home-search-results");if(box){box.hidden=true;box.innerHTML="";}}
+  }
 }
 const populationMillions=code=>{const gdp=value(code,"nominal_gdp_usd_bn",2024),perCapita=value(code,"gdp_per_capita_usd",2024);return Number.isFinite(gdp)&&Number.isFinite(perCapita)&&perCapita>0?gdp*1000/perCapita:null};
 function hero(){
@@ -167,7 +177,85 @@ function init(){const year=$("#year-select"),metric=$("#metric-select"),group=$(
 // language-bootstrap.js keeps the page at visibility:hidden for an English visitor until a
 // translator marks the toggle active. Bind and translate before the request goes out, so a
 // slow or failed fetch can never blank the page and the toggle works without any data.
-bindLanguage();render();
+const searchState={reports:null,request:0,selected:-1};
+function searchPlaces(){
+  const lang=state.lang,cs=lang!=="en";
+  return [
+    {kind:cs?"Česko":"Czechia",title:cs?"Český státní rozpočet":"Czech state budget",href:`cesky-rozpocet.html?lang=${lang}`,hay:"cesky rozpocet czech state budget statni"},
+    {kind:cs?"Platby":"Payments",title:cs?"Kdo peníze dostal":"Who was paid",href:`czech-sources.html?lang=${lang}`,hay:"dotace smlouvy grants contracts payments cityvizor kdo penize"},
+    {kind:"CityVizor",title:cs?"Platby obcí ve CityVizoru":"Municipal payments in CityVizor",href:`cityvizor/?lang=${lang}`,hay:"cityvizor faktury invoices payments"},
+    {kind:cs?"Obce":"Municipalities",title:cs?"Adresář obcí":"Municipality directory",href:`municipalities/?lang=${lang}`,hay:"obce municipality cities towns"},
+    {kind:cs?"Srovnání":"Compare",title:cs?"Srovnání zemí":"Compare countries",href:`comparison.html?lang=${lang}`,hay:"compare comparison srovnani countries zeme"},
+    {kind:cs?"Pokrytí":"Coverage",title:cs?"Pokrytí a metodika":"Coverage and method",href:`methodology.html?lang=${lang}`,hay:"coverage methodology pokryti method sources"},
+  ];
+}
+function withLang(href){return `${href}${href.includes("?")?"&":"?"}lang=${state.lang}`;}
+function searchHref(item){
+  const lang=state.lang;
+  if(item.url)return withLang(item.url.startsWith("/")?item.url:new URL(item.url,location.origin).pathname);
+  if(item.country==="CZE"&&/^\d{8}$/.test(String(item.code||"")))return `municipal-budget.html?ico=${item.code}&lang=${lang}`;
+  if(item.country==="DEU"&&item.code)return `municipalities/germany/profile/?code=${encodeURIComponent(item.code)}&lang=${lang}`;
+  return "";
+}
+function renderSearchResults(groups){
+  const box=$("#home-search-results"),t=I[state.lang];
+  if(!box)return;
+  const flat=groups.flatMap(group=>group.items.map(item=>({...item,kind:group.kind})));
+  searchState.selected=flat.length?0:-1;
+  if(!flat.length){box.hidden=false;box.innerHTML=`<p>${t.searchEmpty}</p>`;return;}
+  box.hidden=false;
+  box.innerHTML=flat.map((item,index)=>`<a role="option" href="${item.href}" aria-selected="${index===0}"><small>${item.kind}</small><strong>${item.title}</strong></a>`).join("");
+}
+async function runSearch(query){
+  const box=$("#home-search-results"),t=I[state.lang];
+  const needle=query.trim().toLocaleLowerCase(loc());
+  if(needle.length<2){if(box){box.hidden=true;box.innerHTML="";}return;}
+  const request=++searchState.request;
+  const countries=(state.data?.countries||[]).filter(country=>`${name(country)} ${country.country_code}`.toLocaleLowerCase(loc()).includes(needle)).slice(0,3).map(country=>({title:name(country),href:link(country.country_code)}));
+  if(!searchState.reports){
+    try{const response=await fetch("deep-dives/reports.json");const payload=response.ok?await response.json():{reports:[]};searchState.reports=(payload.reports||[]).filter(report=>report.listing!=="hidden"&&report.title);}
+    catch{searchState.reports=[];}
+  }
+  if(request!==searchState.request)return;
+  const reports=searchState.reports.filter(report=>{const title=report.title[state.lang]||report.title.en||"",card=report.card?.[state.lang]||report.card?.en||"";return `${title} ${card} ${report.slug}`.toLocaleLowerCase(loc()).includes(needle);}).slice(0,3).map(report=>({title:report.title[state.lang]||report.title.en,href:withLang(`deep-dives/${report.href}`)}));
+  const places=searchPlaces().filter(place=>`${place.title} ${place.hay}`.toLocaleLowerCase(loc()).includes(needle)).slice(0,2);
+  const local=[
+    {kind:t.searchCountry,items:countries},
+    {kind:t.searchReport,items:reports},
+    {kind:t.searchPlace,items:places},
+  ].filter(group=>group.items.length);
+  if(local.length)renderSearchResults(local);
+  let municipalities=[];
+  try{
+    const response=await fetch(`/api/v1/municipalities?q=${encodeURIComponent(query.trim())}&limit=4`);
+    if(response.ok){const payload=await response.json();const municipalQuery={prague:"Praha",pilsen:"Plzeň",plzen:"Plzeň"}[needle]||query.trim();if(municipalQuery!==query.trim()){const alias=await fetch(`/api/v1/municipalities?q=${encodeURIComponent(municipalQuery)}&limit=4`);if(alias.ok){const extra=await alias.json();payload.data=[...(extra.data||[]),...(payload.data||[])];}}municipalities=(payload.data||[]).map(item=>({title:item.name,href:searchHref(item)})).filter(item=>item.href).slice(0,4);}
+  }catch{/* countries and reports stay visible */ }
+  if(request!==searchState.request)return;
+  renderSearchResults(municipalities.length?[...local,{kind:t.searchMunicipality,items:municipalities}]:local);
+}
+function bindSearch(){
+  const form=$("#home-search"),input=$("#home-search-input");
+  if(!form||!input||form.dataset.bound)return;
+  form.dataset.bound="true";
+  let timer=0;
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const chosen=form.querySelector("[aria-selected='true']");
+    if(chosen)location.href=chosen.href;
+  });
+  input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>runSearch(input.value),180);});
+  input.addEventListener("keydown",event=>{
+    const options=[...form.querySelectorAll("[role='option']")];
+    if(event.key==="Escape"){$("#home-search-results").hidden=true;return;}
+    if(!options.length||(event.key!=="ArrowDown"&&event.key!=="ArrowUp"))return;
+    event.preventDefault();
+    searchState.selected=event.key==="ArrowDown"?Math.min(options.length-1,searchState.selected+1):Math.max(0,searchState.selected-1);
+    options.forEach((option,index)=>option.setAttribute("aria-selected",index===searchState.selected));
+    options[searchState.selected]?.scrollIntoView({block:"nearest"});
+  });
+  document.addEventListener("click",event=>{if(!form.contains(event.target)){const box=$("#home-search-results");if(box)box.hidden=true;}});
+}
+bindLanguage();render();bindSearch();
 // The slim slice carries the ten metrics these pages plot; the full twenty-year, fifteen-metric
 // payload stays with the country profile that actually reads it.
 Promise.all(["data/sovereign-benchmark-slim.v1.json","data/fx-eur-annual.v1.json"].map(url=>window.PSDData?PSDData.loadJson(url):fetch(url).then(r=>r.json()))).then(([data,fx])=>{state.data=data;state.fx=fx;init()}).catch(error=>{console.error(error);document.body.classList.add("data-error")});
