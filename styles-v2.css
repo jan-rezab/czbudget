@@ -134,3 +134,32 @@
 .home-path-grid p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.home-path-grid b{margin-top:auto;color:var(--coral);font-size:18px}
 @media(max-width:980px){.home-hero{grid-template-columns:1fr}.home-hero-chart{min-height:540px}.home-path-grid{grid-template-columns:1fr 1fr}.home-path-grid>a:nth-child(2){border-right:0}.home-path-grid>a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:760px){.home-hero>div:first-child{padding:58px 5vw 64px}.home-hero h1{font-size:15.5vw;line-height:.9}.home-hero-chart{min-height:500px;padding:28px 5vw 24px}.hero-context-grid strong{font-size:25px}.hero-context-grid article{padding-inline:10px}.hero-plot{height:166px}.home-paths{padding:56px 5vw 64px}.home-paths-heading{grid-template-columns:1fr;gap:18px}.home-path-grid{grid-template-columns:1fr}.home-path-grid>a{min-height:190px;border-right:0;border-bottom:1px solid var(--line)}.home-path-grid>a:nth-child(2){border-bottom:1px solid var(--line)}.home-path-grid>a:last-child{border-bottom:0}.home-path-grid strong{margin-top:28px}.home-stats article{min-height:105px}}
+
+/* Deficit years: one cell is one government, the logo's squares at chart size. */
+.home-deficits{padding:72px 4vw 80px;border-bottom:1px solid var(--line);background:var(--white)}
+.home-deficits-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 28px;margin-bottom:26px}
+.home-deficits-heading h2{max-width:860px;margin:0;font:500 clamp(28px,3vw,38px)/1.08 Georgia,serif;letter-spacing:-.035em}
+.home-deficits-heading a{color:var(--ink);font:700 12px/1 monospace;text-decoration-color:var(--coral);text-underline-offset:4px}
+.home-deficit-panel{position:relative;padding:22px 24px 18px;border:1px solid var(--line);background:var(--paper);box-shadow:6px 6px 0 #d7d0c4}
+.home-deficit-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-bottom:22px;padding-right:96px}
+.home-deficit-head h3{margin:0;font:700 12px/1.4 monospace}
+.home-deficit-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font:700 12px/1.4 monospace}
+.home-deficit-legend li{display:flex;align-items:center;gap:7px}
+.home-deficit-legend i{width:11px;height:11px;flex:none}
+.home-deficit-panel i.is-surplus{background:var(--acid)}
+.home-deficit-panel i.is-deficit{background:var(--coral)}
+.home-deficit-panel i.is-deep{background:#6e1216}
+.home-deficit-panel i.is-missing{box-shadow:inset 0 0 0 1px #b5afa3}
+.home-deficit-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(164px,1fr));gap:30px 24px}
+.home-deficit-year{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}
+.home-deficit-year figcaption{min-height:15px;color:var(--muted);font:700 11px/1.4 monospace;text-transform:uppercase}
+.home-deficit-year.is-crisis figcaption{color:#a3262b}
+.home-deficit-grid{display:grid;grid-template-columns:repeat(15,10px);gap:1px;width:164px;margin-bottom:4px;padding-bottom:8px;border-bottom:3px solid transparent;outline-offset:4px}
+.home-deficit-year.is-crisis .home-deficit-grid{border-bottom-color:var(--ink)}
+.home-deficit-grid:focus-visible{outline:2px solid var(--acid)}
+.home-deficit-grid i{display:block;width:10px;height:10px}
+.home-deficit-label{font:700 13px/1.2 monospace}
+.home-deficit-year strong{font:500 32px/1.05 Georgia,serif;letter-spacing:-.03em}
+.home-deficit-year small{color:var(--muted);font:11px/1.3 monospace}
+.home-deficit-note{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.55 monospace}
+@media(max-width:760px){.home-deficits{padding:56px 5vw 64px}.home-deficit-head{padding-right:0}.home-deficit-years{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.home-deficit-grid{grid-template-columns:repeat(15,minmax(0,1fr));width:100%}.home-deficit-grid i{width:auto;height:auto;aspect-ratio:1}}
