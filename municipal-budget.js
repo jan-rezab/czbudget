@@ -24,7 +24,7 @@
   const percent = value => Number.isFinite(value) ? `${number(value, 1)}%` : '—';
   const safeLink = value => { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? esc(url.href) : ''; } catch { return ''; } };
   const link = (url, label) => safeLink(url) ? `<a href="${safeLink(url)}" target="_blank" rel="noreferrer">${esc(label)}</a>` : esc(label);
-  const Data = window.MunicipalBudgetData, Labels = window.CzBudgetLabels, Math2 = window.PrahaBudgetMath, Spending = window.PrahaSpending;
+  const Data = window.MunicipalBudgetData, Labels = window.CzBudgetLabels, Math2 = window.PrahaBudgetMath, Spending = window.PrahaSpending, Views = window.MunicipalBudgetViews;
   const ico = app.dataset.ico || query.get('ico') || '';
 
   function fatal(title, body) {
@@ -89,13 +89,13 @@
   // ---------------------------------------------------------------- shell
   function shell() {
     const c = city(), hasRecords = !!records(), years = state.overview.history.map(row => row.year);
-    const navItems = [['overview', T('Overview', 'Přehled')], ...(ext()?.boroughs ? [['boroughs', T('Prague boroughs', 'Městské části')]] : []), ['spending', T('Where the money goes', 'Kam jdou peníze')], ...(hasRecords ? [['records', T('Records', 'Záznamy')]] : []), ...(ext()?.connectedResults ? [['connections', T('Connections and coverage', 'Vazby a pokrytí')]] : []), ['outcomes', T('Local life', 'Místní život')], ['evidence', T('Sources', 'Zdroje')]];
+    const navItems = [['overview', T('Overview', 'Přehled')], ...(ext()?.boroughs ? [['boroughs', T('Prague boroughs', 'Městské části')]] : []), ['spending', T('Where the money goes', 'Kam jdou peníze')], ['compare', T('Compared', 'Srovnání')], ['money', T('Money management', 'Hospaření')], ...(ext()?.capital ? [['capitals', T('Capitals', 'Hlavní města')]] : []), ...(hasRecords ? [['records', T('Records', 'Záznamy')]] : []), ...(ext()?.connectedResults ? [['connections', T('Connections and coverage', 'Vazby a pokrytí')]] : []), ['outcomes', T('Local life', 'Místní život')], ['evidence', T('Sources', 'Zdroje')]];
     const scopeNote = ext()?.scopeNote?.[lang] || T('The municipality’s own budget as reported to the Ministry of Finance, after consolidation.', 'Vlastní rozpočet obce vykázaný Ministerstvu financí, po konsolidaci.');
     app.innerHTML = `
       <header class="pb-head"><div class="pb-shell">
         <nav class="pb-crumbs" aria-label="${T('Breadcrumb', 'Drobečková navigace')}"><a href="/cz-obce.html">${T('Czech municipalities', 'České obce')}</a><span aria-hidden="true">/</span>${c.profilePath ? `<a href="${esc(c.profilePath)}">${esc(c.name)}</a>` : esc(c.name)}<span aria-hidden="true">/</span><span>${T('Budget', 'Rozpočet')}</span></nav>
         <h1>${esc(c.name)} <span>${T('budget', 'rozpočet')}</span></h1>
-        <p class="pb-sub">${[typeLabel(c.type), c.region, `IČO ${esc(c.ico)}`, Number.isFinite(c.population) ? `${number(c.population)} ${T('residents', 'obyvatel')}` : null].filter(Boolean).map(esc).join(' · ')}</p>
+        <p class="pb-sub">${[typeLabel(c.type), c.region, `IČO ${esc(c.ico)}`, Number.isFinite(c.population) ? `${number(c.population)} ${T('residents', 'obyvatel')}` : null].filter(Boolean).map(esc).join(' · ')}</p>${ext()?.capital ? `<ul class="pb-chips">${ext().capital.chips.map(chip => `<li>${esc(chip[lang] || chip.en)}</li>`).join('')}</ul>` : ''}
       </div></header>
       <div class="pb-bar"><div class="pb-shell pb-bar-inner">
         <label class="pb-control"><span>${T('Year', 'Rok')}</span><select id="budget-year">${years.slice().reverse().map(year => `<option value="${year}">${year}</option>`).join('')}</select></label>
@@ -113,7 +113,8 @@
           <p class="pb-note" id="change-story"></p>
         </div>`)}
       ${ext()?.boroughs ? boroughsShell() : ''}
-      ${section('spending', T('Where the money goes', 'Kam jdou peníze'), T('Choose an area to see the budget lines inside it. Every line is one reported classification code; the areas add up to the total.', 'Vyberte oblast a uvidíte rozpočtové řádky uvnitř. Každý řádek je jeden vykázaný kód klasifikace; oblasti dávají dohromady celek.'), `
+      ${section('spending', T('Where the money goes', 'Kam jdou peníze'), T('Each tower is one service. Choose one to see the budget lines inside it, from the approved budget to what was spent. Every line is one reported classification code; the services add up to the total.', 'Každá věž je jedna služba. Vyberte ji a uvidíte rozpočtové řádky uvnitř, od schváleného rozpočtu po skutečné výdaje. Každý řádek je jeden vykázaný kód klasifikace; služby dávají dohromady celek.'), `
+        <div class="pb-sky" id="skyline" hidden></div>
         <div class="pb-toolbar">
           <div class="pb-segmented" role="group" aria-label="${T('Split the budget by', 'Rozdělit rozpočet podle')}" id="spending-view">${[['services', T('By service', 'Podle služeb')], ['cost', T('By type of cost', 'Podle druhu výdaje')], ['revenue', T('Revenue', 'Příjmy')]].map(([id, label]) => `<button type="button" data-view="${id}">${label}</button>`).join('')}</div>
           <label class="pb-field"><span>${T('Stage', 'Fáze')}</span><select id="budget-stage"><option value="actual">${stageLabel('actual')}</option><option value="approved">${stageLabel('approved')}</option><option value="adjusted">${stageLabel('adjusted')}</option></select></label>
@@ -125,6 +126,9 @@
           <div class="pb-list"><table class="pb-table" id="budget-table"><thead><tr><th>${T('Line', 'Řádek')}</th><th>${T('Amount', 'Částka')}</th><th>${T('Share', 'Podíl')}</th></tr></thead><tbody></tbody></table></div>
         </div>
         <div id="purpose-detail" class="pb-panel" hidden></div>${ext()?.connectedResults ? `<div id="source-comparison" class="pb-card"></div>` : ''}`)}
+      ${compareShell()}
+      ${moneyShell()}
+      ${ext()?.capital ? capitalsShell() : ''}
       ${hasRecords ? recordsShell() : ''}
       ${ext()?.connectedResults ? connectionsShell() : ''}
       ${section('outcomes', T(`Life in ${c.name}`, `Život v obci ${c.name}`), T('Local conditions next to the budget. A correlation is a question to investigate, not proof that spending caused the change.', 'Místní podmínky vedle rozpočtu. Korelace je otázka k prověření, nikoli důkaz, že změnu způsobily výdaje.'), `
@@ -214,9 +218,10 @@
   function bind() {
     $('#budget-year').value = state.year; $('#budget-unit').value = state.unit; $('#budget-currency').value = state.currency;
     $('#budget-year').addEventListener('change', event => selectYear(Number(event.target.value)));
-    $('#budget-unit').addEventListener('change', event => { state.unit = event.target.value; writeURL(); renderOverview(); renderSpending(); renderContext(); });
-    $('#budget-currency').addEventListener('change', event => { state.currency = event.target.value; writeURL(); renderOverview(); renderSpending(); if (ext()?.connectedResults) renderConnections(); });
+    $('#budget-unit').addEventListener('change', event => { state.unit = event.target.value; writeURL(); renderOverview(); renderSpending(); renderContext(); renderMoney(); });
+    $('#budget-currency').addEventListener('change', event => { state.currency = event.target.value; writeURL(); renderOverview(); renderSpending(); renderCompare(); renderMoney(); if (ext()?.connectedResults) renderConnections(); });
     app.addEventListener('click', event => { const trend = event.target.closest('[data-trend]'); if (trend) { state.trend = trend.dataset.trend; writeURL(); renderTrajectory(); } });
+    $('#skyline').addEventListener('click', event => { const tower = event.target.closest('[data-sky-group]'); if (!tower) return; const id = tower.dataset.skyGroup; state.view = 'services'; state.group = state.group === id ? '' : id; state.purpose = null; $('#budget-search').value = ''; writeURL(); renderSpending(); });
     $('#spending-view').addEventListener('click', event => { const view = event.target.closest('[data-view]'); if (view) { state.view = view.dataset.view; state.group = ''; state.purpose = null; writeURL(); renderSpending(); } });
     $('#budget-stage').addEventListener('change', event => { state.stage = event.target.value; renderSpending(); });
     $('#budget-search').addEventListener('input', () => renderSpending());
@@ -319,6 +324,7 @@
   }
   function renderSpending() {
     if (!$('#spending')) return;
+    renderSkyline();
     app.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
     const model = explorerModel(), status = $('#budget-status'), detailYears = state.overview.coverage.detailYears;
     nodes = model.list;
@@ -362,7 +368,7 @@
   }
   function renderSpendingList(model = explorerModel()) {
     const base = Number.isFinite(model.total) && model.total !== 0 ? model.total : null;
-    $('#budget-table tbody').innerHTML = nodes.map((node, index) => `<tr data-node="${index}" ${node.kind === 'purpose' && node.code === state.purpose ? 'aria-selected="true"' : ''}><td><button type="button">${esc(node.label)}</button><small>${node.kind === 'group' ? `${node.count} ${node.count === 1 ? T('line', 'řádek') : node.count < 5 ? T('lines', 'řádky') : T('lines', 'řádků')}` : esc(node.detail)}</small></td><td class="pb-currency">${shownMoney(node.value)}</td><td class="pb-currency">${base && Number.isFinite(node.value) ? percent(node.value / base * 100) : '—'}</td></tr>`).join('') || `<tr><td colspan="3">${T('No matching lines.', 'Žádné odpovídající řádky.')}</td></tr>`;
+    $('#budget-table tbody').innerHTML = nodes.map((node, index) => `<tr data-node="${index}" ${node.kind === 'purpose' && node.code === state.purpose ? 'aria-selected="true"' : ''}><td><button type="button">${esc(node.label)}</button><small>${node.kind === 'group' ? `${node.count} ${node.count === 1 ? T('line', 'řádek') : node.count < 5 ? T('lines', 'řádky') : T('lines', 'řádků')}` : esc(node.detail)}${spentNote(node)}</small></td><td class="pb-currency">${shownMoney(node.value)}</td><td class="pb-currency">${base && Number.isFinite(node.value) ? percent(node.value / base * 100) : '—'}</td></tr>`).join('') || `<tr><td colspan="3">${T('No matching lines.', 'Žádné odpovídající řádky.')}</td></tr>`;
   }
   function renderPurposeDetail() {
     const host = $('#purpose-detail');
@@ -381,7 +387,7 @@
     }
     host.innerHTML = `<div class="pb-panel-head"><div><p class="pb-kicker">${esc(T(group.en, group.cs))} · ${T('line', 'paragraf')} ${esc(row.code)} · ${state.year}</p><h3 id="purpose-title" tabindex="-1">${esc(name(row))}</h3>${lang === 'en' && name(row) !== row.name ? `<p class="pb-note">${esc(row.name)}</p>` : ''}</div><button type="button" class="pb-icon-button" data-purpose-close aria-label="${T('Close', 'Zavřít')}">×</button></div>
       <div class="pb-metrics pb-metrics-3">${stages.map((amount, index) => metric([stageLabel('approved'), stageLabel('adjusted'), stageLabel('actual')][index], shownMoney(amount), displayedExact(shownValue(amount)))).join('')}</div>
-      <p class="pb-note">${Number.isFinite(stages[2]) && Number.isFinite(stages[1]) ? `${T('Actual minus revised plan', 'Skutečnost minus upravený plán')}: ${budgetSigned(budgetValue(stages[2] - stages[1]))}.` : ''} ${link(monitor(state.year), T('Official accounts', 'Oficiální výkaz'))}</p>${jointBlock}${recordsBlock}`;
+      <p class="pb-note">${Number.isFinite(stages[2]) && Number.isFinite(stages[1]) ? `${T('Actual minus revised plan', 'Skutečnost minus upravený plán')}: ${budgetSigned(budgetValue(stages[2] - stages[1]))}.${stages[1] > 0 ? ` ${T(`${percent(stages[2] / stages[1] * 100)} of the revised budget was spent.`, `Utraceno ${percent(stages[2] / stages[1] * 100)} upraveného rozpočtu.`)}` : ''}` : ''} ${link(monitor(state.year), T('Official accounts', 'Oficiální výkaz'))}</p>${jointBlock}${recordsBlock}`;
   }
   function budgetRecord(row) {
     const related = state.detail.rows.filter(item => item.code === row.code && item.dimension === row.dimension && item.side === row.side);
@@ -719,6 +725,274 @@
     host.innerHTML = `<h3>${esc(result.profile.name)} · ${result.year}</h3><p class="pb-note">${result.rows.length} ${T('published rows', 'publikovaných řádků')} · ${T('valid to', 'platnost do')} ${esc(result.summary.source_validity || '—')} · ${T('release', 'vydání')} ${esc(result.releaseId)} · ${link(result.profile.profile_url, 'CityVizor')}</p><p class="pb-note">${T('The source may label a profile year while its validity date is older. These are overlapping account/plan/record layers, not verified full-year cash payments; never add the layers together.', 'Zdroj může uvádět rok profilu, i když datum platnosti je starší. Jde o překrývající se účetní/plánové/záznamové vrstvy, nikoli ověřené celoroční peněžní platby; vrstvy nikdy nesčítejte.')}</p><div class="pb-segmented"><button type="button" data-organization-kind="plans" aria-pressed="${result.kind === 'plans'}">${T('Account plans and reported actuals', 'Plány účtů a vykázaná skutečnost')}</button><button type="button" data-organization-kind="accounting" aria-pressed="${result.kind === 'accounting'}">${T('Accounting rows', 'Účetní řádky')}</button><button type="button" data-organization-kind="payments" aria-pressed="${result.kind === 'payments'}" ${result.profile.payment_years?.includes(result.year) ? '' : 'disabled'}>${T('Invoice allocations', 'Fakturační alokace')}</button><button type="button" data-organization-kind="events" aria-pressed="${result.kind === 'events'}">${T('Projects/events', 'Akce')}</button><button type="button" data-organization-kind="pbo_payment_source_rows" aria-pressed="${result.kind === 'pbo_payment_source_rows'}" ${result.summary.alternate_pbo_payment_source_view ? '' : 'disabled'}>${T('Alternate source rows · overlap', 'Alternativní zdrojové řádky · překryv')}</button></div><div class="pb-table-wrap"><table class="pb-table"><thead><tr><th>${T('Record', 'Záznam')}</th><th>${T('Income · budget', 'Výnosy · plán')}</th><th>${T('Income · actual', 'Výnosy · skutečnost')}</th><th>${T('Cost · budget', 'Náklady · plán')}</th><th>${T('Cost · actual', 'Náklady · skutečnost')}</th></tr></thead><tbody>${result.rows.slice(organizationState.page * 25, organizationState.page * 25 + 25).map((row, index) => `<tr><td><button type="button" data-organization-row="${organizationState.page * 25 + index}">${esc(row.description || row.counterparty_name || row.row_id || row.analytic_label || row.synthetic_account || row.event || row.item || T('Original record fields', 'Původní pole záznamu'))}</button><small>${esc(row.date || '')} · ${esc(row.paragraph || '')} · ${esc(row.item || '')}</small></td><td class="pb-currency">${amount(row, ['income_budget_cents'])}</td><td class="pb-currency">${amount(row, ['income_actual_cents', 'income_cents'])}</td><td class="pb-currency">${amount(row, ['expenditure_budget_cents'])}</td><td class="pb-currency">${amount(row, ['expenditure_actual_cents', 'expenditure_cents'])}</td></tr>`).join('') || `<tr><td colspan="5">${T('This publication declares zero rows in this layer.', 'Tato publikace deklaruje nula řádků v této vrstvě.')}</td></tr>`}</tbody></table></div><p>${organizationState.page + 1}/${pages} <button type="button" data-organization-page="-1" ${organizationState.page === 0 ? 'disabled' : ''}>${T('Previous', 'Předchozí')}</button> <button type="button" data-organization-page="1" ${organizationState.page === pages - 1 ? 'disabled' : ''}>${T('Next', 'Další')}</button></p>`;
   }
 
+  // ---------------------------------------------------------------- skyline, peers, money, capitals
+  // One block = one unit, the logo's squares at full size. Solid = spent, hollow = in the
+  // revised budget but not spent, the white tick = approved. The lines and panel below stay
+  // the line-level explorer; the skyline only chooses the service.
+  const SHORT = { transport: ['Tr', 'Do'], education: ['Sc', 'Šk'], government: ['Ad', 'Sm'], housing: ['Ho', 'By'], social: ['Ca', 'So'], environment: ['En', 'ŽP'], culture: ['Cu', 'Ku'], safety: ['Sa', 'Be'], health: ['He', 'Zd'], finance: ['Fi', 'Fi'], sport: ['Sp', 'Sp'], economy: ['Ec', 'Ho'], unclassified: ['Ot', 'Os'] };
+  const shortName = id => T(...(SHORT[id] || ['–', '–']));
+  const TOWER = { transport: ['Transport', 'Doprava'], education: ['Schools', 'Školy'], government: ['Admin', 'Správa'], housing: ['Housing', 'Bydlení'], social: ['Care', 'Péče'], environment: ['Environment', 'Prostředí'], culture: ['Culture', 'Kultura'], safety: ['Safety', 'Bezpečnost'], health: ['Health', 'Zdraví'], finance: ['Finance', 'Finance'], sport: ['Sport', 'Sport'], economy: ['Economy', 'Ekonomika'], unclassified: ['Other', 'Ostatní'] };
+  const SERVICE_NAMES = Object.fromEntries(['2212', '3113', '6171', '3612', '4112', '3722', '3311', '3412', '3512', '5311', '6310', '1012', '9999'].map(code => { const group = Math2.serviceFor(code); return [group.id, [group.en, group.cs]]; }));
+  const PSD_MARK = '<svg class="pb-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.4" fill="#171918"/><rect x="12.16" y="12.16" width="16" height="16" rx="1.92" fill="#a8b63f"/><rect x="35.84" y="35.84" width="16" height="16" rx="1.92" fill="#c93237"/><path d="M19.2 44.8L44.8 19.2" stroke="#faf7ef" stroke-width="6.4" stroke-linecap="round"/></svg>';
+  const chartCard = (letter, title, scope, body, sources, slug, id = '') => `<article class="pb-chart-card"${id ? ` id="${id}"` : ''}><header class="pb-chart-head"><span class="pb-index" aria-hidden="true">${letter}</span><h3>${title}</h3><p class="pb-scope">${scope}</p></header>${body}<footer class="pb-receipt"><p>${sources.map((source, index) => `[${index + 1}] ${source}`).join(' ')}</p><span class="pb-sign">${PSD_MARK}psd/${esc(slug)}</span></footer></article>`;
+  const blockLabel = value => state.unit === 'per-capita' ? `${number(value)} ${currencyLabel()} ${T('per resident', 'na obyvatele')}` : budgetMoney(value);
+  const cells = (list, cls) => list.map(cell => `<i class="${cls}${cell.filled >= .999 ? ' is-full' : cell.filled <= .001 ? ' is-empty' : ''}" style="${cell.width < .999 ? `--w:${cell.width.toFixed(3)};` : ''}${cell.filled > .001 && cell.filled < .999 ? `--f:${(cell.filled * 100).toFixed(1)}%` : ''}"></i>`).join('');
+  function stageModel() {
+    const rows = (state.detail?.rows || []).filter(row => row.year === state.year);
+    if (!rows.some(row => row.dimension === 'functional')) return null;
+    return Views.serviceStages(rows, state.year, Math2.serviceGroups);
+  }
+  function spentNote(node) {
+    if (state.view !== 'services' || !state.detail) return '';
+    const codes = node.kind === 'group' ? node.rows.map(row => row.code) : node.kind === 'purpose' ? [node.code] : [];
+    if (!codes.length) return '';
+    const sum = stage => { const found = state.detail.rows.filter(row => row.year === state.year && row.dimension === 'functional' && row.side === 'expenditure' && row.stage === stage && codes.includes(row.code)); return found.length && found.every(row => Number.isFinite(row.amount)) ? found.reduce((a, row) => a + row.amount, 0) : null; };
+    const revised = sum('adjusted'), actual = sum('actual');
+    return Number.isFinite(revised) && revised > 0 && Number.isFinite(actual) ? ` · ${T(`${percent(actual / revised * 100)} of revised spent`, `utraceno ${percent(actual / revised * 100)} upraveného`)}` : '';
+  }
+  function renderSkyline() {
+    const host = $('#skyline'), model = stageModel(), row = yearRow();
+    if (!host) return;
+    host.hidden = !model;
+    if (!model) { host.innerHTML = ''; return; }
+    const shown = value => shownValue(value);
+    const top = Math.max(...model.map(item => Math.max(shown(item.revised) ?? 0, shown(item.actual) ?? 0)));
+    const unitValue = Views.blockUnit(top);
+    if (!unitValue) { host.hidden = true; return; }
+    const selected = state.view === 'services' ? state.group : '';
+    const step = (label, value, note, strong) => `<div class="pb-step${strong ? ' is-strong' : ''}"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
+    const unspent = Number.isFinite(row?.expense_adjusted) && Number.isFinite(row?.expense_actual) ? row.expense_adjusted - row.expense_actual : null;
+    const towers = model.map(item => {
+      const revised = shown(item.revised), actual = shown(item.actual), approved = shown(item.approved);
+      const list = Views.towerCells(revised, actual, unitValue);
+      const pct = Number.isFinite(item.revised) && item.revised > 0 && Number.isFinite(item.actual) ? item.actual / item.revised * 100 : null;
+      const tick = Number.isFinite(approved) ? `<span class="pb-tick" style="bottom:calc(${(approved / unitValue / 3).toFixed(3)} * (var(--blk) + 3px))" aria-hidden="true"></span>` : '';
+      const nameText = T(item.en, item.cs);
+      return `<button type="button" class="pb-tower${selected === item.id ? ' is-selected' : ''}" data-sky-group="${esc(item.id)}" aria-pressed="${selected === item.id}" aria-label="${esc(`${nameText}: ${T('spent', 'utraceno')} ${blockLabel(actual)}, ${T('revised budget', 'upravený rozpočet')} ${blockLabel(revised)}, ${T('approved', 'schváleno')} ${blockLabel(approved)}`)}">
+        <span class="pb-tower-value">${esc(short(actual))}<small>${T('of', 'z')} ${esc(short(revised))}</small></span>
+        <span class="pb-tower-stack">${cells(list, 'pb-cell')}${tick}</span>
+        <span class="pb-tower-label" title="${esc(nameText)}">${esc(TOWER[item.id] ? T(...TOWER[item.id]) : nameText)}<small>${pct === null ? '—' : `${number(pct)}${T('%', ' %')}`}</small></span>
+      </button>`;
+    }).join('');
+    const tableRows = model.map(item => `<tr><th scope="row">${esc(T(item.en, item.cs))}</th><td class="pb-currency">${displayedExact(shown(item.approved))}</td><td class="pb-currency">${displayedExact(shown(item.revised))}</td><td class="pb-currency">${displayedExact(shown(item.actual))}</td><td class="pb-currency">${Number.isFinite(item.revised) && item.revised > 0 && Number.isFinite(item.actual) ? percent(item.actual / item.revised * 100) : '—'}</td><td class="pb-currency">${item.lines}</td></tr>`).join('');
+    host.innerHTML = `
+      <div class="pb-steps">
+        ${step(`1 · ${stageLabel('approved')}`, shownMoney(row?.expense_approved), T('voted before the year', 'schválený před začátkem roku'))}
+        ${step(`2 · ${stageLabel('adjusted')}`, shownMoney(row?.expense_adjusted), Number.isFinite(row?.expense_adjusted) && Number.isFinite(row?.expense_approved) ? `${budgetSigned(shownValue(row.expense_adjusted - row.expense_approved))} ${T('during the year', 'během roku')}` : '—')}
+        ${step(`3 · ${T('Spent', 'Utraceno')}`, shownMoney(row?.expense_actual), Number.isFinite(row?.expense_adjusted) && row.expense_adjusted > 0 ? T(`${percent(row.expense_actual / row.expense_adjusted * 100)} of the revised budget`, `${percent(row.expense_actual / row.expense_adjusted * 100)} upraveného rozpočtu`) : '—', true)}
+        ${step(unspent !== null && unspent < 0 ? T('Spent above the plan', 'Utraceno nad plán') : T('Left unspent', 'Zůstalo neutraceno'), shownMoney(unspent === null ? null : Math.abs(unspent)), T('revised budget minus spending', 'upravený rozpočet minus výdaje'))}
+      </div>
+      <div class="pb-sky-scroll" role="region" tabindex="0" aria-label="${T('Spending by service, one block per unit', 'Výdaje podle služeb, jeden blok za jednotku')}"><div class="pb-towers" style="--blk:${top / unitValue > 40 ? 16 : 20}px">${towers}</div></div>
+      <div class="pb-sky-legend"><span><i class="pb-cell is-full"></i>${T('spent', 'utraceno')}</span><span><i class="pb-cell is-empty"></i>${T('in the revised budget, not spent', 'v upraveném rozpočtu, neutraceno')}</span><span><i class="pb-legend-tick"></i>${stageLabel('approved')}</span><span>${T('% = spent of the revised budget', '% = utraceno z upraveného rozpočtu')}</span><span>${T('one block', 'jeden blok')} = ${esc(blockLabel(unitValue))}</span><span>${state.year} · ${unit()}</span></div>
+      <details class="pb-disclosure pb-sky-table"><summary>${T('Table', 'Tabulka')}</summary><div class="pb-table-wrap"><table class="pb-table"><thead><tr><th scope="col">${T('Service', 'Služba')}</th><th scope="col">${stageLabel('approved')}</th><th scope="col">${stageLabel('adjusted')}</th><th scope="col">${stageLabel('actual')}</th><th scope="col">${T('Spent of revised', 'Utraceno z upraveného')}</th><th scope="col">${T('Lines', 'Řádky')}</th></tr></thead><tbody>${tableRows}</tbody></table></div><p class="pb-note">${T('MONITOR, FIN 2-12 M: approved, revised and actual spending by paragraph code, after consolidation. Services are navigation groups of the codes; each code is counted once.', 'MONITOR, FIN 2-12 M: schválené, upravené a skutečné výdaje podle paragrafů, po konsolidaci. Služby jsou navigační skupiny kódů; každý kód se počítá jednou.')} ${link(monitor(state.year), 'MONITOR')}</p></details>`;
+  }
+
+  // Peers: Praha and statutory cities with the 26 statutory cities, other places with the
+  // 25 nearest by population. Loaded once, when a comparison section nears the viewport.
+  const peerState = { status: 'idle', subject: null, peers: [], rule: null, failed: 0, requested: 0, capitals: null, capitalsStatus: 'idle' };
+  async function fetchEntity(peerIco) {
+    const response = await fetch(`/data/entities/${peerIco}.json`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (payload?.entity?.national_id !== peerIco) throw new Error('Entity identity differs');
+    return payload.entity;
+  }
+  async function loadPeers() {
+    if (peerState.status !== 'idle') return;
+    peerState.status = 'loading'; renderCompare(); renderMoneyPeers();
+    try {
+      peerState.subject = Views.entityServices(state.overview.entity, Math2.serviceFor);
+      if (!peerState.subject) throw new Error('No published breakdown');
+      let directory = [];
+      const statutory = [Views.CAPITAL, ...Views.STATUTORY_CITIES].includes(ico);
+      if (!statutory) {
+        const response = await fetch('/data/czech-municipal-budget-map.v1.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        directory = (await response.json()).municipalities || [];
+      }
+      const selection = Views.selectPeers({ ico, population: peerState.subject.population }, directory);
+      peerState.rule = selection.rule; peerState.requested = selection.icos.length;
+      const results = [];
+      for (let index = 0; index < selection.icos.length; index += 6) {
+        const batch = await Promise.allSettled(selection.icos.slice(index, index + 6).map(fetchEntity));
+        results.push(...batch);
+      }
+      peerState.peers = results.filter(result => result.status === 'fulfilled').map(result => Views.entityServices(result.value, Math2.serviceFor)).filter(place => place && place.year === peerState.subject.year);
+      peerState.failed = selection.icos.length - peerState.peers.length;
+      peerState.status = peerState.peers.length ? 'ready' : 'empty';
+    } catch (error) {
+      peerState.status = 'error'; peerState.error = error.message;
+    }
+    renderCompare(); renderMoneyPeers();
+  }
+  function watchLazySections() {
+    const targets = ['#compare', '#money', '#capitals'].map(id => $(id)).filter(Boolean);
+    const start = id => { if (id === 'capitals') loadCapitals(); else loadPeers(); };
+    if (['#compare', '#money', '#capitals'].includes(location.hash)) start(location.hash.slice(1));
+    if (!('IntersectionObserver' in window)) { targets.forEach(target => start(target.id)); return; }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { start(entry.target.id); observer.unobserve(entry.target); } }), { rootMargin: '900px 0px' });
+    targets.forEach(target => observer.observe(target));
+  }
+  const peerRuleText = () => peerState.rule === 'statutory'
+    ? T(`the ${peerState.peers.length} statutory cities`, `${peerState.peers.length} statutárním městům`)
+    : T(`the ${peerState.peers.length} municipalities nearest in population`, `${peerState.peers.length} obcím s nejbližším počtem obyvatel`);
+  const peerSources = () => [
+    T(`MONITOR státní pokladny, FIN 2-12 M, December ${peerState.subject?.year}: actual spending after consolidation, ${peerState.peers.length + 1} reporting units.`, `MONITOR státní pokladny, FIN 2-12 M, prosinec ${peerState.subject?.year}: skutečné výdaje po konsolidaci, ${peerState.peers.length + 1} vykazujících jednotek.`),
+    T('ČSÚ mid-year population.', 'ČSÚ, počet obyvatel k 1. 7.'),
+    T(`Median and quartiles over the peers, ${esc(city().name)} excluded, linear interpolation.`, `Medián a kvartily ze srovnávaných obcí bez obce ${esc(city().name)}, lineární interpolace.`),
+  ];
+  function compareShell() {
+    return section('compare', T(`${esc(city().name)} compared with similar places`, `${esc(city().name)} ve srovnání s podobnými místy`), '', `<div id="compare-body"><p class="pb-note" role="status">${T('The comparison loads when you reach it.', 'Srovnání se načte, až k němu dojdete.')}</p></div>`);
+  }
+  const regional = id => ext()?.capital?.regionalServices?.includes(id);
+  const rTag = id => regional(id) ? `<abbr class="pb-rtag" title="${T('Includes duties a region carries elsewhere', 'Zahrnuje úkoly, které jinde nese kraj')}">R</abbr>` : '';
+  function renderCompare() {
+    const host = $('#compare-body'); if (!host) return;
+    if (peerState.status === 'idle') return;
+    if (peerState.status === 'loading') { host.innerHTML = `<p class="pb-note" role="status">${T('Loading the published budgets of comparable places…', 'Načítají se publikované rozpočty srovnatelných míst…')}</p>`; return; }
+    if (peerState.status !== 'ready') { host.innerHTML = `<p class="pb-empty" role="status">${T('The comparison is unavailable: comparable budgets could not be loaded. Nothing has been substituted.', 'Srovnání není dostupné: rozpočty srovnatelných míst se nepodařilo načíst. Nic nebylo dosazeno.')}</p>`; return; }
+    const subject = peerState.subject, peers = peerState.peers, year = subject.year;
+    const ids = Object.keys(subject.groups).sort((a, b) => subject.groups[b] - subject.groups[a]);
+    const allIds = [...new Set([...ids, ...peers.flatMap(peer => Object.keys(peer.groups))])];
+    // A. spending mix: the subject and the three peers nearest in population.
+    const nearest = peers.slice().sort((a, b) => Math.abs(Math.log(a.population / subject.population)) - Math.abs(Math.log(b.population / subject.population))).slice(0, 3);
+    const subjectShares = Views.serviceShares(subject, ids);
+    const mini = (place, own) => {
+      const shares = Views.serviceShares(place, ids);
+      const towers = ids.map(id => {
+        const share = shares[id];
+        const tick = !own && Number.isFinite(subjectShares[id]) ? `<span class="pb-mini-tick" style="bottom:calc(${(subjectShares[id] / 2).toFixed(3)} * 10px)"></span>` : '';
+        return `<span class="pb-mini" title="${esc(`${T(SERVICE_NAMES[id]?.[0] || id, SERVICE_NAMES[id]?.[1] || id)}: ${share === null ? T('not reported', 'nevykázáno') : percent(share)}`)}"><span class="pb-mini-stack">${share === null ? '' : cells(Views.towerCells(share, share, 1), own ? 'pb-mcell is-own' : 'pb-mcell')}${tick}</span><span class="pb-mini-code">${shortName(id)}</span></span>`;
+      }).join('');
+      return `<figure class="pb-mix"><div class="pb-mix-towers">${towers}</div><figcaption>${place.path && !own ? `<a href="/municipal-budget.html?ico=${esc(place.ico)}&lang=${lang}">${esc(place.name)}</a>` : `<strong>${esc(place.name)}</strong>`}<small>${budgetMoney(budgetValue(place.total / place.population, year))} ${T('per resident', 'na obyvatele')} · ${budgetMoney(budgetValue(place.total, year))}</small></figcaption></figure>`;
+    };
+    const key = ids.map(id => `<span><b>${shortName(id)}</b> ${esc(T(SERVICE_NAMES[id]?.[0] || id, SERVICE_NAMES[id]?.[1] || id))}</span>`).join('');
+    const cardA = chartCard('A', T('Spending mix against the nearest peers', 'Skladba výdajů proti nejbližším srovnávaným místům'), T(`Share of ${year} actual spending · one block = 1%`, `Podíl na skutečných výdajích ${year} · jeden blok = 1 %`),
+      `<div class="pb-mixes">${mini(subject, true)}${nearest.map(peer => mini(peer, false)).join('')}</div><div class="pb-mix-key"><span class="pb-mix-legend"><i></i>${T(`${esc(city().name)}’s share, marked on each peer`, `Podíl: ${esc(city().name)}, vyznačený u každého srovnávaného místa`)}</span>${key}</div>`,
+      peerSources().slice(0, 2), `${ico}-mix`);
+    // B. per-resident spending as a multiple of the peer median, log scale.
+    const rows = Views.serviceBenchmark(subject, peers, allIds).filter(row => row.subject !== null || row.n);
+    const pos = multiple => (Math.log2(Math.min(8, Math.max(1 / 8, multiple))) + 3) / 6 * 100;
+    const ticks = [[1 / 8, '⅛×'], [1 / 4, '¼×'], [1 / 2, '½×'], [1, T('median', 'medián')], [2, '2×'], [4, '4×'], [8, '8×']];
+    const grid = ticks.map(([value]) => `<i class="pb-grid${value === 1 ? ' is-median' : ''}" style="left:${pos(value)}%"></i>`).join('');
+    const body = rows.map(row => {
+      const median = row.median;
+      const dots = median > 0 ? row.values.filter(item => item.value / median >= 1 / 8).map(item => `<i class="pb-dot" style="left:${pos(item.value / median)}%" title="${esc(`${item.name}: ${budgetMoney(budgetValue(item.value, year))}`)}"></i>`).join('') : '';
+      const clamped = median > 0 ? row.values.filter(item => item.value / median < 1 / 8).length : 0;
+      const band = median > 0 && Number.isFinite(row.q1) && Number.isFinite(row.q3) ? `<i class="pb-band" style="left:${pos(Math.max(row.q1, 1e-9) / median)}%;width:${pos(row.q3 / median) - pos(Math.max(row.q1, 1e-9) / median)}%"></i>` : '';
+      const me = Number.isFinite(row.multiple) ? `<i class="pb-me" style="left:${pos(row.multiple)}%"></i>` : '';
+      const top = row.max && median > 0 ? `<span class="pb-strip-name" style="${pos(row.max.value / median) > 70 ? `right:${100 - pos(row.max.value / median)}%;top:-4px` : `left:calc(${pos(row.max.value / median)}% + 8px)`}">${esc(row.max.name)}</span>` : '';
+      return `<tr><th scope="row">${esc(T(SERVICE_NAMES[row.id]?.[0] || row.id, SERVICE_NAMES[row.id]?.[1] || row.id))}${rTag(row.id)}${row.n < peers.length ? `<small>${T(`${row.n} of ${peers.length} report it`, `vykazuje ${row.n} z ${peers.length}`)}</small>` : ''}</th><td class="pb-currency">${row.subject === null ? '—' : number(budgetValue(row.subject, year))}</td><td class="pb-currency pb-muted">${median === null ? '—' : number(budgetValue(median, year))}</td><td class="pb-strip-cell"><div class="pb-strip">${grid}${band}${dots}${top}${clamped ? `<span class="pb-clamp" title="${T('below one eighth of the median', 'pod osminou mediánu')}">${clamped}◁</span>` : ''}${me}</div></td><td class="pb-currency pb-multiple">${row.multiple === null ? '—' : `${number(row.multiple, 1)}×`}</td><td class="pb-currency pb-muted">${row.rank === null ? '—' : `${row.rank} ${T('of', 'z')} ${row.n + 1}`}</td></tr>`;
+    }).join('');
+    const axis = ticks.map(([value, label]) => `<span style="left:${pos(value)}%">${label}</span>`).join('');
+    const legendR = ext()?.capital ? `<span><abbr class="pb-rtag">R</abbr>${T(`includes duties a region carries elsewhere; ${esc(city().name)} is a city and a region in one budget`, `zahrnuje úkoly, které jinde nese kraj; ${esc(city().name)} je město i kraj v jednom rozpočtu`)}</span>` : '';
+    const cardB = chartCard('B', T('Spending per resident, as a multiple of the typical peer', 'Výdaje na obyvatele jako násobek typického srovnávaného místa'), `${currencyLabel()} ${T('per resident', 'na obyvatele')}, ${year} · ${T('log scale', 'logaritmická škála')}`,
+      `<div class="pb-table-wrap"><table class="pb-bench"><thead><tr><th scope="col">${T('Service', 'Služba')}</th><th scope="col">${esc(city().name)}</th><th scope="col">${T('Peer median', 'Medián srovnání')}</th><th scope="col"><div class="pb-axis">${axis}</div></th><th scope="col">${T('Multiple', 'Násobek')}</th><th scope="col">${T('Rank', 'Pořadí')}</th></tr></thead><tbody>${body}</tbody></table></div>
+      <div class="pb-bench-legend"><span><i class="pb-me"></i>${esc(city().name)}</span><span><i class="pb-dot"></i>${T('one comparable place', 'jedno srovnávané místo')}</span><span><i class="pb-band"></i>${T('middle half', 'prostřední polovina')}</span><span>n◁ ${T('places below ⅛× the median', 'míst pod ⅛ mediánu')}</span>${legendR}<span>${T('Rank 1 is the highest value, not a verdict.', 'Pořadí 1 je nejvyšší hodnota, nikoli hodnocení.')}</span></div>`,
+      peerSources(), `${ico}-vs-peers`);
+    const list = peers.slice().sort((a, b) => b.population - a.population).map(peer => `<li><a href="/municipal-budget.html?ico=${esc(peer.ico)}&lang=${lang}">${esc(peer.name)}</a> <small>${number(peer.population)}</small></li>`).join('');
+    host.innerHTML = `<p class="pb-note">${T(`${esc(city().name)} against ${peerRuleText()}, on ${year} actual spending.`, `${esc(city().name)} proti ${peerRuleText()}, podle skutečných výdajů ${year}.`)}${peerState.failed ? ` ${T(`${peerState.failed} budgets could not be loaded and are left out.`, `${peerState.failed} rozpočtů se nepodařilo načíst a jsou vynechány.`)}` : ''}</p>${cardA}${cardB}<details class="pb-disclosure"><summary>${T('Which places are compared', 'Která místa se srovnávají')}</summary><ul class="pb-peer-list">${list}</ul></details>`;
+  }
+
+  // Money management: how the budget is run over 2010–2025, then the same measures against peers.
+  function moneyShell() {
+    return section('money', T(`How ${esc(city().name)} manages its money`, `Jak ${esc(city().name)} hospaří`), '', `
+      <div class="pb-kpis" id="money-kpis"></div>
+      <div class="pb-chart-grid">
+        ${chartCard('A', T('Revenue minus spending', 'Příjmy minus výdaje'), '', '<div id="money-balance"></div>', [T('MONITOR, FIN 2-12 M, December returns, after consolidation.', 'MONITOR, FIN 2-12 M, prosincové výkazy, po konsolidaci.')], `${ico}-balance`)}
+        ${chartCard('B', T('How much of the plan gets spent', 'Kolik z plánu se utratí'), T('% of the revised spending plan', '% upraveného plánu výdajů'), '<div id="money-execution"></div>', [T('MONITOR, FIN 2-12 M: actual ÷ revised spending.', 'MONITOR, FIN 2-12 M: skutečné ÷ upravené výdaje.')], `${ico}-execution`)}
+        ${chartCard('C', T('Revenue against the approved budget', 'Příjmy proti schválenému rozpočtu'), T('% above or below the budget voted before the year', '% nad nebo pod rozpočtem schváleným před rokem'), '<div id="money-revenue"></div>', [T('MONITOR, FIN 2-12 M: actual ÷ approved revenue − 1.', 'MONITOR, FIN 2-12 M: skutečné ÷ schválené příjmy − 1.')], `${ico}-revenue-plan`)}
+        ${chartCard('D', T('Cash and deposits at year end', 'Peníze a vklady ke konci roku'), '', '<div id="money-cash"></div><p class="pb-note" id="money-cash-note"></p>', [T('Balance sheet of the reporting unit from 2012: accounts 068, 231, 236, 241, 244, 261 and 262; 2010–2011 current accounts only.', 'Rozvaha vykazující jednotky od 2012: účty 068, 231, 236, 241, 244, 261 a 262; 2010–2011 jen běžné účty.')], `${ico}-cash`)}
+      </div>
+      <div id="money-peers"></div>`);
+  }
+  const kpi = (value, label, note, attrs = '') => `<div class="pb-kpi"><strong ${attrs}>${value}</strong><span>${label}</span><small>${note}</small></div>`;
+  const ordinal = rank => rank === 1 ? T('highest', 'nejvyšší') : T(`${rank}${rank % 10 === 2 && rank % 100 !== 12 ? 'nd' : rank % 10 === 3 && rank % 100 !== 13 ? 'rd' : rank % 10 === 1 && rank % 100 !== 11 ? 'st' : 'th'}`, `${rank}.`);
+  const peerRank = key => {
+    if (peerState.status !== 'ready') return '';
+    const result = Views.ratioBenchmark(peerState.subject, peerState.peers, key);
+    return result.rank ? ` · ${ordinal(result.rank)} ${T('of', 'z')} ${result.n + 1}` : '';
+  };
+  function renderMoneyKpis() {
+    const host = $('#money-kpis'); if (!host) return;
+    const entity = state.overview.entity, amounts = entity?.amounts || {}, ratios = entity?.ratios || {}, year = entity?.fiscal_year;
+    const fin = value => Number.isFinite(value);
+    host.innerHTML = !entity ? `<p class="pb-empty">${T('The published entity record is unavailable; the history below still applies.', 'Publikovaný záznam subjektu není dostupný; historie níže platí.')}</p>` : [
+      kpi(fin(amounts.budget_balance) ? `${amounts.budget_balance > 0 ? '+' : ''}${budgetMoney(budgetValue(amounts.budget_balance, year))}` : '—', amounts.budget_balance < 0 ? T(`Deficit in ${year}`, `Schodek ${year}`) : T(`Surplus in ${year}`, `Přebytek ${year}`), `${fin(ratios.balance_to_revenue) ? `${percent(ratios.balance_to_revenue * 100)} ${T('of revenue', 'příjmů')}` : '—'}${peerRank('balance_to_revenue')}`, amounts.budget_balance < 0 ? 'class="pb-negative"' : ''),
+      kpi(fin(ratios.expense_execution) ? percent(ratios.expense_execution * 100) : '—', T('of the revised spending plan was spent', 'upraveného plánu výdajů se utratilo'), `${fin(amounts.expense_adjusted) && fin(amounts.expense_actual) ? `${budgetMoney(budgetValue(amounts.expense_adjusted - amounts.expense_actual, year))} ${T('left', 'zůstalo')}` : '—'}${peerRank('expense_execution')}`),
+      kpi(fin(amounts.cash_current) ? budgetMoney(budgetValue(amounts.cash_current, year)) : '—', T(`Cash and deposits, 31 December ${year}`, `Peníze a vklady k 31. 12. ${year}`), `${fin(ratios.cash_to_expense) ? `${number(ratios.cash_to_expense, 2)}× ${T('a year of spending', 'roční výdaje')}` : '—'}${peerRank('cash_to_expense')}`),
+      kpi(fin(ratios.capital_expense_share) ? percent(ratios.capital_expense_share * 100) : '—', T('of spending was investment', 'výdajů tvořily investice'), `${fin(amounts.capital_expense) ? budgetMoney(budgetValue(amounts.capital_expense, year)) : '—'}${peerRank('capital_expense_share')}`),
+    ].join('');
+  }
+  function renderMoney() {
+    if (!$('#money-kpis')) return;
+    renderMoneyKpis();
+    const history = state.overview.history, span = `${history[0].year}–${history.at(-1).year}`;
+    const source = definition => ({ name: 'Ministerstvo financí · MONITOR · FIN 2-12 M', url: monitor(state.year), table: state.overview.evidence[0]?.datasetId, edition: state.overview.evidence[0]?.generatedAt, definition, caveat: T('Nominal, no inflation adjustment. City-owned companies, debt and borough accounts are outside these figures.', 'Běžné ceny bez očištění o inflaci. Městské firmy, dluh a účty městských částí nejsou součástí těchto údajů.') });
+    const pctRows = (fn) => history.map(row => ({ year: row.year, value: fn(row) }));
+    const ratio = (a, b) => Number.isFinite(a) && Number.isFinite(b) && b > 0 ? a / b : null;
+    plot('#money-balance', { type: 'column', rows: history, fields: [{ key: 'budget_balance', label: T('Balance', 'Saldo'), color: '#a8b63f', value: row => shownValue(row.budget_balance, row) }], rowColor: row => row.budget_balance < 0 ? '#c93237' : '#a8b63f', title: `${T('Revenue minus spending', 'Příjmy minus výdaje')} · ${span} · ${unit()}`, unit: unit(), height: 240, selectedLabel: String(state.year), format: displayedExact, axisFormat: budgetMoney }, source(T('Actual revenue minus actual spending after consolidation; red years are deficits.', 'Skutečné příjmy minus skutečné výdaje po konsolidaci; červené roky jsou schodky.')));
+    plot('#money-execution', { type: 'column', rows: pctRows(row => { const value = ratio(row.expense_actual, row.expense_adjusted); return value === null ? null : value * 100; }), fields: [{ key: 'value', label: T('Spent of revised plan', 'Utraceno z upraveného plánu'), color: '#a8b63f' }], title: `${T('Spent of the revised plan', 'Utraceno z upraveného plánu')} · ${span} · %`, unit: '%', height: 240, yDomain: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100] }, selectedLabel: String(state.year), format: value => `${percent(value)}`, axisFormat: value => `${number(value)} %` }, source(T('Actual spending divided by the revised spending plan.', 'Skutečné výdaje dělené upraveným plánem výdajů.')));
+    plot('#money-revenue', { type: 'column', rows: pctRows(row => { const value = ratio(row.revenue_actual, row.revenue_approved); return value === null ? null : (value - 1) * 100; }), fields: [{ key: 'value', label: T('Revenue against approved', 'Příjmy proti schválenému'), color: '#171918' }], rowColor: row => row.value < 0 ? '#c93237' : '#171918', title: `${T('Revenue against the approved budget', 'Příjmy proti schválenému rozpočtu')} · ${span} · %`, unit: '%', height: 240, selectedLabel: String(state.year), format: value => `${value > 0 ? '+' : ''}${percent(value)}`, axisFormat: value => `${number(value)} %` }, source(T('Actual revenue divided by the revenue approved before the year, minus one.', 'Skutečné příjmy dělené příjmy schválenými před rokem, minus jedna.')));
+    const flagged = row => row.comparability === 'historical_budget_cash_break_2012' || row.quality_flags?.includes('cash_opening_balance_break');
+    plot('#money-cash', { type: 'column', rows: history, fields: [{ key: 'cash_current', label: T('Cash and deposits', 'Peníze a vklady'), color: '#a8b63f', value: row => shownValue(row.cash_current, row) }], rowColor: row => flagged(row) ? '#8b8d83' : '#a8b63f', title: `${T('Cash and deposits, 31 December', 'Peníze a vklady k 31. prosinci')} · ${span} · ${unit()}`, unit: unit(), height: 240, selectedLabel: String(state.year), format: displayedExact, axisFormat: budgetMoney }, source(T('A year-end stock, not annual revenue or spendable reserves.', 'Stav ke konci roku, nikoli roční příjmy ani volné rezervy.')));
+    const greyYears = history.filter(flagged).map(row => row.year);
+    $('#money-cash-note').textContent = greyYears.length ? T(`Grey years are not comparable: ${greyYears.join(', ')}. Before 2012 only current accounts count; in the others the opening balance does not follow the prior year’s close.`, `Šedé roky nejsou srovnatelné: ${greyYears.join(', ')}. Před rokem 2012 se počítají jen běžné účty; v ostatních počáteční stav nenavazuje na konec předchozího roku.`) : '';
+    renderMoneyPeers();
+  }
+  function renderMoneyPeers() {
+    const host = $('#money-peers'); if (!host || peerState.status === 'idle') return;
+    if (peerState.status !== 'ready') { host.innerHTML = peerState.status === 'loading' ? `<p class="pb-note" role="status">${T('Loading comparable places…', 'Načítají se srovnatelná místa…')}</p>` : ''; return; }
+    const measures = [['balance_to_revenue', T('Balance as a share of revenue', 'Saldo jako podíl příjmů'), value => `${value > 0 ? '+' : ''}${percent(value * 100)}`], ['cash_to_expense', T('Cash and deposits against a year of spending', 'Peníze a vklady proti ročním výdajům'), value => `${number(value, 2)}×`], ['expense_execution', T('Spent of the revised spending plan', 'Utraceno z upraveného plánu výdajů'), value => percent(value * 100)], ['revenue_execution', T('Revenue against the revised plan', 'Příjmy proti upravenému plánu'), value => percent(value * 100)], ['capital_expense_share', T('Investment as a share of spending', 'Investice jako podíl výdajů'), value => percent(value * 100)], ['transfer_revenue_share', T('Grants and transfers as a share of revenue', 'Dotace a transfery jako podíl příjmů'), value => percent(value * 100)]];
+    const rows = measures.map(([key, label, format]) => {
+      const result = Views.ratioBenchmark(peerState.subject, peerState.peers, key);
+      const values = result.values.map(item => item.value).concat(Number.isFinite(result.subject) ? [result.subject] : []);
+      if (!values.length) return '';
+      const low = Math.min(...values), high = Math.max(...values), pos = value => high > low ? (value - low) / (high - low) * 100 : 50;
+      const extreme = Number.isFinite(result.subject) && result.max && result.subject >= result.max.value ? result.min : result.max;
+      return `<tr><th scope="row">${label}</th><td class="pb-currency"><strong>${result.subject === null ? '—' : format(result.subject)}</strong></td><td class="pb-currency pb-muted">${result.median === null ? '—' : format(result.median)}</td><td class="pb-strip-cell"><div class="pb-strip is-linear">${Number.isFinite(result.q1) ? `<i class="pb-band" style="left:${pos(result.q1)}%;width:${pos(result.q3) - pos(result.q1)}%"></i>` : ''}${Number.isFinite(result.median) ? `<i class="pb-grid is-median" style="left:${pos(result.median)}%"></i>` : ''}${result.values.map(item => `<i class="pb-dot" style="left:${pos(item.value)}%" title="${esc(`${item.name}: ${format(item.value)}`)}"></i>`).join('')}${extreme ? `<span class="pb-strip-name" style="${pos(extreme.value) > 60 ? `right:${100 - pos(extreme.value)}%` : `left:calc(${pos(extreme.value)}% + 8px)`};top:-4px">${esc(extreme.name)}</span>` : ''}${Number.isFinite(result.subject) ? `<i class="pb-me" style="left:${pos(result.subject)}%"></i>` : ''}</div></td><td class="pb-currency pb-muted">${result.rank === null ? '—' : `${result.rank} ${T('of', 'z')} ${result.n + 1}`}</td></tr>`;
+    }).join('');
+    host.innerHTML = chartCard('E', T('The same measures across comparable places', 'Stejné ukazatele napříč srovnatelnými místy'), `${peerState.subject.year} · ${T('each row on its own scale, lowest to highest', 'každý řádek na vlastní škále, od nejnižší po nejvyšší')}`,
+      `<div class="pb-table-wrap"><table class="pb-bench"><thead><tr><th scope="col">${T('Measure', 'Ukazatel')}</th><th scope="col">${esc(city().name)}</th><th scope="col">${T('Peer median', 'Medián srovnání')}</th><th scope="col"><div class="pb-axis is-ends"><span>${T('lowest', 'nejnižší')}</span><span>${T('highest', 'nejvyšší')}</span></div></th><th scope="col">${T('Rank', 'Pořadí')}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="pb-bench-legend"><span><i class="pb-me"></i>${esc(city().name)}</span><span><i class="pb-dot"></i>${T('one comparable place', 'jedno srovnávané místo')}</span><span><i class="pb-band"></i>${T('middle half', 'prostřední polovina')}</span><span>${T('Rank 1 is the highest value, not a verdict.', 'Pořadí 1 je nejvyšší hodnota, nikoli hodnocení.')}</span></div>`,
+      [...peerSources().slice(0, 1), T('Debt, city companies and borough accounts are outside these figures.', 'Dluh, městské firmy a účty městských částí nejsou součástí těchto údajů.')], `${ico}-money-vs-peers`);
+    renderMoneyKpis();
+  }
+
+  // Capitals of a similar size (Praha only, from the EU capitals release). Read generically:
+  // a refreshed release with more matched populations appears without code changes.
+  function capitalsShell() {
+    return section('capitals', T(`${esc(city().name)} among capitals of its size`, `${esc(city().name)} mezi hlavními městy podobné velikosti`), '', `<div id="capitals-body"><p class="pb-note" role="status">${T('The comparison loads when you reach it.', 'Srovnání se načte, až k němu dojdete.')}</p></div>`);
+  }
+  async function loadCapitals() {
+    if (peerState.capitalsStatus !== 'idle' || !ext()?.capital) return;
+    peerState.capitalsStatus = 'loading';
+    try {
+      const response = await fetch(ext().capital.capitalsDataset);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const dataset = await response.json();
+      peerState.capitals = Views.capitalComparison(dataset, ext().capital.capitalId);
+      peerState.capitalsDataset = dataset;
+      peerState.capitalsStatus = peerState.capitals ? 'ready' : 'error';
+    } catch { peerState.capitalsStatus = 'error'; }
+    renderCapitals();
+  }
+  function renderCapitals() {
+    const host = $('#capitals-body'); if (!host) return;
+    if (peerState.capitalsStatus !== 'ready') { host.innerHTML = `<p class="pb-empty" role="status">${T('The capitals release could not be loaded. Nothing has been substituted.', 'Data hlavních měst se nepodařilo načíst. Nic nebylo dosazeno.')}</p>`; return; }
+    const data = peerState.capitals, fx = data.fx;
+    const top = Math.max(...data.comparable.map(row => row.perResident));
+    const unitValue = Views.blockUnit(top, 30) || 250;
+    const capName = row => row.subject ? city().name : row.name;
+    const towers = data.comparable.map(row => `<figure class="pb-cap${row.subject ? ' is-subject' : row.inBand ? ' is-band' : ''}"><span class="pb-cap-value">${number(row.perResident)}</span><span class="pb-cap-stack">${cells(Views.towerCells(row.perResident, row.perResident, unitValue), 'pb-ccell')}</span><figcaption>${esc(capName(row))}<small>${number(row.population / 1e6, 2)} M</small></figcaption></figure>`).join('');
+    const scopeRow = row => `<tr${row.subject ? ' class="is-subject"' : ''}><th scope="row">${esc(capName(row))}<small>${esc(row.country || '')}</small></th><td class="pb-currency">${row.population ? `${number(row.population)} <small>(${esc(row.populationYear ?? '—')})</small>` : `<span class="pb-muted">${number(row.eurostatPopulation)} <small>(${esc(row.eurostatYear ?? '—')})</small></span>`}</td><td class="pb-currency">${row.eur === null ? '—' : number(row.eur / 1e9, 2)}</td><td class="pb-currency"><strong>${row.perResident === null ? '—' : number(row.perResident)}</strong></td><td class="pb-scope-cell">${esc(row.scope || '—')}${row.source ? ` · ${link(row.source, T('budget', 'rozpočet'))}` : ''}</td></tr>`;
+    const head = popLabel => `<thead><tr><th scope="col">${T('Capital', 'Hlavní město')}</th><th scope="col">${popLabel}</th><th scope="col">${T('Budget, bn EUR', 'Rozpočet, mld. EUR')}</th><th scope="col">${T('EUR per resident', 'EUR na obyvatele')}</th><th scope="col">${T('What the budget covers', 'Co rozpočet zahrnuje')}</th></tr></thead>`;
+    const band = `${number(data.low / 1e6, 2)}–${number(data.high / 1e6, 2)} M`;
+    const sources = [T('Adopted budgets of the capitals, official city documents, broadest stated expenditure total.', 'Schválené rozpočty hlavních měst, oficiální dokumenty měst, nejširší uvedený úhrn výdajů.'), T('Population matched to each budget’s own perimeter.', 'Počet obyvatel odpovídající rozsahu každého rozpočtu.'), fx ? T(`ECB reference rates, ${fx.date}: ${fx.rates?.CZK} CZK per EUR. Budget ÷ population; nominal EUR.`, `Referenční kurzy ECB, ${fx.date}: ${fx.rates?.CZK} Kč za EUR. Rozpočet ÷ obyvatelé; běžné EUR.`) : ''].filter(Boolean);
+    host.innerHTML = `<p class="pb-note">${T(`These are adopted ${data.comparable.find(row => row.subject)?.period || ''} budgets. For ${esc(city().name)} that is the consolidated set of 58 budgets (the city and its 57 boroughs), a different perimeter from the FIN 2-12 M actuals above. Budgets carry different duties; the table says what each covers.`, `Jde o schválené rozpočty ${data.comparable.find(row => row.subject)?.period || ''}. U obce ${esc(city().name)} je to konsolidovaný soubor 58 rozpočtů (město a 57 městských částí), jiný rozsah než skutečnost FIN 2-12 M výše. Rozpočty nesou různé úkoly; tabulka uvádí, co každý zahrnuje.`)}</p>
+      ${chartCard('A', T('Adopted budget per resident', 'Schválený rozpočet na obyvatele'), `EUR ${T('per resident', 'na obyvatele')} · ${T('one block', 'jeden blok')} = ${number(unitValue)} EUR`, `<div class="pb-sky-scroll" role="region" tabindex="0" aria-label="${T('Capitals in order of population', 'Hlavní města podle počtu obyvatel')}"><div class="pb-caps">${towers}</div></div><div class="pb-bench-legend"><span><i class="pb-ccell is-subject-key"></i>${esc(city().name)}</span><span><i class="pb-ccell is-band-key"></i>${T(`capital with ${band} residents`, `hlavní město s ${band} obyvateli`)}</span><span><i class="pb-ccell"></i>${T('smaller or larger capital', 'menší nebo větší hlavní město')}</span><span>${T(`Capitals stand in order of population. Only the ${data.comparable.length} with a population matched to the budget’s own perimeter are drawn.`, `Města stojí podle počtu obyvatel. Kreslíme jen ${data.comparable.length} měst, jejichž počet obyvatel odpovídá rozsahu rozpočtu.`)}</span></div>`, sources, 'praha-capitals')}
+      ${chartCard('B', T('What each budget covers', 'Co který rozpočet zahrnuje'), T(`Capitals with ${band} residents`, `Hlavní města s ${band} obyvateli`), `<div class="pb-table-wrap"><table class="pb-table">${head(T('Population in the budget perimeter', 'Obyvatelé v rozsahu rozpočtu'))}<tbody>${data.inBand.map(scopeRow).join('')}</tbody></table></div>${data.pending.length ? `<h4 class="pb-subhead">${T('In the size band, not yet comparable per resident', 'Ve velikostním pásmu, zatím nesrovnatelné na obyvatele')}</h4><div class="pb-table-wrap"><table class="pb-table">${head(T('Eurostat city population', 'Obyvatelé města podle Eurostatu'))}<tbody>${data.pending.map(scopeRow).join('')}</tbody></table></div><p class="pb-note">${T('For these capitals the only population on file is Eurostat’s city or greater-city figure, which does not match the budget’s perimeter. No per-resident value is shown until it does.', 'U těchto měst máme jen počet obyvatel města nebo metropolitní oblasti podle Eurostatu, který neodpovídá rozsahu rozpočtu. Hodnotu na obyvatele neukazujeme, dokud nebude odpovídat.')}</p>` : ''}`, [T('Scope as stated in each official budget document.', 'Rozsah podle oficiálního dokumentu každého rozpočtu.'), T('Eurostat City Statistics, population on 1 January; reference year in brackets.', 'Eurostat City Statistics, obyvatelé k 1. lednu; referenční rok v závorce.')], 'praha-capitals-scope')}`;
+  }
+
   // ---------------------------------------------------------------- sources
   function renderEvidence() {
     const overview = state.overview, receipt = overview.evidence[0], detail = state.detail, profile = records(), contracts = overview.coverage.contracts, context = state.context;
@@ -753,8 +1027,9 @@
     const context = client.loadContext().then(value => { state.context = value; $('#context-series').innerHTML = value.series.map(series => `<option value="${esc(series.id)}">${esc(name(series))}</option>`).join(''); renderContext(); renderEvidence(); }).catch(() => { $('#context-series').innerHTML = `<option>${T('Unavailable', 'Nedostupné')}</option>`; $('#context-series').disabled = true; state.context = { unavailable: true }; $('#context-detail').innerHTML = `<p id="association-status" role="status">${T('Local indicators are unavailable for this municipality. No other place or estimate has been substituted.', 'Místní ukazatele pro tuto obec nejsou dostupné. Jiné místo ani odhad nebyl dosazen.')}</p>`; renderEvidence(); });
     const livingCost = ext()?.livingCostApi ? client.loadLivingCost().then(value => { state.livingCost = value; renderLivingCost(); }).catch(() => { state.livingCost = { status: 'unavailable' }; renderLivingCost(); }) : Promise.resolve();
     const boroughs = ext()?.boroughs ? loadBoroughs() : Promise.resolve();
+    renderMoney(); watchLazySections();
     await Promise.allSettled([detail, context, livingCost, boroughs]); app.dataset.loaded = 'true';
-    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderTrajectory(); renderSpending(); renderContext(); }, 160); });
+    let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderTrajectory(); renderSpending(); renderContext(); renderCompare(); }, 160); });
   } catch (error) {
     fatal(T('This budget could not be opened.', 'Rozpočet se nepodařilo otevřít.'), `${T('The published data is unavailable for this IČO. Nothing old, partial or invented has been substituted.', 'Publikovaná data pro toto IČO nejsou dostupná. Nic starého, neúplného ani vymyšleného nebylo dosazeno.')} ${link(`https://monitor.statnipokladna.gov.cz/ucetni-jednotka/${ico}/prehled`, T('Official accounts', 'Oficiální výkazy'))}`);
   }

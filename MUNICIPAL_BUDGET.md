@@ -31,6 +31,9 @@ profile by key instead.
   Every path is derived from the IČO; identities are checked on every response.
 - `lib/municipal-budget-extensions.js`: city-specific sources. Add an entry only for a
   source that exists for that city alone.
+- `lib/municipal-budget-views.js`: pure models for the budget skyline (block unit, spent and
+  unspent blocks), the peer set, per-resident multiples of the peer median and the capitals
+  comparison. Tested in `tests/unit/municipal-budget-views.spec.mjs`.
 - `lib/cz-budget-labels.js`: reader-facing English for classification codes, shared by
   every municipality. The published codebook is Czech only, so uncovered codes show Czech.
 - `municipal-budget.js`: the page and its section registry.
@@ -39,6 +42,19 @@ profile by key instead.
   dialog. The names predate the generalisation; the logic is not Prague-specific.
 
 ## Layout rules
+
+- Where the money goes opens with the budget skyline: one tower per service, one block per
+  unit (a 1-2-5 step chosen so the tallest tower has 22–55 blocks), solid = spent, hollow =
+  in the revised budget but not spent, a white tick = approved. A tower selects its service in
+  the line explorer below. The approved/revised/spent strip uses the reported annual totals.
+- Compared with similar places and How it manages its money load the peers lazily, near the
+  viewport. Praha and the 26 statutory cities compare with the statutory cities; every other
+  municipality with the 25 nearest by population outside that set, chosen from
+  `/data/czech-municipal-budget-map.v1.json`. Peers' `/data/entities/<IČO>.json` give the
+  breakdown year only. A peer that does not report a service is left out of that service.
+- Praha's extension adds capital-city chips, R tags on services a region runs elsewhere and
+  Among capitals of its size from `/data/eu-capital-budgets.v1.json`, read generically: a city
+  is drawn per resident only with a population matched to its budget perimeter.
 
 - One year picker and one per-resident switch drive every section. Records follow the
   page year; a profile that did not publish that year says so.

@@ -400,7 +400,10 @@ test("a municipality without published records shows the shared tier only", asyn
   await fixtureCity(page, { city, records: false });
   await open(page, `/municipal-budget.html?ico=${city.ico}&lang=en`);
   await expect(page.locator("h1")).toContainText("Fixtureville");
-  await expect(page.locator("section.pb-section")).toHaveCount(4);
+  await expect(page.locator("section.pb-section")).toHaveCount(6);
+  await expect(page.locator("#compare")).toHaveCount(1);
+  await expect(page.locator("#money")).toHaveCount(1);
+  await expect(page.locator("#capitals")).toHaveCount(0);
   await expect(page.locator("#records")).toHaveCount(0);
   await expect(page.locator("#budget-status")).toContainText("add up to the reported total");
   await expect(page.locator("#evidence-list h3")).toHaveText(["Budget", "Local conditions"]);
@@ -428,7 +431,10 @@ test("a municipality's own CityVizor profile adds records; a district sharing it
   const district = { ico: "00099997", name: "Fixturegrad", territory: "999997", profileKey: "cityvizor.cz/997", profileName: "Fixturegrad - Sever" };
   await fixtureCity(page, { city: district });
   await open(page, `/municipal-budget.html?ico=${district.ico}&lang=en`);
-  await expect(page.locator("section.pb-section")).toHaveCount(4);
+  await expect(page.locator("section.pb-section")).toHaveCount(6);
+  await expect(page.locator("#compare")).toHaveCount(1);
+  await expect(page.locator("#money")).toHaveCount(1);
+  await expect(page.locator("#capitals")).toHaveCount(0);
   await expect(page.locator("#records")).toHaveCount(0);
 });
 
@@ -487,4 +493,45 @@ test('Prague housing average is below local indicators, year-bound and per house
   await page.locator('#budget-year').selectOption('2024');
   await expect(card).toContainText('No verified Prague');
   await expect(card.locator('.pb-outcome-value')).toHaveCount(0);
+});
+
+test("the budget skyline shows what was spent of each service and selects its lines", async ({ page }) => {
+  await fixtureCity(page);
+  await open(page, `/praha-budget.html?lang=en`);
+  const towers = page.locator("#skyline .pb-tower");
+  await expect(towers).toHaveCount(2);
+  const transport = page.locator('#skyline [data-sky-group="transport"]');
+  await expect(transport).toHaveAttribute("aria-label", "Transport: spent 2 m CZK, revised budget 2.3 m CZK, approved 1 m CZK");
+  // One block = 100,000 CZK: 20 solid blocks spent, 2.5 hollow blocks of revised budget left.
+  await expect(transport.locator(".pb-cell.is-full")).toHaveCount(20);
+  await expect(transport.locator(".pb-cell.is-empty")).toHaveCount(3);
+  await expect(page.locator("#skyline .pb-sky-legend")).toContainText("one block = 100,000 CZK");
+  await expect(page.locator("#skyline .pb-steps")).toContainText("Left unspent");
+  await transport.click();
+  await expect(transport).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/group=transport/);
+  await expect(page.locator("#budget-table tbody tr")).toHaveCount(1);
+  await expect(page.locator("#budget-table tbody")).toContainText("2212");
+  await expect(page.locator("#budget-table tbody")).toContainText("88.9% of revised spent");
+});
+
+test("peers are compared per resident without counting a missing service as zero", async ({ page }) => {
+  const city = { ico: "00099999", name: "Fixtureville", territory: "999999", profileKey: "cityvizor.cz/999", profileName: "Fixtureville" };
+  await fixtureCity(page, { city, records: false });
+  const peer = (ico, name, population, lines) => ({ entity: { national_id: ico, name, short_name: name, entity_type: "municipality", population: { value: population }, ratios: { cash_to_expense: population / 1000 }, seo: { path: `/cz/municipalities/${ico}/` }, budget_breakdown: { fiscal_year: 2025, stages: { actual: { purpose_expenditure: lines, purpose_expenditure_total_czk: lines.reduce((sum, [, amount]) => sum + amount, 0) } } } } });
+  const peers = { "00000001": peer("00000001", "Alpha", 1000, [["2212", 1000000], ["3111", 1000000]]), "00000002": peer("00000002", "Beta", 2000, [["2212", 2000000], ["3111", 4000000]]), "00000003": peer("00000003", "Gamma", 1000, [["2212", 4000000]]) };
+  await page.route("**/data/czech-municipal-budget-map.v1.json*", route => route.fulfill({ json: { municipalities: [{ i: city.ico, p: 1000 }, ...Object.entries(peers).map(([i, value]) => ({ i, p: value.entity.population.value, n: value.entity.name }))] } }));
+  for (const [peerIco, payload] of Object.entries(peers)) await page.route(`**/data/entities/${peerIco}.json*`, route => route.fulfill({ json: payload }));
+  await open(page, `/municipal-budget.html?ico=${city.ico}&lang=en#compare`);
+  const rows = page.locator("#compare-body .pb-bench tbody tr");
+  await expect(rows).toHaveCount(2);
+  const transport = rows.filter({ hasText: "Transport" });
+  await expect(transport.locator(".pb-multiple")).toHaveText("2×");
+  await expect(transport).toContainText("2 of 4");
+  const schools = rows.filter({ hasText: "Schools" });
+  await expect(schools).toContainText("2 of 3 report it");
+  await expect(schools.locator(".pb-multiple")).toHaveText("0.7×");
+  await expect(page.locator("#compare-body")).toContainText("against the 3 municipalities nearest in population");
+  await expect(page.locator("#money-balance .pb-plot")).toHaveAttribute("data-chart-component", "column");
+  await expect(page.locator("#money-peers")).toContainText("Cash and deposits against a year of spending");
 });
