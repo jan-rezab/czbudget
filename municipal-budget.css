@@ -350,3 +350,9 @@ html{scroll-padding-top:calc(var(--pb-header) + 64px)}
 }
 #capitals .pb-table th small{display:block;font-weight:400;font-size:12px;color:var(--pb-muted)}
 #capitals .pb-table td.pb-scope-cell{text-align:left;white-space:normal;min-width:300px}
+.pb-reason{display:block;color:var(--pb-red);font-size:11px}
+.pb-capsvc{position:relative;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-capsvc span{position:relative;z-index:1}
+.pb-capsvc i{position:absolute;left:6px;bottom:4px;height:4px;max-width:calc(100% - 12px);background:var(--pb-green)}
+.pb-capsvc-table tr.is-subject th,.pb-capsvc-table tr.is-subject td{background:#ece7da}
+.pb-capsvc-table th small{display:block;font-weight:400;color:var(--pb-muted);font-size:11px}

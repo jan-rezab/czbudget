@@ -73,3 +73,19 @@ test('capitals compare per resident only where the population matches the budget
   assert.deepEqual(result.pending.map(row => row.id), ['c']);
   assert.equal(result.comparable[0].perResident, 4000);
 });
+
+test('a city-tier budget stays out of the per-resident view and a thin service split is withheld', () => {
+  const split = (mapped, extra = {}) => ({ status: 'reviewed', share_of_headline_pct: 100, coverage: { mapped_share_pct: mapped }, crosswalk: { functional_transport: { eur_per_resident: 900 } }, quality_flags: [], ...extra });
+  const city = (id, eur, pop, flags, service) => ({ city_id: id, city: id, budget: { eur_amount: eur }, benchmarks: { core_municipality_population: { value: pop, reference_year: 2026, quality_flags: flags }, population: { value: pop } }, service_split: service });
+  const result = views.capitalComparison({ cities: [
+    city('prague-cz', 4e9, 1e6, [], split(100)),
+    city('tier', 2e9, 1.2e6, ['budget_covers_city_tier_only_lower_tier_budgets_separate'], split(100)),
+    city('thin', 3e9, 1.4e6, [], split(16, { quality_flags: ['low_mapped_coverage'] })),
+    city('good', 3e9, 1.5e6, [], split(95)),
+  ] });
+  assert.deepEqual(result.comparable.map(row => row.id), ['prague-cz', 'thin', 'good']);
+  assert.equal(result.pending.find(row => row.id === 'tier').pendingReason, 'city_tier');
+  assert.deepEqual(result.withServices.map(row => row.id), ['prague-cz', 'good']);
+  assert.equal(result.withServices[1].services.perResident.functional_transport, 900);
+  assert.equal(result.withServices[1].services.perResident.functional_health_social, null);
+});
