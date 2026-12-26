@@ -21,6 +21,8 @@
     : `${change ? signed(value) : number(value)}${change ? ' pp' : '%'}`;
   const sourceName = () => `${dataset.source.short_name || 'IMF'} ${dataset.source.dataset}`;
 
+  const openText = () => M.openYears(dataset, state).map(row => `${row.label} ${row.from === row.to ? row.from : `${row.from}–${row.to}`}: ${window.PSDFiscalValues.note(row.status, 'en')}`).join(' · ');
+
   function fromURL() {
     const query = new URLSearchParams(location.search), hash = new URLSearchParams(location.hash.slice(1));
     return Object.fromEntries(keys.map(key => [key, hash.get(`${slug}.${key}`) ?? query.get(key)]).filter(([, value]) => value !== null));
@@ -50,7 +52,7 @@
       <div class="explorer-object"><div class="explorer-body"><div class="explorer-plot-wrap"><div id="explorer-plot" class="explorer-plot"></div><div class="explorer-table" hidden></div></div></div>
       <div class="explorer-time"><div class="explorer-range-fields"><label for="explorer-start">From</label><select data-custom-select="true" id="explorer-start">${options}</select><span aria-hidden="true">—</span><label class="explorer-sr-only" for="explorer-end">To year</label><select data-custom-select="true" id="explorer-end">${options}</select><span class="explorer-range-count"></span></div><div class="explorer-presets" role="group" aria-label="Time range"><button id="range-all" data-years="all">All</button><button id="range-10" data-years="10">10Y</button><button id="range-5" data-years="5">5Y</button><button id="range-3" data-years="3">3Y</button></div></div>
       <div id="explorer-navigator" aria-label="Zoom and move the visible year range"></div>
-      <div class="explorer-source"><span>Source: <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.short_name || 'IMF')} · ${esc(dataset.source.dataset)} ↗</a><span id="explorer-source-unit"></span></span><span class="explorer-source-coverage">${dataset.period.start_year}–${dataset.period.end_year} · Reported years only</span></div><div class="explorer-rail"><p class="explorer-status" role="status"></p></div></div>`;
+      <div class="explorer-source"><span>Source: <a href="${esc(dataset.source.url)}" target="_blank" rel="noreferrer">${esc(dataset.source.short_name || 'IMF')} · ${esc(dataset.source.dataset)} ↗</a><span id="explorer-source-unit"></span></span><span class="explorer-source-coverage">${dataset.period.start_year}–${dataset.period.end_year}${trade() ? ' · Reported years only' : ''}</span></div><div class="explorer-source" id="explorer-open-years" hidden></div><div class="explorer-rail"><p class="explorer-status" role="status"></p></div></div>`;
     $('.explorer-toolbar').append($('.explorer-inspect-year'));
     root.setAttribute('aria-busy', 'false');
     root.addEventListener('click', event => {
@@ -119,6 +121,7 @@
     [...$('#explorer-year').options].forEach(option => { option.disabled = +option.value < state.start || +option.value > state.end; });
     $('.explorer-range-count').textContent = `${state.end - state.start + 1} years`;
     root.querySelectorAll('[data-years]').forEach(button => button.setAttribute('aria-pressed', String(state.end === dataset.period.end_year && state.start === (button.dataset.years === 'all' ? dataset.period.start_year : dataset.period.end_year - Number(button.dataset.years) + 1))));
+    const open = openText(); $('#explorer-open-years').hidden = !open; $('#explorer-open-years').textContent = open;
     $('#explorer-source-unit').textContent = ` · ${metric.indicator} · ${data.unit}`;
     const plotHost = $('#explorer-plot'), wasHidden = plotHost.hidden;
     plotHost.hidden = state.view === 'table'; $('.explorer-table').hidden = state.view !== 'table';
@@ -164,7 +167,7 @@
     controller = window.PSDChart.register({
       slug, el: $('.explorer-object'), title: `${metric.title} · ${data.unit}${bar ? ` · ${state.year}` : ` · ${state.start}–${state.end}`}`,
       accessor: chart.accessor, exports: state.view === 'table' ? ['csv'] : ['csv', 'png'],
-      exportCaption: `${metric.title} · ${data.unit}${state.mode === 'change' ? ` since ${state.start}` : ''} · ${bar ? state.year : `${state.start}–${state.end}`}\n${data.fields.map(field => field.label).join(' · ')}\nSource: ${sourceName()} · ${metric.indicator} · publicspendingdata.org`, embeddable: false, state: { keys },
+      exportCaption: `${metric.title} · ${data.unit}${state.mode === 'change' ? ` since ${state.start}` : ''} · ${bar ? state.year : `${state.start}–${state.end}`}\n${data.fields.map(field => field.label).join(' · ')}${openText() ? `\n${openText()}` : ''}\nSource: ${sourceName()} · ${metric.indicator} · publicspendingdata.org`, embeddable: false, state: { keys },
       source: trade() ? {
         name: sourceName(), url: dataset.source.url, table: dataset.source.table, edition: dataset.generated_at,
         definition: `${metric.description} ${dataset.source.definition}`,
@@ -172,8 +175,8 @@
         excludes: 'Services, monthly records, partner groups, duplicate HS aggregates and unclassified goods outside the loaded HS6 records.'
       } : { name: `IMF ${dataset.source.dataset}`, url: dataset.source.url, table: metric.indicator, edition: dataset.source.dataset,
         definition: `${metric.description} Dataset: ${dataset.dataset_id}. Published artifact: /data/countries/profiles/sovereign-benchmark-slim.v2.json. Artifact generated ${dataset.generated_at}.`,
-        caveat: `Country definitions can differ. Only years classified as actual by each source series are shown. Individual observation status is unavailable in this published extract. Missing values stay empty. ${state.mode === 'change' ? `Calculated change = value in each year minus the exact ${state.start} value; a missing baseline makes the change unavailable.` : `Changes beside the values are calculated as the selected year's value minus its ${state.start} value, in percentage points. All values preserve the published precision.`} ${state.countries.map(code => `${dataset.countries.find(c => c.country_code === code).name_en}: ${dataset.countries.find(c => c.country_code === code).imf_fiscal_metadata?.general_government_composition || 'institutional composition not supplied'}`).join(' · ')}`,
-        excludes: 'Projections, years beyond each source series’ actual boundary, and separate national budget trees.' },
+        caveat: `Country definitions can differ. ${openText() ? `Not final: ${openText()}. ` : ''}Missing values stay empty. ${state.mode === 'change' ? `Calculated change = value in each year minus the exact ${state.start} value; a missing baseline makes the change unavailable.` : `Changes beside the values are calculated as the selected year's value minus its ${state.start} value, in percentage points. All values preserve the published precision.`} ${state.countries.map(code => `${dataset.countries.find(c => c.country_code === code).name_en}: ${dataset.countries.find(c => c.country_code === code).imf_fiscal_metadata?.general_government_composition || 'institutional composition not supplied'}`).join(' · ')}`,
+        excludes: `Years after ${dataset.period.end_year} and separate national budget trees.` },
     });
     const railSlot = $('.explorer-rail');
     ['.psd-chart-rail', '.psd-chart-drawer'].forEach(selector => railSlot.prepend($(selector)));

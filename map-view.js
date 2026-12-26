@@ -10,13 +10,13 @@
     cs: {
       heroKicker: "Mapa · celý svět", heroTitle: "Mapa veřejných výdajů", heroLead: "Postavte proti sobě školství a obranu, zdravotnictví a sociální ochranu nebo dvě fiskální veličiny. Mapa zobrazuje hodnotu i směr rozdílu.", heroAsideLabel: "Tři datové pohledy", heroCountries: "států na mapě", heroCategories: "rozpočtových a funkčních kategorií", heroYears: "let globálního fiskálního kontextu", workbenchKicker: "Interaktivní srovnání", workbenchTitle: "Porovnejte dvě kategorie výdajů", workbenchLead: "V režimu Souboj barva vyjadřuje rozdíl mezi dvěma ukazateli v téže účetní vrstvě. Režim Jedna vrstva ukazuje rozložení jediné hodnoty.", loading: "Načítám mapu a datové vrstvy…",
       lens: "Datový pohled", budget: "Koš státního rozpočtu", functions: "Funkce · % HDP", fiscal: "Fiskální systém", duel: "Souboj", single: "Jedna vrstva", metricA: "Ukazatel A · zelená", metricB: "Ukazatel B · červená", year: "Rok", period: "Období", country: "Najít zemi", countryPlaceholder: "Název nebo kód…", vs: "VS", mapLabel: "Mapa srovnání veřejných výdajů", legend: "Jak číst mapu", story: "Co mapa říká", source: "Metodika a zdroje", noData: "Bez srovnatelných dat", close: "téměř vyrovnané", strongerA: "více pro A", muchStrongerA: "výrazně více pro A", strongerB: "více pro B", muchStrongerB: "výrazně více pro B", lower: "nižší", higher: "vyšší", countries: "zemí", pp: "p. b.", pctBudget: "% mapovaného rozpočtu", pctGdp: "% HDP", percent: "%", selectedCountry: "Vybraná země", openProfile: "Otevřít profil →", noCountryData: "Pro tuto zemi není v právě zvolené vrstvě dost údajů.", scope: "Účetní rozsah", history: "Vývoj obou ukazatelů", ranking: "Největší rozdíly", mapError: "Mapu se nepodařilo načíst.", fixedPeriod: "nejnovější rozpočtové období", latestAvailable: "nejnovější dostupné období",
-      budgetContract: "Široké kategorie jsou mapované z národních centrálních nebo státních rozpočtů. Nejde o harmonizovanou COFOG statistiku ani celý sektor vládních institucí; srovnávejte strukturu, ne velikost států.", functionsContract: "Funkční výdaje jsou převážně COFOG za sektor vládních institucí. Ukrajina a americká doprava používají odlišný národní rozsah, který zůstává uveden v detailu.", fiscalContract: "Globální fiskální řady používají harmonizovaný sektor vládních institucí z IMF World Economic Outlook. Zobrazený rok je skutečnost do roku 2024.",
+      budgetContract: "Široké kategorie jsou mapované z národních centrálních nebo státních rozpočtů. Nejde o harmonizovanou COFOG statistiku ani celý sektor vládních institucí; srovnávejte strukturu, ne velikost států.", functionsContract: "Funkční výdaje jsou převážně COFOG za sektor vládních institucí. Ukrajina a americká doprava používají odlišný národní rozsah, který zůstává uveden v detailu.", fiscalContract: "Globální fiskální řady používají harmonizovaný sektor vládních institucí z IMF World Economic Outlook.", openYear: (year, n) => n === 1 ? `Rok ${year} není u jedné země konečný.` : `Rok ${year} není u ${format(n, 0)} zemí konečný.`,
       budgetStory: (a, b, ac, bc, n) => `${a} zabírá větší podíl než ${b} v ${ac} z ${n} zemí; opačně je tomu v ${bc}.`, duelStory: (a, b, ac, bc, n) => `${a} je vyšší než ${b} v ${ac} z ${n} zemí; ${b} vede v ${bc}.`, singleStory: (a, country, value) => `Nejvyšší hodnotu ukazatele ${a} má ${country}: ${value}.`, difference: "Rozdíl", mappedCountries: "zemí s oběma hodnotami", range: "Rozsah hodnot", from: "od", to: "do", current: "aktuální"
     },
     en: {
       heroKicker: "Map · whole world", heroTitle: "The public spending map", heroLead: "Put education against defence, health against social protection, or two fiscal measures. The map shows both the value and the direction of the gap.", heroAsideLabel: "Three data views", heroCountries: "states on the map", heroCategories: "budget and functional categories", heroYears: "years of global fiscal context", workbenchKicker: "Interactive comparison", workbenchTitle: "Compare two spending categories", workbenchLead: "In Duel mode, colour shows the gap between two measures from the same accounting layer. Single layer mode maps the distribution of one value.", loading: "Loading map and data layers…",
       lens: "Data view", budget: "National budget basket", functions: "Functions · % GDP", fiscal: "Fiscal system", duel: "Duel", single: "Single layer", metricA: "Metric A · green", metricB: "Metric B · red", year: "Year", period: "Period", country: "Find a country", countryPlaceholder: "Name or code…", vs: "VS", mapLabel: "Public spending comparison map", legend: "How to read the map", story: "What the map says", source: "Methodology & sources", noData: "No comparable data", close: "nearly even", strongerA: "more for A", muchStrongerA: "much more for A", strongerB: "more for B", muchStrongerB: "much more for B", lower: "lower", higher: "higher", countries: "countries", pp: "pp", pctBudget: "% of mapped budget", pctGdp: "% of GDP", percent: "%", selectedCountry: "Selected country", openProfile: "Open profile →", noCountryData: "This country does not have enough data in the selected layer.", scope: "Accounting scope", history: "Both metrics over time", ranking: "Largest gaps", mapError: "The map could not be loaded.", fixedPeriod: "latest national budget period", latestAvailable: "latest available period",
-      budgetContract: "Broad categories are mapped from national central or state budgets. This is not harmonised COFOG statistics or the whole general-government sector; compare budget structure, not the size of states.", functionsContract: "Functional spending is mostly COFOG for general government. Ukraine and U.S. transport use a different national perimeter, kept visible in country detail.", fiscalContract: "Global fiscal series use the harmonised general-government perimeter from the IMF World Economic Outlook. The displayed series is actual through 2024.",
+      budgetContract: "Broad categories are mapped from national central or state budgets. This is not harmonised COFOG statistics or the whole general-government sector; compare budget structure, not the size of states.", functionsContract: "Functional spending is mostly COFOG for general government. Ukraine and U.S. transport use a different national perimeter, kept visible in country detail.", fiscalContract: "Global fiscal series use the harmonised general-government perimeter from the IMF World Economic Outlook.", openYear: (year, n) => n === 1 ? `For one country, ${year} is not final.` : `For ${format(n, 0)} countries, ${year} is not final.`,
       budgetStory: (a, b, ac, bc, n) => `${a} takes a larger share than ${b} in ${ac} of ${n} countries; the reverse is true in ${bc}.`, duelStory: (a, b, ac, bc, n) => `${a} is higher than ${b} in ${ac} of ${n} countries; ${b} leads in ${bc}.`, singleStory: (a, country, value) => `${country} has the highest ${a} value: ${value}.`, difference: "Gap", mappedCountries: "countries with both values", range: "Value range", from: "from", to: "to", current: "current"
     }
   };
@@ -26,7 +26,7 @@
   // Open on the only genuinely global layer. The budget basket currently has
   // seventeen countries; using it as the default made the 195-state map look
   // empty even though the geometry and the application had loaded correctly.
-  const state = { lens: "fiscal", mode: "duel", metricA: "expenditure_pct_gdp", metricB: "revenue_pct_gdp", year: 2024, selected: "CZE", data: null };
+  const state = { lens: "fiscal", mode: "duel", metricA: "expenditure_pct_gdp", metricB: "revenue_pct_gdp", year: null, selected: "CZE", data: null };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   const fold = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const locale = () => lang === "cs" ? "cs-CZ" : "en-GB";
@@ -83,6 +83,16 @@
     return Number.isFinite(point?.value) ? point.value : null;
   }
 
+  const fiscalValues = window.PSDFiscalValues;
+  // The IMF status of a value on the fiscal layer; the other layers publish none.
+  function statusOf(code, id) {
+    if (state.lens !== "fiscal") return null;
+    const point = (fiscalCountry(code)?.metrics?.[id]?.values || []).find((item) => item.year === state.year);
+    return Number.isFinite(point?.value) ? point.status : null;
+  }
+  // A duel rests on two series, so it is only as final as the weaker one.
+  const rowStatus = (code) => [state.metricA, ...(state.mode === "duel" ? [state.metricB] : [])].map((id) => statusOf(code, id)).find((status) => fiscalValues.note(status, lang)) || null;
+
   function rows() {
     return state.data.registry.countries.map((country) => {
       const a = valueFor(country.iso3, state.metricA), b = valueFor(country.iso3, state.metricB);
@@ -92,9 +102,9 @@
 
   function yearRange() {
     if (state.lens === "budget" || state.lens === "jobs") return [2024, 2024];
-    const years = state.lens === "functions"
-      ? Object.values(state.data.functions.countries).flatMap(country => Object.values(country.categories || {}).flat().map(point => point.year))
-      : state.data.fiscal.series.flatMap(country => Object.values(country.metrics).flatMap(metric => metric.values.filter(point => point.year <= metric.latest_actual_year).map(point => point.year)));
+    const { start_year: first, end_year: last } = state.data.fiscal.period;
+    if (state.lens === "fiscal") return [first, last];
+    const years = Object.values(state.data.functions.countries).flatMap(country => Object.values(country.categories || {}).flat().map(point => point.year));
     const observed = years.filter(Number.isFinite);
     return observed.length ? [Math.min(...observed), Math.max(...observed)] : [2024, 2024];
   }
@@ -104,7 +114,7 @@
     if (!available.some((item) => item.id === state.metricA)) state.metricA = available[0]?.id;
     if (!available.some((item) => item.id === state.metricB) || state.metricB === state.metricA) state.metricB = available.find((item) => item.id !== state.metricA)?.id;
     const [min, max] = yearRange();
-    state.year = Math.max(min, Math.min(max, state.year));
+    state.year = Math.max(min, Math.min(max, state.year ?? max));
   }
 
   function updateUrl() {
@@ -170,9 +180,9 @@
 
   function tooltip(row) {
     if (!row || (state.mode === "duel" ? !Number.isFinite(row.gap) : !Number.isFinite(row.a))) return `<strong>${esc(countryName(row?.country))}</strong><span>${esc(t.noData)}</span>`;
-    const a = metricLabel(metric(state.metricA));
-    if (state.mode === "single") return `<strong>${esc(countryName(row.country))}</strong><span>${esc(a)} · ${esc(formatValue(row.a))}</span><small>${esc(unitLabel())}</small>`;
-    return `<strong>${esc(countryName(row.country))}</strong><span>${esc(a)} ${esc(formatValue(row.a))} · ${esc(metricLabel(metric(state.metricB)))} ${esc(formatValue(row.b, metric(state.metricB)))}</span><small>${esc(t.difference)} ${esc(format(row.gap, 1))} ${esc(t.pp)}</small>`;
+    const a = metricLabel(metric(state.metricA)), note = fiscalValues.note(rowStatus(row.country.iso3), lang), end = note ? ` · ${esc(note)}` : "";
+    if (state.mode === "single") return `<strong>${esc(countryName(row.country))}</strong><span>${esc(a)} · ${esc(formatValue(row.a))}</span><small>${esc(unitLabel())}${end}</small>`;
+    return `<strong>${esc(countryName(row.country))}</strong><span>${esc(a)} ${esc(formatValue(row.a))} · ${esc(metricLabel(metric(state.metricB)))} ${esc(formatValue(row.b, metric(state.metricB)))}</span><small>${esc(t.difference)} ${esc(format(row.gap, 1))} ${esc(t.pp)}${end}</small>`;
   }
 
   function profileHref(code) {
@@ -206,13 +216,13 @@
   function miniHistory(code) {
     const a = historySeries(code, state.metricA), b = state.mode === "duel" ? historySeries(code, state.metricB) : [];
     const all = [...a, ...b];
-    if (all.length < 2) return "";
+    if (all.filter(([, value]) => Number.isFinite(value)).length < 2) return "";
     const labels = [...new Set(all.map(([label]) => String(label)))];
     const values = all.map(([, value]) => value).filter(Number.isFinite), min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
     const x = (label) => 18 + labels.indexOf(String(label)) / Math.max(1, labels.length - 1) * 464;
     const y = (value) => 98 - (value - min) / span * 74;
-    const path = (series) => series.map(([label, value], index) => `${index ? "L" : "M"}${x(label).toFixed(1)},${y(value).toFixed(1)}`).join(" ");
-    const dots = (series, color) => series.map(([label, value]) => `<circle cx="${x(label).toFixed(1)}" cy="${y(value).toFixed(1)}" r="3.5" fill="${color}"><title>${esc(label)} · ${esc(formatValue(value))}</title></circle>`).join("");
+    const path = (series) => series.map(([label, value], index) => !Number.isFinite(value) ? "" : `${index && Number.isFinite(series[index - 1][1]) ? "L" : "M"}${x(label).toFixed(1)},${y(value).toFixed(1)}`).join(" ");
+    const dots = (series, color) => series.filter(([, value]) => Number.isFinite(value)).map(([label, value]) => `<circle cx="${x(label).toFixed(1)}" cy="${y(value).toFixed(1)}" r="3.5" fill="${color}"><title>${esc(label)} · ${esc(formatValue(value))}</title></circle>`).join("");
     return `<section class="map-mini-history"><header><span>${esc(t.history)}</span><b>${esc(labels[0])}–${esc(labels.at(-1))}</b></header><svg viewBox="0 0 500 120" role="img" aria-label="${esc(t.history)}"><line class="grid" x1="18" x2="482" y1="98" y2="98"></line><line class="grid" x1="18" x2="482" y1="24" y2="24"></line><path class="line-a" d="${path(a)}"></path>${b.length ? `<path class="line-b" d="${path(b)}"></path>` : ""}${dots(a, "#a8b63f")}${dots(b, "#c93237")}</svg></section>`;
   }
 
@@ -220,7 +230,8 @@
     const row = activeRows.find((item) => item.country.iso3 === state.selected) || state.data.registry.countries.find((country) => country.iso3 === state.selected) && { country: state.data.registry.countries.find((country) => country.iso3 === state.selected), a: null, b: null, gap: null };
     if (!row) return `<div class="map-detail-empty">${esc(t.noCountryData)}</div>`;
     const valid = Number.isFinite(row.a) && (state.mode === "single" || Number.isFinite(row.b));
-    const valueCards = valid ? `<div class="map-value-pair"><article class="map-value-card"><span>${esc(metricLabel(metric(state.metricA)))}</span><strong>${esc(formatValue(row.a))}</strong><small>${esc(periodFor(row.country.iso3))} · ${esc(unitLabel(metric(state.metricA)))}</small></article>${state.mode === "duel" ? `<article class="map-value-card"><span>${esc(metricLabel(metric(state.metricB)))}</span><strong>${esc(formatValue(row.b, metric(state.metricB)))}</strong><small>${esc(periodFor(row.country.iso3))} · ${esc(unitLabel(metric(state.metricB)))}</small></article>` : ""}</div>` : `<p class="map-detail-note">${esc(t.noCountryData)}</p>`;
+    const cardNote = (id) => { const note = fiscalValues.note(statusOf(row.country.iso3, id), lang); return note ? ` · ${esc(note)}` : ""; };
+    const valueCards = valid ? `<div class="map-value-pair"><article class="map-value-card"><span>${esc(metricLabel(metric(state.metricA)))}</span><strong>${esc(formatValue(row.a))}</strong><small>${esc(periodFor(row.country.iso3))} · ${esc(unitLabel(metric(state.metricA)))}${cardNote(state.metricA)}</small></article>${state.mode === "duel" ? `<article class="map-value-card"><span>${esc(metricLabel(metric(state.metricB)))}</span><strong>${esc(formatValue(row.b, metric(state.metricB)))}</strong><small>${esc(periodFor(row.country.iso3))} · ${esc(unitLabel(metric(state.metricB)))}${cardNote(state.metricB)}</small></article>` : ""}</div>` : `<p class="map-detail-note">${esc(t.noCountryData)}</p>`;
     return `<div class="map-detail-head"><div class="map-detail-flag"><img src="assets/flags/${esc(row.country.iso2)}.svg" alt=""><b>${esc(row.country.iso3)}</b></div><div><span>${esc(t.selectedCountry)}</span><h3>${esc(countryName(row.country))}</h3></div><a href="${esc(profileHref(row.country.iso3))}">${esc(t.openProfile)}</a></div>${valueCards}<p class="map-detail-note"><strong>${esc(t.scope)}:</strong> ${esc(scopeFor(row.country.iso3))}</p>${valid ? (state.lens === "jobs" ? jobSources(row.country.iso3) : miniHistory(row.country.iso3)) : ""}`;
   }
 
@@ -230,8 +241,8 @@
   }
 
   function ranking(activeRows) {
-    const sorted = activeRows.slice().sort((a, b) => state.mode === "duel" ? Math.abs(b.gap) - Math.abs(a.gap) : b.a - a.a).slice(0, 7);
-    return sorted.map((row) => `<li><button type="button" data-rank-country="${esc(row.country.iso3)}" class="${state.selected === row.country.iso3 ? "is-selected" : ""}"><img src="assets/flags/${esc(row.country.iso2)}.svg" alt=""><strong>${esc(countryName(row.country))}</strong><b>${esc(state.mode === "duel" ? `${row.gap > 0 ? "+" : ""}${format(row.gap, 1)} ${t.pp}` : formatValue(row.a))}</b></button></li>`).join("");
+    const sorted = activeRows.slice().sort((a, b) => state.mode === "duel" ? Math.abs(b.gap) - Math.abs(a.gap) : b.a - a.a).slice(0, 7), marks = fiscalValues.legend(sorted.map((row) => rowStatus(row.country.iso3)), lang);
+    return sorted.map((row) => `<li><button type="button" data-rank-country="${esc(row.country.iso3)}" class="${state.selected === row.country.iso3 ? "is-selected" : ""}"><img src="assets/flags/${esc(row.country.iso2)}.svg" alt=""><strong>${esc(countryName(row.country))}</strong><b>${esc(state.mode === "duel" ? `${row.gap > 0 ? "+" : ""}${format(row.gap, 1)} ${t.pp}` : formatValue(row.a))}${marks.mark(rowStatus(row.country.iso3)) ? ` ${marks.mark(rowStatus(row.country.iso3))}` : ""}</b></button></li>`).join("") + (marks.text ? `<li class="map-rank-legend"><small>${esc(marks.text)}</small></li>` : "");
   }
 
   function render() {
@@ -243,8 +254,8 @@
       const row = byCode.get(country.iso3), className = classifyMap(row, activeRows);
       return `<path class="spending-country ${className}${state.selected === country.iso3 ? " is-selected" : ""}" d="${location.path}" tabindex="0" data-map-country="${esc(country.iso3)}" aria-label="${esc(countryName(country))}"><title>${esc(countryName(country))}</title></path>`;
     }).join("");
-    const [minYear, maxYear] = yearRange();
-    const contract = state.lens === "jobs" ? t.jobContract : state.lens === "budget" ? t.budgetContract : state.lens === "functions" ? t.functionsContract : t.fiscalContract.replace("2024", String(maxYear));
+    const [minYear, maxYear] = yearRange(), open = activeRows.filter((row) => rowStatus(row.country.iso3)).length;
+    const contract = state.lens === "jobs" ? t.jobContract : state.lens === "budget" ? t.budgetContract : state.lens === "functions" ? t.functionsContract : [t.fiscalContract, open ? t.openYear(state.year, open) : ""].filter(Boolean).join(" ");
     const periodLabel = state.lens === "budget" ? t.fixedPeriod : state.year;
     root.innerHTML = `<div class="map-lens-bar"><span>${esc(t.lens)}</span><div class="map-lenses" role="group" aria-label="${esc(t.lens)}">${[["budget", t.budget], ["functions", t.functions], ["fiscal", t.fiscal], ...(state.data.jobs ? [["jobs", t.jobs]] : [])].map(([id, label]) => `<button type="button" data-map-lens="${id}" aria-pressed="${state.lens === id}">${esc(label)}</button>`).join("")}</div><div class="map-modes" role="group"><button type="button" data-map-mode="duel" aria-pressed="${state.mode === "duel"}">${esc(t.duel)}</button><button type="button" data-map-mode="single" aria-pressed="${state.mode === "single"}">${esc(t.single)}</button></div></div><div class="map-control-deck ${state.mode === "single" ? "is-single" : ""}"><label class="map-metric-control"><span>${esc(t.metricA)}</span><select id="map-metric-a">${metricOptions(state.metricA, state.mode === "duel" ? state.metricB : null)}</select></label><div class="map-vs">${esc(t.vs)}</div><label class="map-metric-control map-metric-b"><span>${esc(t.metricB)}</span><select id="map-metric-b">${metricOptions(state.metricB, state.metricA)}</select></label><label class="map-year-control ${state.lens === "budget" ? "is-fixed" : ""}"><span>${esc(state.lens === "budget" ? t.period : t.year)}</span><input id="map-year" type="range" min="${minYear}" max="${maxYear}" value="${state.year}" step="1" ${state.lens === "budget" ? "disabled" : ""}><output>${esc(periodLabel)}</output></label><label class="map-search-control"><span>${esc(t.country)}</span><input id="map-country-search" type="search" list="map-country-list" placeholder="${esc(t.countryPlaceholder)}"><datalist id="map-country-list">${state.data.registry.countries.map((country) => `<option value="${esc(countryName(country))}">${esc(country.iso3)}</option>`).join("")}</datalist></label></div><div class="map-contract"><strong>${esc(state.lens === "budget" ? t.budget : state.lens === "functions" ? t.functions : state.lens === "jobs" ? t.jobs : t.fiscal)}</strong><span>${esc(contract)}</span><a href="methodology.html?lang=${lang}#sources">${esc(t.source)} →</a></div><div class="map-stage"><div class="map-canvas"><svg viewBox="${state.data.geometry.viewBox}" role="img" aria-label="${esc(t.mapLabel)}">${mapPaths}</svg></div><aside class="map-side"><header><span>${esc(t.legend)}</span><strong>${esc(state.mode === "duel" ? `${metricLabel(metric(state.metricA))} / ${metricLabel(metric(state.metricB))}` : metricLabel(metric(state.metricA)))}</strong></header><ol class="map-legend">${legend(activeRows)}</ol><div class="map-story"><span>${esc(t.story)}</span><p>${esc(story(activeRows))}</p></div></aside><div class="map-tooltip" role="tooltip" aria-hidden="true"></div></div><div class="map-lower"><section class="map-detail" aria-live="polite">${detail(activeRows)}</section><aside class="map-ranking"><header><span>${esc(t.ranking)}</span><strong>${esc(activeRows.length)} ${esc(t.countries)} · ${esc(periodLabel)}</strong></header><ol class="map-rank-list">${ranking(activeRows)}</ol></aside></div>`;
     const summaries = document.querySelectorAll(".map-hero aside strong");

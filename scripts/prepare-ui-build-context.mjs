@@ -47,6 +47,7 @@ const files = [
   "chart-explorer.js",
   "chart-explorer.css",
   "lib/chart-explorer-model.js",
+  "lib/fiscal-values.js",
   "tests/unit/chart-explorer.spec.mjs",
   "tests/browser/chart-explorer.spec.mjs",
   "scripts/verification-plan.mjs",

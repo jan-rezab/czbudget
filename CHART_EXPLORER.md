@@ -1,7 +1,7 @@
 # Government finance chart explorer
 
 `/chart-explorer.html` is a noindex review surface using the existing published
-IMF benchmark (2005–2024). It adds no loader, data pointer, hosting provider or
+IMF benchmark (2005–2025). It adds no loader, data pointer, hosting provider or
 production navigation entry.
 
 - `lib/chart-explorer-model.js` owns country/period selection, actual-year
@@ -32,7 +32,7 @@ production navigation entry.
 
 The source drawer identifies the artifact, vintage, exact IMF source file,
 indicator, institutional composition and the compact artifact's status limits.
-The explorer excludes points after each metric's latest actual-year boundary.
+The explorer shows IMF estimates and years the IMF does not call final, and names them under the chart. An extract without a status per value ends at each metric's latest actual year.
 It does not recreate OWID's nineteenth-century data coverage or provide a map.
 The preview UI is English; existing global navigation retains its language switch.
 

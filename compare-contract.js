@@ -60,11 +60,11 @@
       breakYear: (y) => `zlom ${y}`,
       loading: "Načítám…",
       failed: "Data srovnání se nepodařilo načíst.",
-      actual: "skutečnost", imf_estimate: "odhad MMF", source_status_unresolved: "stav nejasný",
+      actual: "skutečnost", imf_estimate: "odhad MMF", source_status_unresolved: "*",
       provisional_actual: "předběžná skutečnost", provisional: "předběžný údaj", estimate: "odhad",
-      fiscalScope: "Údaje MMF se zveřejněným pokrytím ústřední a místní vlády, bez veřejných korporací. Odhady a nejasný stav jsou označeny.",
+      fiscalScope: "Údaje MMF se zveřejněným pokrytím ústřední a místní vlády, bez veřejných korporací. Odhady jsou označeny, stejně jako roky, u kterých MMF neuvádí, zda jde o konečný údaj.",
       outsideFiscalScope: "jiný nebo neurčený rozsah vlády",
-      latestMacro: "Tento ukazatel je v historické řadě dostupný do roku 2024.",
+      latestMacro: (year) => `Tento ukazatel je v historické řadě dostupný do roku ${year}.`,
     },
     en: {
       perimeter: "Perimeter",
@@ -112,11 +112,11 @@
       breakYear: (y) => `break ${y}`,
       loading: "Loading…",
       failed: "The comparison data could not be loaded.",
-      actual: "actual", imf_estimate: "IMF estimate", source_status_unresolved: "status unresolved",
+      actual: "actual", imf_estimate: "IMF estimate", source_status_unresolved: "*",
       provisional_actual: "provisional actual", provisional: "provisional", estimate: "estimate",
-      fiscalScope: "IMF observations with reported central and local government coverage, excluding public corporations. Estimates and unresolved status are labelled.",
+      fiscalScope: "IMF observations with reported central and local government coverage, excluding public corporations. Estimates are labelled, and so are years the IMF does not call final.",
       outsideFiscalScope: "different or unspecified government coverage",
-      latestMacro: "This indicator is available through 2024 in the historical series.",
+      latestMacro: (year) => `This indicator is available through ${year} in the historical series.`,
     },
   };
 
@@ -150,7 +150,7 @@
       (document.documentElement.lang === "en" ? "en" : "cs"),
     perimeter: "general_government",
     metric: "expenditure_pct_gdp",
-    year: 2024,
+    year: null,
     view: "selected",
     selectedCountries: ["CZE", "DEU", "POL", "UKR"],
     scatterX: "social_spending",
@@ -269,7 +269,20 @@
     return null;
   }
 
-  const sovereignValue = (code, metricCode, year = 2024) => {
+  const lastYear = () => sovereignMeta.period.end_year;
+  // The IMF status behind a sovereign value: "actual", "estimate", "unresolved" or null.
+  function statusFor(code, metric) {
+    if (metric.dataset !== "sovereign" || !Number.isFinite(valueFor(code, metric))) return null;
+    if (fiscalYear(metric.metric_code, state.year)) {
+      const status = fiscalRow(code, metric.metric_code, state.year).status;
+      return { imf_estimate: "estimate", source_status_unresolved: "unresolved" }[status] || status;
+    }
+    return seriesByCode.get(code).metrics[metric.metric_code].values.find((v) => v.year === state.year).status;
+  }
+  // Estimates carry the word itself, so the legend only has to explain the asterisk.
+  const openLegend = (statuses) => window.PSDFiscalValues.legend(statuses.map((status) => status === "estimate" ? "actual" : status), state.lang);
+
+  const sovereignValue = (code, metricCode, year = lastYear()) => {
     const s = seriesByCode.get(code);
     const metric = s && s.metrics && s.metrics[metricCode];
     const hit = metric && Array.isArray(metric.values)
@@ -314,15 +327,19 @@
     return available.filter(inPopulation);
   };
 
+  let openMark = "";
   function chipFor(code, metric) {
     if (fiscalYear(metric.metric_code, state.year)) {
       const row = fiscalRow(code, metric.metric_code, state.year);
-      return Number.isFinite(row?.value_pct_gdp) ? `<span class="cmp-chip" title="${esc(row.source_government_perimeter)}">${esc(t()[row.status])}</span>` : "";
+      const label = row?.status === "source_status_unresolved" ? openMark : t()[row?.status];
+      return Number.isFinite(row?.value_pct_gdp) && label ? `<span class="cmp-chip" title="${esc(row.source_government_perimeter)}">${esc(label)}</span>` : "";
     }
     if (metric.dataset === "eurostat") {
       const row = eurostatRow(code, metric);
       return Number.isFinite(row?.value_pct_gdp) ? `<span class="cmp-chip">${esc(`${row.period} · ${t()[row.status]}`)}</span>` : "";
     }
+    const status = statusFor(code, metric);
+    if (status === "estimate" || (status === "unresolved" && openMark)) return `<span class="cmp-chip">${esc(status === "estimate" ? t().imf_estimate : openMark)}</span>`;
     if (metric.dataset === "oecd_health") return `<span class="cmp-chip">${esc(t()[healthRows.get(code)?.status])}</span>`;
     if (metric.dataset === "undp") return "";
     if (metric.dataset === "oecd") {
@@ -521,6 +538,8 @@
     const visible = state.view !== "selected" && sorted.length > 20
       ? sorted.filter((code) => Number.isFinite(valueFor(code, metric))).slice(0, 20)
       : sorted;
+    const legend = openLegend(visible.map((code) => statusFor(code, metric)));
+    openMark = legend.mark("unresolved");
     let rank = 0;
     resultRoot.innerHTML =
       `<p class="cmp-count">${esc(state.view !== "selected" && sorted.length > 20 ? t().topCountries(visible.length, values.length) : t().countries(values.length))}</p>` +
@@ -528,7 +547,8 @@
         if (Number.isFinite(valueFor(code, metric))) rank += 1;
         return rowHTML(code, metric, max, Number.isFinite(valueFor(code, metric)) ? rank : 0);
       }).join("")}</ol>` +
-      (metric.dataset === "sovereign" && !Object.hasOwn(fiscalIndicators, metric.metric_code) && state.year > 2024 ? `<p class="cmp-note">${esc(t().latestMacro)}</p>` : "") +
+      (metric.dataset === "sovereign" && !Object.hasOwn(fiscalIndicators, metric.metric_code) && state.year > lastYear() ? `<p class="cmp-note">${esc(t().latestMacro(lastYear()))}</p>` : "") +
+      (legend.text ? `<p class="cmp-note">${esc(legend.text)}</p>` : "") +
       (pick(metric, "note") ? `<p class="cmp-note">${esc(pick(metric, "note"))}</p>` : "");
   }
 
@@ -732,13 +752,10 @@
       });
     }
     const yearSelect = document.querySelector("#year-select");
-    const years = [...new Set([...(fiscalPack?.period.weo_years || []), ...(eurostatPack ? [2025, 2026] : [])])].sort((a, b) => b - a);
-    for (const year of years.slice().reverse()) yearSelect.prepend(new Option(String(year), String(year)));
-    if (!Array.from(yearSelect.options).some((option) => option.value === "2024")) {
-      for (let year = 2024; year >= 2005; year--) yearSelect.add(new Option(String(year), String(year)));
-    }
+    const years = [...new Set([...window.PSDFiscalValues.years(sovereignMeta), ...(fiscalPack?.period.weo_years || []), ...(eurostatPack ? [2025, 2026] : [])])].sort((a, b) => b - a);
+    yearSelect.replaceChildren(...years.map((year) => new Option(String(year), String(year))));
     const requestedYear = Number(new URLSearchParams(location.search).get("year"));
-    state.year = years.includes(requestedYear) || (requestedYear >= 2005 && requestedYear <= 2024) ? requestedYear : years.includes(2025) ? 2025 : 2024;
+    state.year = years.includes(requestedYear) ? requestedYear : lastYear();
     yearSelect.value = String(state.year);
     yearSelect.dispatchEvent(new Event("change", { bubbles: true }));
   }
@@ -785,8 +802,7 @@
     addPublishedMetrics(releases);
     const coverage = document.querySelector("#comparison-coverage-count");
     if (coverage) {
-      const years = sovereign.period && sovereign.period.year_count ? sovereign.period.year_count : 20;
-      coverage.textContent = `${sovereign.countries.length} × ${years}`;
+      coverage.textContent = `${sovereign.countries.length} × ${sovereign.period.year_count}`;
     }
 
     state.ready = true;

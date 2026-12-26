@@ -22,6 +22,20 @@ test('estimates, missing years and numeric strings never become actual observati
   assert.equal(explorer.observation(fixture, 'AAA', 'expenditure_pct_gdp', 2022), 0);
   assert.equal(explorer.observation(fixture, 'BBB', 'expenditure_pct_gdp', 2023), null);
 });
+test('years the IMF has not closed are shown and named, never passed off as actual', () => {
+  const data = { period: { start_year: 2023, end_year: 2025 }, countries: fixture.countries, series: [
+    { country_code: 'AAA', metrics: { expenditure_pct_gdp: { latest_actual_year: 2024, values: [{ year: 2023, value: 40, status: 'actual' }, { year: 2024, value: 41, status: 'actual' }, { year: 2025, value: 42, status: 'estimate' }] } } },
+    { country_code: 'BBB', metrics: { expenditure_pct_gdp: { latest_actual_year: null, values: [{ year: 2023, value: null, status: 'not_available' }, { year: 2024, value: 30, status: 'unresolved' }, { year: 2025, value: 31, status: 'unresolved' }] } } },
+  ] };
+  assert.equal(explorer.observation(data, 'AAA', 'expenditure_pct_gdp', 2025), 42);
+  assert.equal(explorer.observation(data, 'BBB', 'expenditure_pct_gdp', 2023), null);
+  const input = { ...explorer.defaults, countries: ['AAA', 'BBB'] };
+  assert.deepEqual(explorer.openYears(data, input), [
+    { label: 'Alpha', status: 'estimate', from: 2025, to: 2025 }, { label: 'Beta', status: 'unresolved', from: 2024, to: 2025 },
+  ]);
+  assert.deepEqual(explorer.openYears(data, { ...input, view: 'bar', year: 2024 }), [{ label: 'Beta', status: 'unresolved', from: 2024, to: 2024 }]);
+  assert.deepEqual(explorer.openYears(data, { ...input, end: 2024, countries: ['AAA'] }), []);
+});
 test('percentage-point changes use the exact start year and never substitute a later baseline', () => {
   const data = explorer.build(fixture, { countries: ['AAA', 'BBB'], start: 2020, end: 2023, mode: 'change' });
   assert.deepEqual(data.rows.map(row => row.AAA), [0, null, -40.125, 5.11]);

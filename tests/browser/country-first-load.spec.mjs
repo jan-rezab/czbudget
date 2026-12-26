@@ -13,7 +13,7 @@ for (const language of languages) {
       if (message.type() === "error") errors.push(message.text());
     });
 
-    await page.route("**/lib/data/sovereign-benchmark.v1.json", async (route) => {
+    await page.route("**/data/countries/profiles/sovereign-benchmark.v2.json", async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 250));
       await route.continue();
     });

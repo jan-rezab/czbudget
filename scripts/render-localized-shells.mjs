@@ -92,6 +92,18 @@ const byCode = list => new Map(list.map(item => [item.country_code, item]));
 const parity = byCode(JSON.parse(await read('data/country-parity.v1.json')).countries);
 const benchmark = JSON.parse(await read('lib/data/sovereign-benchmark.v1.json'));
 const benchmarkMeta = byCode(benchmark.countries), benchmarkSeries = byCode(benchmark.series);
+const baseCountry = await read('country.html');
+// The build reads the previous benchmark edition; the published one is not in the repository.
+// Its period comes from the page's own structured data, and these are the only countries
+// where the two editions differ in the years or metrics the short note names.
+const publishedPeriod = baseCountry.match(/"temporalCoverage":"(\d{4})\/(\d{4})"/).slice(1).map(Number);
+const editionChanges = { KOR: { from: 2012 }, LBY: { adds: 'gross_debt_pct_gdp' }, VEN: { drops: 'gross_debt_pct_gdp' } };
+function publishedAvailability(code) {
+  const built = profile.availability(benchmarkMeta.get(code), benchmarkSeries.get(code)), change = editionChanges[code] || {};
+  if (!built.years.length) return built;
+  const from = change.from ?? built.years[0], to = built.years.at(-1) === benchmark.period.end_year ? publishedPeriod[1] : built.years.at(-1);
+  return { ...built, metrics: built.metrics.filter(key => key !== change.drops).concat(change.adds || []), years: Array.from({ length: to - from + 1 }, (_, index) => from + index) };
+}
 const payloads = new Map(), moduleData = new Map();
 const loadPayload = url => {
   if (!payloads.has(url)) payloads.set(url, read(url.slice(1)).then(JSON.parse));
@@ -104,7 +116,7 @@ for (const entry of parity.values()) {
   moduleData.set(entry.country_code, Object.fromEntries(Object.entries(data).filter(([, value]) => value !== 'failed')));
 }
 function basicShell(html, view, sovereign, code, lang) {
-  html = html.replace('<body class="country-page">', `<body class="country-page country-profile-basic${view.kind === 'none' ? ' country-profile-none' : ''}" data-profile-code="${code}">`);
+  html = html.replace('<body class="country-page">', `<body class="country-page country-profile-basic${view.fiscal ? '' : ' country-profile-none'}" data-profile-code="${code}">`);
   for (const id of view.hidden) {
     const before = html;
     html = html.replace(new RegExp(`(<section\\b[^>]*\\bid="${id}")`), '$1 data-profile-hidden');
@@ -115,7 +127,6 @@ function basicShell(html, view, sovereign, code, lang) {
   return html.replace('<section class="country-kpis" id="country-kpis"></section>', match => `${match}\n    <section id="country-dashboard-index" class="country-dashboard-index country-basic-index">${profile.noteHTML(view, sovereign, code, lang)}</section>`);
 }
 
-const baseCountry = await read('country.html');
 for (const [code, names] of Object.entries(countries)) {
   const slug = slugs[code] || code.toLowerCase();
   const canonical = `https://publicspendingdata.org/countries/${slug}`;
@@ -124,7 +135,7 @@ for (const [code, names] of Object.entries(countries)) {
     let html = translated(baseCountry, 'data-i18n', countryCopy[lang]);
     html = translated(html, 'data-health-key', healthCopy[lang], true);
     if (lang === 'en') html = html.replace('>Překlad</a>', '>Translation</a>').replace('Příjmy / % HDP', 'Revenue / % GDP').replace('Výdaje / % HDP', 'Expenditure / % GDP');
-    const sovereign = profile.availability(benchmarkMeta.get(code), benchmarkSeries.get(code));
+    const sovereign = publishedAvailability(code);
     const view = profile.layout({ parity: parity.get(code), sovereign, data: moduleData.get(code) });
     const description = view.kind === 'none' ? profile.note(view, sovereign, lang) : lang === 'en'
       ? `Fiscal profile of ${name}: general-government finances, macroeconomic indicators and primary budget sources.`
@@ -138,7 +149,7 @@ for (const [code, names] of Object.entries(countries)) {
     html = html.replace(jsonld, (_, opening, raw, closing) => {
       if (view.kind === 'none') return opening + JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name,url:canonical,inLanguage:lang,about:{'@type':'Country',name,identifier:code}}).replaceAll('<', '\\u003c') + closing;
       const data = JSON.parse(raw);
-      data.name = lang === 'en' ? `${name} — public finance profile 2005–2024` : `${name} — profil veřejných financí 2005–2024`;
+      data.name = lang === 'en' ? `${name} — public finance profile ${publishedPeriod.join('–')}` : `${name} — profil veřejných financí ${publishedPeriod.join('–')}`;
       data.description = description;
       data.url = canonical;
       data.spatialCoverage.name = name;

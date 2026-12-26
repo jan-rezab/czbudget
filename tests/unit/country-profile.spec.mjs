@@ -12,7 +12,8 @@ const parity = json('data/country-parity.v1.json').countries;
 const benchmark = json('lib/data/sovereign-benchmark.v1.json');
 const entry = code => parity.find(country => country.country_code === code);
 const availability = code => model.availability(benchmark.countries.find(country => country.country_code === code), benchmark.series.find(country => country.country_code === code));
-const load = async url => json(url.slice(1));
+// The v2 payloads live only in the published data layer; the v1 files here have the same shape.
+const load = async url => json(url.replace(/^\/data\/countries\/profiles\/(.+)\.v2\.json$/, '/data/$1.v1.json').slice(1));
 
 // A thin country as a later data release may leave it: more modules, same tier.
 const grown = (modules) => {
@@ -92,9 +93,9 @@ test('a failed request reads differently from data we do not have', async () => 
   assert.equal(statuses.kind, 'basic');
   assert.match(model.note(statuses, sovereign, 'en'), /could not check/);
   assert.doesNotMatch(model.note(statuses, sovereign, 'en'), /do not have/);
-  const country = grown({ demography: {} });
+  const country = grown({ health: {} });
   const view = model.layout({ parity: country, sovereign, data: await model.inspect(country, async () => { throw new Error('503'); }) });
-  assert.match(model.note(view, sovereign, 'en'), /Could not be loaded: Demography\./);
+  assert.match(model.note(view, sovereign, 'en'), /Could not be loaded: Health system, Hospitals\./);
   assert.match(model.noteHTML(view, sovereign, 'HUN', 'cs'), /data-country-retry/);
 });
 
@@ -102,7 +103,28 @@ test('payload inspection recognises the published shape of every full profile', 
   for (const country of parity.filter(item => item.profile_tier === 'full')) {
     const data = await model.inspect(country, load);
     assert.equal(data['cash-in'], 'values', country.country_code);
-    assert.equal(data.demography, 'values', country.country_code);
+    assert.ok(!('demography' in data), 'the largest payload is not downloaded to decide the layout');
     assert.ok(!Object.values(data).includes('failed'), country.country_code);
   }
+});
+
+test('Eurostat spending by function is not announced as a national budget', async () => {
+  const country = grown({ administrative_spending: {} });
+  const layout = async scope => model.layout({ parity: country, sovereign: { ...availability('HUN'), mapped: false },
+    data: await model.inspect(country, async () => ({ countries: [{ code: 'HUN', scope_en: scope, rows: [{ amounts: { current: 5 } }] }] })) });
+  const cofog = await layout('General government, COFOG, Eurostat'), national = await layout('Central government budget law');
+  assert.ok(!cofog.hidden.includes('spending') && cofog.missing.includes('administrative_spending'));
+  assert.ok(cofog.hidden.includes('scope') && cofog.hidden.includes('specifics'), 'nobody has mapped the budget law');
+  assert.ok(national.have.includes('administrative_spending') && !national.missing.includes('administrative_spending'));
+});
+
+test('a country with projections and no IMF series says so and shows no fiscal header', () => {
+  const country = structuredClone(entry('CUB'));
+  country.modules.demography = { status: 'loaded', detail_row_count: 7777 };
+  const sovereign = availability('CUB'), view = model.layout({ parity: country, sovereign });
+  assert.equal(view.kind, 'basic');
+  assert.equal(view.fiscal, false);
+  assert.ok(!view.hidden.includes('demography') && view.hidden.includes('sources'));
+  assert.match(model.note(view, sovereign, 'en'), /no public finance data .* We only have population projections\./);
+  assert.match(model.note(view, sovereign, 'cs'), /Máme jen populační projekci\./);
 });

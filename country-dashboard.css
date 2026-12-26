@@ -144,6 +144,7 @@
   background: var(--line);
 }
 .cash-loaded-grid article { min-height: 180px; padding: 20px; display: flex; flex-direction: column; background: #fffdf8; }
+.cash-loaded-grid article:only-child { grid-column: 1 / -1; }
 .cash-loaded-grid span { color: var(--muted); font: 700 12px/1.25 monospace; letter-spacing: .08em; text-transform: uppercase; }
 .cash-loaded-grid strong { margin-top: auto; font: 500 clamp(27px, 3vw, 44px)/1 Georgia, serif; }
 .cash-loaded-grid small { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -208,6 +209,7 @@
 .country-dashboard-index.country-basic-index > nav { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; }
 .country-dashboard-index.country-basic-index > nav > :is(a, button) { display: inline-block; min-height: 0; padding: 4px 0; border: 0 !important; background: none; color: var(--acid); font: 700 14px/1.4 sans-serif; cursor: pointer; }
 .country-dashboard-index.country-basic-index > nav > :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.country-hero-aside .snapshot-note { display: block; padding-top: 14px; border-top: 1px solid #ffffff2b; color: #b9b7ae; font: 500 11px/1.5 monospace; }
 .country-profile-none .country-hero { grid-template-columns: 1fr; min-height: 0; }
 /* No chapter numbers and no section intros: the note above already says what is here. */
 .country-page.country-profile-basic .dashboard-chapter-start { padding-top: 90px; }

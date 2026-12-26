@@ -106,10 +106,10 @@ test('thin countries are pre-rendered with only the sections that hold data', ()
     const shell = name => readFileSync(path.join(output, 'country-shells', name), 'utf8');
     const hungary = shell('hun.en.html');
     assert.match(hungary, /<body class="country-page country-profile-basic" data-profile-code="HUN">/);
-    assert.match(hungary, /We have IMF figures for this country from 2005 to 2024/);
+    assert.match(hungary, /We have IMF figures for this country from 2005 to 2025/);
     assert.match(hungary, /<section[^>]*id="spending" data-profile-hidden/);
     assert.doesNotMatch(hungary, /<section[^>]*id="trend" data-profile-hidden/);
-    assert.match(shell('hun.cs.html'), /Pro tuto zemi máme údaje IMF za roky 2005–2024/);
+    assert.match(shell('hun.cs.html'), /Pro tuto zemi máme údaje IMF za roky 2005–2025/);
     const cuba = shell('cub.en.html');
     assert.match(cuba, /country-profile-none/);
     assert.match(cuba, /We have no public finance data for this country/);
