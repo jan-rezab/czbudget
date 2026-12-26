@@ -69,5 +69,5 @@
   }
 
   addEventListener("countryprofilechange",event=>{state.code=event.detail.code;state.lang=event.detail.lang==="en"?"en":"cs";render();});
-  fetch(`${assetRoot}data/country-health-performance.v1.json`).then(response=>{if(!response.ok)throw new Error(response.status);return response.json();}).then(data=>{state.data=data;render();}).catch(error=>console.error("Country health performance data",error));
+  fetch(`${assetRoot}data/countries/profiles/country-health-performance.v2.json`).then(response=>{if(!response.ok)throw new Error(response.status);return response.json();}).then(data=>{state.data=data;render();}).catch(error=>console.error("Country health performance data",error));
 })();

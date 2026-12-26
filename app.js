@@ -556,5 +556,5 @@ Promise.all([
   fetch("data/demography-social.v1.json").then(r=>{if(!r.ok)throw new Error("Demografická data se nepodařilo načíst");return r.json()}),
   // The benchmark panel reads countries, metric labels and eight indicator series — the
   // slim slice, not the full twenty-year payload the country profile needs.
-  fetch("data/sovereign-benchmark-slim.v1.json").then(r=>{if(!r.ok)throw new Error("Mezinárodní data se nepodařilo načíst");return r.json()})
+  fetch("data/countries/profiles/sovereign-benchmark-slim.v2.json").then(r=>{if(!r.ok)throw new Error("Mezinárodní data se nepodařilo načíst");return r.json()})
 ]).then(([budget,demography,sovereign])=>{budgetData=prepareBudget(budget);demographicData=prepareDemography(demography);sovereignData=sovereign;bindControls();renderBudget();renderHeadlineFigures();renderDemography();initBenchmark();let timer;new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{renderBudget();renderDemography();renderBenchmark()},120)}).observe(document.body)}).catch(error=>{document.body.classList.add("data-error");console.error(error);$(".hero-copy").textContent="Datová vrstva se nepodařila načíst. Obnovte prosím stránku."});

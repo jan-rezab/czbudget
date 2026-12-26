@@ -67,5 +67,5 @@
         extracted:(state.data?.generated_at||"").slice(0,10)||null},
     });
   }
-  root.innerHTML=`<p class="health-compare-loading">${copy[state.lang].loading}</p>`;fetch("data/country-health-performance.v1.json").then(response=>{if(!response.ok)throw new Error(`Health comparison HTTP ${response.status}`);return response.json();}).then(data=>{state.data=data;render();}).catch(error=>{console.error(error);root.innerHTML="<p class=\"health-compare-loading\">Data could not be loaded.</p>";});addEventListener("psdlanguagechange",event=>{state.lang=event.detail?.lang==="en"?"en":"cs";render();});
+  root.innerHTML=`<p class="health-compare-loading">${copy[state.lang].loading}</p>`;fetch("data/countries/profiles/country-health-performance.v2.json").then(response=>{if(!response.ok)throw new Error(`Health comparison HTTP ${response.status}`);return response.json();}).then(data=>{state.data=data;render();}).catch(error=>{console.error(error);root.innerHTML="<p class=\"health-compare-loading\">Data could not be loaded.</p>";});addEventListener("psdlanguagechange",event=>{state.lang=event.detail?.lang==="en"?"en":"cs";render();});
 })();

@@ -122,7 +122,7 @@
     if (coverageLoaded) return;
     coverageLoaded = true;
     Promise.all([
-      fetch(`${assetRoot}data/country-parity.v1.json`).then((response) => {
+      fetch(`${assetRoot}data/countries/profiles/country-parity.v2.json`).then((response) => {
         if (!response.ok) throw new Error(`Country coverage ${response.status}`);
         return response.json();
       }),

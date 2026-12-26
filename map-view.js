@@ -323,9 +323,9 @@
   Promise.all([
     PSDData.loadJson("data/world-map.v1.json"),
     PSDData.loadJson("data/global-budget-transparency.v1.json"),
-    PSDData.loadJson("data/country-spending-comparison.v1.json"),
-    PSDData.loadJson("data/country-functional-budgets.v1.json"),
-    PSDData.loadJson("data/sovereign-benchmark-slim.v1.json")
+    PSDData.loadJson("data/countries/profiles/country-spending-comparison.v2.json"),
+    PSDData.loadJson("data/countries/profiles/country-functional-budgets.v2.json"),
+    PSDData.loadJson("data/countries/profiles/sovereign-benchmark-slim.v2.json")
   ]).then(([geometry, registry, budget, functions, fiscal]) => {
     window.PSDCountryNames?.apply(registry.countries);
     window.PSDCountryNames?.apply(fiscal.countries);

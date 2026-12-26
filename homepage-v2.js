@@ -310,4 +310,4 @@ function bindSearch(){
 bindLanguage();render();bindSearch();
 // The slim slice carries the ten metrics these pages plot; the full twenty-year, fifteen-metric
 // payload stays with the country profile that actually reads it.
-Promise.all(["data/sovereign-benchmark-slim.v1.json","data/fx-eur-annual.v1.json"].map(url=>window.PSDData?PSDData.loadJson(url):fetch(url).then(r=>r.json()))).then(([data,fx])=>{window.PSDCountryNames?.apply(data.countries);state.data=data;state.fx=fx;init()}).catch(error=>{console.error(error);document.body.classList.add("data-error")});
+Promise.all(["data/countries/profiles/sovereign-benchmark-slim.v2.json","data/fx-eur-annual.v1.json"].map(url=>window.PSDData?PSDData.loadJson(url):fetch(url).then(r=>r.json()))).then(([data,fx])=>{window.PSDCountryNames?.apply(data.countries);state.data=data;state.fx=fx;init()}).catch(error=>{console.error(error);document.body.classList.add("data-error")});

@@ -171,7 +171,7 @@
         caveat: dataset.source.caveat,
         excludes: 'Services, monthly records, partner groups, duplicate HS aggregates and unclassified goods outside the loaded HS6 records.'
       } : { name: `IMF ${dataset.source.dataset}`, url: dataset.source.url, table: metric.indicator, edition: dataset.source.dataset,
-        definition: `${metric.description} Dataset: ${dataset.dataset_id}. Published artifact: /data/sovereign-benchmark-slim.v1.json. Artifact generated ${dataset.generated_at}.`,
+        definition: `${metric.description} Dataset: ${dataset.dataset_id}. Published artifact: /data/countries/profiles/sovereign-benchmark-slim.v2.json. Artifact generated ${dataset.generated_at}.`,
         caveat: `Country definitions can differ. Only years classified as actual by each source series are shown. Individual observation status is unavailable in this published extract. Missing values stay empty. ${state.mode === 'change' ? `Calculated change = value in each year minus the exact ${state.start} value; a missing baseline makes the change unavailable.` : `Changes beside the values are calculated as the selected year's value minus its ${state.start} value, in percentage points. All values preserve the published precision.`} ${state.countries.map(code => `${dataset.countries.find(c => c.country_code === code).name_en}: ${dataset.countries.find(c => c.country_code === code).imf_fiscal_metadata?.general_government_composition || 'institutional composition not supplied'}`).join(' · ')}`,
         excludes: 'Projections, years beyond each source series’ actual boundary, and separate national budget trees.' },
     });
@@ -253,7 +253,7 @@
       if (embedded) dataset = JSON.parse(embedded.textContent);
       else {
         const requested = fromURL().countries || (embeddedReport ? new URLSearchParams(location.search).get('code') || 'DEU' : 'CZE,DEU,GBR,USA');
-        const endpoint = root.dataset.dataset === 'trade' ? `/api/v1/trade/explorer?countries=${encodeURIComponent(requested)}` : '/data/sovereign-benchmark-slim.v1.json';
+        const endpoint = root.dataset.dataset === 'trade' ? `/api/v1/trade/explorer?countries=${encodeURIComponent(requested)}` : '/data/countries/profiles/sovereign-benchmark-slim.v2.json';
         const response = await fetch(endpoint);
         if (!response.ok) throw new Error(`Data request failed (${response.status})`);
         const payload = await response.json(); dataset = payload.data || payload;

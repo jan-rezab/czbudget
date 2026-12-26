@@ -406,22 +406,22 @@
     if (metric.dataset === "sovereign") {
       if (fiscalYear(metric.metric_code, state.year)) return { title: `IMF WEO · ${fiscalPack.source.edition}`, url: fiscalPack.source.url, data: paths.imf };
       const source = sovereignMeta.source || {};
-      return { title: `${source.provider || "IMF"} · ${source.dataset || metric.source_label}`, url: source.download_page || source.url, data: "lib/data/sovereign-benchmark.v1.json" };
+      return { title: `${source.provider || "IMF"} · ${source.dataset || metric.source_label}`, url: source.download_page || source.url, data: "data/countries/profiles/sovereign-benchmark.v2.json" };
     }
     if (metric.dataset === "cofog") {
       const source = (functionalMeta.sources || [])[0] || {};
-      return { title: source.title || metric.source_label, url: source.url, data: "data/country-functional-budgets.v1.json" };
+      return { title: source.title || metric.source_label, url: source.url, data: "data/countries/profiles/country-functional-budgets.v2.json" };
     }
     if (metric.dataset === "sha") {
       const source = (healthMeta.sources || [])[0] || {};
-      return { title: source.title || metric.source_label, url: source.url, data: "data/country-health.v1.json" };
+      return { title: source.title || metric.source_label, url: source.url, data: "data/countries/profiles/country-health.v2.json" };
     }
     if (metric.dataset === "ownership") {
       return { title: metric.source_label, url: `methodology.html?lang=${state.lang}#sources`, data: "data/hospital-ownership.v1.json" };
     }
     if (metric.dataset === "oecd") {
       const source = oecd.sources?.[metric.source_id] || {};
-      return { title: source.title || metric.source_label, url: source.url, data: "data/oecd-key-metrics.v1.json" };
+      return { title: source.title || metric.source_label, url: source.url, data: "data/countries/profiles/oecd-key-metrics.v2.json" };
     }
     if (metric.dataset === "eurostat") {
       const source = eurostatPack.sources[state.year === 2026 ? metric.quarterly : metric.annual];
@@ -746,12 +746,12 @@
   Promise.all([
     PSDData.loadJson("data/compare-metrics.v1.json"),
     PSDData.loadJson("data/health-system-assignments.v1.json"),
-    PSDData.loadJson("data/sovereign-benchmark-slim.v1.json"),
-    PSDData.loadJson("data/country-health.v1.json"),
-    PSDData.loadJson("data/country-functional-budgets.v1.json"),
+    PSDData.loadJson("data/countries/profiles/sovereign-benchmark-slim.v2.json"),
+    PSDData.loadJson("data/countries/profiles/country-health.v2.json"),
+    PSDData.loadJson("data/countries/profiles/country-functional-budgets.v2.json"),
     PSDData.loadJson("data/hospital-ownership.v1.json"),
     PSDData.loadJson("data/country-provider-networks.v1.json"),
-    PSDData.loadJson("data/oecd-key-metrics.v1.json"),
+    PSDData.loadJson("data/countries/profiles/oecd-key-metrics.v2.json"),
     Promise.all(Object.values(paths).map((path) => PSDData.loadJson(path, {timeoutMs: 3000}).catch(() => null))),
   ]).then(([metricRegistry, systemAssignments, sovereign, health, functional, ownershipData, networkData, oecdData, releases]) => {
     registry = metricRegistry;

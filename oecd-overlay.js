@@ -146,7 +146,7 @@
   addEventListener("psdlanguagechange", (event) => { lang = event.detail?.lang || lang; render(); });
   document.querySelector("#deep-dive-country")?.addEventListener("change", (event) => { code = event.target.value; render(); });
 
-  fetch("/data/oecd-key-metrics.v1.json").then((response) => {
+  fetch("/data/countries/profiles/oecd-key-metrics.v2.json").then((response) => {
     if (!response.ok) throw new Error(`OECD overlay HTTP ${response.status}`);
     return response.json();
   }).then((payload) => { dataset = payload; render(); }).catch((error) => {

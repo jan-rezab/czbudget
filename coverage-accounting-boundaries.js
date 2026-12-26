@@ -72,7 +72,7 @@
     render();
   });
 
-  fetch("data/sovereign-benchmark-slim.v1.json")
+  fetch("data/countries/profiles/sovereign-benchmark-slim.v2.json")
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();

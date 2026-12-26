@@ -189,7 +189,7 @@
   });
   addEventListener("countryprofilechange",event=>{state.code=event.detail.code;state.lang=event.detail.lang==="en"?"en":"cs";render()});
 
-  fetch(`${assetRoot}data/country-health.v1.json`)
+  fetch(`${assetRoot}data/countries/profiles/country-health.v2.json`)
     .then(response=>{if(!response.ok)throw new Error(response.status);return response.json()})
     .then(data=>{state.data=data;state.code=window.PSDCountryRoutes.codeFromLocation(state.code);state.lang=document.documentElement.lang==="en"?"en":"cs";render()})
     .catch(error=>console.error("Country healthcare data",error));

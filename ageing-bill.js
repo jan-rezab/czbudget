@@ -164,7 +164,7 @@
     state.lang = event.detail.lang === "en" ? "en" : "cs";
     if (event.detail.code !== state.code) chooseCountry(event.detail.code);
   });
-  fetch("../../data/country-demography.v1.json").then(response => {
+  fetch("../../data/countries/profiles/country-demography.v2.json").then(response => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
   }).then(data => {

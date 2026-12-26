@@ -1,7 +1,7 @@
 import {createLedgers,missingLedger,ledgerRows,ledgerSources,teachingExample} from './lib/funding-ledgers.mjs';
 import {countries,tr} from './lib/funding-deep-dive.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paths={education:'/data/education-deep-dive.v1.json',healthInsurers:'/data/cz-health-insurers-2024.json',health:'/data/country-health.v1.json'};
+const paths={education:'/data/education-deep-dive.v1.json',healthInsurers:'/data/cz-health-insurers-2024.json',health:'/data/countries/profiles/country-health.v2.json'};
 let ledgers=[],loadError=false,active={code:'CZE',lang:'cs'},per100=new URLSearchParams(location.search).get('unit')==='100';
 let generation=0;
 const ready=Promise.all(Object.entries(paths).map(async([key,path])=>{const r=await fetch(path);if(!r.ok)throw Error(path);return [key,await r.json()];})).then(rows=>{ledgers=createLedgers(Object.fromEntries(rows));}).catch(()=>{loadError=true;});

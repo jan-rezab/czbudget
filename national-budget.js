@@ -98,12 +98,12 @@
   }
 
   Promise.all([
-    fetch("/data/country-parity.v1.json").then((r)=>r.json()),
-    fetch("/data/sovereign-benchmark-slim.v1.json").then((r)=>r.json()),
+    fetch("/data/countries/profiles/country-parity.v2.json").then((r)=>r.json()),
+    fetch("/data/countries/profiles/sovereign-benchmark-slim.v2.json").then((r)=>r.json()),
     fetch("/data/country-revenue.v1.json").then((r)=>r.json()),
-    fetch("/data/country-spending-2025-2026.v1.json").then((r)=>r.json()),
-    fetch("/data/country-demography.v1.json").then((r)=>r.json()),
-    fetch("/data/country-health.v1.json").then((r)=>r.json()),
+    fetch("/data/countries/profiles/country-spending-2025-2026.v2.json").then((r)=>r.json()),
+    fetch("/data/countries/profiles/country-demography.v2.json").then((r)=>r.json()),
+    fetch("/data/countries/profiles/country-health.v2.json").then((r)=>r.json()),
   ]).then(([parity,sovereignData,revenueData,spendingData,demographyData,healthData])=>{
     const manifest = {countries:Object.entries(routes).map(([country_code,routeSlug])=>{
       const country = parity.countries.find(entry=>entry.country_code===country_code);

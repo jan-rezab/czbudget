@@ -103,7 +103,7 @@ function translate(){
   const canonical=links();
   const period=state.data.period;
   if(!availability().metrics.length&&!isFull()){$("#country-jsonld").textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name:name(),url:canonical,inLanguage:state.lang,about:{"@type":"Country",name:name(),identifier:state.code}});return}
-  $("#country-jsonld").textContent=JSON.stringify({"@context":"https://schema.org","@type":"Dataset",name:`${name()} — ${state.lang==="en"?"public finance profile":"profil veřejných financí"} ${period?.start_year??2005}–${period?.end_year??2024}`,description:state.lang==="en"?`Harmonised general-government revenue, expenditure, balance and debt for ${name()}, with macro context and links to national primary sources.`:`Harmonizované příjmy, výdaje, saldo a dluh sektoru vládních institucí pro ${name()}, makroekonomický kontext a odkazy na národní primární zdroje.`,url:canonical,inLanguage:["cs","en"],temporalCoverage:`${period?.start_year??2005}/${period?.end_year??2024}`,spatialCoverage:{"@type":"Country",name:name(),identifier:state.code},creator:{"@type":"Organization",name:"Public Spending Data"},isBasedOn:{"@type":"Dataset",name:`${state.data.source?.provider??"IMF"} · ${state.data.source?.dataset??"World Economic Outlook"}`},distribution:[{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/lib/data/sovereign-benchmark.v1.json`},{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/data/country-parity.v1.json`}]});
+  $("#country-jsonld").textContent=JSON.stringify({"@context":"https://schema.org","@type":"Dataset",name:`${name()} — ${state.lang==="en"?"public finance profile":"profil veřejných financí"} ${period?.start_year??2005}–${period?.end_year??2024}`,description:state.lang==="en"?`Harmonised general-government revenue, expenditure, balance and debt for ${name()}, with macro context and links to national primary sources.`:`Harmonizované příjmy, výdaje, saldo a dluh sektoru vládních institucí pro ${name()}, makroekonomický kontext a odkazy na národní primární zdroje.`,url:canonical,inLanguage:["cs","en"],temporalCoverage:`${period?.start_year??2005}/${period?.end_year??2024}`,spatialCoverage:{"@type":"Country",name:name(),identifier:state.code},creator:{"@type":"Organization",name:"Public Spending Data"},isBasedOn:{"@type":"Dataset",name:`${state.data.source?.provider??"IMF"} · ${state.data.source?.dataset??"World Economic Outlook"}`},distribution:[{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/data/countries/profiles/sovereign-benchmark.v2.json`},{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/data/countries/profiles/country-parity.v2.json`}]});
 }
 // The canonical, hreflang and og:url tags name the country too, so the shell publishes
 // them from the route rather than leaving Czechia's in place until the payload lands.
@@ -306,7 +306,7 @@ const getJSON=url=>fetch(url).then(response=>{if(!response.ok)throw new Error(`$
 bindLanguage();
 try{shell()}catch(error){console.error(error)}finally{window.psdLanguageReady?.()}
 Promise.all([
-  getJSON("/lib/data/sovereign-benchmark.v1.json"),
+  getJSON("/data/countries/profiles/sovereign-benchmark.v2.json"),
   getJSON("/data/catalog.v1.json"),
   getJSON("/data/fx-eur-annual.v1.json"),
   getJSON("/data/ministry-budget-sources.v1.json")

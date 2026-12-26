@@ -1,6 +1,6 @@
 // Country identity keyed by ISO-3 code: Czech name, English name (UN short names where
 // the everyday name is outdated), ISO-2 code. It matches name_cs / name_en / iso2 in
-// lib/data/sovereign-benchmark.v1.json. The profile shell needs the identity at first
+// data/countries/profiles/sovereign-benchmark.v2.json. The profile shell needs the identity at first
 // paint, a second before that eight-megabyte payload can possibly arrive.
 (() => {
   const countries = Object.freeze({

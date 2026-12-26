@@ -105,8 +105,8 @@
     render();
   });
   Promise.all([
-    fetch("/data/country-spending-2025-2026.v1.json"), fetch("/data/country-spending-comparison.v1.json"),
-    fetch("/data/country-demography.v1.json"),
+    fetch("/data/countries/profiles/country-spending-2025-2026.v2.json"), fetch("/data/countries/profiles/country-spending-comparison.v2.json"),
+    fetch("/data/countries/profiles/country-demography.v2.json"),
   ]).then(async responses => {
     for (const response of responses) if (!response.ok) throw new Error(response.status);
     [state.native, state.common, state.demography] = await Promise.all(responses.map(response => response.json()));

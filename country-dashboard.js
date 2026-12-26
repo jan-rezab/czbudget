@@ -127,7 +127,7 @@
   // Sections that hide or show themselves later must leave or join the side navigation.
   const visibility = new MutationObserver(() => { if (document.body.classList.contains("country-profile-basic")) renderChrome(); });
   for (const section of main.querySelectorAll(":scope > section[id]")) visibility.observe(section, {attributes:true, attributeFilter:["hidden"]});
-  (window.psdCountryParity ||= fetch("/data/country-parity.v1.json").then(response => { if (!response.ok) throw new Error(`Parity ${response.status}`); return response.json(); }))
+  (window.psdCountryParity ||= fetch("/data/countries/profiles/country-parity.v2.json").then(response => { if (!response.ok) throw new Error(`Parity ${response.status}`); return response.json(); }))
     .then(parity => { state.parity = parity; inspectModules(); }, error => { console.error("Country module statuses", error); state.failed = true; })
     .then(() => renderChrome());
   new MutationObserver(() => { state.lang = document.documentElement.lang === "en" ? "en" : "cs"; renderChrome(); }).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});

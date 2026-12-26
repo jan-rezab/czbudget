@@ -10,20 +10,20 @@ const ROOT = path.resolve(process.env.SITE_ROOT || "/usr/share/nginx/html");
 const cache = new Map();
 
 const DATASETS = {
-  fiscal: "lib/data/sovereign-benchmark.v1.json",
-  spending: "data/country-spending-2025-2026.v1.json",
-  "spending-comparison": "data/country-spending-comparison.v1.json",
-  "functional-spending": "data/country-functional-budgets.v1.json",
+  fiscal: "data/countries/profiles/sovereign-benchmark.v2.json",
+  spending: "data/countries/profiles/country-spending-2025-2026.v2.json",
+  "spending-comparison": "data/countries/profiles/country-spending-comparison.v2.json",
+  "functional-spending": "data/countries/profiles/country-functional-budgets.v2.json",
   revenue: "data/country-revenue.v1.json",
-  health: "data/country-health.v1.json",
-  "health-performance": "data/country-health-performance.v1.json",
-  demography: "data/country-demography.v1.json",
+  health: "data/countries/profiles/country-health.v2.json",
+  "health-performance": "data/countries/profiles/country-health-performance.v2.json",
+  demography: "data/countries/profiles/country-demography.v2.json",
   transport: "data/transport-performance.v1.json",
   "capital-cities": "data/eu-capital-budgets.v1.json",
   municipalities: "data/international-municipalities.v1.json",
   "czech-municipalities": "data/municipal-snapshot.v1.json",
   "public-entity-aggregates": "data/public-entity-aggregates.v1.json",
-  "country-parity": "data/country-parity.v1.json",
+  "country-parity": "data/countries/profiles/country-parity.v2.json",
   catalog: "data/catalog.v1.json",
   release: "data/release-manifest.v1.json",
 };

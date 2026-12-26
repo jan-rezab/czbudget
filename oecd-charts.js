@@ -197,5 +197,5 @@
   function render(){if(!data)return;roots.forEach(root=>RENDERERS[root.dataset.oecdChart]?.(root));}
   addEventListener("countryprofilechange",event=>{code=event.detail.code;lang=event.detail.lang;render()});
   addEventListener("psdlanguagechange",event=>{lang=event.detail?.lang||lang;render()});
-  fetch("/data/oecd-key-metrics.v1.json").then(r=>{if(!r.ok)throw new Error(`OECD charts HTTP ${r.status}`);return r.json()}).then(payload=>{data=payload;render()}).catch(error=>{console.error(error);roots.forEach(root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(t().failed)}</p>`;})});
+  fetch("/data/countries/profiles/oecd-key-metrics.v2.json").then(r=>{if(!r.ok)throw new Error(`OECD charts HTTP ${r.status}`);return r.json()}).then(payload=>{data=payload;render()}).catch(error=>{console.error(error);roots.forEach(root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(t().failed)}</p>`;})});
 })();
