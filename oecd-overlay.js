@@ -10,7 +10,7 @@
       kicker: "OECD / společné měřítko", title: "Daně, přerozdělení a výsledky podle OECD",
       intro: "Každá karta používá poslední dostupný rok svého ukazatele. Medián počítáme jen ze zemí načtených na tomto webu; chybějící hodnoty nedopočítáváme.",
       tabs: { tax: "Daně a práce", distribution: "Přerozdělení", social: "Sociální stát", government: "Kapacita státu", wellbeing: "Výsledky" },
-      median: "medián načtených zemí", missing: "OECD údaj není k dispozici", year: "rok",
+      median: "medián načtených zemí", missing: "OECD údaj není k dispozici", notLoaded: "Zatím není na tomto webu", failed: "Data OECD se nepodařilo načíst. Zkuste stránku načíst znovu.", year: "rok",
       rateTitle: "Daňové sazby v definicích OECD",
       rateIntro: "OECD odděluje daňový klín zaměstnance, zákonnou a modelovou firemní sazbu, daňovou autonomii a cenu uhlíku; každý údaj nese vlastní rok.",
       household: "Modelová domácnost", taxWedge: "Průměrný daňový klín", marginalWedge: "Mezní daňový klín", netRate: "Čistá osobní sazba",
@@ -20,7 +20,7 @@
       kicker: "OECD / common benchmark", title: "Taxes, redistribution and outcomes in OECD data",
       intro: "Each card uses that indicator's latest available year. The median covers only countries loaded on this site; missing values are never estimated.",
       tabs: { tax: "Tax and work", distribution: "Redistribution", social: "Social state", government: "State capacity", wellbeing: "Outcomes" },
-      median: "loaded-country median", missing: "OECD value unavailable", year: "year",
+      median: "loaded-country median", missing: "OECD value unavailable", notLoaded: "Not loaded on this site yet", failed: "OECD data could not be loaded. Reload the page to try again.", year: "year",
       rateTitle: "Tax rates under OECD definitions",
       rateIntro: "OECD separates the employee tax wedge, statutory and modelled corporate rates, tax autonomy and carbon pricing; each figure carries its own year.",
       household: "Model household", taxWedge: "Average tax wedge", marginalWedge: "Marginal tax wedge", netRate: "Net personal rate",
@@ -45,12 +45,16 @@
   };
 
   let dataset = null;
-  let code = new URLSearchParams(location.search).get("code") || "CZE";
+  // On a country profile the route names the country; the first render must not assume Czechia.
+  let code = (countryRoot && window.PSDCountryRoutes?.codeFromLocation()) || new URLSearchParams(location.search).get("code") || "CZE";
   let lang = (window.PSDLanguage && window.PSDLanguage.current()) || (document.documentElement.lang === "en" ? "en" : "cs");
   let topic = "tax";
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>\"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
   const locale = () => lang === "en" ? "en-GB" : "cs-CZ";
   const t = () => COPY[lang];
+  // "Unavailable" is a statement about the OECD, so it is kept for the countries we did ask
+  // about. A country outside the loaded set is our gap, not the source's.
+  const gap = () => dataset?.countries?.[code] ? t().missing : t().notLoaded;
 
   function metricValue(countryCode, metricCode) {
     return dataset?.countries?.[countryCode]?.comparison?.[metricCode] || null;
@@ -82,12 +86,21 @@
       <strong>${formatValue(obs, metricCode)}</strong>
       <div class="oecd-peer"><span>${esc(t().median)}</span><b>${formatValue(medianObs, metricCode)}</b></div>
       <details><summary>${esc(t().methodology)}</summary><p>${esc(contract[`boundary_${lang}`])}</p>${source ? `<a href="${esc(source.url)}" target="_blank" rel="noreferrer">${esc(source.title)} · ${esc(t().source)}</a>` : ""}</details>
-      ${obs ? "" : `<small>${esc(t().missing)}</small>`}
+      ${obs ? "" : `<small>${esc(gap())}</small>`}
     </article>`;
+  }
+
+  function markSection(hasData) {
+    const section = countryRoot?.closest("section");
+    if (!section || section.dataset.hasData === hasData) return;
+    section.dataset.hasData = hasData;
+    dispatchEvent(new CustomEvent("countrysectionchange"));
   }
 
   function renderCountry() {
     if (!countryRoot || !dataset) return;
+    // A basic country profile shows this section only when OECD covers the country.
+    markSection(String(Object.values(dataset.countries?.[code]?.comparison || {}).some((item) => Number.isFinite(item?.value))));
     countryRoot.innerHTML = `<div class="detail-heading oecd-heading"><div><span class="kicker">${esc(t().kicker)}</span><h2 id="country-oecd-overlay-title">${esc(t().title)}</h2></div><p>${esc(t().intro)}</p></div>
       <div class="oecd-topic-tabs" role="tablist">${Object.keys(TOPICS).map((key) => `<button type="button" role="tab" data-oecd-topic="${key}" aria-selected="${key === topic}">${esc(t().tabs[key])}</button>`).join("")}</div>
       <div class="oecd-metric-grid" role="tabpanel">${TOPICS[topic].map(metricCard).join("")}</div>
@@ -105,13 +118,13 @@
 
   function scenarioKey(item) { return `${item.household_type}|${item.principal_income}|${item.spouse_income}`; }
   function compactTaxCard(label, obs, metricCode) {
-    return `<article><span>${esc(label)}</span><strong>${formatValue(obs, metricCode)}</strong><small>${obs ? `${esc(t().year)} ${obs.year}` : esc(t().missing)}</small></article>`;
+    return `<article><span>${esc(label)}</span><strong>${formatValue(obs, metricCode)}</strong><small>${obs ? `${esc(t().year)} ${obs.year}` : esc(gap())}</small></article>`;
   }
 
   function renderRevenue() {
     if (!revenueRoot || !dataset) return;
     const country = dataset.countries[code];
-    if (!country) { revenueRoot.innerHTML = `<p>${esc(t().missing)}</p>`; return; }
+    if (!country) { revenueRoot.innerHTML = `<p>${esc(gap())}</p>`; return; }
     const scenarios = country.tax.labour?.scenarios || [];
     const selectedKey = revenueRoot.dataset.scenario && scenarios.some((item) => scenarioKey(item) === revenueRoot.dataset.scenario) ? revenueRoot.dataset.scenario : (scenarios.find((item) => scenarioKey(item) === "S_C0|AW100|_Z") ? "S_C0|AW100|_Z" : scenarioKey(scenarios[0] || {}));
     revenueRoot.dataset.scenario = selectedKey;
@@ -138,6 +151,6 @@
     return response.json();
   }).then((payload) => { dataset = payload; render(); }).catch((error) => {
     console.error(error);
-    [countryRoot, revenueRoot].filter(Boolean).forEach((root) => { root.innerHTML = `<p class="oecd-contract-note">${esc(t().missing)}</p>`; });
+    [countryRoot, revenueRoot].filter(Boolean).forEach((root) => { root.innerHTML = `<p class="oecd-contract-note">${esc(t().failed)}</p>`; markSection("failed"); });
   });
 })();

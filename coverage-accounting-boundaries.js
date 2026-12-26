@@ -78,6 +78,7 @@
       return response.json();
     })
     .then((payload) => {
+      window.PSDCountryNames?.apply(payload.countries);
       data = payload;
       render();
     })

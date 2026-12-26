@@ -197,6 +197,7 @@
     const payload = await response.json();
     if (request !== countryRequest) return false;
     dataset = payload.data || payload;
+    window.PSDCountryNames?.apply(dataset.countries);
     navigatorKey = ''; legendKey = '';
     return true;
   }
@@ -208,7 +209,7 @@
     let loading = trade() && !countryCatalog, applying = false;
     function list() {
       const query = dialog.querySelector('input[type=search]').value.toLowerCase();
-      const countries = (countryCatalog || dataset.countries).filter(c => `${c.name_en} ${c.country_code}`.toLowerCase().includes(query)).sort((a, b) => Number(selected.has(b.country_code)) - Number(selected.has(a.country_code)) || a.name_en.localeCompare(b.name_en));
+      const countries = (countryCatalog || dataset.countries).filter(c => `${c.name_en} ${c.country_code} ${window.PSDCountryNames?.searchText(c.country_code) || ''}`.toLowerCase().includes(query)).sort((a, b) => Number(selected.has(b.country_code)) - Number(selected.has(a.country_code)) || a.name_en.localeCompare(b.name_en));
       dialog.querySelector('.explorer-country-list').innerHTML = countries.length ? countries.map(c => `<label><input type="checkbox" value="${c.country_code}"${selected.has(c.country_code) ? ' checked' : ''}${applying || (selected.size >= 4 && !selected.has(c.country_code)) ? ' disabled' : ''}>${esc(c.name_en)}<small>${c.country_code}</small></label>`).join('') : '<p>No countries match your search.</p>';
       dialog.querySelector('.explorer-status').textContent = loading ? 'Loading available countries…' : `${selected.size} of 4 selected${selected.size === 4 ? ' · Remove one to add another' : ''}`;
       dialog.querySelector('.explorer-dialog-apply').disabled = selected.size === 0 || loading || applying;
@@ -238,6 +239,7 @@
         const available = (payload.data || payload).countries
           .filter(c => c.latest_annual_period)
           .map(c => ({ country_code: c.code, name_en: c.name }));
+        window.PSDCountryNames?.apply(available);
         countryCatalog = [...new Map([...available, ...dataset.countries].map(c => [c.country_code, c])).values()];
         loading = false; list();
       } catch {
@@ -256,6 +258,7 @@
         if (!response.ok) throw new Error(`Data request failed (${response.status})`);
         const payload = await response.json(); dataset = payload.data || payload;
       }
+      window.PSDCountryNames?.apply(dataset.countries);
       if (trade()) {
         slug = 'explorer-un-trade';
         if (!embeddedReport) document.title = 'UN trade history — Public Spending Data';

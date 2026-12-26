@@ -275,7 +275,7 @@
     const search = root.querySelector("#map-country-search");
     const useSearch = () => {
       const query = fold(search.value);
-      const country = state.data.registry.countries.find((item) => [countryName(item), item.iso3, item.iso2].some((value) => fold(value) === query)) || state.data.registry.countries.find((item) => fold(countryName(item)).includes(query));
+      const country = state.data.registry.countries.find((item) => [countryName(item), item.iso3, item.iso2].some((value) => fold(value) === query) || window.PSDCountryNames?.isExactly(item.iso3, query)) || state.data.registry.countries.find((item) => fold(countryName(item)).includes(query));
       if (country) { state.selected = country.iso3; render(); root.querySelector(".map-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     };
     search?.addEventListener("change", useSearch);
@@ -327,6 +327,8 @@
     PSDData.loadJson("data/country-functional-budgets.v1.json"),
     PSDData.loadJson("data/sovereign-benchmark-slim.v1.json")
   ]).then(([geometry, registry, budget, functions, fiscal]) => {
+    window.PSDCountryNames?.apply(registry.countries);
+    window.PSDCountryNames?.apply(fiscal.countries);
     state.data = { geometry, registry, budget, functions, fiscal };
     state.data.jobs = null;
     readUrl(); normalizeMetricState(); render();

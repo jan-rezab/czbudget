@@ -20,7 +20,8 @@ function render(){
 }
 addEventListener("countryprofilechange",event=>{state.code=event.detail.code;state.lang=event.detail.lang;render()});
 Promise.all([
- fetch("/data/country-parity.v1.json").then(response=>{if(!response.ok)throw new Error(`Parity ${response.status}`);return response.json()}),
+ // country-dashboard.js decides which chapters to show from the same payload.
+ window.psdCountryParity||=fetch("/data/country-parity.v1.json").then(response=>{if(!response.ok)throw new Error(`Parity ${response.status}`);return response.json()}),
  fetch("/data/municipal-itemized-coverage.v1.json").then(response=>{if(!response.ok)throw new Error(`Itemized coverage ${response.status}`);return response.json()})
-]).then(([data,itemized])=>{state.data=data;state.itemized=itemized;render()}).catch(error=>{console.error(error);root.textContent="Data contract unavailable."});
+]).then(([data,itemized])=>{state.data=data;state.itemized=itemized;render()}).catch(error=>{console.error(error);root.textContent=state.lang==="en"?"The list of loaded data could not be loaded. Reload the page to try again.":"Přehled načtených dat se nepodařilo načíst. Zkuste stránku načíst znovu."});
 })();

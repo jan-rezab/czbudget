@@ -7,6 +7,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { ASSET_PATH, staticAssets } from '../server/static-assets.mjs';
 import { localAssetOptions, serverAccessToken } from './lib/static-asset-source.mjs';
+import { countryAliases, countrySlugs as countryCodes } from './build-country-aliases.mjs';
 
 const root = resolve(process.cwd());
 const port = Number(process.env.PORT || 4173);
@@ -49,12 +50,6 @@ const nationalBudgetSlugs = new Set([
   "poland", "germany", "united-kingdom", "france", "united-states", "switzerland",
   "sweden", "denmark", "finland", "spain", "netherlands", "greece",
 ]);
-const countryCodes = {
-  CZE: "czechia", DEU: "germany", DNK: "denmark", FRA: "france",
-  GBR: "united-kingdom", POL: "poland", SWE: "sweden", CHE: "switzerland",
-  UKR: "ukraine", USA: "united-states",
-  BRA: "brazil", ESP: "spain", JPN: "japan", NLD: "netherlands", NOR: "norway", FIN: "finland", GRC: "greece",
-};
 const mimeTypes = {
   ".mjs": "application/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -70,6 +65,7 @@ const mimeTypes = {
   ".xml": "application/xml; charset=utf-8",
 };
 
+const aliases = countryAliases(), codes = countryCodes();
 const redirect = (response, location) => {
   response.writeHead(301, { Location: location });
   response.end();
@@ -116,6 +112,11 @@ createServer(async (request, response) => {
       }
       pathname = "/national-budget.html";
     }
+    const alias = aliases.get(pathname.match(/^\/countries\/([^/]+)\/?$/)?.[1].toLowerCase());
+    if (alias) {
+      redirect(response, `/countries/${alias}${url.search}`);
+      return;
+    }
     const countryMatch = pathname.match(/^\/countries\/([^/]+)(\/?)$/);
 
     if (countryMatch && (countrySlugs.has(countryMatch[1]) || /^[a-z]{3}$/.test(countryMatch[1]))) {
@@ -125,8 +126,12 @@ createServer(async (request, response) => {
       }
       pathname = "/country.html";
     } else if (pathname === "/country.html") {
-      const requestedCode = (url.searchParams.get("code") || "CZE").toUpperCase();
-      const slug = countryCodes[requestedCode] || (/^[A-Z]{3}$/.test(requestedCode) ? requestedCode.toLowerCase() : countryCodes.CZE);
+      const slug = codes.get((url.searchParams.get("code") || "CZE").toUpperCase());
+      if (!slug) {
+        response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        response.end(await readFile(join(root, "404.html")));
+        return;
+      }
       const lang = url.searchParams.get("lang");
       redirect(response, `/countries/${slug}${lang === "cs" || lang === "en" ? `?lang=${lang}` : ""}`);
       return;
@@ -157,8 +162,14 @@ createServer(async (request, response) => {
       }
     }
     if (!details?.isFile()) {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end("Not found");
+      // Like nginx: pages get the shared 404 page, missing assets a short answer.
+      if (/\.(?:css|js|mjs|svg|png|jpe?g|webp|json)$/i.test(pathname)) {
+        response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        response.end("Not found");
+        return;
+      }
+      response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+      response.end(await readFile(join(root, "404.html")));
       return;
     }
 

@@ -11,7 +11,7 @@
       showAll: "Zobrazit všechny položky", showLess: "Zobrazit největší položky", source: "Primární zdroje",
       method: "Jak číst graf", methodText: "Délka čáry odpovídá částce v daném období. Změnový graf řadí absolutně největší přírůstky a poklesy; nejde o harmonizované srovnání mezi státy.",
       topShare: "Podíl 5 největších", total: "Součet zobrazeného členění", up: "růst", down: "pokles", functional: "FUNKCE", department: "KAPITOLA",
-      unavailable: "Detailní členění pro tuto zemi se nepodařilo načíst.", rows: "položek", fx: "Kurz pro orientační přepočet",
+      unavailable: "Data o výdajích se nepodařilo načíst. Zkuste stránku načíst znovu.", notLoaded: "Národní rozpočet této země zatím nemáme.", rows: "položek", fx: "Kurz pro orientační přepočet",
     },
     en: {
       kicker: "Where the money goes", title: "Spending in the national classification",
@@ -21,7 +21,7 @@
       showAll: "Show every line", showLess: "Show largest lines", source: "Primary sources",
       method: "How to read this", methodText: "Line length represents the amount in each period. The change chart ranks the largest absolute increases and decreases; it is not a harmonised cross-country comparison.",
       topShare: "Top-five share", total: "Classified total", up: "increase", down: "decrease", functional: "FUNCTION", department: "DEPARTMENT",
-      unavailable: "Detailed spending data could not be loaded for this country.", rows: "lines", fx: "Indicative conversion rate",
+      unavailable: "Spending data could not be loaded. Reload the page to try again.", notLoaded: "We do not have this country's national budget yet.", rows: "lines", fx: "Indicative conversion rate",
     }
   };
 
@@ -59,7 +59,7 @@
   function render() {
     const c = current();
     const t = COPY[lang()];
-    if (!c) { ROOT.innerHTML = `<p class="spending-error">${t.unavailable}</p>`; return; }
+    if (!c) { ROOT.innerHTML = `<p class="spending-missing">${t.notLoaded}</p>`; return; }
     const rows = [...c.rows].sort((a,b) => b.amounts.current - a.amounts.current);
     const visible = expanded ? rows : rows.slice(0, 15);
     const max = Math.max(...visible.flatMap(row => [Math.abs(row.amounts.previous), Math.abs(row.amounts.current)]), 1);

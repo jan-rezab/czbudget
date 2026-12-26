@@ -68,7 +68,7 @@
       if (state.country && record.country_code !== state.country) return false;
       if (state.band && record.freshness_band !== state.band) return false;
       if (!query) return true;
-      const haystack = [countryName(country(record.country_code)), record.country_code, moduleName(module(record.module)), record.coverage_cs, record.coverage_en, record.artifact].join(" ").toLocaleLowerCase(lang === "cs" ? "cs" : "en");
+      const haystack = [countryName(country(record.country_code)), window.PSDCountryNames?.searchText(record.country_code), record.country_code, moduleName(module(record.module)), record.coverage_cs, record.coverage_en, record.artifact].join(" ").toLocaleLowerCase(lang === "cs" ? "cs" : "en");
       return haystack.includes(query);
     });
   }
@@ -184,6 +184,7 @@
   });
   const freshnessDataPromise = PSDCoverage.load();
   freshnessDataPromise.then((data) => {
+    window.PSDCountryNames?.apply(data.countries);
     state.data = data;
     renderKpis();
     fillControls();

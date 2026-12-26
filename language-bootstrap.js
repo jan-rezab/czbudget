@@ -85,8 +85,8 @@
       en: ["European capitals — budgets, population and tourism", "Budgets of the 27 EU capitals and London in euros and local currencies, with population and tourism statistics."],
     },
     "/municipalities/": {
-      cs: ["Rozpočty obcí v Evropě — Public Spending Data", "Prozkoumejte rozpočty obcí v Evropě, detail českých obcí a adresář hlavních měst EU."],
-      en: ["Municipality budgets across Europe — Public Spending Data", "Explore municipal budgets across Europe, Czech municipality detail and the directory of EU capitals."],
+      cs: ["Rozpočty obcí podle zemí — Public Spending Data", "Najděte obec v Evropě, Asii nebo Americe, zkontrolujte dostupné roky a otevřete její rozpočet."],
+      en: ["Municipal budgets by country — Public Spending Data", "Find a municipality in Europe, Asia or the Americas, check which years are available and open its budget."],
     },
     "/municipalities/czechia/": {
       cs: ["České obce — Public Spending Data", "Přehledy, dlouhé rozpočtové řady měst a úplný adresář všech 6 254 českých obcí."],

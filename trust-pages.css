@@ -1,0 +1,20 @@
+/* 404.html */
+.trust-page { background: #f1ede3; color: #171918; }
+.trust-page main { box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 56px 4vw 96px; }
+.trust-page h1 { max-width: 760px; margin: 0 0 22px; font: 500 clamp(32px, 4vw, 44px)/1.1 Georgia, serif; letter-spacing: -.02em; }
+.trust-page h2 { max-width: 720px; scroll-margin-top: 100px; margin: 44px 0 12px; font: 500 26px/1.2 Georgia, serif; letter-spacing: -.01em; }
+.trust-page main > p, .trust-page main > ul { max-width: 720px; margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
+.trust-page main > ul { padding-left: 22px; }
+.trust-page main li { margin-bottom: 6px; }
+.trust-page main a { text-underline-offset: 3px; }
+.trust-page main a:hover { color: #c93237; }
+.trust-page main a:focus-visible { outline: 3px solid #c93237; outline-offset: 3px; }
+
+
+.not-found-links { display: grid; gap: 0; padding: 0 !important; list-style: none; border-top: 1px solid #c8c2b7; }
+.trust-page .not-found-links li { margin: 0; border-bottom: 1px solid #c8c2b7; }
+.not-found-links a { display: block; padding: 13px 2px; }
+
+@media (max-width: 760px) {
+  .trust-page main { padding: 36px 20px 72px; }
+}

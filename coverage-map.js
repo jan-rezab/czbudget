@@ -146,7 +146,7 @@
     const activateSearch = () => {
       const query = String(countrySearch.value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
       if (!query) return;
-      const country = prioritisedCountries.find(item => [countryName(item), item.iso3, item.iso2].some(value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === query)) || prioritisedCountries.find(item => countryName(item).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(query));
+      const country = prioritisedCountries.find(item => [countryName(item), item.iso3, item.iso2].some(value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === query) || window.PSDCountryNames?.isExactly(item.iso3, query)) || prioritisedCountries.find(item => countryName(item).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(query));
       if (country) { state.selected = country.iso3; render(); root.querySelector(".surface-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     };
     countrySearch.addEventListener("change", activateSearch);
@@ -200,6 +200,7 @@
     fetch("data/world-map.v1.json").then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
   ]));
   Promise.all([freshnessPromise, transparencyPromise]).then(([freshness, [registry, geometry]]) => {
+    window.PSDCountryNames?.apply(registry.countries);
     Object.assign(state, { freshness, registry, geometry });
     const query = new URLSearchParams(location.search);
     if (freshness.modules.some(module => module.id === query.get("section"))) state.mode = query.get("section");

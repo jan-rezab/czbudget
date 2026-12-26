@@ -97,3 +97,26 @@ test('rendering staged source copies never modifies hard-linked checkout files',
     assert.notEqual(readFileSync(path.join(output,'about.html'),'utf8'),before);
   } finally {rmSync(output,{recursive:true,force:true});}
 });
+
+test('thin countries are pre-rendered with only the sections that hold data', () => {
+  const output = mkdtempSync(path.join(os.tmpdir(), 'psd-shell-basic-'));
+  try {
+    const run = spawnSync('node', ['scripts/render-localized-shells.mjs', root, output], { cwd: root, encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    const shell = name => readFileSync(path.join(output, 'country-shells', name), 'utf8');
+    const hungary = shell('hun.en.html');
+    assert.match(hungary, /<body class="country-page country-profile-basic" data-profile-code="HUN">/);
+    assert.match(hungary, /We have IMF figures for this country from 2005 to 2024/);
+    assert.match(hungary, /<section[^>]*id="spending" data-profile-hidden/);
+    assert.doesNotMatch(hungary, /<section[^>]*id="trend" data-profile-hidden/);
+    assert.match(shell('hun.cs.html'), /Pro tuto zemi máme údaje IMF za roky 2005–2024/);
+    const cuba = shell('cub.en.html');
+    assert.match(cuba, /country-profile-none/);
+    assert.match(cuba, /We have no public finance data for this country/);
+    assert.doesNotMatch(cuba, /"@type":"Dataset"/);
+    const germany = shell('germany.en.html');
+    assert.match(germany, /<body class="country-page">/);
+    assert.doesNotMatch(germany, /data-profile-hidden|country-basic-index/);
+    assert.match(shell('tur.en.html'), /<h1 id="country-name">Türkiye<\/h1>/);
+  } finally { rmSync(output, { recursive: true, force: true }); }
+});

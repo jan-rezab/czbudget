@@ -277,6 +277,14 @@ test("every configured country's code pattern accepts its real entity codes", as
     "every configured country needs a code in this test");
 });
 
+test("Japan is read under the scope its loader writes", async () => {
+  // A mismatch returns no rows and no error, so every Japanese town looked empty.
+  const { readFile } = await import("node:fs/promises");
+  const loader = await readFile(new URL("../../scripts/load-municipal-facts-jpn-estat.py", import.meta.url), "utf8");
+  const written = loader.match(/^REPORTING_SCOPE = "([^"]+)"/m)[1];
+  assert.deepEqual([...COUNTRIES.JPN.scopes], [written]);
+});
+
 test("a code from the wrong country is rejected, not silently queried", async () => {
   const store = storeReturning([]);
   // Spain's ten-character code must not pass as a four-digit Bolivian one, and vice versa.

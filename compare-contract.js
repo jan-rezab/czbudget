@@ -652,8 +652,9 @@
     if (countryInput) {
       const applyCountry = () => {
         const query = countryInput.value.trim().toLocaleLowerCase(locale());
-        const match = datasetUniverse(currentMetric()).find((code) =>
-          countryName(code).toLocaleLowerCase(locale()) === query || code.toLowerCase() === query);
+        const universe = datasetUniverse(currentMetric());
+        const match = universe.find((code) => countryName(code).toLocaleLowerCase(locale()) === query || code.toLowerCase() === query)
+          || universe.find((code) => window.PSDCountryNames?.isExactly(code, query));
         if (match) {
           if (!state.selectedCountries.includes(match)) state.selectedCountries.push(match);
           state.view = "selected";
@@ -758,6 +759,7 @@
     sovereignMeta = sovereign;
     healthMeta = health;
     functionalMeta = functional;
+    window.PSDCountryNames?.apply(sovereign.countries);
     sovereign.countries.forEach((c) => countriesByCode.set(c.country_code, c));
     sovereign.series.forEach((s) => seriesByCode.set(s.country_code, s));
     sha = health.countries || {};

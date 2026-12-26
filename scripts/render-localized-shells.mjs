@@ -1,6 +1,7 @@
 // Render route and language specific first-response HTML from the same dictionaries
 // the browser translators use. This is a code build step, not a data load.
 import { readFile, mkdir, writeFile, readdir, rename } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import vm from 'node:vm';
 import { extractCopy, translateMarked, localizeMetadata } from './localized-shell-copy.mjs';
@@ -62,6 +63,12 @@ let about = translated(await read('about.html'), 'data-page-copy', siteCopy.en, 
 about = metadata(about, { lang: 'en', title: 'About — Public Spending Data', description: 'About Public Spending Data and the nonprofit organisation Hlidac statu, z.u.' });
 await write('about.en.html', about);
 
+const trustCopy = extractCopy(await read('trust-pages.js'));
+// No route of its own: nginx serves this pair for a missing page (see $psd_not_found_page).
+let notFound = translateMarked(await read('404.html'), 'data-page-copy', trustCopy, true);
+notFound = metadata(notFound, { lang: 'en', title: 'Page not found — Public Spending Data', description: 'There is nothing at this address. Continue to countries, municipalities or reports.' });
+await write('404.en.html', notFound);
+
 let methodology = translated(await read('methodology.html'), 'data-status-copy', statusCopy.en);
 methodology = translated(methodology, 'data-page-copy', siteCopy.en, true);
 methodology = translated(methodology, 'data-freshness-copy', freshnessCopy.en);
@@ -78,6 +85,36 @@ reports = reports.replace(/<img\b[^>]*data-report-preview="([^"]+)"[^>]*>/g, (ta
 reports = metadata(reports, { lang: 'en', title: 'Reports | Public Spending Data', description: 'Cross-country reports connect public budgets with infrastructure and public-service capacity.' });
 await write('deep-dives/index.en.html', reports);
 
+// Which sections a country has comes from the published module statuses, through the same
+// model the browser runs. The browser corrects the shell if newer data has been published.
+const profile = createRequire(import.meta.url)('../lib/country-profile-model.js');
+const byCode = list => new Map(list.map(item => [item.country_code, item]));
+const parity = byCode(JSON.parse(await read('data/country-parity.v1.json')).countries);
+const benchmark = JSON.parse(await read('lib/data/sovereign-benchmark.v1.json'));
+const benchmarkMeta = byCode(benchmark.countries), benchmarkSeries = byCode(benchmark.series);
+const payloads = new Map(), moduleData = new Map();
+const loadPayload = url => {
+  if (!payloads.has(url)) payloads.set(url, read(url.slice(1)).then(JSON.parse));
+  return payloads.get(url);
+};
+for (const entry of parity.values()) {
+  if (entry.profile_tier === 'full') continue;
+  // A payload absent from the build stays "pending" here: the browser reveals its section.
+  const data = await profile.inspect(entry, loadPayload);
+  moduleData.set(entry.country_code, Object.fromEntries(Object.entries(data).filter(([, value]) => value !== 'failed')));
+}
+function basicShell(html, view, sovereign, code, lang) {
+  html = html.replace('<body class="country-page">', `<body class="country-page country-profile-basic${view.kind === 'none' ? ' country-profile-none' : ''}" data-profile-code="${code}">`);
+  for (const id of view.hidden) {
+    const before = html;
+    html = html.replace(new RegExp(`(<section\\b[^>]*\\bid="${id}")`), '$1 data-profile-hidden');
+    if (html === before) throw new Error(`Country section not found: ${id}`);
+  }
+  const visible = [...html.matchAll(/<section\b([^>]*)\bid="([^"]+)"([^>]*)>/g)].filter(match => !/\bhidden\b/.test(match[1] + match[3]) && match[2] !== 'oecd-benchmark').map(match => match[2]);
+  html = html.replace(/(<nav class="context-rail country-context-rail"[^>]*)>[\s\S]*?(<\/nav>)/, (_, opening, closing) => `${opening}${view.kind === 'none' ? ' style="display:none"' : ''}>${profile.railHTML(view, visible, lang)}${closing}`);
+  return html.replace('<section class="country-kpis" id="country-kpis"></section>', match => `${match}\n    <section id="country-dashboard-index" class="country-dashboard-index country-basic-index">${profile.noteHTML(view, sovereign, code, lang)}</section>`);
+}
+
 const baseCountry = await read('country.html');
 for (const [code, names] of Object.entries(countries)) {
   const slug = slugs[code] || code.toLowerCase();
@@ -87,7 +124,9 @@ for (const [code, names] of Object.entries(countries)) {
     let html = translated(baseCountry, 'data-i18n', countryCopy[lang]);
     html = translated(html, 'data-health-key', healthCopy[lang], true);
     if (lang === 'en') html = html.replace('>Překlad</a>', '>Translation</a>').replace('Příjmy / % HDP', 'Revenue / % GDP').replace('Výdaje / % HDP', 'Expenditure / % GDP');
-    const description = lang === 'en'
+    const sovereign = profile.availability(benchmarkMeta.get(code), benchmarkSeries.get(code));
+    const view = profile.layout({ parity: parity.get(code), sovereign, data: moduleData.get(code) });
+    const description = view.kind === 'none' ? profile.note(view, sovereign, lang) : lang === 'en'
       ? `Fiscal profile of ${name}: general-government finances, macroeconomic indicators and primary budget sources.`
       : `Fiskální profil země ${name}: veřejné finance, makroekonomické ukazatele a primární rozpočtové zdroje.`;
     html = metadata(html, { lang, title: `${name} — Public Spending Data`, description });
@@ -97,6 +136,7 @@ for (const [code, names] of Object.entries(countries)) {
     html = html.replaceAll('https://publicspendingdata.org/countries/czechia', canonical);
     const jsonld = /(<script id="country-jsonld" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/;
     html = html.replace(jsonld, (_, opening, raw, closing) => {
+      if (view.kind === 'none') return opening + JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name,url:canonical,inLanguage:lang,about:{'@type':'Country',name,identifier:code}}).replaceAll('<', '\\u003c') + closing;
       const data = JSON.parse(raw);
       data.name = lang === 'en' ? `${name} — public finance profile 2005–2024` : `${name} — profil veřejných financí 2005–2024`;
       data.description = description;
@@ -106,6 +146,7 @@ for (const [code, names] of Object.entries(countries)) {
       return opening + JSON.stringify(data).replaceAll('<', '\\u003c') + closing;
     });
     html = localizeMetadata(html, {language:lang, title:`${name} — Public Spending Data`, description, route:`/countries/${slug}`});
+    if (view.kind !== 'full') html = basicShell(html, view, sovereign, code, lang);
     await write(`country-shells/${slug}.${lang}.html`, html);
   }
 }
@@ -185,7 +226,7 @@ for (const report of JSON.parse(await read('deep-dives/reports.json')).reports) 
 for (const [file,adapter,title,description] of [
   ['comparison.html',['homepage-v2.js','data-i18n','I'],'Compare public finances — Public Spending Data','Compare countries using consistent fiscal measures and visible accounting boundaries.'],
   ['map.html',['map-view.js','data-map-copy'],'The public spending map — Public Spending Data','Compare public spending across countries, categories and fiscal measures.'],
-  ['municipalities/index.html',['municipalities.js','data-copy','C',true],'Municipality budgets — Public Spending Data','Find a municipality, check available years and open its budget profile.'],
+  ['municipalities/index.html',['municipalities.js','data-copy','C',true],'Municipal budgets by country — Public Spending Data','Find a municipality in Europe, Asia or the Americas, check which years are available and open its budget.'],
   ['municipalities/czechia/index.html',['municipalities-czechia.js','data-copy','C',true],'Czech municipalities — Public Spending Data','National results, long-run municipal budgets and the complete Czech municipal directory.'],
   ['eu-capitals.html',['eu-capitals.js','data-i18n','I'],'European capital cities — Public Spending Data','Official capital-city budget plans alongside population, tourism and separate fiscal actuals.'],
 ]) {

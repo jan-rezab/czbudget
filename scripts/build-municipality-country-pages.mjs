@@ -57,7 +57,7 @@ for(const [slug,page] of selectedPages){
   <link rel="stylesheet" href="../../oecd-charts.css?v=20260829-oecd-reports">
   <script src="../../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
   <script src="../../municipalities-country.js?v=20260918-chart-integrity" defer></script>
-  <script src="../../oecd-charts.js?v=20260829-oecd-reports" defer></script>
+  <script src="../../oecd-charts.js?v=20261226-not-loaded" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -103,7 +103,7 @@ const germanProfile=`<!doctype html><html lang="cs"><head><script src="/language
 await mkdir(new URL("../municipalities/germany/profile/",import.meta.url),{recursive:true});
 const historyChartProfile=germanProfile
   .replaceAll("municipal-expanded-profile.css?v=20260828-fx-currency","municipal-expanded-profile.css?v=20260912-history-chart")
-  .replaceAll("municipal-expanded-profile.js?v=20260828-fx-currency","municipal-expanded-profile.js?v=20260912-history-chart");
+  .replaceAll("municipal-expanded-profile.js?v=20260828-fx-currency","municipal-expanded-profile.js?v=20261226-side-labels");
 await writeFile(new URL("../municipalities/germany/profile/index.html",import.meta.url),historyChartProfile);
 
 const frenchProfile=historyChartProfile

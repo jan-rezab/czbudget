@@ -54,7 +54,7 @@
       revenueMix: "Struktura příjmů", expenditureMix: "Struktura výdajů", nativeKicker: "Kam peníze jdou",
       nativeTitle: "Příjmy a výdaje v detailu", docTitle: "{name} — rozpočet obce, {country} — Public Spending Data", docDesc: "{name}, {country}: oficiální obecní příjmy, výdaje, saldo, rozpočtové fáze a původní položkový detail.", nativeCopy: "Přepněte mezi příjmy a výdaji a procházejte konkrétní účely. Délka pruhu porovnává velikost vykázaných položek; původní názvy a kódy zůstávají zachované.", nativeTableLabel: "Tabulka zdrojových položek, vodorovně posuvná",
       search: "Hledat položku", searchPlaceholder: "Kód nebo název…", side: "Strana", allSides: "Obě strany", amount: "Částka",
-      incomeTab: "Příjmy", spendingTab: "Výdaje", specificItems: "Konkrétní položky", compareNote: "Pruhy porovnávají absolutní velikost vykázaných řádků, nikoli podíl z uměle sečteného celku.", noItems: "Pro zvolené filtry nejsou dostupné žádné položky.", rawRows: "Zdrojové řádky", rawRowsOpen: "Otevřít auditní tabulku", visualMore: "Zobrazit další položky",
+      incomeTab: "Příjmy", spendingTab: "Výdaje", specificItems: "Konkrétní položky", compareNote: "Pruhy porovnávají absolutní velikost vykázaných řádků, nikoli podíl z uměle sečteného celku.", oneLevel: "Seznam ukazuje jednu úroveň zdrojové klasifikace, takže skupina a její části nikdy nestojí vedle sebe. Všechny zdrojové řádky zůstávají v auditní tabulce.", searchLevels: "Hledání prochází všechny úrovně, takže se může objevit skupina i její část.", truncated: "Zdroj má více řádků, než jich stránka načítá; seznam proto není úplný.", otherTab: "Rozvaha a ostatní účty", planYears: "Údaje za {years} jsou rozpočet ve fázi {stage}, nikoli skutečné plnění.", noItems: "Pro zvolené filtry nejsou dostupné žádné položky.", rawRows: "Zdrojové řádky", rawRowsOpen: "Otevřít auditní tabulku", visualMore: "Zobrazit další položky",
       account: "Kód / položka", year: "Rok", allYears: "Všechny roky", shown: "zobrazeno", more: "Načíst další zdrojové řádky", sourceKicker: "Data a metodika",
       sourceTitle: "Zdroje a data", sourceCopy: "Rozsah odpovídá oficiálnímu obecnímu výkazu. Chybějící hotovost, dluh nebo historie se nedopočítávají.",
       officialSource: "Oficiální zdroj", approvedBudget: "Zveřejněný schválený rozpočet", regionalAccounts: "Oficiální účty regionů", profileData: "Strojová data", open: "Otevřít ↗", json: "JSON ↗", noValue: "Není v načtené národní vrstvě",
@@ -72,7 +72,7 @@
       revenueMix: "Revenue mix", expenditureMix: "Expenditure mix", nativeKicker: "Where the money goes",
       nativeTitle: "Revenue and spending in detail", docTitle: "{name} — {country} municipal budget — Public Spending Data", docDesc: "{name}, {country}: official municipal revenue, expenditure, balance, budget stages and native item-level detail.", nativeCopy: "Switch between income and spending, then explore the specific purposes reported by the source. Bar length compares reported line magnitude; native labels and codes stay intact.", nativeTableLabel: "Source item table, scrolls horizontally",
       search: "Search items", searchPlaceholder: "Code or label…", side: "Side", allSides: "Both sides", amount: "Amount",
-      incomeTab: "Income / revenue", spendingTab: "Spending / expenditure", specificItems: "Specific items", compareNote: "Bars compare the absolute magnitude of reported lines, not a share of an artificially summed total.", noItems: "No items are available for these filters.", rawRows: "Source rows", rawRowsOpen: "Open raw audit table", visualMore: "Show more items",
+      incomeTab: "Income / revenue", spendingTab: "Spending / expenditure", specificItems: "Specific items", compareNote: "Bars compare the absolute magnitude of reported lines, not a share of an artificially summed total.", oneLevel: "The list shows one level of the source classification, so a group and its parts are never listed side by side. Every source row stays in the audit table.", searchLevels: "Search looks through every level, so a group and one of its parts can both appear.", truncated: "The source holds more lines than this page loads, so the list is incomplete.", otherTab: "Balance sheet and other", planYears: "Figures for {years} are the {stage} budget, not actual results.", noItems: "No items are available for these filters.", rawRows: "Source rows", rawRowsOpen: "Open raw audit table", visualMore: "Show more items",
       account: "Code / item", year: "Year", allYears: "All years", shown: "shown", more: "Load more source rows", sourceKicker: "Data and methodology",
       sourceTitle: "Sources and data", sourceCopy: "Coverage follows the official municipal return. Missing cash, debt or history is not estimated.",
       officialSource: "Official source", approvedBudget: "Published approved budget", regionalAccounts: "Official regional accounts", profileData: "Machine-readable data", open: "Open ↗", json: "JSON ↗", noValue: "Not available in the loaded national layer",
@@ -97,6 +97,215 @@
     CZE: { cs: "Česko", en: "Czechia", slug: "czechia", profileRoot: "cz/municipalities" },
     POL: { cs: "Polsko", en: "Poland", slug: "poland" },
   };
+
+  // <municipal-line-model> Pure rules for naming, nesting and totalling source lines. No DOM and
+  // no page state, so tests/unit/municipal-item-labels.spec.mjs runs exactly this block in Node.
+  const LINE_LIMIT = 20000;
+  // A code means one thing on the revenue side and another on the expenditure side in these
+  // countries. A registry without `by_side` predates that distinction and cannot name them.
+  const SIDE_DEPENDENT = new Set(["ITA", "CRI", "ESP"]);
+  // These endpoints carry the source's own item name in `source_column` when the code itself is
+  // a compound key. Elsewhere that field is a measure or a flag, never a name.
+  const NAME_IN_COLUMN = new Set(["COL", "BRA"]);
+
+  function lineLabel(registry, country, side, code) {
+    const key = String(code ?? "");
+    const localized = registry?.localized?.[country]?.[side]?.[country === "POL" ? key.slice(0, 3) : key];
+    if (localized) {
+      const nativeLanguage = Object.keys(localized).find((language) => language !== "en");
+      return { native: localized[nativeLanguage] || null, en: localized.en || null };
+    }
+    const bySide = registry?.by_side?.[country]?.[side]?.[key];
+    if (bySide) return { native: bySide, en: null };
+    if (SIDE_DEPENDENT.has(country) && !registry?.by_side) return { native: null, en: null };
+    return { native: registry?.countries?.[country]?.[key] || null, en: null };
+  }
+
+  function nameWarehouseLine(row, country, registry) {
+    const label = lineLabel(registry, country, row.side, row.code);
+    const columnName = !label.native && NAME_IN_COLUMN.has(country) ? row.source_column || null : null;
+    const column = (country === "BRA" && !columnName) || country === "DNK" ? row.source_column || null : null;
+    return { native: row.name_native || label.native || columnName || row.code, en: row.name_en || label.en || null, column };
+  }
+
+  const FIN_CHILDREN = {
+    revenue: {
+      toimintatuotot: ["myyntituotot", "maksutuotot", "tuet_ja_avustukset", "muut_toimintatuotot"],
+      verotulot: ["kunnan_tulovero", "osuus_yhteisoveron_tuotosta", "muut_verotulot"],
+      valtionosuudet: [], korkotuotot: [], muut_rahoitustuotot: ["osinkotuotot_ja_korot"], satunnaiset_tuotot: [],
+    },
+    expenditure: {
+      toimintakulut: ["henkilostokulut", "palvelujen_ostot", "aineet_tarvikkeet_tavarat", "avustukset", "muut_toimintakulut"],
+      henkilostokulut: ["palkat_ja_palkkiot", "henkilosivukulut"], henkilosivukulut: ["elakekulut", "muut_henkilosivukulut"],
+      korkokulut: [], muut_rahoituskulut: [], poistot_arvonalentumiset: ["suunnitelman_mukaiset_poistot", "arvonalentumiset"], satunnaiset_kulut: [],
+    },
+  };
+  // Brazil's RREO names its accounts instead of numbering them, so the two upper levels of the
+  // published form are written out. Anything below them is finer detail or a memo balance.
+  const BRA_CHILDREN = {
+    ReceitasCorrentes: ["ReceitaTributaria", "ReceitaDeContribuicoes", "ReceitaPatrimonial", "ReceitaAgropecuaria", "ReceitaIndustrial", "ReceitaDeServicos", "TransferenciasCorrentes", "OutrasReceitasCorrentes"],
+    ReceitasDeCapital: ["ReceitasDeOperacoesDeCredito", "AlienacaoDeBens", "AmortizacoesDeEmprestimos", "TransferenciasDeCapital", "OutrasReceitasDeCapital"],
+    DespesasCorrentes: ["PessoalEEncargosSociais", "JurosEEncargosDaDivida", "OutrasDespesasCorrentes"],
+    DespesasDeCapital: ["Investimentos", "InversoesFinanceiras", "AmortizacaoDaDivida"],
+    ReservaDeContingencia: [], ReservaDoRPPS: [],
+  };
+  const invertChildren = (children) => new Map(Object.entries(children).flatMap(([parent, list]) => list.map((child) => [child, parent])));
+  const NAMED_PARENT = {
+    BRA: invertChildren(BRA_CHILDREN),
+    FIN: new Map([...invertChildren(FIN_CHILDREN.revenue), ...invertChildren(FIN_CHILDREN.expenditure)]),
+  };
+  // How many levels below the top one the ranked list opens. Everything else has no published
+  // hierarchy here and is only treated as nested where the amounts prove it.
+  const LIST_DEPTH = { ESP: 1, GEO: 0, COL: 1, BRA: 1, FIN: 1 };
+  const STAGE_FALLBACK = ["paid", "cash", "revised", "enacted"];
+
+  // The Norwegian and Finnish profiles publish measures rather than sided rows. A label cannot
+  // decide the side: "Short-term sales receivables" is a balance-sheet asset, not revenue.
+  function breakdownSide(country, row) {
+    const code = String(row.code || "");
+    if (country === "NOR" && /:AGD1[04]$/.test(code)) return code.endsWith("AGD10") ? "expenditure" : "revenue";
+    if (country === "FIN") {
+      return ["revenue", "expenditure"].find((side) => Object.entries(FIN_CHILDREN[side]).some(([parent, list]) => parent === code || list.includes(code))) || "other";
+    }
+    const label = `${code} ${row.name || ""}`;
+    return /expenditure|expense|cost|payment|wages|salar|investment/i.test(label)
+      ? "expenditure"
+      : /revenue|income|tax|grant|receipt|sales|fee|charge/i.test(label) ? "revenue" : "other";
+  }
+
+  const finiteAmount = (row) => row.amount !== null && row.amount !== undefined && row.amount !== "" && Number.isFinite(Number(row.amount));
+  const sameAmount = (left, right) => Math.abs(Number(left) - Number(right)) <= Math.max(1, Math.abs(Number(right)) * 1e-5);
+  const lineKey = (country, row) => country === "COL" ? String(row.code || "").split("|")[0] : String(row.code || row.name || "");
+  const isTotalLine = (country, key, row) => key.startsWith("TOTAL")
+    || (country === "GEO" && ["E", "R", "7"].includes(key))
+    || (country === "COL" && ["1", "2"].includes(key))
+    || (country === "BRA" && /(RECEITAS|DESPESAS) \(EXCETO INTRA-?ORÇAMENTÁRIAS\)/i.test(String(row.name || "")));
+
+  /** The lines of one year, stage, side and classification as a tree of the source's own groups. */
+  function lineTree(country, rows) {
+    const nodes = new Map();
+    rows.filter(finiteAmount).forEach((row) => {
+      const key = lineKey(country, row);
+      if (!nodes.has(key)) nodes.set(key, { key, rows: [], children: [], total: isTotalLine(country, key, row) });
+      nodes.get(key).rows.push(row);
+    });
+    nodes.forEach((node) => {
+      // Colombia's large cities split one account over funding sources, and publish the grand
+      // total once more as a plain row.
+      const plain = country === "COL" ? node.rows.filter((row) => String(row.code) === node.key) : [];
+      if (plain.length) node.rows = plain;
+      node.amount = node.rows.reduce((sum, row) => sum + Number(row.amount), 0);
+      if (country === "COL") node.rows = [{ ...node.rows[0], code: node.key, amount: node.amount }];
+    });
+    if (country === "NOR" && [...nodes.keys()].some((key) => key.startsWith("FGK"))) {
+      // Service areas (FGK) and the functions inside them are two levels of the same money.
+      nodes.forEach((node, key) => { if (!key.startsWith("FGK") && !node.total) nodes.delete(key); });
+    }
+    if (country === "BRA" && [...nodes.keys()].some((key) => key in BRA_CHILDREN)) {
+      nodes.forEach((node, key) => { if (!(key in BRA_CHILDREN) && !NAMED_PARENT.BRA.has(key) && !node.total) nodes.delete(key); });
+    }
+    const prefixParent = (key, valid) => {
+      for (let length = key.length - 1; length > 0; length -= 1) {
+        const candidate = key.slice(0, length);
+        if (nodes.has(candidate) && valid(candidate)) return candidate;
+      }
+      return null;
+    };
+    const dotted = (key) => (candidate) => key[candidate.length] === ".";
+    const parents = new Map();
+    nodes.forEach((node, key) => {
+      let parent = null;
+      if (country === "ESP") parent = /^\d+$/.test(key) ? prefixParent(key, () => true) : null;
+      else if (country === "GEO") parent = key === "7" && nodes.has("E") ? "E" : prefixParent(key, dotted(key));
+      else if (country === "COL") parent = prefixParent(key, dotted(key));
+      else if (NAMED_PARENT[country]) {
+        parent = NAMED_PARENT[country].get(key) || null;
+        while (parent && !nodes.has(parent)) parent = NAMED_PARENT[country].get(parent) || null;
+      } else parent = prefixParent(key, () => true);
+      if (parent) parents.set(key, parent);
+    });
+    parents.forEach((parent, key) => nodes.get(parent).children.push(nodes.get(key)));
+    if (!["ESP", "GEO", "COL"].includes(country) && !NAMED_PARENT[country]) {
+      // A shared prefix is only a hint. Without a published hierarchy the amounts must agree.
+      nodes.forEach((node) => {
+        if (node.children.length && !node.total && !childrenReconcile(node)) {
+          node.children.forEach((child) => parents.delete(child.key));
+          node.children = [];
+        }
+      });
+    }
+    return [...nodes.values()].filter((node) => !parents.has(node.key));
+  }
+
+  const childrenReconcile = (node) => sameAmount(node.children.reduce((sum, child) => sum + child.amount, 0), node.amount);
+
+  /** One entry per amount: a group or its parts, never both. Parts replace the group only if they add up to it. */
+  function lineFrontier(country, rows, depth) {
+    const roots = lineTree(country, rows);
+    const result = [];
+    const visit = (node, left) => {
+      if (node.children.length && node.total) node.children.forEach((child) => visit(child, left));
+      else if (node.children.length && left > 0 && childrenReconcile(node)) node.children.forEach((child) => visit(child, left - 1));
+      else result.push(node);
+    };
+    // A bare total repeats the other lines unless it is the only thing the source publishes.
+    const itemised = roots.some((node) => !node.total || node.children.length);
+    roots.filter((node) => !itemised || !node.total || node.children.length).forEach((node) => visit(node, depth));
+    return result;
+  }
+
+  function rankedLines(country, rows) {
+    const groups = new Map();
+    rows.forEach((row) => {
+      const key = [row.year, row.stage, row.side, row.dimension, row.period, row.table].join("\u0000");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    });
+    return [...groups.values()].flatMap((group) => lineFrontier(country, group, LIST_DEPTH[country] ?? Infinity).flatMap((node) => node.rows));
+  }
+
+  /** What the lines of one stage and side add up to, before asking whether that is the published total. */
+  function lineSum(country, rows, stage, side) {
+    const lines = rows.filter((row) => row.stage === stage && row.side === side && finiteAmount(row));
+    if (!lines.length) return null;
+    const canonical = lines.find((row) => String(row.code) === `TOTAL_${String(side).toUpperCase()}`);
+    if (canonical) return { amount: Number(canonical.amount), published: true };
+    const roots = lineTree(country, lines);
+    const total = roots.find((node) => node.total);
+    if (total) return { amount: total.amount, published: true };
+    return { amount: roots.reduce((sum, node) => sum + node.amount, 0), published: false };
+  }
+
+  /**
+   * A stage total is shown only when the source publishes one, or when adding the same lines
+   * reproduces this year's published figure for some stage. Otherwise it stays unknown: the
+   * largest single line is not a total, and neither is the sum of an incomplete list.
+   */
+  function stageTotal(country, rows, stage, side, published) {
+    // Denmark's authorized-account cube contains overlapping groups and financing flows, so a
+    // native line must never be promoted to a total.
+    if (country === "DNK") return null;
+    const sum = lineSum(country, rows, stage, side);
+    if (!sum) return null;
+    // Poland's headline rule is authored as the gross sum of a side at one stage.
+    if (sum.published || country === "POL") return sum.amount;
+    if (published === null || published === undefined) return null;
+    const reproduces = [...new Set(rows.filter((row) => row.side === side).map((row) => row.stage))]
+      .some((candidate) => { const other = lineSum(country, rows, candidate, side); return other && sameAmount(other.amount, published); });
+    return reproduces ? sum.amount : null;
+  }
+
+  /** Which budget stage the published figures of a year stand for. Italy reports payments; Spain's newest year is an adopted budget. */
+  function basisStage(country, rows, published) {
+    if (!rows.length || rows.some((row) => row.stage === "actual")) return "actual";
+    if (country === "DNK") return "actual";
+    return STAGE_FALLBACK.find((stage) => ["expenditure", "revenue"].some((side) => {
+      const value = published?.[side];
+      const sum = lineSum(country, rows, stage, side);
+      return sum && value !== null && value !== undefined && sameAmount(sum.amount, value);
+    })) || "actual";
+  }
+  // </municipal-line-model>
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -144,16 +353,13 @@
 
   function adaptProfile(data, historyData = null, frenchLines = null, warehouseLines = null, itemLabels = null) {
     const warehouseDetail = (warehouseLines?.lines || []).map((row) => {
-      const labels = itemLabels?.countries?.[warehouseLines.country] || {};
-      const polishLabel = warehouseLines.country === "POL"
-        ? itemLabels?.localized?.POL?.[row.side]?.[String(row.code || "").slice(0, 3)]
-        : null;
-      const nativeName = row.name_native || polishLabel?.pl || labels[row.code] || row.code;
+      const label = nameWarehouseLine(row, warehouseLines.country, itemLabels);
+      const nativeName = label.native;
       const czechEnglishName = warehouseLines.country === "CZE"
         ? (row.dimension === "functional" ? czechBudgetLabels?.purpose?.[String(row.code || "")]
           : row.dimension === "economic" ? czechBudgetLabels?.economic?.[String(row.code || "")] : null)
         : null;
-      const englishName = row.name_en || polishLabel?.en || czechEnglishName || null;
+      const englishName = label.en || czechEnglishName || null;
       return {
         year: row.year,
         stage: row.stage,
@@ -164,6 +370,7 @@
         name_cs: row.name_cs || null,
         name: englishName || nativeName,
         amount: row.amount,
+        ...(label.column ? { column: label.column } : {}),
         ...(row.dimension ? { dimension: row.dimension } : {}),
         ...(row.period && row.period !== "FY" ? { period: row.period } : {}),
       };
@@ -276,6 +483,7 @@
           detail: warehouseDetail,
           classificationCoverage: warehouseLines.coverage?.dimensions ? warehouseLines.coverage : null,
           detail_source: "warehouse",
+          detailTruncated: warehouseLines.lines.length >= LINE_LIMIT,
           detail_url: `/public-data/municipality-lines?country=${encodeURIComponent(warehouseLines.country)}&code=${encodeURIComponent(warehouseLines.entity_code)}`,
           detail_source_url: warehouseLines.source_url || null,
         };
@@ -296,11 +504,7 @@
         if (numeric(row.expenditure) !== null) detail.push({ ...row, year: latestYear, stage: "actual", side: "expenditure", amount: row.expenditure });
         return;
       }
-      const label = `${row.code || ""} ${row.name || ""}`;
-      const side = /expenditure|expense|cost|payment|wages|salar|investment/i.test(label)
-        ? "expenditure"
-        : /revenue|income|tax|grant|receipt|sales|fee|charge/i.test(label) ? "revenue" : "other";
-      detail.push({ ...row, year: latestYear, stage: "actual", side });
+      detail.push({ ...row, year: latestYear, stage: "actual", side: breakdownSide(data.country, row) });
     });
     return { ...data, detail };
   }
@@ -363,58 +567,26 @@
   // Brazil's execution lifecycle in the order money moves through it, so the selector reads
   // as a sequence rather than an alphabetical list.
   const stageOrder = ["enacted", "revised", "committed", "actual", "paid", "cash", "carried_over", "period", "remaining"];
-  const headlinePatterns = {
-    BRA: {
-      revenue: /RECEITAS \(EXCETO INTRA-?ORÇAMENTÁRIAS\)/i,
-      expenditure: /DESPESAS \(EXCETO INTRA-?ORÇAMENTÁRIAS\)/i,
-    },
-  };
-
-  function headline(rows, stage, side) {
-    const candidates = rows.filter((row) => row.stage === stage && row.side === side && numeric(row.amount) !== null);
-    if (!candidates.length) return null;
-    const canonicalTotal = candidates.find((row) => row.code === `TOTAL_${side.toLocaleUpperCase()}`);
-    if (canonicalTotal) return numeric(canonicalTotal.amount);
-    // Denmark's authorized-account cube contains overlapping groups and
-    // financing flows, so a native line must never be promoted to a total.
-    if (profile.country === "DNK") return null;
-    // Poland's headline rule is authored as the gross sum of a side at one stage, and its
-    // Rb-27S/Rb-28S paragraphs do not nest, so the sum is the total. Checked against the
-    // server's own figure: the actual rows for 0202062 add to 71,792,317 against a published
-    // 71,792,316.59. Falling through to the largest single line instead read 14.4m as the
-    // amended budget and put a 497.8% execution rate on the page.
-    if (profile.country === "POL") return candidates.reduce((sum, row) => sum + Number(row.amount), 0);
-    const pattern = headlinePatterns[profile.country]?.[side];
-    const exact = pattern ? candidates.find((row) => pattern.test(String(row.name || ""))) : null;
-    return numeric((exact || candidates.slice().sort((a, b) => Math.abs(Number(b.amount)) - Math.abs(Number(a.amount)))[0]).amount);
-  }
+  const publishedYear = (year) => profile.history?.find((row) => Number(row.year) === Number(year)) || null;
+  const basisOf = (rows, year) => basisStage(profile.country, rows.filter((row) => Number(row.year) === Number(year)), publishedYear(year));
+  const headline = (rows, stage, side, year) => stageTotal(profile.country, rows, stage, side, numeric(publishedYear(year)?.[side]));
 
   function mixRows(rows, side, latestYear) {
-    const latest = rows.filter((row) => row.year === latestYear && row.stage === "actual" && row.side === side && numeric(row.amount) > 0);
-    const patterns = profile.country === "BRA" ? (side === "revenue" ? [
-      /^ReceitasCorrentes$/, /^ReceitasDeCapital$/, /^ReceitasIntraOrcamentarias$/,
-    ] : [
-      /^DespesasCorrentes$/, /^DespesasDeCapital$/, /^ReservaDeContingencia$/,
-    ]) : [];
-    let selected = patterns.map((pattern) => latest.find((row) => pattern.test(String(row.code || "")))).filter(Boolean);
-    if (!selected.length) {
-      const totalPattern = headlinePatterns[profile.country]?.[side];
-      const unique = new Map();
-      latest.forEach((row) => {
-        if (String(row.code || "").startsWith("TOTAL_")) return;
-        if (totalPattern?.test(String(row.name || ""))) return;
-        const key = row.code || row.name;
-        if (!unique.has(key)) unique.set(key, row);
-      });
-      selected = [...unique.values()].sort((a, b) => Number(b.amount) - Number(a.amount)).slice(0, 5);
-    }
-    const total = headline(rows, "actual", side) || selected.reduce((sum, row) => sum + Number(row.amount), 0);
-    return { rows: selected, total };
+    const yearRows = rows.filter((row) => Number(row.year) === Number(latestYear));
+    const stage = basisOf(rows, latestYear);
+    const selected = lineFrontier(profile.country, yearRows.filter((row) => row.stage === stage && row.side === side), 0)
+      .flatMap((node) => node.rows)
+      .filter((row) => Number(row.amount) > 0)
+      .sort((a, b) => Number(b.amount) - Number(a.amount))
+      .slice(0, 5);
+    // Unknown stays unknown: a missing total is a dash, never a zero.
+    const total = numeric(publishedYear(latestYear)?.[side]) ?? headline(yearRows, stage, side, latestYear);
+    return { rows: selected, total, stage };
   }
 
   function mixMarkup(title, mix, palette) {
-    return `<article class="detail-panel"><div class="panel-title"><h3>${escapeHtml(title)}</h3><strong>${money(mix.total)}</strong></div>${mix.rows.length ? mix.rows.map((row, index) => {
-      const share = mix.total ? Math.max(0, Number(row.amount) / mix.total) : 0;
+    return `<article class="detail-panel"><div class="panel-title"><h3>${escapeHtml(title)}${mix.stage === "actual" ? "" : ` · ${escapeHtml(copy[lang][mix.stage] || mix.stage)}`}</h3><strong>${money(mix.total)}</strong></div>${mix.rows.length ? mix.rows.map((row, index) => {
+      const share = mix.total ? Math.max(0, Number(row.amount) / mix.total) : null;
       return `<div class="mix-row"><div><i style="background:${palette[index % palette.length]}"></i><strong>${escapeHtml(row.name || row.code)}</strong><span>${money(row.amount)}</span></div><div class="mix-track"><i style="width:${Math.min(100, share * 100).toFixed(2)}%;background:${palette[index % palette.length]}"></i><b>${percentage(share)}</b></div></div>`;
     }).join("") : `<p class="profile-empty-note">${copy[lang].noValue}</p>`}</article>`;
   }
@@ -478,18 +650,22 @@
     if (position) renderPlot(positionChart, [position], fourthLabel);
   }
 
-  function historyMarkup(history) {
+  function historyMarkup(history, rows) {
     const t = copy[lang];
+    const planNotes = ["enacted", "revised"].map((stage) => {
+      const years = history.map((row) => row.year).filter((year) => basisOf(rows, year) === stage);
+      return years.length ? ` ${fillTemplate(t.planYears, { years: years.join(", "), stage: String(t[stage]).toLocaleLowerCase() })}` : "";
+    }).join("");
     const methodWarning = profile.country === "FRA"
       ? (lang === "en" ? "These are OFGL main-budget executed-account aggregates. The 2025 accounts are provisional; a missing year is not zero." : "Jde o souhrny OFGL ze skutečných účtů hlavního rozpočtu. Účty za rok 2025 jsou předběžné; chybějící rok není nula.")
       : profile.country === "CZE" ? t.methodWarning
-        : (lang === "en" ? "Coverage follows the official source. A missing year is not zero, and missing cash or debt is not estimated." : "Rozsah odpovídá oficiálnímu zdroji. Chybějící rok není nula a chybějící stav účtů ani dluh se nedopočítává.");
+        : (lang === "en" ? "Coverage follows the official source. A missing year is not zero, and missing cash or debt is not estimated." : "Rozsah odpovídá oficiálnímu zdroji. Chybějící rok není nula a chybějící stav účtů ani dluh se nedopočítává.") + planNotes;
     const hasCash = history.some((row) => numeric(row.cash) !== null);
     const fourthLabel = hasCash ? t.cashBalance : t.debt;
     const fourthValue = hasCash ? (row) => row.cash : (row) => row.debt;
     if (history.length <= 1) {
       const row = history[0] || {};
-      return `<section class="history-explorer single-period-history" id="history-explorer"><div class="directory-title"><div><span class="kicker">${t.onePeriod}</span><h2>${t.historyTitle}</h2></div><p>${t.onePeriodCopy}</p></div><div class="history-kpis">${[[t.revenue, row.revenue], [t.expenditure, row.expenditure], [t.balance, row.balance], [fourthLabel, fourthValue(row)]].map(([label, value]) => `<article><span>${label}</span><strong>${money(value, true, row.year)}</strong><small>${row.year || "—"}</small></article>`).join("")}</div></section>`;
+      return `<section class="history-explorer single-period-history" id="history-explorer"><div class="directory-title"><div><span class="kicker">${t.onePeriod}</span><h2>${t.historyTitle}</h2></div><p>${t.onePeriodCopy}${planNotes}</p></div><div class="history-kpis">${[[t.revenue, row.revenue], [t.expenditure, row.expenditure], [t.balance, row.balance], [fourthLabel, fourthValue(row)]].map(([label, value]) => `<article><span>${label}</span><strong>${money(value, true, row.year)}</strong><small>${row.year || "—"}</small></article>`).join("")}</div></section>`;
     }
     const convertedTotal = history.reduce((sum, entry) => {
       const amount = numeric(entry.balance);
@@ -503,16 +679,19 @@
   function stageTableMarkup(rows, latestYear) {
     const t = copy[lang];
     const yearRows = rows.filter((row) => row.year === latestYear);
-    const actual = profile.history?.find((row) => Number(row.year) === Number(latestYear));
-    const stages = ["enacted", "revised", "actual"].map((stage) => {
+    const published = publishedYear(latestYear);
+    const basis = basisOf(rows, latestYear);
+    const stages = [...new Set(["enacted", "revised", basis])].map((stage) => {
       // Warehouse detail excludes some totals and intra-budgetary transfers.
       // Keep audited snapshot totals consistent with the headline cards.
-      const revenue = stage === "actual" && actual ? numeric(actual.revenue) : headline(yearRows, stage, "revenue");
-      const expenditure = stage === "actual" && actual ? numeric(actual.expenditure) : headline(yearRows, stage, "expenditure");
-      return { stage, revenue, expenditure, balance: revenue !== null && expenditure !== null ? revenue - expenditure : null };
+      const revenue = stage === basis && published ? numeric(published.revenue) : headline(yearRows, stage, "revenue", latestYear);
+      const expenditure = stage === basis && published ? numeric(published.expenditure) : headline(yearRows, stage, "expenditure", latestYear);
+      const difference = revenue !== null && expenditure !== null ? Math.round((revenue - expenditure) * 100) / 100 || 0 : null;
+      // Finland and Norway publish a result that is not simply one minus the other.
+      return { stage, revenue, expenditure, balance: stage === basis ? numeric(published?.balance) ?? difference : difference };
     }).filter((row) => row.revenue !== null || row.expenditure !== null);
     if (!stages.length) return `<p class="profile-empty-note">${t.noValue}</p>`;
-    const note = profile.detail_source === "warehouse" ? `<p class="native-visual-note">${lang === "en" ? "Actual totals follow the audited profile. Detailed source rows retain their original scope and execution stages and may not reconcile to these totals." : "Skutečné součty odpovídají ověřenému profilu. Detailní zdrojové řádky zachovávají původní rozsah a fáze plnění a nemusí se s těmito součty shodovat."}</p>` : "";
+    const note = profile.detail_source === "warehouse" ? `<p class="native-visual-note">${lang === "en" ? "Published totals follow the audited profile. Detailed source rows retain their original scope and execution stages and may not reconcile to these totals." : "Zveřejněné součty odpovídají ověřenému profilu. Detailní zdrojové řádky zachovávají původní rozsah a fáze plnění a nemusí se s těmito součty shodovat."}</p>` : "";
     return `${note}<div class="budget-stage-scroll" tabindex="0"><table class="budget-stage-table"><caption>${t.budgetTitle} · ${latestYear}</caption><thead><tr><th>${t.stage}</th><th>${t.revenue}</th><th>${t.expenditure}</th><th>${t.balance}</th></tr></thead><tbody>${stages.map((row) => `<tr class="budget-stage-${row.stage}"><th>${t[row.stage] || row.stage}</th><td>${money(row.revenue, false)}</td><td>${money(row.expenditure, false)}</td><td class="${numeric(row.balance) !== null && row.balance < 0 ? "negative" : "positive"}">${money(row.balance, false)}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
@@ -526,12 +705,13 @@
   }
 
   function visualDetailRows() {
-    const totals = headlinePatterns[profile.country]?.[detailSide];
     const unique = new Map();
-    detailRows().forEach((row) => {
+    const matches = detailRows();
+    // Browsing lists one level of the source hierarchy. A search looks through all of them,
+    // because the reader named the line they want.
+    (detailQuery.trim() ? matches : rankedLines(profile.country, matches)).forEach((row) => {
       if (numeric(row.amount) === null) return;
       if (String(row.code || "").startsWith("TOTAL_")) return;
-      if (totals?.test(String(row.name || ""))) return;
       const key = [row.year, row.stage, row.side, row.code, row.name, row.column, row.table_title, row.amount].join("\u0000");
       if (!unique.has(key)) unique.set(key, row);
     });
@@ -546,10 +726,10 @@
     const items = visible.map((row, index) => {
       const width = maximum ? Math.max(1.5, Math.abs(Number(row.amount)) / maximum * 100) : 0;
       const label = itemLabelMarkup(row, t.specificItems);
-      const meta = [label.native, row.code, row.table_title, row.column && row.column !== row.name ? row.column : null].filter(Boolean).join(" · ");
+      const meta = [label.native, row.code !== label.primary ? row.code : null, row.table_title, row.column && row.column !== row.name ? row.column : null].filter(Boolean).join(" · ");
       return `<article class="native-visual-row"><div class="native-visual-rank">${String(index + 1).padStart(2, "0")}</div><div class="native-visual-body"><div class="native-visual-label"><div><strong>${escapeHtml(label.primary)}</strong>${meta ? `<small>${escapeHtml(meta)}</small>` : ""}</div><b>${money(Math.abs(Number(row.amount)), true, row.year)}</b></div><div class="native-visual-track"><i style="width:${width.toFixed(2)}%"></i></div></div></article>`;
     }).join("");
-    return `<div class="native-visual-summary"><span>${t.specificItems}</span><strong>${new Intl.NumberFormat(lang === "cs" ? "cs-CZ" : "en-GB").format(rows.length)}</strong></div><div class="native-visual-list" id="profile-detail-visual">${items || `<p class="profile-empty-note">${t.noItems}</p>`}</div><p class="native-visual-note">${t.compareNote}</p><button id="profile-visual-more" class="load-more" type="button"${visualShown >= rows.length ? " hidden" : ""}>${t.visualMore}</button>`;
+    return `<div class="native-visual-summary"><span>${t.specificItems}</span><strong>${new Intl.NumberFormat(lang === "cs" ? "cs-CZ" : "en-GB").format(rows.length)}</strong></div><div class="native-visual-list" id="profile-detail-visual">${items || `<p class="profile-empty-note">${t.noItems}</p>`}</div><p class="native-visual-note">${t.compareNote}${detailQuery.trim() ? ` ${t.searchLevels}` : LIST_DEPTH[profile.country] !== undefined || profile.country === "NOR" ? ` ${t.oneLevel}` : ""}${profile.detailTruncated ? ` ${t.truncated}` : ""}</p><button id="profile-visual-more" class="load-more" type="button"${visualShown >= rows.length ? " hidden" : ""}>${t.visualMore}</button>`;
   }
 
   function renderDetailTable() {
@@ -561,7 +741,7 @@
     table.innerHTML = `<thead><tr><th>${t.year}</th><th>${t.stage}</th><th>${t.side}</th><th>${t.account}</th><th>${t.amount}</th></tr></thead><tbody>${rows.slice(0, detailShown).map((row) => {
       const label = itemLabelMarkup(row, "");
       const secondary = [label.native, row.column && row.column !== row.name ? row.column : null].filter(Boolean).join(" · ");
-      return `<tr><td>${row.year}</td><td>${escapeHtml(t[row.stage] || row.stage)}</td><td>${escapeHtml(row.side === "revenue" ? t.revenue : row.side === "expenditure" ? t.expenditure : row.side || "")}</td><td><b>${escapeHtml(row.code)} · ${escapeHtml(label.primary)}</b>${secondary ? `<small>${escapeHtml(secondary)}</small>` : ""}</td><td>${money(row.amount, false, row.year)}</td></tr>`;
+      return `<tr><td>${row.year}</td><td>${escapeHtml(t[row.stage] || row.stage)}</td><td>${escapeHtml(row.side === "revenue" ? t.revenue : row.side === "expenditure" ? t.expenditure : row.side === "other" ? t.otherTab : row.side || "")}</td><td><b>${row.code && row.code !== label.primary ? `${escapeHtml(row.code)} · ` : ""}${escapeHtml(label.primary)}</b>${secondary ? `<small>${escapeHtml(secondary)}</small>` : ""}</td><td>${money(row.amount, false, row.year)}</td></tr>`;
     }).join("")}</tbody>`;
     document.querySelector("#profile-detail-count").textContent = `${new Intl.NumberFormat(lang === "cs" ? "cs-CZ" : "en-GB").format(Math.min(detailShown, rows.length))} / ${new Intl.NumberFormat(lang === "cs" ? "cs-CZ" : "en-GB").format(rows.length)} ${t.shown}`;
     const more = document.querySelector("#profile-detail-more");
@@ -807,13 +987,17 @@
     // The Czech endpoint publishes two complete views over the same facts. Headline cards and
     // mixes continue to use the reconciled snapshot rows; the two itemised dimensions belong in
     // the explorer and must never be summed into those totals.
-    const financialDetail = profile.country === "CZE" && profile.classificationCoverage?.dimensions
+    // The French summary rows and account lines are likewise two views of one budget.
+    const financialDetail = profile.franceLineCoverage || (profile.country === "CZE" && profile.classificationCoverage?.dimensions)
       ? profile.normalizedDetail.filter((row) => row.dimension === "summary")
       : profile.normalizedDetail.filter((row) => row.dimension !== "functional");
     const yearRows = financialDetail.filter((row) => row.year === latestYear);
-    const revisedExpenditure = headline(yearRows, "revised", "expenditure");
-    const actualExpenditure = numeric(latest.expenditure) ?? headline(yearRows, "actual", "expenditure");
-    const executionRate = revisedExpenditure && actualExpenditure !== null ? actualExpenditure / revisedExpenditure : null;
+    const basis = basisOf(financialDetail, latestYear);
+    const basisNote = basis === "actual" ? latestYear : `${latestYear} · ${t[basis] || basis}`;
+    const revisedExpenditure = headline(yearRows, "revised", "expenditure", latestYear);
+    const actualExpenditure = numeric(latest.expenditure) ?? headline(yearRows, basis, "expenditure", latestYear);
+    // Dividing one plan by another is not execution.
+    const executionRate = !["enacted", "revised"].includes(basis) && revisedExpenditure && actualExpenditure !== null ? actualExpenditure / revisedExpenditure : null;
     const fourthMetric = numeric(latest.cash) !== null ? [t.cashBalance, latest.cash, latestYear] : numeric(latest.debt) !== null ? [t.debt, latest.debt, latestYear] : [t.executionRate, executionRate, t.latestPeriod];
     const revenueMix = mixRows(financialDetail, "revenue", latestYear);
     const expenditureMix = mixRows(financialDetail, "expenditure", latestYear);
@@ -870,13 +1054,13 @@
       ? `<a href="${assetRoot}deep-dives/plzen-contracts/?lang=${lang}">${t.plzenSpecial}</a>`
       : "";
     document.querySelector("main").innerHTML = `<nav class="breadcrumbs"><a href="${assetRoot}municipalities/?lang=${lang}">${t.municipalities}</a><span>›</span><a href="${assetRoot}${country.profileRoot || `municipalities/${country.slug}`}/?lang=${lang}">${escapeHtml(country[lang])}</a><span>›</span><strong>${escapeHtml(profile.name)}</strong></nav>
-      <section class="detail-hero" id="overview"><div><span class="eyebrow"><i class="live-dot"></i>${escapeHtml(country[lang])} · ${t.official}</span><h1>${escapeHtml(profile.name)}</h1><p>${t.code} ${escapeHtml(profile.code)}${profile.region ? ` · ${escapeHtml(profile.region)}` : ""}. ${t.sourceCopy}</p><div class="detail-actions"><a class="primary-button" href="#rozpocet">${t.budget} ${latestYear} <b>↓</b></a><a href="#native-detail">${t.nativeKicker}</a>${pragueBoroughs}${plzenSpecial}${cityvizorLink}<a href="${escapeHtml(profileUrl)}" download>${t.profileData}</a></div></div><aside class="detail-score"><span>${executionRate !== null ? t.executionRate : t.latest}</span><strong>${executionRate !== null ? percentage(executionRate) : latestYear || "—"}</strong><small>${executionRate !== null ? `${t.actual} ${money(actualExpenditure, true)} / ${t.revised} ${money(revisedExpenditure, true)}` : escapeHtml(profile.currency)}</small></aside></section>
+      <section class="detail-hero" id="overview"><div><span class="eyebrow"><i class="live-dot"></i>${escapeHtml(country[lang])} · ${t.official}</span><h1>${escapeHtml(profile.name)}</h1><p>${t.code} ${escapeHtml(profile.code)}${profile.region ? ` · ${escapeHtml(profile.region)}` : ""}. ${t.sourceCopy}</p><div class="detail-actions"><a class="primary-button" href="#rozpocet">${t.budget} ${latestYear} <b>↓</b></a><a href="#native-detail">${t.nativeKicker}</a>${pragueBoroughs}${plzenSpecial}${cityvizorLink}<a href="${escapeHtml(profileUrl)}" download>${t.profileData}</a></div></div><aside class="detail-score"><span>${executionRate !== null ? t.executionRate : t.latest}</span><strong>${executionRate !== null ? percentage(executionRate) : latestYear || "—"}</strong><small>${executionRate !== null ? `${t[basis] || basis} ${money(actualExpenditure, true)} / ${t.revised} ${money(revisedExpenditure, true)}` : escapeHtml(profile.currency)}</small></aside></section>
       ${auditNote}
-      <section class="detail-kpis">${[[t.revenue, latest.revenue, latestYear], [t.expenditure, latest.expenditure, latestYear], [t.balance, latest.balance, latestYear], fourthMetric].map(([label, value, note], index) => `<article><span>${label}</span><strong class="${index === 2 && numeric(value) !== null ? (Number(value) >= 0 ? "positive" : "negative") : ""}">${index === 3 && label === t.executionRate ? percentage(value) : money(value)}</strong><small>${numeric(value) !== null ? note : t.noValue}</small></article>`).join("")}</section>
+      <section class="detail-kpis">${[[t.revenue, latest.revenue, basisNote], [t.expenditure, latest.expenditure, basisNote], [t.balance, latest.balance, basisNote], fourthMetric].map(([label, value, note], index) => `<article><span>${label}</span><strong class="${index === 2 && numeric(value) !== null ? (Number(value) >= 0 ? "positive" : "negative") : ""}">${index === 3 && label === t.executionRate ? percentage(value) : money(value)}</strong><small>${numeric(value) !== null ? note : t.noValue}</small></article>`).join("")}</section>
       ${currencyControlMarkup(latestYear)}
-      ${historyMarkup(history)}
+      ${historyMarkup(history, financialDetail)}
       <section class="detail-analysis" id="rozpocet"><div class="detail-section-title"><div><span class="kicker">${t.budgetKicker} ${latestYear}</span><h2>${t.budgetTitle}</h2></div><p>${currencyContextCopy()}</p></div><article class="detail-panel plan-panel">${stageTableMarkup(financialDetail, latestYear)}</article><div class="detail-grid">${mixMarkup(t.revenueMix, revenueMix, ["#a8b63f", "#86b6ff", "#ffb36b"])}${mixMarkup(t.expenditureMix, expenditureMix, ["#171a19", "#47735c", "#d2674d"])}</div>
-        <section class="native-detail-explorer" id="native-detail"><div class="breakdown-heading"><div><span class="kicker">${nativeKicker}</span><h2>${nativeTitle}</h2></div><p>${nativeCopy}</p></div>${presentation.controls}<div class="detail-side-tabs" role="group" aria-label="${escapeHtml(t.side)}"><button type="button" data-detail-side="expenditure" class="${detailSide === "expenditure" ? "active" : ""}" aria-pressed="${detailSide === "expenditure"}">${t.spendingTab}</button><button type="button" data-detail-side="revenue" class="${detailSide === "revenue" ? "active" : ""}" aria-pressed="${detailSide === "revenue"}">${t.incomeTab}</button></div><div class="expanded-detail-controls"><label><span>${t.search}</span><input id="profile-detail-search" type="search" placeholder="${t.searchPlaceholder}" value="${escapeHtml(detailQuery)}"></label><label><span>${t.year}</span><select id="profile-detail-year"><option value="all">${t.allYears}</option>${detailYears.map((year) => `<option value="${year}"${String(year) === detailYear ? " selected" : ""}>${year}</option>`).join("")}</select></label><label><span>${t.stage}</span><select id="profile-detail-stage"><option value="all">${t.allStages}</option>${stages.map((stage) => `<option value="${escapeHtml(stage)}"${stage === detailStage ? " selected" : ""}>${escapeHtml(t[stage] || stage)}</option>`).join("")}</select></label></div><div id="profile-detail-visual-wrap">${visualDetailMarkup()}</div><details class="raw-detail-audit"><summary><span>${t.rawRows}</span><strong>${t.rawRowsOpen} · <b id="profile-detail-count"></b></strong></summary><div class="profile-table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t.nativeTableLabel)}"><table id="profile-detail"></table></div><button id="profile-detail-more" class="load-more" type="button"></button></details></section>
+        <section class="native-detail-explorer" id="native-detail"><div class="breakdown-heading"><div><span class="kicker">${nativeKicker}</span><h2>${nativeTitle}</h2></div><p>${nativeCopy}</p></div>${presentation.controls}<div class="detail-side-tabs" role="group" aria-label="${escapeHtml(t.side)}"><button type="button" data-detail-side="expenditure" class="${detailSide === "expenditure" ? "active" : ""}" aria-pressed="${detailSide === "expenditure"}">${t.spendingTab}</button><button type="button" data-detail-side="revenue" class="${detailSide === "revenue" ? "active" : ""}" aria-pressed="${detailSide === "revenue"}">${t.incomeTab}</button>${profile.normalizedDetail.some((row) => row.side === "other") ? `<button type="button" data-detail-side="other" style="grid-column:1/-1" class="${detailSide === "other" ? "active" : ""}" aria-pressed="${detailSide === "other"}">${t.otherTab}</button>` : ""}</div><div class="expanded-detail-controls"><label><span>${t.search}</span><input id="profile-detail-search" type="search" placeholder="${t.searchPlaceholder}" value="${escapeHtml(detailQuery)}"></label><label><span>${t.year}</span><select id="profile-detail-year"><option value="all">${t.allYears}</option>${detailYears.map((year) => `<option value="${year}"${String(year) === detailYear ? " selected" : ""}>${year}</option>`).join("")}</select></label><label><span>${t.stage}</span><select id="profile-detail-stage"><option value="all">${t.allStages}</option>${stages.map((stage) => `<option value="${escapeHtml(stage)}"${stage === detailStage ? " selected" : ""}>${escapeHtml(t[stage] || stage)}</option>`).join("")}</select></label></div><div id="profile-detail-visual-wrap">${visualDetailMarkup()}</div><details class="raw-detail-audit"><summary><span>${t.rawRows}</span><strong>${t.rawRowsOpen} · <b id="profile-detail-count"></b></strong></summary><div class="profile-table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t.nativeTableLabel)}"><table id="profile-detail"></table></div><button id="profile-detail-more" class="load-more" type="button"></button></details></section>
       </section>
       ${cityvizorSectionMarkup()}
       <section class="data-contract" id="metodika"><div><span class="kicker">${t.sourceKicker}</span><h2>${t.sourceTitle}</h2><p>${t.sourceCopy}</p></div><div class="source-list"><a href="${escapeHtml(profile.source_url || document.body.dataset.source)}" target="_blank" rel="noopener"><span>${t.officialSource}</span><strong>${t.open}</strong></a>${detailSourceLinks(t)}${profile.approved_budget_url ? `<a href="${escapeHtml(profile.approved_budget_url)}" target="_blank" rel="noopener"><span>${t.approvedBudget} ${escapeHtml(profile.approved_budget_year)}</span><strong>${t.open}</strong></a>` : ""}${profile.region_source_url ? `<a href="${escapeHtml(profile.region_source_url)}" target="_blank" rel="noopener"><span>${t.regionalAccounts}</span><strong>${t.open}</strong></a>` : ""}<a href="${escapeHtml(profileUrl)}"><span>${t.profileData}</span><strong>${t.json}</strong></a>${document.body.dataset.historyUrl ? `<a href="${escapeHtml(document.body.dataset.historyUrl)}"><span>${t.historyData}</span><strong>${t.json}</strong></a>` : ""}</div></section>`;
@@ -906,7 +1090,7 @@
       ? fetchJson(`/public-data/municipality-lines?country=${encodeURIComponent(warehouseTarget.country)}&code=${encodeURIComponent(warehouseTarget.code)}`).catch(() => null)
       : Promise.resolve(null),
     warehouseTarget
-      ? fetchJson(new URL("data/registry/municipal-item-labels.v1.json?v=20260902-polish-labels", assetRoot).href).catch(() => null)
+      ? fetchJson(new URL("data/registry/municipal-item-labels.v1.json?v=20261226-side-labels", assetRoot).href).catch(() => null)
       : Promise.resolve(null),
   ])
     .then(async ([data, historyData, rates, frenchLines, warehouseLines, itemLabels]) => {
@@ -932,8 +1116,11 @@
       profile.normalizedDetail = localizedRows(profile.detail || []);
       const availableSides = new Set(profile.normalizedDetail.map((row) => row.side));
       detailSide = availableSides.has("expenditure") ? "expenditure" : availableSides.has("revenue") ? "revenue" : "other";
-      const years = profile.normalizedDetail.map((row) => Number(row.year)).filter(Number.isFinite);
-      detailYear = years.length ? String(Math.max(...years)) : "all";
+      const years = [...new Set(profile.normalizedDetail.map((row) => Number(row.year)).filter(Number.isFinite))].sort((a, b) => b - a);
+      // The newest year may hold nothing but its grand total. Open on the newest one with lines to read.
+      const itemisedYear = years.find((year) => rankedLines(profile.country, profile.normalizedDetail.filter((row) => Number(row.year) === year && row.side === detailSide))
+        .some((row) => !isTotalLine(profile.country, lineKey(profile.country, row), row)));
+      detailYear = years.length ? String(itemisedYear ?? years[0]) : "all";
       const sideYearRows = profile.normalizedDetail.filter((row) => row.side === detailSide && String(row.year) === detailYear);
       detailStage = sideYearRows.some((row) => row.stage === "actual") ? "actual" : sideYearRows[0]?.stage || "all";
       render();

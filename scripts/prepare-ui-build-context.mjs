@@ -147,6 +147,7 @@ const files = [
   "methodology.html",
   "language-bootstrap.js",
   "country-routes.js",
+  "country-names.js",
   "global-footer.js",
   "global-nav.js",
   "map-view.js",

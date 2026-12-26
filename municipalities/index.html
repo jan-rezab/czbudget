@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="/language-bootstrap.js?v=20260822-no-language-flash"></script><link rel="stylesheet" href="../site-header.css?v=20260824-header-lockup" data-psd-site-header>
+<head><script src="/language-bootstrap.js?v=20261226-site-pages"></script><link rel="stylesheet" href="../site-header.css?v=20260824-header-lockup" data-psd-site-header>
   <script src="../global-nav.js?v=20260824-logo-120" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Municipality budgets across Europe — Public Spending Data</title>
-  <meta name="description" content="Explore municipal budgets across Europe, open Czechia's municipal detail, or filter the directory to all EU capitals.">
+  <title>Rozpočty obcí podle zemí — Public Spending Data</title>
+  <meta name="description" content="Najděte obec v Evropě, Asii nebo Americe, zkontrolujte dostupné roky a otevřete její rozpočet.">
   <link rel="canonical" href="https://publicspendingdata.org/municipalities/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/municipalities/?lang=cs">
   <link rel="alternate" hreflang="en" href="https://publicspendingdata.org/municipalities/?lang=en">
@@ -15,11 +15,11 @@
   <link rel="stylesheet" href="../municipalities.css?v=20260827-compact-hero">
   <link rel="stylesheet" href="../municipalities-navigator.css?v=20260909-country-spending-splits">
   <link rel="stylesheet" href="../municipalities-credits.css?v=20260822-hlidac-statu">
-  <link rel="stylesheet" href="../global-footer.css?v=20260822-hlidac">
+  <link rel="stylesheet" href="../global-footer.css?v=20260825-shared-lifecycle">
 
   <script src="../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
-  <script src="../municipalities.js?v=20260918-chart-integrity" defer></script>
-  <script src="../global-footer.js?v=20260822-hlidac" defer></script>
+  <script src="../municipalities.js?v=20261226-site-pages" defer></script>
+  <script src="../global-footer.js?v=20260825-shared-lifecycle" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,8 +30,8 @@
 <body class="municipalities-page">
   <psd-site-header></psd-site-header>
   <main id="top">
-    <nav class="municipality-switch" aria-label="Municipality views"><a class="active" href="./?lang=cs" data-view-link="europe" data-copy="viewEurope">Evropa</a><label><span data-copy="countryHomepage">Stránka země</span><select id="municipality-country-switch" aria-label="Stránka obcí podle země"></select></label></nav>
-    <section class="municipal-hero"><div><span class="eyebrow"><i class="live-dot"></i><span data-copy="eyebrow">Místní rozpočty · víceletá řada</span></span><h1 data-copy="title">Obce napříč<br><em>deseti zeměmi</em></h1><p data-copy="intro">Jedno místo pro dohledání obcí, kontrolu dostupných let a pochopení, co lze mezi zeměmi opravdu srovnávat.</p></div><div class="municipal-hero-stat"><span data-copy="covered">Pokryté obecní jednotky</span><strong id="total-entities">—</strong><small data-copy="sourceYears">2015–2025 · národní zdroje</small></div></section>
+    <nav class="municipality-switch" aria-label="Municipality views"><a class="active" href="./?lang=cs" data-view-link="europe" data-copy="viewEurope">Všechny země</a><label><span data-copy="countryHomepage">Stránka země</span><select id="municipality-country-switch" aria-label="Stránka obcí podle země"></select></label></nav>
+    <section class="municipal-hero"><div><span class="eyebrow"><i class="live-dot"></i><span data-copy="eyebrow">Místní rozpočty · víceletá řada</span></span><h1 data-copy="title">Rozpočty obcí podle zemí</h1><p data-copy="intro">Jedno místo pro dohledání obcí, kontrolu dostupných let a pochopení, co lze mezi zeměmi opravdu srovnávat.</p></div><div class="municipal-hero-stat"><span data-copy="covered">Obce s vlastním záznamem</span><strong id="total-entities">—</strong><small data-copy="sourceYears">2015–2025 · národní zdroje</small></div></section>
     <nav class="municipal-rail"><a href="#countries" data-copy="navCountries">Země</a><a href="#insights" data-copy="navInsights">Co data říkají</a><a href="#benchmark" data-copy="navBenchmark">Srovnání OECD</a><a href="#directory" data-copy="navDirectory">Adresář</a><a href="#method" data-copy="navMethod">Metodika</a><a href="#about-project" data-copy="navAbout">O projektu</a></nav>
     <section id="countries" class="municipal-section"><div class="section-heading"><div><span class="kicker" data-copy="countriesKicker">Přehled pokrytí</span><h2 data-copy="countriesTitle">Pokrytí dat podle země</h2></div><p data-copy="countriesCopy">Počty, roky, rozpočtové fáze a účetní rozsah zůstávají viditelné. Skutečnost nikdy nevydáváme za schválený rozpočet.</p></div><div id="country-grid" class="municipal-country-grid"></div></section>
     <section id="insights" class="municipal-section municipal-insights"><div class="section-heading"><div><span class="kicker" data-copy="insightsKicker">První zjištění</span><h2 data-copy="insightsTitle">Rozdíly mezi zeměmi</h2></div><p data-copy="insightsCopy">Největší překážkou srovnání je odlišná účetní fáze a rozsah, nikoli formát souboru.</p></div><div id="insight-grid" class="insight-grid"></div></section>
@@ -45,7 +45,7 @@
       <div class="project-about">
         <span class="kicker" data-copy="aboutKicker">O projektu</span>
         <h2 id="about-project-title" data-copy="aboutTitle">O Public Spending Data</h2>
-        <p data-copy="aboutCopy">Public Spending Data zpřístupňuje oficiální údaje o rozpočtech obcí a evropských měst na jednom místě. Zachovává původní zdroje, roky, měny i účetní rozsah, aby bylo jasné, co lze srovnávat a kde má srovnání hranice.</p>
+        <p data-copy="aboutCopy">Public Spending Data zpřístupňuje oficiální údaje o rozpočtech obcí a hlavních měst EU na jednom místě. Zachovává původní zdroje, roky, měny i účetní rozsah, aby bylo jasné, co lze srovnávat a kde má srovnání hranice.</p>
         <p class="project-about-note" data-copy="aboutNote">Projekt staví na otevřených datech veřejných institucí. Není oficiálním portálem žádné vlády ani samosprávy.</p>
       </div>
       <aside class="project-by" aria-labelledby="project-by-title">

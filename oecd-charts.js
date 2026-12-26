@@ -7,8 +7,8 @@
     CZE:["Česko","Czechia"],DEU:["Německo","Germany"],DNK:["Dánsko","Denmark"],FIN:["Finsko","Finland"],FRA:["Francie","France"],GBR:["Spojené království","United Kingdom"],POL:["Polsko","Poland"],SWE:["Švédsko","Sweden"],CHE:["Švýcarsko","Switzerland"],UKR:["Ukrajina","Ukraine"],USA:["Spojené státy","United States"],BRA:["Brazílie","Brazil"],ESP:["Španělsko","Spain"],JPN:["Japonsko","Japan"],NLD:["Nizozemsko","Netherlands"],NOR:["Norsko","Norway"],GRC:["Řecko","Greece"]
   };
   const C = {
-    cs:{source:"Zdroj a definice",year:"rok",missing:"OECD údaj pro tuto zemi není k dispozici.",loaded:"načtených zemí",market:"Před daněmi a transfery",disposable:"Po daních a transferech",reduction:"pokles nerovnosti",autonomous:"Vlastní rozhodování",shared:"Sdílené daně",central:"Centrálně určené / jiné",income:"Příjem vůči průměrné mzdě",wedge:"Daňový klín",single:"Jednotlivec bez dětí",family:"Pár, dvě děti, jeden příjem",parent:"Samoživitel/ka, dvě děti",total:"Celkem",publicSocial:"veřejné sociální výdaje",pensionIncome:"Příjem před důchodem vůči průměrné mzdě",replacement:"Čistá náhradová míra"},
-    en:{source:"Source and definition",year:"year",missing:"No OECD value is available for this country.",loaded:"loaded countries",market:"Before taxes and transfers",disposable:"After taxes and transfers",reduction:"inequality reduction",autonomous:"Own discretion",shared:"Tax sharing",central:"Centrally set / other",income:"Income relative to average wage",wedge:"Tax wedge",single:"Single, no children",family:"Couple, two children, one earner",parent:"Single parent, two children",total:"Total",publicSocial:"public social spending",pensionIncome:"Pre-retirement earnings relative to average wage",replacement:"Net replacement rate"}
+    cs:{source:"Zdroj a definice",year:"rok",missing:"OECD údaj pro tuto zemi není k dispozici.",notLoaded:"Údaje OECD pro tuto zemi na webu zatím nejsou.",failed:"Data OECD se nepodařilo načíst. Zkuste stránku načíst znovu.",loaded:"načtených zemí",market:"Před daněmi a transfery",disposable:"Po daních a transferech",reduction:"pokles nerovnosti",autonomous:"Vlastní rozhodování",shared:"Sdílené daně",central:"Centrálně určené / jiné",income:"Příjem vůči průměrné mzdě",wedge:"Daňový klín",single:"Jednotlivec bez dětí",family:"Pár, dvě děti, jeden příjem",parent:"Samoživitel/ka, dvě děti",total:"Celkem",publicSocial:"veřejné sociální výdaje",pensionIncome:"Příjem před důchodem vůči průměrné mzdě",replacement:"Čistá náhradová míra"},
+    en:{source:"Source and definition",year:"year",missing:"No OECD value is available for this country.",notLoaded:"OECD data for this country is not loaded on this site yet.",failed:"OECD data could not be loaded. Reload the page to try again.",loaded:"loaded countries",market:"Before taxes and transfers",disposable:"After taxes and transfers",reduction:"inequality reduction",autonomous:"Own discretion",shared:"Tax sharing",central:"Centrally set / other",income:"Income relative to average wage",wedge:"Tax wedge",single:"Single, no children",family:"Couple, two children, one earner",parent:"Single parent, two children",total:"Total",publicSocial:"public social spending",pensionIncome:"Pre-retirement earnings relative to average wage",replacement:"Net replacement rate"}
   };
   const PROGRAMMES = {
     old_age_survivors:["Stáří a pozůstalí","Old age and survivors","#192e2a"],incapacity:["Invalidita","Incapacity","#7b6b8d"],health:["Zdraví","Health","#287158"],family:["Rodina","Family","#a8b63f"],unemployment:["Nezaměstnanost","Unemployment","#c74c2f"],housing:["Bydlení","Housing","#8e7d68"],other:["Ostatní","Other","#8b8d83"]
@@ -24,7 +24,9 @@
   const country=()=>data?.countries?.[code];
   const header=(kicker,title,copy)=>`<header><div><span>${esc(kicker)}</span><h3>${esc(title)}</h3></div><p>${esc(copy)}</p></header>`;
   const canvas=(label,klass="")=>`<div class="oecd-chart-canvas${klass?` ${klass}`:""}" tabindex="0" role="region" aria-label="${esc(label)}">`;
-  const empty=root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(t().missing)}</p>`;};
+  // "Unavailable" describes the OECD; a country outside our loaded set is our own gap.
+  const gap=()=>country()?t().missing:t().notLoaded;
+  const empty=root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(gap())}</p>`;};
   function drawSharedLine(host,spec){
     window.PSDPlotReady.then(renderer=>{
       if(host.isConnected)renderer.render(host,{type:'line',locale:locale(),height:330,...spec});
@@ -184,7 +186,7 @@
   function renderDeepKpis(root){
     const keys=(root.dataset.keys||"").split(",").filter(Boolean);
     root.className="oecd-deep-kpis";
-    root.innerHTML=keys.map(key=>{const o=obs(code,key),m=data.metrics[key],unit=m?.[`unit_${lang}`]||"";return `<article><span>${esc(m?.[`label_${lang}`]||key)}</span><strong>${o?`${fmt(o.value,key.includes("gini")?3:1)} ${esc(unit)}`:"—"}</strong><small>${o?`${esc(t().year)} ${o.year}`:esc(t().missing)}</small></article>`}).join("");
+    root.innerHTML=keys.map(key=>{const o=obs(code,key),m=data.metrics[key],unit=m?.[`unit_${lang}`]||"";return `<article><span>${esc(m?.[`label_${lang}`]||key)}</span><strong>${o?`${fmt(o.value,key.includes("gini")?3:1)} ${esc(unit)}`:"—"}</strong><small>${o?`${esc(t().year)} ${o.year}`:esc(gap())}</small></article>`}).join("");
   }
   function renderSources(root){
     const ids=(root.dataset.sources||"").split(",").filter(Boolean);root.className="oecd-source-grid";
@@ -195,5 +197,5 @@
   function render(){if(!data)return;roots.forEach(root=>RENDERERS[root.dataset.oecdChart]?.(root));}
   addEventListener("countryprofilechange",event=>{code=event.detail.code;lang=event.detail.lang;render()});
   addEventListener("psdlanguagechange",event=>{lang=event.detail?.lang||lang;render()});
-  fetch("/data/oecd-key-metrics.v1.json").then(r=>{if(!r.ok)throw new Error(`OECD charts HTTP ${r.status}`);return r.json()}).then(payload=>{data=payload;render()}).catch(error=>{console.error(error);roots.forEach(empty)});
+  fetch("/data/oecd-key-metrics.v1.json").then(r=>{if(!r.ok)throw new Error(`OECD charts HTTP ${r.status}`);return r.json()}).then(payload=>{data=payload;render()}).catch(error=>{console.error(error);roots.forEach(root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(t().failed)}</p>`;})});
 })();

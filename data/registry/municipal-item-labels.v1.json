@@ -1,18 +1,81 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "registry": "municipal-item-labels",
-  "generated_at": "2026-08-31",
-  "note": "Native-language labels for municipal line-item codes, as published by each national source. Polish codes additionally include reader-facing English translations while retaining the source label for auditability.",
+  "generated_at": "2026-12-26",
+  "note": "Native-language labels for municipal line-item codes, as published by each national source. `countries` holds codes with one meaning; `by_side` holds codes that name different things in revenue and expenditure. `localized` adds a reader-facing English translation to the source label, which is retained for auditability; `sources` names the official classification behind it.",
+  "sources": {
+    "ESP": {
+      "title": "Orden EHA/3565/2008, de 3 de diciembre, por la que se aprueba la estructura de los presupuestos de las entidades locales (texto consolidado, anexos III y IV)",
+      "publisher": "Boletín Oficial del Estado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-19916",
+      "amended_by": "Orden HAP/419/2014, de 14 de marzo",
+      "retrieved_at": "2026-12-26",
+      "translation": "English names are editorial translations of the Spanish titles; the Spanish title is the source label."
+    },
+    "ITA": {
+      "title": "SIOPE, incassi e pagamenti dei comuni, titoli di entrata e di spesa",
+      "url": "https://www.siope.it/Siope/",
+      "translation": "English names are editorial translations of the Italian titles; the Italian title is the source label."
+    },
+    "POL": {
+      "title": "Rozporządzenie Ministra Finansów z dnia 2 marca 2010 r. w sprawie szczegółowej klasyfikacji dochodów, wydatków, przychodów i rozchodów (tekst jednolity)",
+      "publisher": "Dziennik Ustaw",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/513/text.pdf",
+      "amended_by": "Dz.U. 2022 poz. 1571 (https://api.sejm.gov.pl/eli/acts/DU/2022/1571/text.pdf)",
+      "retrieved_at": "2026-12-26",
+      "translation": "English names are editorial translations of the Polish titles; the Polish title is the source label."
+    }
+  },
   "localized": {
     "POL": {
       "expenditure": {
+        "230": {
+          "pl": "Wpłaty jednostek na państwowy fundusz celowy",
+          "en": "Payments to a state special-purpose fund"
+        },
+        "231": {
+          "pl": "Dotacja celowa przekazana gminie na zadania bieżące realizowane na podstawie porozumień (umów) między jednostkami samorządu terytorialnego",
+          "en": "Targeted grant to a municipality for current tasks under inter-municipal agreements"
+        },
+        "236": {
+          "pl": "Dotacja celowa z budżetu jednostki samorządu terytorialnego, udzielone w trybie art. 221 ustawy, na finansowanie lub dofinansowanie zadań zleconych do realizacji organizacjom prowadzącym działalność pożytku publicznego",
+          "en": "Targeted grant for tasks outsourced to public-benefit organisations"
+        },
         "248": {
           "pl": "Dotacja podmiotowa z budżetu dla samorządowej instytucji kultury",
           "en": "Operating grant from the budget to a municipal cultural institution"
         },
+        "254": {
+          "pl": "Dotacja podmiotowa z budżetu dla niepublicznej jednostki systemu oświaty",
+          "en": "Operating grant to a non-public education institution"
+        },
+        "263": {
+          "pl": "Dotacja przedmiotowa z budżetu dla jednostek niezaliczanych do sektora finansów publicznych",
+          "en": "Product-specific subsidy to entities outside the public finance sector"
+        },
+        "265": {
+          "pl": "Dotacja przedmiotowa z budżetu dla samorządowego zakładu budżetowego",
+          "en": "Product-specific subsidy to a local government budgetary establishment"
+        },
+        "271": {
+          "pl": "Dotacja celowa na pomoc finansową udzielaną między jednostkami samorządu terytorialnego na dofinansowanie własnych zadań bieżących",
+          "en": "Targeted grant between local governments to co-finance own current tasks"
+        },
+        "272": {
+          "pl": "Dotacja celowa z budżetu na finansowanie lub dofinansowanie prac remontowych i konserwatorskich obiektów zabytkowych przekazane jednostkom niezaliczanym do sektora finansów publicznych",
+          "en": "Targeted grant for repair and conservation of historic buildings, to entities outside the public finance sector"
+        },
+        "280": {
+          "pl": "Dotacja celowa z budżetu dla pozostałych jednostek zaliczanych do sektora finansów publicznych",
+          "en": "Targeted grant to other public finance sector entities"
+        },
         "282": {
           "pl": "Dotacja celowa z budżetu na finansowanie lub dofinansowanie zadań zleconych do realizacji stowarzyszeniom",
           "en": "Targeted subsidy from the budget to finance or co-finance tasks outsourced to associations"
+        },
+        "283": {
+          "pl": "Dotacja celowa z budżetu na finansowanie lub dofinansowanie zadań zleconych do realizacji pozostałym jednostkom niezaliczanym do sektora finansów publicznych",
+          "en": "Targeted grant for tasks outsourced to other entities outside the public finance sector"
         },
         "285": {
           "pl": "Wpłaty gmin na rzecz izb rolniczych w wysokości 2% uzyskanych wpływów z podatku rolnego",
@@ -25,6 +88,10 @@
         "291": {
           "pl": "Zwrot dotacji oraz płatności wykorzystanych niezgodnie z przeznaczeniem lub wykorzystanych z naruszeniem procedur, o których mowa w art. 184 ustawy, pobranych nienależnie lub w nadmiernej wysokości",
           "en": "Repayment of grants and payments misused or used in violation of the procedures referred to in Article 184 of the Act, unduly or excessively collected"
+        },
+        "296": {
+          "pl": "Przelewy redystrybucyjne",
+          "en": "Redistributive transfers"
         },
         "302": {
           "pl": "Wydatki osobowe niezaliczone do wynagrodzeń",
@@ -42,9 +109,21 @@
           "pl": "Stypendia dla uczniów",
           "en": "Scholarships for students"
         },
+        "325": {
+          "pl": "Stypendia różne",
+          "en": "Various scholarships"
+        },
         "326": {
           "pl": "Inne formy pomocy dla uczniów",
           "en": "Other forms of help for students"
+        },
+        "328": {
+          "pl": "Świadczenia związane z udzielaniem pomocy obywatelom Ukrainy",
+          "en": "Benefits related to assistance to citizens of Ukraine"
+        },
+        "329": {
+          "pl": "Świadczenia społeczne wypłacane obywatelom Ukrainy przebywającym na terytorium RP",
+          "en": "Social benefits paid to citizens of Ukraine staying in Poland"
         },
         "401": {
           "pl": "Wynagrodzenia osobowe pracowników",
@@ -53,6 +132,10 @@
         "404": {
           "pl": "Dodatkowe wynagrodzenie roczne",
           "en": "Additional annual remuneration"
+        },
+        "409": {
+          "pl": "Honoraria",
+          "en": "Fees to authors and performers"
         },
         "410": {
           "pl": "Wynagrodzenia agencyjno-prowizyjne",
@@ -90,6 +173,10 @@
           "pl": "Zakup środków żywności",
           "en": "Purchase of foodstuffs"
         },
+        "423": {
+          "pl": "Zakup leków, wyrobów medycznych i produktów biobójczych",
+          "en": "Purchase of medicines, medical devices and biocidal products"
+        },
         "424": {
           "pl": "Zakup środków dydaktycznych i książek",
           "en": "Purchase of teaching aids and books"
@@ -114,9 +201,21 @@
           "pl": "Zakup usług przez jednostki samorządu terytorialnego od innych jednostek samorządu terytorialnego",
           "en": "Purchase of services by local government units from other local government units"
         },
+        "435": {
+          "pl": "Zakup towarów (w szczególności materiałów, leków, żywności) w związku z pomocą obywatelom Ukrainy",
+          "en": "Purchase of goods (materials, medicines, food) for assistance to citizens of Ukraine"
+        },
         "436": {
           "pl": "Opłaty z tytułu zakupu usług telekomunikacyjnych",
           "en": "Fees for the purchase of telecommunications services"
+        },
+        "437": {
+          "pl": "Zakup usług związanych z pomocą obywatelom Ukrainy",
+          "en": "Purchase of services for assistance to citizens of Ukraine"
+        },
+        "438": {
+          "pl": "Zakup usług obejmujących tłumaczenia",
+          "en": "Purchase of translation services"
         },
         "439": {
           "pl": "Zakup usług obejmujących wykonanie ekspertyz, analiz i opinii",
@@ -129,6 +228,10 @@
         "441": {
           "pl": "Podróże służbowe krajowe",
           "en": "Domestic business travel"
+        },
+        "442": {
+          "pl": "Podróże służbowe zagraniczne",
+          "en": "Business travel abroad"
         },
         "443": {
           "pl": "Różne opłaty i składki",
@@ -146,6 +249,10 @@
           "pl": "Pozostałe podatki na rzecz budżetów jednostek samorządu terytorialnego",
           "en": "Other taxes for the benefit of the budgets of local government units"
         },
+        "451": {
+          "pl": "Opłaty na rzecz budżetu państwa",
+          "en": "Fees to the state budget"
+        },
         "452": {
           "pl": "Opłaty na rzecz budżetów jednostek samorządu terytorialnego",
           "en": "Fees for the budgets of local government units"
@@ -154,9 +261,25 @@
           "pl": "Podatek od towarów i usług (VAT).",
           "en": "Value-added tax (VAT)"
         },
+        "456": {
+          "pl": "Odsetki od dotacji oraz płatności: wykorzystanych niezgodnie z przeznaczeniem lub wykorzystanych z naruszeniem procedur, o których mowa w art. 184 ustawy, pobranych nienależnie lub w nadmiernej wysokości",
+          "en": "Interest on grants and payments that were misused, unduly received or overpaid"
+        },
+        "457": {
+          "pl": "Odsetki od nieterminowych wpłat z tytułu pozostałych podatków i opłat",
+          "en": "Interest on late payment of other taxes and fees"
+        },
         "458": {
           "pl": "Pozostałe odsetki",
           "en": "Other interest"
+        },
+        "459": {
+          "pl": "Kary i odszkodowania wypłacane na rzecz osób fizycznych",
+          "en": "Penalties and compensation paid to individuals"
+        },
+        "460": {
+          "pl": "Kary, odszkodowania i grzywny wypłacane na rzecz osób prawnych i innych jednostek organizacyjnych",
+          "en": "Penalties, compensation and fines paid to legal persons and other organisations"
         },
         "461": {
           "pl": "Koszty postępowania sądowego i prokuratorskiego",
@@ -174,6 +297,14 @@
           "pl": "Wynagrodzenia i uposażenia wypłacane w związku z pomocą obywatelom Ukrainy",
           "en": "Salaries and emoluments paid in connection with assistance to citizens of Ukraine"
         },
+        "475": {
+          "pl": "Wynagrodzenia nauczycieli wypłacane w związku z pomocą obywatelom Ukrainy",
+          "en": "Teacher pay related to assistance to citizens of Ukraine"
+        },
+        "478": {
+          "pl": "Składki na Fundusz Emerytur Pomostowych",
+          "en": "Contributions to the Bridging Pension Fund"
+        },
         "479": {
           "pl": "Wynagrodzenia osobowe nauczycieli",
           "en": "Teacher salaries"
@@ -185,6 +316,30 @@
         "481": {
           "pl": "Rezerwy",
           "en": "Reserves"
+        },
+        "484": {
+          "pl": "Honoraria, wynagrodzenia agencyjno-prowizyjne i wynagrodzenia bezosobowe wypłacane w związku z pomocą obywatelom Ukrainy",
+          "en": "Fees, commissions and contract-based pay related to assistance to citizens of Ukraine"
+        },
+        "485": {
+          "pl": "Składki i inne pochodne od wynagrodzeń pracowników wypłacanych w związku z pomocą obywatelom Ukrainy",
+          "en": "Payroll contributions on pay related to assistance to citizens of Ukraine"
+        },
+        "486": {
+          "pl": "Pozostałe wydatki bieżące na zadania związane z pomocą obywatelom Ukrainy",
+          "en": "Other current expenditure on assistance to citizens of Ukraine"
+        },
+        "495": {
+          "pl": "Różnice kursowe",
+          "en": "Exchange differences"
+        },
+        "601": {
+          "pl": "Wydatki na zakup i objęcie akcji i udziałów",
+          "en": "Purchase and acquisition of shares"
+        },
+        "602": {
+          "pl": "Wydatki na wniesienie wkładów do spółdzielni",
+          "en": "Contributions to cooperatives"
         },
         "605": {
           "pl": "Wydatki inwestycyjne jednostek budżetowych",
@@ -201,6 +356,10 @@
         "617": {
           "pl": "Wpłaty jednostek na państwowy fundusz celowy na finansowanie lub dofinansowanie zadań inwestycyjnych",
           "en": "Payments of units to the state special purpose fund to finance or co-finance investment tasks"
+        },
+        "621": {
+          "pl": "Dotacja celowa z budżetu na finansowanie lub dofinansowanie kosztów realizacji inwestycji i zakupów inwestycyjnych samorządowych zakładów budżetowych",
+          "en": "Targeted grant for investment by local government budgetary establishments"
         },
         "622": {
           "pl": "Dotacja celowa z budżetu na finansowanie lub dofinansowanie kosztów realizacji inwestycji i zakupów inwestycyjnych innych jednostek sektora finansów publicznych",
@@ -268,6 +427,10 @@
           "pl": "Wpływy z podatku od spadków i darowizn",
           "en": "Inheritance and gift tax receipts"
         },
+        "037": {
+          "pl": "Wpływy z opłaty od posiadania psów",
+          "en": "Dog ownership fee"
+        },
         "041": {
           "pl": "Wpływy z opłaty skarbowej",
           "en": "Proceeds from stamp duty"
@@ -275,6 +438,18 @@
         "043": {
           "pl": "Wpływy z opłaty targowej",
           "en": "Market-fee receipts"
+        },
+        "044": {
+          "pl": "Wpływy z opłaty miejscowej",
+          "en": "Local visitor fee"
+        },
+        "046": {
+          "pl": "Wpływy z opłaty eksploatacyjnej",
+          "en": "Mineral extraction fee"
+        },
+        "047": {
+          "pl": "Wpływy z opłat za trwały zarząd, użytkowanie i służebności",
+          "en": "Fees for permanent management, usufruct and easements"
         },
         "048": {
           "pl": "Wpływy z opłat za zezwolenia na sprzedaż napojów alkoholowych",
@@ -292,9 +467,25 @@
           "pl": "Wpływy z opłat z tytułu użytkowania wieczystego nieruchomości",
           "en": "Proceeds from fees for perpetual usufruct of real estate"
         },
+        "057": {
+          "pl": "Wpływy z tytułu grzywien, mandatów i innych kar pieniężnych od osób fizycznych",
+          "en": "Fines and other monetary penalties from individuals"
+        },
+        "058": {
+          "pl": "Wpływy z tytułu grzywien i innych kar pieniężnych od osób prawnych i innych jednostek organizacyjnych",
+          "en": "Fines and other monetary penalties from legal persons and other organisations"
+        },
+        "061": {
+          "pl": "Wpływy z opłat egzaminacyjnych oraz opłat za wydawanie świadectw, dyplomów, zaświadczeń, certyfikatów i ich duplikatów",
+          "en": "Examination fees and fees for certificates, diplomas and duplicates"
+        },
         "062": {
           "pl": "Wpływy z opłat za zezwolenia, akredytacje oraz opłaty ewidencyjne, w tym opłaty za częstotliwości",
           "en": "Proceeds from fees for permits, accreditations and registration fees, including frequency fees"
+        },
+        "063": {
+          "pl": "Wpływy z tytułu opłat i kosztów sądowych oraz innych opłat uiszczanych na rzecz Skarbu Państwa z tytułu postępowania sądowego i prokuratorskiego",
+          "en": "Court fees and costs and other fees from court and prosecution proceedings"
         },
         "064": {
           "pl": "Wpływy z tytułu kosztów egzekucyjnych, opłaty komorniczej i kosztów upomnień",
@@ -316,13 +507,41 @@
           "pl": "Wpływy z najmu i dzierżawy składników majątkowych Skarbu Państwa, jednostek samorządu terytorialnego lub innych jednostek zaliczanych do sektora finansów publicznych oraz innych umów o podobnym charakterze",
           "en": "Proceeds from the rental and lease of assets of the State Treasury, local government units or other units included in the public finance sector and other agreements of a similar nature"
         },
+        "076": {
+          "pl": "Wpływy z tytułu przekształcenia prawa użytkowania wieczystego w prawo własności",
+          "en": "Conversion of perpetual usufruct into ownership"
+        },
         "077": {
           "pl": "Wpłaty z tytułu odpłatnego nabycia prawa własności oraz prawa użytkowania wieczystego nieruchomości",
           "en": "Payments for the acquisition of ownership rights and the right of perpetual usufruct of real estate for a fee"
         },
+        "078": {
+          "pl": "Wpływy ze zbycia praw majątkowych",
+          "en": "Sale of property rights"
+        },
+        "080": {
+          "pl": "Wpływy z tytułu odszkodowania za przejęte nieruchomości pod inwestycje celu publicznego",
+          "en": "Compensation for real estate taken over for public investment"
+        },
         "083": {
           "pl": "Wpływy z usług",
           "en": "Proceeds from services"
+        },
+        "084": {
+          "pl": "Wpływy ze sprzedaży wyrobów",
+          "en": "Sale of products"
+        },
+        "087": {
+          "pl": "Wpływy ze sprzedaży składników majątkowych",
+          "en": "Sale of assets"
+        },
+        "088": {
+          "pl": "Wpływy z opłaty prolongacyjnej",
+          "en": "Payment deferral fee"
+        },
+        "090": {
+          "pl": "Wpływy z odsetek od dotacji oraz płatności: wykorzystanych niezgodnie z przeznaczeniem lub wykorzystanych z naruszeniem procedur, o których mowa w art. 184 ustawy, pobranych nienależnie lub w nadmiernej wysokości",
+          "en": "Interest on grants and payments that were misused, unduly received or overpaid"
         },
         "091": {
           "pl": "Wpływy z odsetek od nieterminowych wpłat z tytułu podatków i opłat",
@@ -347,6 +566,10 @@
         "097": {
           "pl": "Wpływy z różnych dochodów",
           "en": "Miscellaneous income"
+        },
+        "200": {
+          "pl": "Dotacja celowa w ramach programów finansowanych z udziałem środków europejskich oraz środków, o których mowa w art. 5 ust. 1 pkt 3 oraz ust. 3 pkt 5 i 6 ustawy, lub płatności w ramach budżetu środków europejskich, z wyłączeniem dochodów klasyfikowanych w paragrafie 205",
+          "en": "Targeted grant under programmes co-financed by European funds, except revenue classified in paragraph 205"
         },
         "201": {
           "pl": "Dotacja celowa otrzymana z budżetu państwa na realizację zadań bieżących z zakresu administracji rządowej oraz innych zadań zleconych gminie (związkom gmin, związkom powiatowo-gminnym) ustawami",
@@ -376,29 +599,77 @@
           "pl": "Środki z Funduszu Pomocy na finansowanie lub dofinansowanie zadań bieżących w zakresie pomocy obywatelom Ukrainy",
           "en": "Resources from the Assistance Fund for financing or co-financing current tasks in the field of assistance to citizens of Ukraine"
         },
+        "217": {
+          "pl": "Środki otrzymane z państwowych funduszy celowych na realizację zadań bieżących jednostek sektora finansów publicznych",
+          "en": "Funds received from state special-purpose funds for current tasks"
+        },
         "218": {
           "pl": "Środki z Funduszu Przeciwdziałania COVID-19 na finansowanie lub dofinansowanie realizacji zadań związanych z przeciwdziałaniem COVID-19",
           "en": "Funds from the COVID-19 Prevention Fund to finance or co-finance the implementation of tasks related to counteracting COVID-19"
+        },
+        "231": {
+          "pl": "Dotacja celowa otrzymana z gminy na zadania bieżące realizowane na podstawie porozumień (umów) między jednostkami samorządu terytorialnego",
+          "en": "Targeted grant received from a municipality for current tasks under local government agreements"
+        },
+        "232": {
+          "pl": "Dotacja celowa otrzymana z powiatu na zadania bieżące realizowane na podstawie porozumień (umów) między jednostkami samorządu terytorialnego",
+          "en": "Targeted grant received from a county (powiat) for current tasks under local government agreements"
+        },
+        "233": {
+          "pl": "Dotacja celowa otrzymana od samorządu województwa na zadania bieżące realizowane na podstawie porozumień (umów) między jednostkami samorządu terytorialnego",
+          "en": "Targeted grant received from the regional (voivodeship) government for current tasks under local government agreements"
         },
         "236": {
           "pl": "Dochody jednostek samorządu terytorialnego związane z realizacją zadań z zakresu administracji rządowej oraz innych zadań zleconych ustawami",
           "en": "Income of local government units related to the implementation of tasks in the field of government administration and other tasks commissioned by statutes"
         },
+        "237": {
+          "pl": "Wpływy do budżetu nadwyżki środków obrotowych samorządowego zakładu budżetowego",
+          "en": "Surplus working capital paid in by a local government budgetary establishment"
+        },
+        "240": {
+          "pl": "Wpływy do budżetu pozostałości środków finansowych gromadzonych na wydzielonym rachunku jednostki budżetowej",
+          "en": "Remaining balance of a budget unit's separate account paid into the budget"
+        },
+        "244": {
+          "pl": "Dotacja otrzymana z państwowego funduszu celowego na realizację zadań bieżących jednostek sektora finansów publicznych",
+          "en": "Grant received from a state special-purpose fund for current tasks"
+        },
         "246": {
           "pl": "Środki otrzymane od pozostałych jednostek zaliczanych do sektora finansów publicznych na realizacje zadań bieżących jednostek zaliczanych do sektora finansów publicznych",
           "en": "Funds received from other entities included in the public finance sector for the implementation of current tasks of entities included in the public finance sector"
+        },
+        "268": {
+          "pl": "Rekompensaty utraconych dochodów w podatkach i opłatach lokalnych",
+          "en": "Compensation for lost local tax and fee revenue"
         },
         "269": {
           "pl": "Środki z Funduszu Pracy otrzymane na realizację zadań wynikających z odrębnych ustaw",
           "en": "Funds from the Labour Fund received for the implementation of tasks resulting from separate acts"
         },
+        "270": {
+          "pl": "Środki na dofinansowanie własnych zadań bieżących gmin, powiatów (związków gmin, związków powiatowo-gminnych, związków powiatów), samorządów województw, pozyskane z innych źródeł",
+          "en": "Funds from other sources to co-finance own current tasks of local governments"
+        },
+        "271": {
+          "pl": "Dotacja celowa otrzymana z tytułu pomocy finansowej udzielanej między jednostkami samorządu terytorialnego na dofinansowanie własnych zadań bieżących",
+          "en": "Targeted grant received from another local government to co-finance own current tasks"
+        },
         "275": {
           "pl": "Środki na uzupełnienie dochodów gmin",
           "en": "Funds to supplement the income of municipalities"
         },
+        "291": {
+          "pl": "Wpływy ze zwrotów dotacji oraz płatności wykorzystanych niezgodnie z przeznaczeniem lub wykorzystanych z naruszeniem procedur, o których mowa w art. 184 ustawy, pobranych nienależnie lub w nadmiernej wysokości",
+          "en": "Refunds of grants and payments that were misused, unduly received or overpaid"
+        },
         "292": {
           "pl": "Subwencje ogólne z budżetu państwa",
           "en": "General subsidies from the state budget"
+        },
+        "295": {
+          "pl": "Wpływy ze zwrotów niewykorzystanych dotacji oraz płatności",
+          "en": "Refunds of unused grants and payments"
         },
         "609": {
           "pl": "Środki z Funduszu Przeciwdziałania COVID-19 na finansowanie lub dofinansowanie kosztów realizacji inwestycji i zakupów inwestycyjnych związanych z przeciwdziałaniem COVID-19",
@@ -407,6 +678,26 @@
         "625": {
           "pl": "Dotacja celowa w ramach programów finansowych z udziałem środków europejskich oraz środków, o których mowa w art. 5 ust. 3 pkt 5 lit. a i b ustawy, lub płatności w ramach budżetu środków europejskich, realizowanych przez jednostki samorządu terytorialnego",
           "en": "Targeted subsidy under financial programmes with the participation of European funds and funds referred to in Article 5 (3) (5) (a) and (b) of the Act, or payments under the budget of European funds, carried out by local government units"
+        },
+        "626": {
+          "pl": "Dotacja otrzymana z państwowego funduszu celowego na finansowanie lub dofinansowanie kosztów realizacji inwestycji i zakupów inwestycyjnych jednostek sektora finansów publicznych",
+          "en": "Grant received from a state special-purpose fund for investment"
+        },
+        "628": {
+          "pl": "Środki otrzymane od pozostałych jednostek zaliczanych do sektora finansów publicznych na finansowanie lub dofinansowanie kosztów realizacji inwestycji i zakupów inwestycyjnych jednostek zaliczanych do sektora finansów publicznych",
+          "en": "Funds received from other public finance sector entities for investment"
+        },
+        "629": {
+          "pl": "Środki na dofinansowanie własnych inwestycji gmin, powiatów (związków gmin, związków powiatowo-gminnych, związków powiatów), samorządów województw, pozyskane z innych źródeł",
+          "en": "Funds from other sources to co-finance own investment of local governments"
+        },
+        "630": {
+          "pl": "Dotacja celowa otrzymana z tytułu pomocy finansowej udzielanej między jednostkami samorządu terytorialnego na dofinansowanie własnych zadań inwestycyjnych i zakupów inwestycyjnych",
+          "en": "Targeted grant received from another local government to co-finance own investment"
+        },
+        "631": {
+          "pl": "Dotacja celowa otrzymana z budżetu państwa na inwestycje i zakupy inwestycyjne z zakresu administracji rządowej oraz innych zadań zleconych gminom ustawami",
+          "en": "Targeted grant from the state budget for investment in government tasks delegated to municipalities"
         },
         "633": {
           "pl": "Dotacja celowa otrzymana z budżetu państwa na realizację inwestycji i zakupów inwestycyjnych własnych gmin (związków gmin, związków powiatowo-gminnych)",
@@ -428,6 +719,2132 @@
           "pl": "Dotacja celowa otrzymana z samorządu województwa na inwestycje i zakupy inwestycyjne realizowane na podstawie porozumień (umów) między jednostkami samorządu terytorialnego",
           "en": "Targeted subsidy received from the voivodeship self-government for investments and investment purchases carried out on the basis of agreements (contracts) between local government units"
         }
+      }
+    },
+    "ITA": {
+      "revenue": {
+        "0": {
+          "it": "Incassi da regolarizzare",
+          "en": "Receipts to be regularised"
+        },
+        "1": {
+          "it": "Entrate correnti tributarie, contributive e perequative",
+          "en": "Current revenue from taxes, contributions and equalisation"
+        },
+        "2": {
+          "it": "Trasferimenti correnti",
+          "en": "Current transfers"
+        },
+        "3": {
+          "it": "Entrate extratributarie",
+          "en": "Non-tax revenue"
+        },
+        "4": {
+          "it": "Entrate in conto capitale",
+          "en": "Capital revenue"
+        },
+        "5": {
+          "it": "Riduzione di attività finanziarie",
+          "en": "Reduction of financial assets"
+        },
+        "6": {
+          "it": "Accensione di prestiti",
+          "en": "New borrowing"
+        },
+        "7": {
+          "it": "Anticipazioni di tesoreria",
+          "en": "Treasury advances received"
+        },
+        "9": {
+          "it": "Entrate per conto terzi e partite di giro",
+          "en": "Receipts on behalf of third parties and clearing items"
+        }
+      },
+      "expenditure": {
+        "0": {
+          "it": "Pagamenti da regolarizzare",
+          "en": "Payments to be regularised"
+        },
+        "1": {
+          "it": "Spese correnti",
+          "en": "Current expenditure"
+        },
+        "2": {
+          "it": "Spese in conto capitale",
+          "en": "Capital expenditure"
+        },
+        "3": {
+          "it": "Incremento di attività finanziarie",
+          "en": "Increase in financial assets"
+        },
+        "4": {
+          "it": "Rimborso di prestiti",
+          "en": "Loan repayments"
+        },
+        "5": {
+          "it": "Chiusura anticipazioni di tesoreria",
+          "en": "Repayment of treasury advances"
+        },
+        "7": {
+          "it": "Spese per conto terzi e partite di giro",
+          "en": "Payments on behalf of third parties and clearing items"
+        }
+      }
+    },
+    "ESP": {
+      "expenditure": {
+        "1": {
+          "es": "Gastos de personal",
+          "en": "Staff costs"
+        },
+        "2": {
+          "es": "Gastos corrientes en bienes y servicios",
+          "en": "Current spending on goods and services"
+        },
+        "3": {
+          "es": "Gastos financieros",
+          "en": "Financial costs"
+        },
+        "4": {
+          "es": "Transferencias corrientes",
+          "en": "Current transfers"
+        },
+        "5": {
+          "es": "Fondo de Contingencia y Otros Imprevistos",
+          "en": "Contingency fund and other unforeseen items"
+        },
+        "6": {
+          "es": "Inversiones reales",
+          "en": "Capital investment"
+        },
+        "7": {
+          "es": "Transferencias de capital",
+          "en": "Capital transfers"
+        },
+        "8": {
+          "es": "Activos financieros",
+          "en": "Financial assets"
+        },
+        "9": {
+          "es": "Pasivos financieros",
+          "en": "Financial liabilities"
+        },
+        "10": {
+          "es": "Órganos de gobierno y personal directivo",
+          "en": "Elected officials and senior management"
+        },
+        "11": {
+          "es": "Personal eventual",
+          "en": "Political advisers and temporary appointees"
+        },
+        "12": {
+          "es": "Personal Funcionario",
+          "en": "Career civil servants"
+        },
+        "13": {
+          "es": "Personal laboral",
+          "en": "Contract staff"
+        },
+        "14": {
+          "es": "Otro personal",
+          "en": "Other staff"
+        },
+        "15": {
+          "es": "Incentivos al rendimiento",
+          "en": "Performance incentives"
+        },
+        "16": {
+          "es": "Cuotas, prestaciones y gastos sociales a cargo del empleador",
+          "en": "Employer social contributions, benefits and staff welfare"
+        },
+        "20": {
+          "es": "Arrendamientos y cánones",
+          "en": "Rents and royalties"
+        },
+        "21": {
+          "es": "Reparaciones, mantenimiento y conservación",
+          "en": "Repairs, maintenance and upkeep"
+        },
+        "22": {
+          "es": "Material, suministros y otros",
+          "en": "Materials, supplies and other"
+        },
+        "23": {
+          "es": "Indemnizaciones por razón del servicio",
+          "en": "Reimbursement of service expenses"
+        },
+        "24": {
+          "es": "Gastos de publicaciones",
+          "en": "Publication costs"
+        },
+        "25": {
+          "es": "Trabajos realizados por administraciones públicas y otras entidades públicas",
+          "en": "Work carried out by public administrations and other public bodies"
+        },
+        "26": {
+          "es": "Trabajos realizados por Instituciones sin fines de lucro",
+          "en": "Work carried out by non-profit institutions"
+        },
+        "30": {
+          "es": "De Deuda Pública en euros",
+          "en": "Costs of euro public debt"
+        },
+        "31": {
+          "es": "De préstamos y otras operaciones financieras en euros",
+          "en": "Costs of euro loans and other financial operations"
+        },
+        "32": {
+          "es": "De Deuda Pública en moneda distinta del euro",
+          "en": "Costs of non-euro public debt"
+        },
+        "33": {
+          "es": "De préstamos y otras operaciones financieras en moneda distinta del euro",
+          "en": "Costs of non-euro loans and other financial operations"
+        },
+        "34": {
+          "es": "De depósitos, fianzas y otros",
+          "en": "Costs of deposits, guarantees and other"
+        },
+        "35": {
+          "es": "Intereses de demora y otros gastos financieros",
+          "en": "Late-payment interest and other financial costs"
+        },
+        "40": {
+          "es": "A la Administración General de la Entidad local",
+          "en": "To the local entity's general administration (current)"
+        },
+        "41": {
+          "es": "A Organismos Autónomos de la Entidad local",
+          "en": "To the local entity's autonomous bodies (current)"
+        },
+        "42": {
+          "es": "A la Administración del Estado",
+          "en": "To central government (current)"
+        },
+        "43": {
+          "es": "A la Seguridad Social",
+          "en": "To Social Security (current)"
+        },
+        "44": {
+          "es": "A entes públicos y sociedades mercantiles de la Entidad local",
+          "en": "To the local entity's public entities and companies (current)"
+        },
+        "45": {
+          "es": "A Comunidades Autónomas",
+          "en": "To autonomous communities (current)"
+        },
+        "46": {
+          "es": "A Entidades locales",
+          "en": "To local entities (current)"
+        },
+        "47": {
+          "es": "A Empresas privadas",
+          "en": "To private companies (current)"
+        },
+        "48": {
+          "es": "A Familias e Instituciones sin fines de lucro",
+          "en": "To households and non-profit institutions (current)"
+        },
+        "49": {
+          "es": "Al exterior",
+          "en": "To recipients abroad (current)"
+        },
+        "50": {
+          "es": "Dotación al Fondo de Contingencia de ejecución presupuestaria",
+          "en": "Allocation to the budget execution contingency fund"
+        },
+        "60": {
+          "es": "Inversión nueva en infraestructuras y bienes destinados al uso general",
+          "en": "New investment in infrastructure and assets for general use"
+        },
+        "61": {
+          "es": "Inversiones de reposición de infraestructuras y bienes destinados al uso general",
+          "en": "Replacement investment in infrastructure and assets for general use"
+        },
+        "62": {
+          "es": "Inversión nueva asociada al funcionamiento operativo de los servicios",
+          "en": "New investment in the operation of services"
+        },
+        "63": {
+          "es": "Inversión de reposición asociada al funcionamiento operativo de los servicios",
+          "en": "Replacement investment in the operation of services"
+        },
+        "64": {
+          "es": "Gastos en inversiones de carácter inmaterial",
+          "en": "Intangible investment"
+        },
+        "65": {
+          "es": "Inversiones gestionadas para otros entes públicos",
+          "en": "Investment managed for other public bodies"
+        },
+        "68": {
+          "es": "Gastos en inversiones de bienes patrimoniales",
+          "en": "Investment in income-producing municipal property"
+        },
+        "69": {
+          "es": "Inversiones en bienes comunales",
+          "en": "Investment in communal property"
+        },
+        "70": {
+          "es": "A la Administración General de la entidad local",
+          "en": "To the local entity's general administration (capital)"
+        },
+        "71": {
+          "es": "A Organismos Autónomos de la entidad local",
+          "en": "To the local entity's autonomous bodies (capital)"
+        },
+        "72": {
+          "es": "A la Administración del Estado",
+          "en": "To central government (capital)"
+        },
+        "73": {
+          "es": "A la Seguridad Social",
+          "en": "To Social Security (capital)"
+        },
+        "74": {
+          "es": "A entes públicos y sociedades mercantiles de la entidad local",
+          "en": "To the local entity's public entities and companies (capital)"
+        },
+        "75": {
+          "es": "A Comunidades Autónomas",
+          "en": "To autonomous communities (capital)"
+        },
+        "76": {
+          "es": "A Entidades locales",
+          "en": "To local entities (capital)"
+        },
+        "77": {
+          "es": "A Empresas privadas",
+          "en": "To private companies (capital)"
+        },
+        "78": {
+          "es": "A Familias e Instituciones sin fines de lucro",
+          "en": "To households and non-profit institutions (capital)"
+        },
+        "79": {
+          "es": "Al exterior",
+          "en": "To recipients abroad (capital)"
+        },
+        "80": {
+          "es": "Adquisición de deuda del sector público",
+          "en": "Purchase of public-sector debt"
+        },
+        "81": {
+          "es": "Adquisición de obligaciones y bonos fuera del sector público",
+          "en": "Purchase of bonds issued outside the public sector"
+        },
+        "82": {
+          "es": "Concesión de préstamos al sector público",
+          "en": "Loans granted to the public sector"
+        },
+        "83": {
+          "es": "Concesión de préstamos fuera del sector público",
+          "en": "Loans granted outside the public sector"
+        },
+        "84": {
+          "es": "Constitución de depósitos y fianzas",
+          "en": "Deposits and guarantees lodged"
+        },
+        "85": {
+          "es": "Adquisición de acciones y participaciones del sector público",
+          "en": "Purchase of public-sector shares and holdings"
+        },
+        "86": {
+          "es": "Adquisición de acciones y participaciones fuera del sector público",
+          "en": "Purchase of shares and holdings outside the public sector"
+        },
+        "87": {
+          "es": "Aportaciones patrimoniales",
+          "en": "Capital contributions"
+        },
+        "90": {
+          "es": "Amortización de Deuda Pública en euros",
+          "en": "Repayment of euro public debt"
+        },
+        "91": {
+          "es": "Amortización de préstamos y de operaciones en euros",
+          "en": "Repayment of euro loans and operations"
+        },
+        "92": {
+          "es": "Amortización de Deuda Pública en moneda distinta del euro",
+          "en": "Repayment of non-euro public debt"
+        },
+        "93": {
+          "es": "Amortización de préstamos en moneda distinta del euro",
+          "en": "Repayment of non-euro loans"
+        },
+        "94": {
+          "es": "Devolución de depósitos y fianzas",
+          "en": "Return of deposits and guarantees"
+        },
+        "100": {
+          "es": "Retribuciones básicas y otras remuneraciones de los miembros de los órganos de gobierno",
+          "en": "Basic pay and other remuneration of elected officials"
+        },
+        "101": {
+          "es": "Retribuciones básicas y otras remuneraciones del personal directivo",
+          "en": "Basic pay and other remuneration of senior management"
+        },
+        "107": {
+          "es": "Contribuciones a planes y fondos de pensiones",
+          "en": "Pension plan contributions (officials and senior management)"
+        },
+        "110": {
+          "es": "Retribuciones básicas y otras remuneraciones de personal eventual",
+          "en": "Basic pay and other remuneration of political appointees"
+        },
+        "117": {
+          "es": "Contribuciones a planes y fondos de pensiones",
+          "en": "Pension plan contributions (political appointees)"
+        },
+        "120": {
+          "es": "Retribuciones básicas",
+          "en": "Basic pay (civil servants)"
+        },
+        "121": {
+          "es": "Retribuciones complementarias",
+          "en": "Supplementary pay (civil servants)"
+        },
+        "122": {
+          "es": "Retribuciones en especie",
+          "en": "Pay in kind (civil servants)"
+        },
+        "124": {
+          "es": "Retribuciones de funcionarios en prácticas",
+          "en": "Pay of trainee civil servants"
+        },
+        "127": {
+          "es": "Contribuciones a planes y fondos de pensiones",
+          "en": "Pension plan contributions (civil servants)"
+        },
+        "130": {
+          "es": "Laboral fijo",
+          "en": "Permanent contract staff"
+        },
+        "131": {
+          "es": "Laboral temporal",
+          "en": "Temporary contract staff"
+        },
+        "132": {
+          "es": "Retribuciones en especie",
+          "en": "Pay in kind (contract staff)"
+        },
+        "137": {
+          "es": "Contribuciones a planes y fondos de pensiones",
+          "en": "Pension plan contributions (contract staff)"
+        },
+        "143": {
+          "es": "Otro personal",
+          "en": "Other staff"
+        },
+        "147": {
+          "es": "Contribuciones a planes y fondos de pensiones",
+          "en": "Pension plan contributions (other staff)"
+        },
+        "150": {
+          "es": "Productividad",
+          "en": "Productivity pay"
+        },
+        "151": {
+          "es": "Gratificaciones",
+          "en": "Bonuses for extraordinary services"
+        },
+        "152": {
+          "es": "Otros incentivos al rendimiento",
+          "en": "Other performance incentives"
+        },
+        "153": {
+          "es": "Complemento dedicación especial",
+          "en": "Special dedication supplement"
+        },
+        "160": {
+          "es": "Cuotas sociales",
+          "en": "Employer social contributions"
+        },
+        "161": {
+          "es": "Prestaciones sociales",
+          "en": "Social benefits"
+        },
+        "162": {
+          "es": "Gastos sociales del personal",
+          "en": "Staff welfare costs"
+        },
+        "164": {
+          "es": "Complemento familiar",
+          "en": "Family supplement"
+        },
+        "200": {
+          "es": "Arrendamientos de terrenos y bienes naturales",
+          "en": "Rental of land and natural assets"
+        },
+        "202": {
+          "es": "Arrendamientos de edificios y otras construcciones",
+          "en": "Rental of buildings and other structures"
+        },
+        "203": {
+          "es": "Arrendamientos de maquinaria, instalaciones y utillaje",
+          "en": "Rental of machinery, installations and tools"
+        },
+        "204": {
+          "es": "Arrendamientos de material de transporte",
+          "en": "Rental of transport equipment"
+        },
+        "205": {
+          "es": "Arrendamientos de mobiliario y enseres",
+          "en": "Rental of furniture and fittings"
+        },
+        "206": {
+          "es": "Arrendamientos de equipos para procesos de información",
+          "en": "Rental of IT equipment"
+        },
+        "208": {
+          "es": "Arrendamientos de otro inmovilizado material",
+          "en": "Rental of other tangible fixed assets"
+        },
+        "209": {
+          "es": "Cánones",
+          "en": "Royalties and licence fees"
+        },
+        "210": {
+          "es": "Infraestructuras y bienes naturales",
+          "en": "Upkeep of infrastructure and natural assets"
+        },
+        "212": {
+          "es": "Edificios y otras construcciones",
+          "en": "Upkeep of buildings and other structures"
+        },
+        "213": {
+          "es": "Maquinaria, instalaciones técnicas y utillaje",
+          "en": "Upkeep of machinery, technical installations and tools"
+        },
+        "214": {
+          "es": "Elementos de transporte",
+          "en": "Upkeep of transport equipment"
+        },
+        "215": {
+          "es": "Mobiliario",
+          "en": "Upkeep of furniture"
+        },
+        "216": {
+          "es": "Equipos para procesos de información",
+          "en": "Upkeep of IT equipment"
+        },
+        "219": {
+          "es": "Otro inmovilizado material",
+          "en": "Upkeep of other tangible fixed assets"
+        },
+        "220": {
+          "es": "Material de oficina",
+          "en": "Office supplies"
+        },
+        "221": {
+          "es": "Suministros",
+          "en": "Utilities and supplies"
+        },
+        "222": {
+          "es": "Comunicaciones",
+          "en": "Communications"
+        },
+        "223": {
+          "es": "Transportes",
+          "en": "Transport"
+        },
+        "224": {
+          "es": "Primas de seguros",
+          "en": "Insurance premiums"
+        },
+        "225": {
+          "es": "Tributos",
+          "en": "Taxes paid"
+        },
+        "226": {
+          "es": "Gastos diversos",
+          "en": "Miscellaneous expenses"
+        },
+        "227": {
+          "es": "Trabajos realizados por otras empresas y profesionales",
+          "en": "Work contracted out to companies and professionals"
+        },
+        "230": {
+          "es": "Dietas",
+          "en": "Subsistence allowances"
+        },
+        "231": {
+          "es": "Locomoción",
+          "en": "Travel expenses"
+        },
+        "233": {
+          "es": "Otras indemnizaciones",
+          "en": "Other reimbursements"
+        },
+        "240": {
+          "es": "Gastos de edición y distribución",
+          "en": "Publishing and distribution costs"
+        },
+        "300": {
+          "es": "Intereses",
+          "en": "Interest (euro public debt)"
+        },
+        "301": {
+          "es": "Gastos de emisión, modificación y cancelación",
+          "en": "Issue, amendment and cancellation costs (euro public debt)"
+        },
+        "309": {
+          "es": "Otros gastos financieros de Deuda Pública en euros",
+          "en": "Other financial costs of euro public debt"
+        },
+        "310": {
+          "es": "Intereses",
+          "en": "Interest (euro loans)"
+        },
+        "311": {
+          "es": "Gastos de formalización, modificación y cancelación",
+          "en": "Arrangement, amendment and cancellation costs (euro loans)"
+        },
+        "319": {
+          "es": "Otros gastos financieros de préstamos y otras operaciones financieras en euros",
+          "en": "Other financial costs of euro loans and other financial operations"
+        },
+        "320": {
+          "es": "Intereses",
+          "en": "Interest (non-euro public debt)"
+        },
+        "321": {
+          "es": "Gastos de emisión, modificación y cancelación",
+          "en": "Issue, amendment and cancellation costs (non-euro public debt)"
+        },
+        "322": {
+          "es": "Diferencias de cambio",
+          "en": "Exchange differences (non-euro public debt)"
+        },
+        "329": {
+          "es": "Otros gastos financieros de Deuda Pública en moneda distinta del euro",
+          "en": "Other financial costs of non-euro public debt"
+        },
+        "330": {
+          "es": "Intereses",
+          "en": "Interest (non-euro loans)"
+        },
+        "331": {
+          "es": "Gastos de formalización, modificación y cancelación",
+          "en": "Arrangement, amendment and cancellation costs (non-euro loans)"
+        },
+        "332": {
+          "es": "Diferencias de cambio",
+          "en": "Exchange differences (non-euro loans)"
+        },
+        "339": {
+          "es": "Otros gastos financieros de préstamos y otras operaciones financieras en moneda distinta del euro",
+          "en": "Other financial costs of non-euro loans and other financial operations"
+        },
+        "340": {
+          "es": "Intereses de depósitos",
+          "en": "Interest on deposits"
+        },
+        "341": {
+          "es": "Intereses de fianzas",
+          "en": "Interest on guarantee deposits"
+        },
+        "352": {
+          "es": "Intereses de demora",
+          "en": "Late-payment interest"
+        },
+        "353": {
+          "es": "Operaciones de intercambio financiero",
+          "en": "Financial swap operations"
+        },
+        "357": {
+          "es": "Ejecución de avales",
+          "en": "Guarantees called"
+        },
+        "358": {
+          "es": "Intereses por operaciones de arrendamiento financiero («leasing»)",
+          "en": "Finance lease interest"
+        },
+        "359": {
+          "es": "Otros gastos financieros",
+          "en": "Other financial costs"
+        },
+        "420": {
+          "es": "A la Administración General del Estado",
+          "en": "To the general State administration (current)"
+        },
+        "421": {
+          "es": "A Organismos Autónomos y agencias del Estado",
+          "en": "To State autonomous bodies and agencies (current)"
+        },
+        "422": {
+          "es": "A Fundaciones estatales",
+          "en": "To State foundations (current)"
+        },
+        "423": {
+          "es": "A sociedades mercantiles estatales, entidades públicas empresariales y otros organismos públicos",
+          "en": "To State-owned companies, public business entities and other public bodies (current)"
+        },
+        "440": {
+          "es": "Subvenciones para fomento del empleo",
+          "en": "Employment promotion subsidies (own public entities and companies)"
+        },
+        "441": {
+          "es": "Subvenciones para bonificaciones de intereses y primas de seguros",
+          "en": "Interest and insurance premium subsidies (own public entities and companies)"
+        },
+        "442": {
+          "es": "Subvenciones para reducir el precio a pagar por los consumidores",
+          "en": "Subsidies to lower consumer prices (own public entities and companies)"
+        },
+        "449": {
+          "es": "Otras subvenciones a entes públicos y sociedades mercantiles de la Entidad local",
+          "en": "Other subsidies to the local entity's public entities and companies"
+        },
+        "450": {
+          "es": "A la Administración General de las Comunidades Autónomas",
+          "en": "To the general administration of the autonomous communities (current)"
+        },
+        "451": {
+          "es": "A Organismos Autónomos y agencias de las Comunidades Autónomas",
+          "en": "To autonomous bodies and agencies of the autonomous communities (current)"
+        },
+        "452": {
+          "es": "A fundaciones de las Comunidades Autónomas",
+          "en": "To foundations of the autonomous communities (current)"
+        },
+        "453": {
+          "es": "A sociedades mercantiles, entidades públicas empresariales y otros organismos públicos dependientes de las Comunidades Autónomas",
+          "en": "To companies, public business entities and other public bodies of the autonomous communities (current)"
+        },
+        "461": {
+          "es": "A Diputaciones, Consejos o Cabildos insulares",
+          "en": "To provincial councils and island councils (current)"
+        },
+        "462": {
+          "es": "A Ayuntamientos",
+          "en": "To municipalities (current)"
+        },
+        "463": {
+          "es": "A Mancomunidades",
+          "en": "To associations of municipalities (mancomunidades) (current)"
+        },
+        "464": {
+          "es": "A Áreas Metropolitanas",
+          "en": "To metropolitan areas (current)"
+        },
+        "465": {
+          "es": "A Comarcas",
+          "en": "To counties (comarcas) (current)"
+        },
+        "466": {
+          "es": "A otras Entidades que agrupen municipios",
+          "en": "To other groupings of municipalities (current)"
+        },
+        "467": {
+          "es": "A Consorcios",
+          "en": "To consortia (current)"
+        },
+        "468": {
+          "es": "A Entidades locales Menores",
+          "en": "To minor local entities (current)"
+        },
+        "470": {
+          "es": "Subvenciones para fomento del empleo",
+          "en": "Employment promotion subsidies (private companies)"
+        },
+        "471": {
+          "es": "Subvenciones para bonificaciones de intereses y primas de seguros",
+          "en": "Interest and insurance premium subsidies (private companies)"
+        },
+        "472": {
+          "es": "Subvenciones para reducir el precio a pagar por los consumidores",
+          "en": "Subsidies to lower consumer prices (private companies)"
+        },
+        "479": {
+          "es": "Otras subvenciones a Empresas privadas",
+          "en": "Other subsidies to private companies"
+        },
+        "500": {
+          "es": "Fondo de Contingencia de Ejecución Presupuestaria",
+          "en": "Budget execution contingency fund"
+        },
+        "600": {
+          "es": "Inversiones en terrenos",
+          "en": "Investment in land (new, general use)"
+        },
+        "609": {
+          "es": "Otras inversiones nuevas en infraestructuras y bienes destinados al uso general",
+          "en": "Other new investment in infrastructure and assets for general use"
+        },
+        "610": {
+          "es": "Inversiones en terrenos",
+          "en": "Investment in land (replacement, general use)"
+        },
+        "619": {
+          "es": "Otras inversiones de reposición de infraestructuras y bienes destinados al uso general",
+          "en": "Other replacement investment in infrastructure and assets for general use"
+        },
+        "621": {
+          "es": "Terrenos y bienes naturales",
+          "en": "Land and natural assets (new, services)"
+        },
+        "622": {
+          "es": "Edificios y otras construcciones",
+          "en": "Buildings and other structures (new, services)"
+        },
+        "623": {
+          "es": "Maquinaria, instalaciones técnicas y utillaje",
+          "en": "Machinery, technical installations and tools (new, services)"
+        },
+        "624": {
+          "es": "Elementos de transporte",
+          "en": "Transport equipment (new, services)"
+        },
+        "625": {
+          "es": "Mobiliario",
+          "en": "Furniture (new, services)"
+        },
+        "626": {
+          "es": "Equipos para procesos de información",
+          "en": "IT equipment (new, services)"
+        },
+        "627": {
+          "es": "Proyectos complejos",
+          "en": "Complex projects (new, services)"
+        },
+        "629": {
+          "es": "Otras inversiones nuevas asociadas al funcionamiento operativo de los servicios",
+          "en": "Other new investment in the operation of services"
+        },
+        "631": {
+          "es": "Terrenos y bienes naturales",
+          "en": "Land and natural assets (replacement, services)"
+        },
+        "632": {
+          "es": "Edificios y otras construcciones",
+          "en": "Buildings and other structures (replacement, services)"
+        },
+        "633": {
+          "es": "Maquinaria, instalaciones técnicas y utillaje",
+          "en": "Machinery, technical installations and tools (replacement, services)"
+        },
+        "634": {
+          "es": "Elementos de transporte",
+          "en": "Transport equipment (replacement, services)"
+        },
+        "635": {
+          "es": "Mobiliario",
+          "en": "Furniture (replacement, services)"
+        },
+        "636": {
+          "es": "Equipos para procesos de información",
+          "en": "IT equipment (replacement, services)"
+        },
+        "637": {
+          "es": "Proyectos complejos",
+          "en": "Complex projects (replacement, services)"
+        },
+        "639": {
+          "es": "Otras inversiones de reposición asociadas al funcionamiento operativo de los servicios",
+          "en": "Other replacement investment in the operation of services"
+        },
+        "640": {
+          "es": "Gastos en inversiones de carácter inmaterial",
+          "en": "Intangible investment"
+        },
+        "641": {
+          "es": "Gastos en aplicaciones informáticas",
+          "en": "Software"
+        },
+        "648": {
+          "es": "Cuotas netas de intereses por operaciones de arrendamiento financiero («leasing»)",
+          "en": "Finance lease instalments net of interest"
+        },
+        "650": {
+          "es": "Gastos en inversiones gestionadas para otros entes públicos",
+          "en": "Investment managed for other public bodies"
+        },
+        "681": {
+          "es": "Terrenos y bienes naturales",
+          "en": "Land and natural assets (income-producing property)"
+        },
+        "682": {
+          "es": "Edificios y otras construcciones",
+          "en": "Buildings and other structures (income-producing property)"
+        },
+        "689": {
+          "es": "Otros gastos en inversiones de bienes patrimoniales",
+          "en": "Other investment in income-producing municipal property"
+        },
+        "690": {
+          "es": "Terrenos y bienes naturales",
+          "en": "Land and natural assets (communal property)"
+        },
+        "692": {
+          "es": "Inversión en infraestructuras",
+          "en": "Infrastructure investment (communal property)"
+        },
+        "720": {
+          "es": "A la Administración General del Estado",
+          "en": "To the general State administration (capital)"
+        },
+        "721": {
+          "es": "A Organismos Autónomos y agencias",
+          "en": "To autonomous bodies and agencies (capital)"
+        },
+        "722": {
+          "es": "A fundaciones estatales",
+          "en": "To State foundations (capital)"
+        },
+        "723": {
+          "es": "A sociedades mercantiles estatales, entidades públicas empresariales y otros organismos públicos",
+          "en": "To State-owned companies, public business entities and other public bodies (capital)"
+        },
+        "750": {
+          "es": "A la Administración General de las Comunidades Autónomas",
+          "en": "To the general administration of the autonomous communities (capital)"
+        },
+        "751": {
+          "es": "A organismos autónomos y agencias de las Comunidades Autónomas",
+          "en": "To autonomous bodies and agencies of the autonomous communities (capital)"
+        },
+        "752": {
+          "es": "A fundaciones de las Comunidades Autónomas",
+          "en": "To foundations of the autonomous communities (capital)"
+        },
+        "753": {
+          "es": "A sociedades mercantiles, entidades públicas empresariales y otros organismos públicos dependientes de las Comunidades Autónomas",
+          "en": "To companies, public business entities and other public bodies of the autonomous communities (capital)"
+        },
+        "761": {
+          "es": "A Diputaciones, Consejos o Cabildos",
+          "en": "To provincial councils and island councils (capital)"
+        },
+        "762": {
+          "es": "A Ayuntamientos",
+          "en": "To municipalities (capital)"
+        },
+        "763": {
+          "es": "A Mancomunidades",
+          "en": "To associations of municipalities (mancomunidades) (capital)"
+        },
+        "764": {
+          "es": "A Áreas Metropolitanas",
+          "en": "To metropolitan areas (capital)"
+        },
+        "765": {
+          "es": "A Comarcas",
+          "en": "To counties (comarcas) (capital)"
+        },
+        "766": {
+          "es": "A Entidades que agrupen Municipios",
+          "en": "To groupings of municipalities (capital)"
+        },
+        "767": {
+          "es": "A Consorcios",
+          "en": "To consortia (capital)"
+        },
+        "768": {
+          "es": "A Entidades locales menores",
+          "en": "To minor local entities (capital)"
+        },
+        "800": {
+          "es": "Adquisición de deuda del sector público a corto plazo",
+          "en": "Purchase of short-term public-sector debt"
+        },
+        "801": {
+          "es": "Adquisición de deuda del sector público a largo plazo",
+          "en": "Purchase of long-term public-sector debt"
+        },
+        "810": {
+          "es": "Adquisición de obligaciones y bonos fuera del sector público a corto plazo",
+          "en": "Purchase of short-term bonds issued outside the public sector"
+        },
+        "811": {
+          "es": "Adquisición de obligaciones y bonos fuera del sector público a largo plazo",
+          "en": "Purchase of long-term bonds issued outside the public sector"
+        },
+        "820": {
+          "es": "Préstamos a corto plazo",
+          "en": "Short-term loans (to the public sector)"
+        },
+        "821": {
+          "es": "Préstamos a largo plazo",
+          "en": "Long-term loans (to the public sector)"
+        },
+        "830": {
+          "es": "Préstamos a corto plazo",
+          "en": "Short-term loans (outside the public sector)"
+        },
+        "831": {
+          "es": "Préstamos a largo plazo",
+          "en": "Long-term loans (outside the public sector)"
+        },
+        "840": {
+          "es": "Depósitos",
+          "en": "Deposits lodged"
+        },
+        "841": {
+          "es": "Fianzas",
+          "en": "Guarantees lodged"
+        },
+        "850": {
+          "es": "Adquisición de acciones y participaciones del sector público",
+          "en": "Purchase of public-sector shares and holdings"
+        },
+        "860": {
+          "es": "Adquisición de acciones y participaciones fuera del sector público",
+          "en": "Purchase of shares and holdings outside the public sector"
+        },
+        "870": {
+          "es": "Aportaciones a fundaciones",
+          "en": "Contributions to foundations"
+        },
+        "871": {
+          "es": "Aportaciones a consorcios",
+          "en": "Contributions to consortia"
+        },
+        "872": {
+          "es": "Aportaciones a otros entes",
+          "en": "Contributions to other bodies"
+        },
+        "900": {
+          "es": "Amortización de Deuda Pública en euros a corto plazo",
+          "en": "Repayment of short-term euro public debt"
+        },
+        "901": {
+          "es": "Amortización de Deuda Pública en euros a largo plazo",
+          "en": "Repayment of long-term euro public debt"
+        },
+        "910": {
+          "es": "Amortización de préstamos a corto plazo de entes del sector público",
+          "en": "Repayment of short-term loans from public-sector lenders"
+        },
+        "911": {
+          "es": "Amortización de préstamos a largo plazo de entes del sector público",
+          "en": "Repayment of long-term loans from public-sector lenders"
+        },
+        "912": {
+          "es": "Amortización de préstamos a corto plazo de entes de fuera del sector público",
+          "en": "Repayment of short-term loans from lenders outside the public sector"
+        },
+        "913": {
+          "es": "Amortización de préstamos a largo plazo de entes de fuera del sector público",
+          "en": "Repayment of long-term loans from lenders outside the public sector"
+        },
+        "920": {
+          "es": "Amortización de Deuda Pública en moneda distinta del euro a corto plazo",
+          "en": "Repayment of short-term non-euro public debt"
+        },
+        "921": {
+          "es": "Amortización de Deuda Pública en moneda distinta del euro a largo plazo",
+          "en": "Repayment of long-term non-euro public debt"
+        },
+        "930": {
+          "es": "Amortización de préstamos en moneda distinta del euro a corto plazo",
+          "en": "Repayment of short-term non-euro loans"
+        },
+        "931": {
+          "es": "Amortización de préstamos en moneda distinta del euro a largo plazo",
+          "en": "Repayment of long-term non-euro loans"
+        },
+        "940": {
+          "es": "Devolución de depósitos",
+          "en": "Return of deposits"
+        },
+        "941": {
+          "es": "Devolución de fianzas",
+          "en": "Return of guarantees"
+        }
+      },
+      "revenue": {
+        "1": {
+          "es": "Impuestos directos",
+          "en": "Direct taxes"
+        },
+        "2": {
+          "es": "Impuestos indirectos",
+          "en": "Indirect taxes"
+        },
+        "3": {
+          "es": "Tasas, precios públicos y otros ingresos",
+          "en": "Fees, public prices and other revenue"
+        },
+        "4": {
+          "es": "Transferencias corrientes",
+          "en": "Current transfers"
+        },
+        "5": {
+          "es": "Ingresos patrimoniales",
+          "en": "Property income"
+        },
+        "6": {
+          "es": "Enajenación de inversiones reales",
+          "en": "Sale of real assets"
+        },
+        "7": {
+          "es": "Transferencias de capital",
+          "en": "Capital transfers"
+        },
+        "8": {
+          "es": "Activos financieros",
+          "en": "Financial assets"
+        },
+        "9": {
+          "es": "Pasivos financieros",
+          "en": "Financial liabilities"
+        },
+        "10": {
+          "es": "Impuestos sobre la Renta",
+          "en": "Income taxes"
+        },
+        "11": {
+          "es": "Impuestos sobre el capital",
+          "en": "Taxes on capital"
+        },
+        "13": {
+          "es": "Impuestos sobre las actividades económicas",
+          "en": "Taxes on economic activities"
+        },
+        "16": {
+          "es": "Recargos sobre impuestos directos del Estado y de la Comunidad Autónoma",
+          "en": "Surcharges on State and regional direct taxes"
+        },
+        "17": {
+          "es": "Recargos sobre impuestos directos de otros entes locales",
+          "en": "Surcharges on direct taxes of other local entities"
+        },
+        "18": {
+          "es": "Impuestos directos extinguidos",
+          "en": "Abolished direct taxes"
+        },
+        "19": {
+          "es": "Otros impuestos directos",
+          "en": "Other direct taxes"
+        },
+        "21": {
+          "es": "Sobre el Valor Añadido",
+          "en": "Value added tax"
+        },
+        "22": {
+          "es": "Impuesto sobre consumos específicos",
+          "en": "Taxes on specific consumption"
+        },
+        "26": {
+          "es": "Recargos sobre impuestos indirectos del Estado y de la Comunidad Autónoma",
+          "en": "Surcharges on State and regional indirect taxes"
+        },
+        "27": {
+          "es": "Recargos sobre impuestos indirectos de otros entes locales",
+          "en": "Surcharges on indirect taxes of other local entities"
+        },
+        "28": {
+          "es": "Impuestos indirectos extinguidos",
+          "en": "Abolished indirect taxes"
+        },
+        "29": {
+          "es": "Otros impuestos indirectos",
+          "en": "Other indirect taxes"
+        },
+        "30": {
+          "es": "Tasas por la prestación de servicios públicos básicos",
+          "en": "Fees for basic public services"
+        },
+        "31": {
+          "es": "Tasas por la prestación de servicios públicos de carácter social y preferente",
+          "en": "Fees for social and priority public services"
+        },
+        "32": {
+          "es": "Tasas por la realización de actividades de competencia local",
+          "en": "Fees for activities within local powers"
+        },
+        "33": {
+          "es": "Tasas por la utilización privativa o el aprovechamiento especial del dominio público local",
+          "en": "Fees for private use of local public space"
+        },
+        "34": {
+          "es": "Precios públicos",
+          "en": "Public prices"
+        },
+        "35": {
+          "es": "Contribuciones especiales",
+          "en": "Special contributions"
+        },
+        "36": {
+          "es": "Ventas",
+          "en": "Sales"
+        },
+        "38": {
+          "es": "Reintegros de operaciones corrientes",
+          "en": "Refunds of current operations"
+        },
+        "39": {
+          "es": "Otros ingresos",
+          "en": "Other revenue"
+        },
+        "40": {
+          "es": "De la Administración General de la Entidad local",
+          "en": "From the local entity's general administration (current)"
+        },
+        "41": {
+          "es": "De Organismos Autónomos de la Entidad local",
+          "en": "From the local entity's autonomous bodies (current)"
+        },
+        "42": {
+          "es": "De la Administración del Estado",
+          "en": "From central government (current)"
+        },
+        "43": {
+          "es": "De la Seguridad Social",
+          "en": "From Social Security (current)"
+        },
+        "44": {
+          "es": "De Entes Públicos y Sociedades Mercantiles de la Entidad local",
+          "en": "From the local entity's public entities and companies (current)"
+        },
+        "45": {
+          "es": "De Comunidades Autónomas",
+          "en": "From autonomous communities (current)"
+        },
+        "46": {
+          "es": "De Entidades locales",
+          "en": "From local entities (current)"
+        },
+        "47": {
+          "es": "De Empresas privadas",
+          "en": "From private companies (current)"
+        },
+        "48": {
+          "es": "De Familias e Instituciones sin fines de lucro",
+          "en": "From households and non-profit institutions (current)"
+        },
+        "49": {
+          "es": "Del exterior",
+          "en": "From abroad (current)"
+        },
+        "50": {
+          "es": "Intereses de títulos y valores",
+          "en": "Interest on securities"
+        },
+        "51": {
+          "es": "Intereses de anticipos y préstamos concedidos",
+          "en": "Interest on advances and loans granted"
+        },
+        "52": {
+          "es": "Intereses de depósitos",
+          "en": "Interest on deposits"
+        },
+        "53": {
+          "es": "Dividendos y participación beneficios",
+          "en": "Dividends and profit shares"
+        },
+        "54": {
+          "es": "Rentas de bienes inmuebles",
+          "en": "Income from real estate"
+        },
+        "55": {
+          "es": "Productos de concesiones y aprovechamientos especiales",
+          "en": "Income from concessions and special uses"
+        },
+        "59": {
+          "es": "Otros ingresos patrimoniales",
+          "en": "Other property income"
+        },
+        "60": {
+          "es": "De terrenos",
+          "en": "Sale of land"
+        },
+        "61": {
+          "es": "De las demás inversiones reales",
+          "en": "Sale of other real assets"
+        },
+        "68": {
+          "es": "Reintegros por operaciones de capital",
+          "en": "Refunds of capital operations"
+        },
+        "70": {
+          "es": "De la Administración General de la Entidad local",
+          "en": "From the local entity's general administration (capital)"
+        },
+        "71": {
+          "es": "De organismos autónomos de la Entidad local",
+          "en": "From the local entity's autonomous bodies (capital)"
+        },
+        "72": {
+          "es": "De la Administración del Estado",
+          "en": "From central government (capital)"
+        },
+        "73": {
+          "es": "De la Seguridad Social",
+          "en": "From Social Security (capital)"
+        },
+        "74": {
+          "es": "De entes públicos y sociedades mercantiles de la entidad local",
+          "en": "From the local entity's public entities and companies (capital)"
+        },
+        "75": {
+          "es": "De Comunidades Autónomas",
+          "en": "From autonomous communities (capital)"
+        },
+        "76": {
+          "es": "De Entidades locales",
+          "en": "From local entities (capital)"
+        },
+        "77": {
+          "es": "De Empresas privadas",
+          "en": "From private companies (capital)"
+        },
+        "78": {
+          "es": "De Familias e Instituciones sin fines de lucro",
+          "en": "From households and non-profit institutions (capital)"
+        },
+        "79": {
+          "es": "Del exterior",
+          "en": "From abroad (capital)"
+        },
+        "80": {
+          "es": "Enajenación de deuda del sector público",
+          "en": "Sale of public-sector debt"
+        },
+        "81": {
+          "es": "Enajenación de obligaciones y bonos de fuera del sector público",
+          "en": "Sale of bonds issued outside the public sector"
+        },
+        "82": {
+          "es": "Reintegro de préstamos y anticipos concedidos al sector público",
+          "en": "Repayment of loans and advances granted to the public sector"
+        },
+        "83": {
+          "es": "Reintegro de préstamos de fuera del sector público",
+          "en": "Repayment of loans granted outside the public sector"
+        },
+        "84": {
+          "es": "Devolución de depósitos y fianzas constituidos",
+          "en": "Return of deposits and guarantees lodged"
+        },
+        "85": {
+          "es": "Enajenación de acciones y participaciones del sector público",
+          "en": "Sale of public-sector shares and holdings"
+        },
+        "86": {
+          "es": "Enajenación de acciones y participaciones fuera del sector público",
+          "en": "Sale of shares and holdings outside the public sector"
+        },
+        "87": {
+          "es": "Remanente de tesorería",
+          "en": "Cash surplus carried forward"
+        },
+        "90": {
+          "es": "Emisión de Deuda Pública en euros",
+          "en": "Issue of euro public debt"
+        },
+        "91": {
+          "es": "Préstamos recibidos en euros",
+          "en": "Euro loans received"
+        },
+        "92": {
+          "es": "Emisión de Deuda Pública en moneda distinta del euro",
+          "en": "Issue of non-euro public debt"
+        },
+        "93": {
+          "es": "Préstamos recibidos en moneda distinta del euro",
+          "en": "Non-euro loans received"
+        },
+        "94": {
+          "es": "Depósitos y fianzas recibidos",
+          "en": "Deposits and guarantees received"
+        },
+        "100": {
+          "es": "Impuesto sobre la Renta de las Personas Físicas",
+          "en": "Personal income tax"
+        },
+        "101": {
+          "es": "Impuesto sobre Sociedades",
+          "en": "Corporate income tax"
+        },
+        "102": {
+          "es": "Impuesto sobre la renta de no residentes",
+          "en": "Non-resident income tax"
+        },
+        "110": {
+          "es": "Impuesto sobre Sucesiones y Donaciones",
+          "en": "Inheritance and gift tax"
+        },
+        "111": {
+          "es": "Impuesto sobre Patrimonio",
+          "en": "Wealth tax"
+        },
+        "112": {
+          "es": "Impuesto sobre Bienes Inmuebles. Bienes inmuebles de Naturaleza Rústica",
+          "en": "Property tax: rural property"
+        },
+        "113": {
+          "es": "Impuesto sobre Bienes Inmuebles. Bienes inmuebles de Naturaleza Urbana",
+          "en": "Property tax: urban property"
+        },
+        "114": {
+          "es": "Impuesto sobre Bienes Inmuebles. Bienes inmuebles de características especiales",
+          "en": "Property tax: property with special characteristics"
+        },
+        "115": {
+          "es": "Impuesto sobre Vehículos de Tracción Mecánica",
+          "en": "Motor vehicle tax"
+        },
+        "116": {
+          "es": "Impuesto sobre Incremento del Valor de los Terrenos de Naturaleza Urbana",
+          "en": "Tax on the increase in value of urban land"
+        },
+        "117": {
+          "es": "Impuesto sobre viviendas desocupadas",
+          "en": "Tax on vacant dwellings"
+        },
+        "130": {
+          "es": "Impuesto sobre Actividades Económicas",
+          "en": "Business activity tax"
+        },
+        "160": {
+          "es": "Sobre impuestos del Estado",
+          "en": "On State taxes (direct tax surcharges)"
+        },
+        "161": {
+          "es": "Sobre impuestos de la Comunidad Autónoma",
+          "en": "On autonomous community taxes (direct tax surcharges)"
+        },
+        "170": {
+          "es": "En el Impuesto sobre Bienes Inmuebles",
+          "en": "Surcharge on property tax"
+        },
+        "171": {
+          "es": "Recargo provincial en el Impuesto sobre Actividades Económicas",
+          "en": "Provincial surcharge on the business activity tax"
+        },
+        "179": {
+          "es": "Otros recargos sobre impuestos directos de otros entes locales",
+          "en": "Other surcharges on direct taxes of other local entities"
+        },
+        "210": {
+          "es": "Impuesto sobre el Valor Añadido",
+          "en": "Value added tax"
+        },
+        "220": {
+          "es": "Impuestos Especiales",
+          "en": "Excise duties"
+        },
+        "260": {
+          "es": "Sobre impuestos del Estado",
+          "en": "On State taxes (indirect tax surcharges)"
+        },
+        "261": {
+          "es": "Sobre impuestos de la Comunidad Autónoma",
+          "en": "On autonomous community taxes (indirect tax surcharges)"
+        },
+        "270": {
+          "es": "Sobre impuestos de otros entes locales",
+          "en": "On taxes of other local entities (indirect tax surcharges)"
+        },
+        "290": {
+          "es": "Impuesto sobre construcciones, instalaciones y obras",
+          "en": "Tax on construction, installations and works"
+        },
+        "291": {
+          "es": "Impuesto sobre gastos suntuarios (cotos de caza y pesca)",
+          "en": "Tax on luxury spending (hunting and fishing grounds)"
+        },
+        "292": {
+          "es": "Arbitrio sobre importaciones y entregas de mercancías en Canarias (AIEM)",
+          "en": "Tax on imports and deliveries of goods in the Canary Islands (AIEM)"
+        },
+        "293": {
+          "es": "Impuesto General Indirecto Canario (IGIC)",
+          "en": "Canary Islands general indirect tax (IGIC)"
+        },
+        "294": {
+          "es": "Impuesto sobre la producción, los servicios y la importación (IPSI) de Ceuta y Melilla",
+          "en": "Tax on production, services and imports in Ceuta and Melilla (IPSI)"
+        },
+        "295": {
+          "es": "Impuesto sobre primas de seguros",
+          "en": "Insurance premium tax"
+        },
+        "296": {
+          "es": "Impuesto sobre transmisiones patrimoniales y actos jurídicos documentados",
+          "en": "Transfer tax and stamp duty"
+        },
+        "299": {
+          "es": "Otros Impuestos indirectos",
+          "en": "Other indirect taxes"
+        },
+        "300": {
+          "es": "Servicio de abastecimiento de agua",
+          "en": "Water supply"
+        },
+        "301": {
+          "es": "Servicio de alcantarillado",
+          "en": "Sewerage"
+        },
+        "302": {
+          "es": "Servicio de recogida de basuras",
+          "en": "Refuse collection"
+        },
+        "303": {
+          "es": "Servicio de tratamiento de residuos",
+          "en": "Waste treatment"
+        },
+        "304": {
+          "es": "Canon de saneamiento",
+          "en": "Sanitation levy"
+        },
+        "309": {
+          "es": "Otras tasas por prestación de servicios básicos",
+          "en": "Other fees for basic services"
+        },
+        "310": {
+          "es": "Servicios hospitalarios",
+          "en": "Hospital services (fees)"
+        },
+        "311": {
+          "es": "Servicios asistenciales",
+          "en": "Care services (fees)"
+        },
+        "312": {
+          "es": "Servicios educativos",
+          "en": "Education services (fees)"
+        },
+        "313": {
+          "es": "Servicios deportivos",
+          "en": "Sports services (fees)"
+        },
+        "319": {
+          "es": "Otras tasas por prestación de servicios de carácter preferente",
+          "en": "Other fees for priority services"
+        },
+        "320": {
+          "es": "Licencias de caza y pesca",
+          "en": "Hunting and fishing licences"
+        },
+        "321": {
+          "es": "Licencias urbanísticas",
+          "en": "Planning permits"
+        },
+        "322": {
+          "es": "Cédulas de habitabilidad y licencias de primera ocupación",
+          "en": "Habitability certificates and first-occupancy permits"
+        },
+        "323": {
+          "es": "Tasas por otros servicios urbanísticos",
+          "en": "Fees for other planning services"
+        },
+        "324": {
+          "es": "Tasas sobre el juego",
+          "en": "Gambling fees"
+        },
+        "325": {
+          "es": "Tasa por expedición de documentos",
+          "en": "Fee for issuing documents"
+        },
+        "326": {
+          "es": "Tasa por retirada de vehículos",
+          "en": "Vehicle removal fee"
+        },
+        "329": {
+          "es": "Otras tasas por la realización de actividades de competencia local",
+          "en": "Other fees for activities within local powers"
+        },
+        "330": {
+          "es": "Tasa de estacionamiento de vehículos",
+          "en": "Vehicle parking fee"
+        },
+        "331": {
+          "es": "Tasa por entrada de vehículos",
+          "en": "Vehicle access fee"
+        },
+        "332": {
+          "es": "Tasa por utilización privativa o aprovechamiento especial por empresas explotadoras de servicios de suministros",
+          "en": "Fee for use of public space by utility supply companies"
+        },
+        "333": {
+          "es": "Tasa por utilización privativa o aprovechamiento especial por empresas explotadoras de servicios de telecomunicaciones",
+          "en": "Fee for use of public space by telecommunications companies"
+        },
+        "334": {
+          "es": "Tasa por apertura de calas y zanjas",
+          "en": "Fee for opening trenches"
+        },
+        "335": {
+          "es": "Tasa por ocupación de la vía pública con terrazas",
+          "en": "Fee for terraces on public space"
+        },
+        "336": {
+          "es": "Tasa por ocupación de la vía pública con suspensión temporal del tráfico rodado",
+          "en": "Fee for occupying public roads with temporary traffic suspension"
+        },
+        "337": {
+          "es": "Tasas por aprovechamiento del vuelo",
+          "en": "Fees for use of overhanging airspace"
+        },
+        "338": {
+          "es": "Compensación de Telefónica de España, S. A.",
+          "en": "Compensation from Telefónica de España, S.A."
+        },
+        "339": {
+          "es": "Otras tasas por utilización privativa del dominio público",
+          "en": "Other fees for private use of public space"
+        },
+        "340": {
+          "es": "Servicios hospitalarios",
+          "en": "Hospital services (public prices)"
+        },
+        "341": {
+          "es": "Servicios asistenciales",
+          "en": "Care services (public prices)"
+        },
+        "342": {
+          "es": "Servicios educativos",
+          "en": "Education services (public prices)"
+        },
+        "343": {
+          "es": "Servicios deportivos",
+          "en": "Sports services (public prices)"
+        },
+        "344": {
+          "es": "Entradas a museos, exposiciones o espectáculos",
+          "en": "Tickets to museums, exhibitions and shows"
+        },
+        "345": {
+          "es": "Servicio de transporte público urbano",
+          "en": "Urban public transport service"
+        },
+        "349": {
+          "es": "Otros precios públicos",
+          "en": "Other public prices"
+        },
+        "350": {
+          "es": "Para la ejecución de obras",
+          "en": "For carrying out works"
+        },
+        "351": {
+          "es": "Para el establecimiento o ampliación de servicios",
+          "en": "For setting up or extending services"
+        },
+        "380": {
+          "es": "Reintegro de avales",
+          "en": "Refund of guarantees called"
+        },
+        "389": {
+          "es": "Otros reintegros de operaciones corrientes",
+          "en": "Other refunds of current operations"
+        },
+        "391": {
+          "es": "Multas",
+          "en": "Fines"
+        },
+        "392": {
+          "es": "Recargos del periodo ejecutivo y por declaración extemporánea sin requerimiento previo",
+          "en": "Surcharges for enforcement and late filing"
+        },
+        "393": {
+          "es": "Intereses de demora",
+          "en": "Late-payment interest"
+        },
+        "394": {
+          "es": "Prestación personal",
+          "en": "Personal service contribution"
+        },
+        "395": {
+          "es": "Prestación de transporte",
+          "en": "Transport service contribution"
+        },
+        "396": {
+          "es": "Ingresos por actuaciones de urbanización",
+          "en": "Revenue from land development operations"
+        },
+        "397": {
+          "es": "Aprovechamientos urbanísticos",
+          "en": "Planning gain"
+        },
+        "398": {
+          "es": "Indemnizaciones de seguros de no vida",
+          "en": "Non-life insurance compensation"
+        },
+        "399": {
+          "es": "Otros ingresos diversos",
+          "en": "Other miscellaneous revenue"
+        },
+        "420": {
+          "es": "De la Administración General del Estado",
+          "en": "From the general State administration (current)"
+        },
+        "421": {
+          "es": "De organismos autónomos y agencias estatales",
+          "en": "From State autonomous bodies and agencies (current)"
+        },
+        "422": {
+          "es": "De fundaciones estatales",
+          "en": "From State foundations (current)"
+        },
+        "423": {
+          "es": "De sociedades mercantiles estatales, entidades públicas empresariales y otros organismos públicos",
+          "en": "From State-owned companies, public business entities and other public bodies (current)"
+        },
+        "440": {
+          "es": "De entes públicos",
+          "en": "From public entities (current)"
+        },
+        "441": {
+          "es": "De sociedades mercantiles",
+          "en": "From companies of the local entity (current)"
+        },
+        "450": {
+          "es": "De la Administración General de las Comunidades Autónomas",
+          "en": "From the general administration of the autonomous communities (current)"
+        },
+        "451": {
+          "es": "De Organismos Autónomos y agencias de las Comunidades Autónomas",
+          "en": "From autonomous bodies and agencies of the autonomous communities (current)"
+        },
+        "452": {
+          "es": "De fundaciones de Comunidades Autónomas",
+          "en": "From foundations of the autonomous communities (current)"
+        },
+        "453": {
+          "es": "De sociedades mercantiles, entidades públicas empresariales y otros organismos públicos dependientes de las Comunidades Autónomas",
+          "en": "From companies, public business entities and other public bodies of the autonomous communities (current)"
+        },
+        "461": {
+          "es": "De Diputaciones, Consejos o Cabildos",
+          "en": "From provincial councils and island councils (current)"
+        },
+        "462": {
+          "es": "De Ayuntamientos",
+          "en": "From municipalities (current)"
+        },
+        "463": {
+          "es": "De Mancomunidades",
+          "en": "From associations of municipalities (mancomunidades) (current)"
+        },
+        "464": {
+          "es": "De Áreas Metropolitanas",
+          "en": "From metropolitan areas (current)"
+        },
+        "465": {
+          "es": "De Comarcas",
+          "en": "From counties (comarcas) (current)"
+        },
+        "466": {
+          "es": "De otras Entidades que agrupen municipios",
+          "en": "From other groupings of municipalities (current)"
+        },
+        "467": {
+          "es": "De Consorcios",
+          "en": "From consortia (current)"
+        },
+        "468": {
+          "es": "De Entidades locales menores",
+          "en": "From minor local entities (current)"
+        },
+        "490": {
+          "es": "Del Fondo Social Europeo",
+          "en": "From the European Social Fund (current)"
+        },
+        "491": {
+          "es": "Del Fondo de Desarrollo Regional",
+          "en": "From the European Regional Development Fund (current)"
+        },
+        "492": {
+          "es": "Del Fondo de Cohesión",
+          "en": "From the Cohesion Fund (current)"
+        },
+        "493": {
+          "es": "Del Fondo Europeo Agrícola de Garantía (FEAGA)",
+          "en": "From the European Agricultural Guarantee Fund (EAGF) (current)"
+        },
+        "494": {
+          "es": "Del Fondo Europeo Agrícola de Desarrollo Rural (FEADER)",
+          "en": "From the European Agricultural Fund for Rural Development (EAFRD) (current)"
+        },
+        "495": {
+          "es": "Del FEOGA-Orientación",
+          "en": "From the EAGGF Guidance Section (current)"
+        },
+        "496": {
+          "es": "Del Fondo Europeo de la Pesca (FEP)",
+          "en": "From the European Fisheries Fund (EFF) (current)"
+        },
+        "497": {
+          "es": "Otras transferencias de la Unión Europea",
+          "en": "Other European Union transfers (current)"
+        },
+        "499": {
+          "es": "Otras transferencias del exterior, excluyendo la Unión Europea",
+          "en": "Other transfers from abroad, excluding the European Union (current)"
+        },
+        "500": {
+          "es": "Del Estado",
+          "en": "From the State (interest on securities)"
+        },
+        "501": {
+          "es": "De Organismos Autónomos y agencias",
+          "en": "From autonomous bodies and agencies (interest on securities)"
+        },
+        "504": {
+          "es": "De sociedades estatales, entidades públicas empresariales y otros organismos públicos",
+          "en": "From State companies, public business entities and other public bodies (interest on securities)"
+        },
+        "505": {
+          "es": "De Comunidades Autónomas",
+          "en": "From autonomous communities (interest on securities)"
+        },
+        "506": {
+          "es": "De Entidades locales",
+          "en": "From local entities (interest on securities)"
+        },
+        "507": {
+          "es": "De empresas privadas",
+          "en": "From private companies (interest on securities)"
+        },
+        "511": {
+          "es": "De Organismos Autónomos y agencias",
+          "en": "From autonomous bodies and agencies (loan interest)"
+        },
+        "514": {
+          "es": "De sociedades mercantiles, entidades públicas empresariales y otros organismos públicos",
+          "en": "From companies, public business entities and other public bodies (loan interest)"
+        },
+        "518": {
+          "es": "De familias e instituciones sin ánimo de lucro",
+          "en": "From households and non-profit institutions (loan interest)"
+        },
+        "531": {
+          "es": "De organismos autónomos y agencias",
+          "en": "From autonomous bodies and agencies (dividends)"
+        },
+        "534": {
+          "es": "De sociedades mercantiles, entidades públicas empresariales y otros organismos públicos",
+          "en": "From companies, public business entities and other public bodies (dividends)"
+        },
+        "537": {
+          "es": "De empresas privadas",
+          "en": "From private companies (dividends)"
+        },
+        "541": {
+          "es": "Arrendamientos de fincas urbanas",
+          "en": "Rent of urban property"
+        },
+        "542": {
+          "es": "Arrendamientos de fincas rústicas",
+          "en": "Rent of rural property"
+        },
+        "544": {
+          "es": "Censos",
+          "en": "Ground rents (censos)"
+        },
+        "549": {
+          "es": "Otras rentas de bienes inmuebles",
+          "en": "Other income from real estate"
+        },
+        "550": {
+          "es": "De concesiones administrativas con contraprestación periódica",
+          "en": "Administrative concessions with periodic payment"
+        },
+        "551": {
+          "es": "De concesiones administrativas con contraprestación no periódica",
+          "en": "Administrative concessions with non-periodic payment"
+        },
+        "552": {
+          "es": "Derecho de superficie con contraprestación periódica",
+          "en": "Surface rights with periodic payment"
+        },
+        "553": {
+          "es": "Derecho de superficie con contraprestación no periódica",
+          "en": "Surface rights with non-periodic payment"
+        },
+        "554": {
+          "es": "Aprovechamientos agrícolas y forestales",
+          "en": "Agricultural and forestry uses"
+        },
+        "555": {
+          "es": "Aprovechamientos especiales",
+          "en": "Special uses"
+        },
+        "559": {
+          "es": "Otras concesiones y aprovechamientos",
+          "en": "Other concessions and uses"
+        },
+        "591": {
+          "es": "Beneficios por realización de inversiones financieras",
+          "en": "Gains on financial investments"
+        },
+        "592": {
+          "es": "Ingresos por operaciones de intercambio financiero",
+          "en": "Revenue from financial swap operations"
+        },
+        "599": {
+          "es": "Otros ingresos patrimoniales",
+          "en": "Other property income"
+        },
+        "600": {
+          "es": "Venta de solares",
+          "en": "Sale of building plots"
+        },
+        "601": {
+          "es": "Venta de fincas rústicas",
+          "en": "Sale of rural property"
+        },
+        "602": {
+          "es": "Parcelas sobrantes de la vía pública",
+          "en": "Surplus plots of public roads"
+        },
+        "603": {
+          "es": "Patrimonio Público del Suelo",
+          "en": "Public land assets"
+        },
+        "609": {
+          "es": "Otros terrenos",
+          "en": "Other land"
+        },
+        "611": {
+          "es": "De inversiones de carácter inmaterial",
+          "en": "Sale of intangible assets"
+        },
+        "612": {
+          "es": "De objetos valiosos",
+          "en": "Sale of valuables"
+        },
+        "619": {
+          "es": "De otras inversiones reales",
+          "en": "Sale of other real assets"
+        },
+        "680": {
+          "es": "De ejercicios cerrados",
+          "en": "From closed financial years"
+        },
+        "720": {
+          "es": "De la Administración General del Estado",
+          "en": "From the general State administration (capital)"
+        },
+        "721": {
+          "es": "De organismos autónomos y agencias del Estado",
+          "en": "From State autonomous bodies and agencies (capital)"
+        },
+        "722": {
+          "es": "De fundaciones estatales",
+          "en": "From State foundations (capital)"
+        },
+        "723": {
+          "es": "De sociedades mercantiles estatales, entidades públicas empresariales y otros organismos públicos",
+          "en": "From State-owned companies, public business entities and other public bodies (capital)"
+        },
+        "740": {
+          "es": "De entes públicos",
+          "en": "From public entities (capital)"
+        },
+        "741": {
+          "es": "De sociedades mercantiles",
+          "en": "From companies of the local entity (capital)"
+        },
+        "750": {
+          "es": "De la Administración General de las Comunidades Autónomas",
+          "en": "From the general administration of the autonomous communities (capital)"
+        },
+        "751": {
+          "es": "De organismos autónomos y agencias de las Comunidades Autónomas",
+          "en": "From autonomous bodies and agencies of the autonomous communities (capital)"
+        },
+        "752": {
+          "es": "De fundaciones de las Comunidades Autónomas",
+          "en": "From foundations of the autonomous communities (capital)"
+        },
+        "753": {
+          "es": "De sociedades mercantiles, entidades públicas empresariales y otros organismos públicos dependientes de las Comunidades Autónomas",
+          "en": "From companies, public business entities and other public bodies of the autonomous communities (capital)"
+        },
+        "761": {
+          "es": "De Diputaciones, Consejos o Cabildos",
+          "en": "From provincial councils and island councils (capital)"
+        },
+        "762": {
+          "es": "De Ayuntamientos",
+          "en": "From municipalities (capital)"
+        },
+        "763": {
+          "es": "De Mancomunidades",
+          "en": "From associations of municipalities (mancomunidades) (capital)"
+        },
+        "764": {
+          "es": "De Áreas Metropolitanas",
+          "en": "From metropolitan areas (capital)"
+        },
+        "765": {
+          "es": "De Comarcas",
+          "en": "From counties (comarcas) (capital)"
+        },
+        "766": {
+          "es": "De otras Entidades que agrupen municipios",
+          "en": "From other groupings of municipalities (capital)"
+        },
+        "767": {
+          "es": "De Consorcios",
+          "en": "From consortia (capital)"
+        },
+        "768": {
+          "es": "De Entidades locales Menores",
+          "en": "From minor local entities (capital)"
+        },
+        "790": {
+          "es": "Del Fondo Social Europeo",
+          "en": "From the European Social Fund (capital)"
+        },
+        "791": {
+          "es": "Del Fondo de Desarrollo Regional",
+          "en": "From the European Regional Development Fund (capital)"
+        },
+        "792": {
+          "es": "Del Fondo de Cohesión",
+          "en": "From the Cohesion Fund (capital)"
+        },
+        "793": {
+          "es": "Del Fondo Europeo Agrícola de Garantía (FEAGA)",
+          "en": "From the European Agricultural Guarantee Fund (EAGF) (capital)"
+        },
+        "794": {
+          "es": "Del Fondo Europeo Agrícola de Desarrollo Rural (FEADER)",
+          "en": "From the European Agricultural Fund for Rural Development (EAFRD) (capital)"
+        },
+        "795": {
+          "es": "Del FEOGA-Orientación",
+          "en": "From the EAGGF Guidance Section (capital)"
+        },
+        "796": {
+          "es": "Del Fondo Europeo de la Pesca (FEP)",
+          "en": "From the European Fisheries Fund (EFF) (capital)"
+        },
+        "797": {
+          "es": "Otras transferencias de la Unión Europea",
+          "en": "Other European Union transfers (capital)"
+        },
+        "799": {
+          "es": "Otras transferencias del exterior, excluyendo la Unión Europea",
+          "en": "Other transfers from abroad, excluding the European Union (capital)"
+        },
+        "800": {
+          "es": "Enajenación de deuda del sector público a corto plazo",
+          "en": "Sale of short-term public-sector debt"
+        },
+        "801": {
+          "es": "Enajenación de deuda del sector público a largo plazo",
+          "en": "Sale of long-term public-sector debt"
+        },
+        "810": {
+          "es": "Enajenación de obligaciones y bonos de fuera del sector público a corto plazo",
+          "en": "Sale of short-term bonds issued outside the public sector"
+        },
+        "811": {
+          "es": "Enajenación de obligaciones y bonos fuera del sector público a largo plazo",
+          "en": "Sale of long-term bonds issued outside the public sector"
+        },
+        "820": {
+          "es": "Reintegro de préstamos y anticipos concedidos al sector público a corto plazo",
+          "en": "Repayment of short-term loans and advances granted to the public sector"
+        },
+        "821": {
+          "es": "Reintegro de préstamos y anticipos concedidos al sector público a largo plazo",
+          "en": "Repayment of long-term loans and advances granted to the public sector"
+        },
+        "830": {
+          "es": "Reintegros de préstamos de fuera del sector público a corto plazo",
+          "en": "Repayment of short-term loans granted outside the public sector"
+        },
+        "831": {
+          "es": "Reintegros de préstamos de fuera del sector público a largo plazo",
+          "en": "Repayment of long-term loans granted outside the public sector"
+        },
+        "840": {
+          "es": "Devolución de depósitos",
+          "en": "Return of deposits"
+        },
+        "841": {
+          "es": "Devolución de fianzas",
+          "en": "Return of guarantees"
+        },
+        "870": {
+          "es": "Remanente de tesorería",
+          "en": "Cash surplus carried forward"
+        },
+        "900": {
+          "es": "Emisión de Deuda Pública en euros a corto plazo",
+          "en": "Issue of short-term euro public debt"
+        },
+        "901": {
+          "es": "Emisión de Deuda Pública en euros a largo plazo",
+          "en": "Issue of long-term euro public debt"
+        },
+        "910": {
+          "es": "Préstamos recibidos a corto plazo de entes del sector público",
+          "en": "Short-term loans from public-sector lenders"
+        },
+        "911": {
+          "es": "Préstamos recibidos a largo plazo de entes del sector público",
+          "en": "Long-term loans from public-sector lenders"
+        },
+        "912": {
+          "es": "Préstamos recibidos a corto plazo de entes de fuera del sector público",
+          "en": "Short-term loans from lenders outside the public sector"
+        },
+        "913": {
+          "es": "Préstamos recibidos a largo plazo de entes de fuera del sector público",
+          "en": "Long-term loans from lenders outside the public sector"
+        },
+        "920": {
+          "es": "Emisión de Deuda Pública en moneda distinta del euro a corto plazo",
+          "en": "Issue of short-term non-euro public debt"
+        },
+        "921": {
+          "es": "Emisión de Deuda Pública en moneda distinta del euro a largo plazo",
+          "en": "Issue of long-term non-euro public debt"
+        },
+        "930": {
+          "es": "Préstamos recibidos en moneda distinta del euro a corto plazo",
+          "en": "Short-term non-euro loans received"
+        },
+        "931": {
+          "es": "Préstamos recibidos en moneda distinta del euro a largo plazo",
+          "en": "Long-term non-euro loans received"
+        },
+        "940": {
+          "es": "Depósitos recibidos",
+          "en": "Deposits received"
+        },
+        "941": {
+          "es": "Fianzas recibidas",
+          "en": "Guarantees received"
+        }
+      }
+    }
+  },
+  "by_side": {
+    "ITA": {
+      "revenue": {
+        "0": "Incassi da regolarizzare",
+        "1": "Entrate correnti tributarie, contributive e perequative",
+        "2": "Trasferimenti correnti",
+        "3": "Entrate extratributarie",
+        "4": "Entrate in conto capitale",
+        "5": "Riduzione di attività finanziarie",
+        "7": "Anticipazioni di tesoreria"
+      },
+      "expenditure": {
+        "0": "Pagamenti da regolarizzare",
+        "1": "Spese correnti",
+        "2": "Spese in conto capitale",
+        "3": "Incremento di attività finanziarie",
+        "4": "Rimborso di prestiti",
+        "5": "Chiusura anticipazioni di tesoreria",
+        "7": "Spese per conto terzi e partite di giro"
+      }
+    },
+    "CRI": {
+      "revenue": {
+        "TOTAL": "Ingreso recibido"
+      },
+      "expenditure": {
+        "TOTAL": "Gastado"
       }
     }
   },
@@ -1125,9 +3542,7 @@
       "1": "INGRESOS",
       "2": "GASTOS"
     },
-    "CRI": {
-      "TOTAL": "Ingreso recibido"
-    },
+    "CRI": {},
     "GEO": {
       "7": "სულ ჯამი",
       "7.1": "საერთო დანიშნულების სახელმწიფო მომსახურება",
@@ -1243,14 +3658,7 @@
       "SERVICIOS PERSONALES": "SERVICIOS PERSONALES"
     },
     "ITA": {
-      "0": "Incassi da regolarizzare",
-      "1": "Entrate correnti tributarie, contributive e perequative",
-      "2": "Trasferimenti correnti",
-      "3": "Entrate extratributarie",
-      "4": "Entrate in conto capitale",
-      "5": "Riduzione di attività finanziarie",
       "6": "Accensione di prestiti",
-      "7": "Spese per conto terzi e partite di giro",
       "9": "Entrate per conto terzi e partite di giro",
       "9999": "Titolo 9999"
     },

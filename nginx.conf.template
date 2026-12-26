@@ -1,63 +1,471 @@
-map "$arg_code:$arg_lang" $legacy_country_path {
-  default "/countries/czechia";
-  ":cs" "/countries/czechia?lang=cs";
-  ":en" "/countries/czechia?lang=en";
-  "CZE:" "/countries/czechia";
-  "CZE:cs" "/countries/czechia?lang=cs";
-  "CZE:en" "/countries/czechia?lang=en";
-  "DEU:" "/countries/germany";
-  "DEU:cs" "/countries/germany?lang=cs";
-  "DEU:en" "/countries/germany?lang=en";
-  "DNK:" "/countries/denmark";
-  "DNK:cs" "/countries/denmark?lang=cs";
-  "DNK:en" "/countries/denmark?lang=en";
-  "FIN:" "/countries/finland";
-  "FIN:cs" "/countries/finland?lang=cs";
-  "FIN:en" "/countries/finland?lang=en";
-  "FRA:" "/countries/france";
-  "FRA:cs" "/countries/france?lang=cs";
-  "FRA:en" "/countries/france?lang=en";
-  "GBR:" "/countries/united-kingdom";
-  "GBR:cs" "/countries/united-kingdom?lang=cs";
-  "GBR:en" "/countries/united-kingdom?lang=en";
-  "POL:" "/countries/poland";
-  "POL:cs" "/countries/poland?lang=cs";
-  "POL:en" "/countries/poland?lang=en";
-  "SWE:" "/countries/sweden";
-  "SWE:cs" "/countries/sweden?lang=cs";
-  "SWE:en" "/countries/sweden?lang=en";
-  "CHE:" "/countries/switzerland";
-  "CHE:cs" "/countries/switzerland?lang=cs";
-  "CHE:en" "/countries/switzerland?lang=en";
-  "UKR:" "/countries/ukraine";
-  "UKR:cs" "/countries/ukraine?lang=cs";
-  "UKR:en" "/countries/ukraine?lang=en";
-  "USA:" "/countries/united-states";
-  "USA:cs" "/countries/united-states?lang=cs";
-  "USA:en" "/countries/united-states?lang=en";
-  "BRA:" "/countries/brazil";
-  "BRA:cs" "/countries/brazil?lang=cs";
-  "BRA:en" "/countries/brazil?lang=en";
-  "ESP:" "/countries/spain";
-  "ESP:cs" "/countries/spain?lang=cs";
-  "ESP:en" "/countries/spain?lang=en";
-  "JPN:" "/countries/japan";
-  "JPN:cs" "/countries/japan?lang=cs";
-  "JPN:en" "/countries/japan?lang=en";
-  "NLD:" "/countries/netherlands";
-  "NLD:cs" "/countries/netherlands?lang=cs";
-  "NLD:en" "/countries/netherlands?lang=en";
-  "NOR:" "/countries/norway";
-  "NOR:cs" "/countries/norway?lang=cs";
-  "NOR:en" "/countries/norway?lang=en";
-  "GRC:" "/countries/greece";
-  "GRC:cs" "/countries/greece?lang=cs";
-  "GRC:en" "/countries/greece?lang=en";
+# Old links: /country.html?code=HUN goes to that country's own profile. Without a code the
+# page has always meant Czechia; an unknown code is a 404, not Czechia.
+map $arg_code $legacy_country_path {
+  default "";
+  "" /countries/czechia;
+  # generated:country-codes:start (node scripts/build-country-aliases.mjs)
+  AFG /countries/afg;
+  AGO /countries/ago;
+  ALB /countries/alb;
+  AND /countries/and;
+  ARE /countries/are;
+  ARG /countries/arg;
+  ARM /countries/arm;
+  ATG /countries/atg;
+  AUS /countries/aus;
+  AUT /countries/aut;
+  AZE /countries/aze;
+  BDI /countries/bdi;
+  BEL /countries/bel;
+  BEN /countries/ben;
+  BFA /countries/bfa;
+  BGD /countries/bgd;
+  BGR /countries/bgr;
+  BHR /countries/bhr;
+  BHS /countries/bhs;
+  BIH /countries/bih;
+  BLR /countries/blr;
+  BLZ /countries/blz;
+  BOL /countries/bol;
+  BRA /countries/brazil;
+  BRB /countries/brb;
+  BRN /countries/brn;
+  BTN /countries/btn;
+  BWA /countries/bwa;
+  CAF /countries/caf;
+  CAN /countries/can;
+  CHE /countries/switzerland;
+  CHL /countries/chl;
+  CHN /countries/chn;
+  CIV /countries/civ;
+  CMR /countries/cmr;
+  COD /countries/cod;
+  COG /countries/cog;
+  COL /countries/col;
+  COM /countries/com;
+  CPV /countries/cpv;
+  CRI /countries/cri;
+  CUB /countries/cub;
+  CYP /countries/cyp;
+  CZE /countries/czechia;
+  DEU /countries/germany;
+  DJI /countries/dji;
+  DMA /countries/dma;
+  DNK /countries/denmark;
+  DOM /countries/dom;
+  DZA /countries/dza;
+  ECU /countries/ecu;
+  EGY /countries/egy;
+  ERI /countries/eri;
+  ESP /countries/spain;
+  EST /countries/est;
+  ETH /countries/eth;
+  FIN /countries/finland;
+  FJI /countries/fji;
+  FRA /countries/france;
+  FSM /countries/fsm;
+  GAB /countries/gab;
+  GBR /countries/united-kingdom;
+  GEO /countries/geo;
+  GHA /countries/gha;
+  GIN /countries/gin;
+  GMB /countries/gmb;
+  GNB /countries/gnb;
+  GNQ /countries/gnq;
+  GRC /countries/greece;
+  GRD /countries/grd;
+  GTM /countries/gtm;
+  GUY /countries/guy;
+  HND /countries/hnd;
+  HRV /countries/hrv;
+  HTI /countries/hti;
+  HUN /countries/hun;
+  IDN /countries/idn;
+  IND /countries/ind;
+  IRL /countries/irl;
+  IRN /countries/irn;
+  IRQ /countries/irq;
+  ISL /countries/isl;
+  ISR /countries/isr;
+  ITA /countries/ita;
+  JAM /countries/jam;
+  JOR /countries/jor;
+  JPN /countries/japan;
+  KAZ /countries/kaz;
+  KEN /countries/ken;
+  KGZ /countries/kgz;
+  KHM /countries/khm;
+  KIR /countries/kir;
+  KNA /countries/kna;
+  KOR /countries/kor;
+  KWT /countries/kwt;
+  LAO /countries/lao;
+  LBN /countries/lbn;
+  LBR /countries/lbr;
+  LBY /countries/lby;
+  LCA /countries/lca;
+  LIE /countries/lie;
+  LKA /countries/lka;
+  LSO /countries/lso;
+  LTU /countries/ltu;
+  LUX /countries/lux;
+  LVA /countries/lva;
+  MAR /countries/mar;
+  MCO /countries/mco;
+  MDA /countries/mda;
+  MDG /countries/mdg;
+  MDV /countries/mdv;
+  MEX /countries/mex;
+  MHL /countries/mhl;
+  MKD /countries/mkd;
+  MLI /countries/mli;
+  MLT /countries/mlt;
+  MMR /countries/mmr;
+  MNE /countries/mne;
+  MNG /countries/mng;
+  MOZ /countries/moz;
+  MRT /countries/mrt;
+  MUS /countries/mus;
+  MWI /countries/mwi;
+  MYS /countries/mys;
+  NAM /countries/nam;
+  NER /countries/ner;
+  NGA /countries/nga;
+  NIC /countries/nic;
+  NLD /countries/netherlands;
+  NOR /countries/norway;
+  NPL /countries/npl;
+  NRU /countries/nru;
+  NZL /countries/nzl;
+  OMN /countries/omn;
+  PAK /countries/pak;
+  PAN /countries/pan;
+  PER /countries/per;
+  PHL /countries/phl;
+  PLW /countries/plw;
+  PNG /countries/png;
+  POL /countries/poland;
+  PRK /countries/prk;
+  PRT /countries/prt;
+  PRY /countries/pry;
+  PSE /countries/pse;
+  QAT /countries/qat;
+  ROU /countries/rou;
+  RUS /countries/rus;
+  RWA /countries/rwa;
+  SAU /countries/sau;
+  SDN /countries/sdn;
+  SEN /countries/sen;
+  SGP /countries/sgp;
+  SLB /countries/slb;
+  SLE /countries/sle;
+  SLV /countries/slv;
+  SMR /countries/smr;
+  SOM /countries/som;
+  SRB /countries/srb;
+  SSD /countries/ssd;
+  STP /countries/stp;
+  SUR /countries/sur;
+  SVK /countries/svk;
+  SVN /countries/svn;
+  SWE /countries/sweden;
+  SWZ /countries/swz;
+  SYC /countries/syc;
+  SYR /countries/syr;
+  TCD /countries/tcd;
+  TGO /countries/tgo;
+  THA /countries/tha;
+  TJK /countries/tjk;
+  TKM /countries/tkm;
+  TLS /countries/tls;
+  TON /countries/ton;
+  TTO /countries/tto;
+  TUN /countries/tun;
+  TUR /countries/tur;
+  TUV /countries/tuv;
+  TZA /countries/tza;
+  UGA /countries/uga;
+  UKR /countries/ukraine;
+  URY /countries/ury;
+  USA /countries/united-states;
+  UZB /countries/uzb;
+  VAT /countries/vat;
+  VCT /countries/vct;
+  VEN /countries/ven;
+  VNM /countries/vnm;
+  VUT /countries/vut;
+  WSM /countries/wsm;
+  YEM /countries/yem;
+  ZAF /countries/zaf;
+  ZMB /countries/zmb;
+  ZWE /countries/zwe;
+  # generated:country-codes:end
+}
+map $arg_lang $legacy_country_query {
+  default "";
+  cs "?lang=cs";
+  en "?lang=en";
 }
 
 map $request_uri $country_canonical_path {
   default "/countries/czechia";
   ~^(?<country_path>/countries/(?:czechia|germany|denmark|finland|france|united-kingdom|poland|sweden|switzerland|ukraine|united-states|brazil|spain|japan|netherlands|norway|greece|[a-z][a-z][a-z]))(?:\?|$) $country_path;
+}
+
+# Common guesses such as /countries/hungary, /countries/deu or /countries/uk go to the
+# published profile. Published slugs are never listed, so a valid route cannot loop.
+map $uri $psd_country_guess {
+  default "";
+  "~^/countries/(?<country_guess>[^/]+)/?$" $country_guess;
+}
+map $psd_country_guess $psd_country_alias {
+  default "";
+  # generated:country-aliases:start (node scripts/build-country-aliases.mjs)
+  afghanistan afg;
+  albania alb;
+  algeria dza;
+  andorra and;
+  angola ago;
+  antigua-and-barbuda atg;
+  argentina arg;
+  armenia arm;
+  australia aus;
+  austria aut;
+  azerbaijan aze;
+  bahamas bhs;
+  bahrain bhr;
+  bangladesh bgd;
+  barbados brb;
+  belarus blr;
+  belgium bel;
+  belize blz;
+  benin ben;
+  bhutan btn;
+  bolivia bol;
+  bosnia-and-herzegovina bih;
+  botswana bwa;
+  bra brazil;
+  brunei brn;
+  brunei-darussalam brn;
+  bulgaria bgr;
+  burkina-faso bfa;
+  burma mmr;
+  burundi bdi;
+  cabo-verde cpv;
+  cambodia khm;
+  cameroon cmr;
+  canada can;
+  cape-verde cpv;
+  central-african-republic caf;
+  chad tcd;
+  che switzerland;
+  chile chl;
+  china chn;
+  colombia col;
+  comoros com;
+  congo-brazzaville cog;
+  congo-kinshasa cod;
+  costa-rica cri;
+  cote-divoire civ;
+  croatia hrv;
+  cuba cub;
+  cyprus cyp;
+  cze czechia;
+  czech-republic czechia;
+  democratic-republic-of-congo cod;
+  democratic-republic-of-the-congo cod;
+  deu germany;
+  djibouti dji;
+  dnk denmark;
+  dominica dma;
+  dominican-republic dom;
+  dr-congo cod;
+  drc cod;
+  east-timor tls;
+  ecuador ecu;
+  egypt egy;
+  el-salvador slv;
+  equatorial-guinea gnq;
+  eritrea eri;
+  esp spain;
+  estonia est;
+  eswatini swz;
+  ethiopia eth;
+  federated-states-of-micronesia fsm;
+  fiji fji;
+  fin finland;
+  fra france;
+  fyrom mkd;
+  gabon gab;
+  gambia gmb;
+  gbr united-kingdom;
+  georgia geo;
+  ghana gha;
+  grc greece;
+  great-britain united-kingdom;
+  grenada grd;
+  guatemala gtm;
+  guinea gin;
+  guinea-bissau gnb;
+  guyana guy;
+  haiti hti;
+  holland netherlands;
+  holy-see vat;
+  honduras hnd;
+  hungary hun;
+  iceland isl;
+  india ind;
+  indonesia idn;
+  iran irn;
+  iraq irq;
+  ireland irl;
+  israel isr;
+  italy ita;
+  ivory-coast civ;
+  jamaica jam;
+  jordan jor;
+  jpn japan;
+  kazakhstan kaz;
+  kenya ken;
+  kiribati kir;
+  kuwait kwt;
+  kyrgyzstan kgz;
+  lao-peoples-democratic-republic lao;
+  laos lao;
+  latvia lva;
+  lebanon lbn;
+  lesotho lso;
+  liberia lbr;
+  libya lby;
+  liechtenstein lie;
+  lithuania ltu;
+  luxembourg lux;
+  macedonia mkd;
+  madagascar mdg;
+  malawi mwi;
+  malaysia mys;
+  maldives mdv;
+  mali mli;
+  malta mlt;
+  marshall-islands mhl;
+  mauritania mrt;
+  mauritius mus;
+  mexico mex;
+  micronesia fsm;
+  moldova mda;
+  monaco mco;
+  mongolia mng;
+  montenegro mne;
+  morocco mar;
+  mozambique moz;
+  myanmar mmr;
+  namibia nam;
+  nauru nru;
+  nepal npl;
+  new-zealand nzl;
+  nicaragua nic;
+  niger ner;
+  nigeria nga;
+  nld netherlands;
+  nor norway;
+  north-korea prk;
+  north-macedonia mkd;
+  oman omn;
+  pakistan pak;
+  palau plw;
+  palestine pse;
+  palestinian-territories pse;
+  panama pan;
+  papua-new-guinea png;
+  paraguay pry;
+  peru per;
+  philippines phl;
+  pol poland;
+  portugal prt;
+  qatar qat;
+  republic-of-congo cog;
+  republic-of-the-congo cog;
+  romania rou;
+  russia rus;
+  russian-federation rus;
+  rwanda rwa;
+  saint-kitts-and-nevis kna;
+  saint-lucia lca;
+  saint-vincent-and-the-grenadines vct;
+  samoa wsm;
+  san-marino smr;
+  sao-tome-and-principe stp;
+  saudi-arabia sau;
+  senegal sen;
+  serbia srb;
+  seychelles syc;
+  sierra-leone sle;
+  singapore sgp;
+  slovakia svk;
+  slovenia svn;
+  solomon-islands slb;
+  somalia som;
+  south-africa zaf;
+  south-korea kor;
+  south-sudan ssd;
+  spojene-staty united-states;
+  sri-lanka lka;
+  sudan sdn;
+  suriname sur;
+  svazijsko swz;
+  swaziland swz;
+  swe sweden;
+  syria syr;
+  tajikistan tjk;
+  tanzania tza;
+  thailand tha;
+  timor-leste tls;
+  togo tgo;
+  tonga ton;
+  trinidad-and-tobago tto;
+  tunisia tun;
+  turkey tur;
+  turkiye tur;
+  turkmenistan tkm;
+  tuvalu tuv;
+  uganda uga;
+  uk united-kingdom;
+  ukr ukraine;
+  united-arab-emirates are;
+  united-states-of-america united-states;
+  uruguay ury;
+  us united-states;
+  usa united-states;
+  uzbekistan uzb;
+  vanuatu vut;
+  vatican vat;
+  vatican-city vat;
+  venezuela ven;
+  vietnam vnm;
+  yemen yem;
+  zambia zmb;
+  zimbabwe zwe;
+  # generated:country-aliases:end
+}
+
+# The branded 404 page. The query string is gone once error_page redirects internally,
+# so the language is chosen here, from the original request.
+map "$arg_lang:$uri" $psd_not_found_page {
+  default /404.en.html;
+  "~^cs:" /404.html;
+  "~^:/(?:cz/|cesk)" /404.html;
+}
+
+# A directory without an index page answers 403 in nginx, and 403 is the signal of the
+# cost gate below, so /studio/ or /assets/ showed the "temporarily paused" page. These
+# two maps let try_files look for the index file itself and end in a plain 404.
+map $uri $psd_index_file {
+  default /.psd-no-index;
+  "~^(?<psd_directory_path>.*/)$" "${psd_directory_path}index.html";
+}
+map $uri $psd_directory {
+  default $uri;
+  "~/$" /.psd-no-directory;
 }
 
 # The first HTML response must match the requested language. The homepage is
@@ -204,6 +612,10 @@ server {
     return 301 $index_redirect_path$is_args$args;
   }
 
+  if ($psd_country_alias != "") {
+    return 301 /countries/$psd_country_alias$is_args$args;
+  }
+
   add_header X-Robots-Tag $studio_robots always;
   add_header Cache-Control $psd_component_cache always;
   add_header Strict-Transport-Security "max-age=31536000" always;
@@ -221,6 +633,18 @@ server {
   # control object, cached in process; published data and health probes survive.
   auth_request /_cost-check;
   error_page 403 =503 /_cost-overload;
+  # Status stays 404. API and data routes are proxied and keep their own JSON errors.
+  # A location that declares any error_page drops both of these lines, so it has to
+  # repeat the 403 line.
+  error_page 404 $psd_not_found_page;
+  location ~ ^/404(?:\.en)?\.html$ {
+    internal;
+    # The gate has already passed for the request that ended here.
+    auth_request off;
+    sub_filter_once off;
+    sub_filter '<head>' $psd_head_inject;
+    try_files $uri /404.html =404;
+  }
   location = /_cost-check {
     internal;
     auth_request off;
@@ -367,7 +791,10 @@ server {
   }
 
   location = /country.html {
-    return 301 $legacy_country_path;
+    if ($legacy_country_path = "") {
+      return 404;
+    }
+    return 301 $legacy_country_path$legacy_country_query;
   }
 
   location ~ ^/national-budgets/(poland|germany|united-kingdom|france|united-states|switzerland|sweden|denmark|finland|spain|netherlands|greece)/$ {
@@ -425,6 +852,8 @@ server {
     sub_filter '<head>' $psd_head_inject;
     # Profile HTML is rendered from the immutable snapshot. A stale generated
     # index.html in a developer checkout must never shadow the active release.
+    # An unknown municipality gets the shared 404 page instead of the API's JSON.
+    proxy_intercept_errors on;
     proxy_pass http://public_spending_api;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
@@ -451,6 +880,8 @@ server {
 
   # Browser-shared models are ES modules; the default nginx MIME table omits mjs.
   location ~ ^/lib/[^/]+\.mjs$ {
+    # Missing files keep the short built-in 404; the 403 line is the cost gate.
+    error_page 403 =503 /_cost-overload;
     default_type application/javascript;
     try_files $uri =404;
   }
@@ -465,7 +896,7 @@ server {
     sub_filter 'cz-history.js"' 'cz-history.js?v=20260824-history-views"';
     sub_filter 'municipal-benchmark-profile.css"' 'municipal-benchmark-profile.css?v=20260824-box-sizing"';
     sub_filter 'municipal-expanded-profile.css"' 'municipal-expanded-profile.css?v=20260827-unified-municipal-profile"';
-    sub_filter 'municipal-expanded-profile.js"' 'municipal-expanded-profile.js?v=20260827-unified-municipal-profile"';
+    sub_filter 'municipal-expanded-profile.js"' 'municipal-expanded-profile.js?v=20261226-side-labels"';
     sub_filter 'global-nav.js?v=20260822-component"' 'global-nav.js?v=20260912-money-flow"';
     sub_filter 'global-nav.js?v=20260824-budget-stages"' 'global-nav.js?v=20260912-money-flow"';
     sub_filter 'global-nav.js?v=20260824-identity-outlines"' 'global-nav.js?v=20260912-money-flow"';
@@ -482,7 +913,7 @@ server {
     sub_filter 'assets/favicon.svg"' 'assets/favicon.svg?v=20260824-archivo-lockup"';
     sub_filter 'site-header.css?v=20260824-header-lockup"' 'site-header.css?v=20260902-municipal-depth"';
     sub_filter 'site-header.css?v=20260822-component"' 'site-header.css?v=20260902-municipal-depth"';
-    try_files $psd_route_file $uri $uri/ $uri/index.html =404;
+    try_files $psd_route_file $uri $psd_index_file $psd_directory/ =404;
   }
 
   # Per-profile JSON payloads are no longer in the image — the
@@ -535,17 +966,25 @@ server {
 
   # One release manifest pins the shared component. Never cache its mutable pointer.
   location = /assets/chart-releases/current.json {
+    # Missing files keep the short built-in 404; the 403 line is the cost gate.
+    error_page 403 =503 /_cost-overload;
     try_files $uri =404;
   }
   location ~ "^/assets/chart-releases/[a-f0-9]{64}\.(js|css)$" {
+    # Missing files keep the short built-in 404; the 403 line is the cost gate.
+    error_page 403 =503 /_cost-overload;
     try_files $uri =404;
   }
   # Legacy page scripts keep stable URLs; revalidation prevents hour-old code.
   # Nginx's ETag/Last-Modified can return 304 without resending unchanged bytes.
   location ~* \.(?:css|js)$ {
+    # Missing files keep the short built-in 404; the 403 line is the cost gate.
+    error_page 403 =503 /_cost-overload;
     try_files $uri =404;
   }
   location ~* \.(?:svg|png|jpg|jpeg|webp|json)$ {
+    # Missing files keep the short built-in 404; the 403 line is the cost gate.
+    error_page 403 =503 /_cost-overload;
     expires 1h;
     try_files $uri =404;
   }

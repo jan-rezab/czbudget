@@ -106,19 +106,31 @@
     return `<span class="municipal-depth municipal-depth-${depth}${legend ? " municipal-depth-legend" : ""}" aria-label="${labels[depth - 1]}" title="${labels[depth - 1]}"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>${legend ? `<em>${labels[depth - 1]}</em>` : ""}</span>`;
   };
 
+  // country-names.js holds the current names and the former ones people still search for.
+  // The menu works without it, so a failed load never blocks the country list.
+  const loadCountryNames = () => window.PSDCountryNames ? Promise.resolve() : new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = `${assetRoot}country-names.js?v=20261226-un-names`;
+    script.onload = script.onerror = () => resolve();
+    document.head.append(script);
+  });
+
   let coverageLoaded = false;
   // The coverage contract is 765 KB and only fills the country dropdown, so it loads once
   // the menu is first opened rather than on every page view, and stays cacheable.
   function loadCoverage() {
     if (coverageLoaded) return;
     coverageLoaded = true;
-    fetch(`${assetRoot}data/country-parity.v1.json`)
-      .then((response) => {
+    Promise.all([
+      fetch(`${assetRoot}data/country-parity.v1.json`).then((response) => {
         if (!response.ok) throw new Error(`Country coverage ${response.status}`);
         return response.json();
-      })
-      .then((coverage) => {
+      }),
+      loadCountryNames(),
+    ])
+      .then(([coverage]) => {
         if (!Array.isArray(coverage.countries) || !coverage.countries.length) return;
+        window.PSDCountryNames?.apply(coverage.countries);
         const flags = Object.fromEntries(countries.map(([code,,,flag]) => [code, flag]));
         countries = coverage.countries.map((country) => [country.country_code, country.name_cs, country.name_en, flags[country.country_code] || `:${country.iso2 || ""}`]);
         const menu = document.querySelector(`${HEADER_TAG} .country-menu:not(.municipality-menu)`);
@@ -216,7 +228,7 @@
       const fold=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase(lang==="cs"?"cs":"en");
       nav.querySelectorAll(".country-menu").forEach(menu=>{
         const search=menu.querySelector(".country-menu-search input"),output=menu.querySelector(".country-menu-search output"),empty=menu.querySelector(".country-menu-empty"),links=[...menu.querySelectorAll("a[data-country-code]")],label=menu.classList.contains("municipality-menu")?t.municipalityMatches:t.countryMatches;
-        const filter=()=>{const query=fold(search?.value),visible=links.filter(link=>{const match=!query||fold(link.textContent).includes(query);link.hidden=!match;return match;});if(output)output.textContent=`${visible.length} ${label}`;if(empty)empty.hidden=visible.length!==0;return visible;};
+        const filter=()=>{const query=fold(search?.value),visible=links.filter(link=>{const match=!query||fold(link.textContent).includes(query)||Boolean(window.PSDCountryNames?.matches(link.dataset.countryCode,query));link.hidden=!match;return match;});if(output)output.textContent=`${visible.length} ${label}`;if(empty)empty.hidden=visible.length!==0;return visible;};
         search?.addEventListener("input",filter);
         search?.addEventListener("keydown",event=>{if(event.key==="Enter"){const visible=filter();if(visible.length===1){event.preventDefault();visible[0].click();}}else if(event.key==="Escape"){event.preventDefault();if(search.value){search.value="";filter();}else{menu.open=false;menu.querySelector("summary")?.focus();}}});
       });

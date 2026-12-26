@@ -2,7 +2,7 @@
 // a root <base> resolved every in-page anchor against "/" and navigated away. Every
 // module on this page now publishes root-absolute payload and asset paths of its own.
 const P = new URLSearchParams(location.search);
-const state = { code:window.PSDCountryRoutes.codeFromLocation(), lang:window.PSDLanguage?.current()||P.get("lang")||"cs", year:2024, chartView:"ratio", currency:"local", data:null, catalog:null, fx:null, ministries:null };
+const state = { code:window.PSDCountryRoutes.codeFromLocation(), lang:window.PSDLanguage?.current()||P.get("lang")||"cs", year:2024, chartView:"ratio", currency:"local", data:null, catalog:null, fx:null, ministries:null, yearPicked:false };
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const T = {
@@ -40,15 +40,25 @@ const shellName=()=>window.PSDCountryNames?.name(state.code,state.lang)||"";
 const name=()=>{const country=meta();return country?(state.lang==="en"?country.name_en:country.name_cs):shellName()};
 const fmt=(v,unit="",signed=false,digits=1)=>Number.isFinite(v)?`${signed&&v>0?"+":""}${v.toLocaleString(loc(),{minimumFractionDigits:digits,maximumFractionDigits:digits})}${unit?` ${unit}`:""}`:"—";
 const fxRate=year=>state.fx.values.find(v=>v.year===year)?.usd_per_eur;
-const moneyCode=()=>state.currency==="eur"?"EUR":meta().currency_code;
-const money=(v,code=moneyCode())=>Number.isFinite(v)?(code==="LCU"?`${new Intl.NumberFormat(loc(),{maximumFractionDigits:0,notation:Math.abs(v)>999999?"compact":"standard"}).format(v)} ${meta().currency_name||"LCU"}`:new Intl.NumberFormat(loc(),{style:"currency",currency:code,maximumFractionDigits:0,notation:Math.abs(v)>999999?"compact":"standard"}).format(v)):"—";
-const monetaryValue=(localKey,usdKey,year=state.year)=>state.currency==="local"?value(localKey,year):(value(usdKey,year)/fxRate(year));
+// "LCU" is the IMF's placeholder, not a currency: show the ISO code, or the currency's name
+// where the series is not in the currency the current code stands for.
+const localCurrency=()=>{const c=meta();return c.currency_code!=="LCU"?c.currency_code:window.PSDCountryNames?.currency(state.code)||c.currency_name||""};
+const moneyCode=()=>state.currency==="eur"?"EUR":localCurrency();
+const money=(v,code=moneyCode())=>Number.isFinite(v)?(!/^[A-Z]{3}$/.test(code||"")?`${new Intl.NumberFormat(loc(),{maximumFractionDigits:0,notation:Math.abs(v)>999999?"compact":"standard"}).format(v)} ${code||""}`:new Intl.NumberFormat(loc(),{style:"currency",currency:code,maximumFractionDigits:0,notation:Math.abs(v)>999999?"compact":"standard"}).format(v)):"—";
+const monetaryValue=(localKey,usdKey,year=state.year)=>state.currency==="local"?value(localKey,year):toEur(value(usdKey,year),year);
+const toEur=(usd,year)=>Number.isFinite(usd)?usd/fxRate(year):null;
 const FISCAL_BASE_YEAR=2024;
+const availability=()=>window.PSDCountryProfile.availability(meta(),series());
+const isFull=()=>availability().tier==="full";
 
 function inflationIndex(){
   const rates=series()?.metrics.inflation_pct?.values||[], index={};
   let level=100;
-  [...rates].sort((a,b)=>a.year-b.year).forEach(point=>{level*=1+point.value/100;index[point.year]=level});
+  [...rates].sort((a,b)=>a.year-b.year).forEach(point=>{
+    // Prices cannot be chained across a year without a rate, so the years before it stay empty.
+    if(!isFull()&&!Number.isFinite(point.value)){Object.keys(index).forEach(year=>delete index[year]);level=100;index[point.year]=level;return}
+    level*=1+point.value/100;index[point.year]=level;
+  });
   return index;
 }
 function fiscalAmount(key,year,view=state.chartView){
@@ -92,6 +102,7 @@ function translate(){
   document.title=`${name()} — Public Spending Data`;
   const canonical=links();
   const period=state.data.period;
+  if(!availability().metrics.length&&!isFull()){$("#country-jsonld").textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name:name(),url:canonical,inLanguage:state.lang,about:{"@type":"Country",name:name(),identifier:state.code}});return}
   $("#country-jsonld").textContent=JSON.stringify({"@context":"https://schema.org","@type":"Dataset",name:`${name()} — ${state.lang==="en"?"public finance profile":"profil veřejných financí"} ${period?.start_year??2005}–${period?.end_year??2024}`,description:state.lang==="en"?`Harmonised general-government revenue, expenditure, balance and debt for ${name()}, with macro context and links to national primary sources.`:`Harmonizované příjmy, výdaje, saldo a dluh sektoru vládních institucí pro ${name()}, makroekonomický kontext a odkazy na národní primární zdroje.`,url:canonical,inLanguage:["cs","en"],temporalCoverage:`${period?.start_year??2005}/${period?.end_year??2024}`,spatialCoverage:{"@type":"Country",name:name(),identifier:state.code},creator:{"@type":"Organization",name:"Public Spending Data"},isBasedOn:{"@type":"Dataset",name:`${state.data.source?.provider??"IMF"} · ${state.data.source?.dataset??"World Economic Outlook"}`},distribution:[{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/lib/data/sovereign-benchmark.v1.json`},{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:`${SITE_ORIGIN}/data/country-parity.v1.json`}]});
 }
 // The canonical, hreflang and og:url tags name the country too, so the shell publishes
@@ -117,10 +128,12 @@ function identity(){
 }
 function header(){
   identity();
-  const c=meta(),currency=c.currency_code==="LCU"?(c.currency_name||"local currency"):c.currency_code;
+  const currency=localCurrency();
   $("#country-subtitle").textContent=state.lang==="en"?`${currency} · General government / harmonised scope · IMF WEO 2005–2024 · ${state.currency==="local"?"local-currency view":"EUR view"}`:`${currency} · Sektor vládních institucí / harmonizované vymezení · IMF WEO 2005–2024 · ${state.currency==="local"?"zobrazení v místní měně":"zobrazení v EUR"}`;
-  $("#country-switch").innerHTML=state.data.countries.map(x=>`<option value="${x.country_code}">${state.lang==="en"?x.name_en:x.name_cs}</option>`).join(""); $("#country-switch").value=state.code;
-  $("#year-switch").innerHTML=Array.from({length:20},(_,i)=>`<option>${2024-i}</option>`).join(""); $("#year-switch").value=state.year;
+  const label=x=>state.lang==="en"?x.name_en:x.name_cs;
+  $("#country-switch").innerHTML=[...state.data.countries].sort((a,b)=>label(a).localeCompare(label(b),loc())).map(x=>`<option value="${x.country_code}">${label(x)}</option>`).join(""); $("#country-switch").value=state.code;
+  const {tier,years}=availability(), listed=tier==="full"?Array.from({length:20},(_,i)=>2024-i):[...years].reverse();
+  $("#year-switch").innerHTML=listed.map(year=>`<option>${year}</option>`).join(""); $("#year-switch").value=state.year;
 }
 function amountFromPct(key){
   const pct=value(key), gdp=monetaryValue("nominal_gdp_local_bn","nominal_gdp_usd_bn");
@@ -128,9 +141,10 @@ function amountFromPct(key){
 }
 function snapshot(){
   const rows=[[T[state.lang].revenue,"revenue_pct_gdp"],[T[state.lang].expense,"expenditure_pct_gdp"],[T[state.lang].balance,"balance_pct_gdp"],[T[state.lang].debt,"gross_debt_pct_gdp"]];
-  $("#snapshot").innerHTML=rows.map(([label,key])=>`<div><span>${label} · ${state.year}</span><strong class="${key==="balance_pct_gdp"?(value(key)>=0?"positive":"negative"):""}">${fmt(value(key),state.lang==="en"?"% GDP":"% HDP",key==="balance_pct_gdp")}</strong><small>${fmt(amountFromPct(key),`${T[state.lang].billions} ${moneyCode()}`,key==="balance_pct_gdp")} · ${state.year}</small></div>`).join("");
+  const {tier,metrics}=availability(), published=([,key])=>tier==="full"||metrics.includes(key);
+  $("#snapshot").innerHTML=rows.filter(published).map(([label,key])=>`<div><span>${label} · ${state.year}</span><strong class="${key==="balance_pct_gdp"&&Number.isFinite(value(key))?(value(key)>=0?"positive":"negative"):""}">${fmt(value(key),state.lang==="en"?"% GDP":"% HDP",key==="balance_pct_gdp")}</strong><small>${fmt(amountFromPct(key),`${T[state.lang].billions} ${moneyCode()}`,key==="balance_pct_gdp")} · ${state.year}</small></div>`).join("");
   const kpis=[[T[state.lang].primary,"primary_balance_pct_gdp",state.lang==="en"?"% GDP":"% HDP",true],[T[state.lang].growth,"real_gdp_growth_pct","%",true],[T[state.lang].inflation,"inflation_pct","%",false],[T[state.lang].unemployment,"unemployment_pct","%",false]];
-  $("#country-kpis").innerHTML=kpis.map(([label,key,unit,signed])=>`<article><span>${label}</span><strong>${fmt(value(key),unit,signed)}</strong><small>${point(key)?.status==="actual"?T[state.lang].actual:T[state.lang].estimate} · ${state.year}</small></article>`).join("");
+  $("#country-kpis").innerHTML=kpis.filter(published).map(([label,key,unit,signed])=>`<article><span>${label}</span><strong>${fmt(value(key),unit,signed)}</strong><small>${point(key)?.status==="actual"?T[state.lang].actual:T[state.lang].estimate} · ${state.year}</small></article>`).join("");
 }
 function scopeProfile(){
   const architecture=meta().fiscal_architecture, registry=state.data.fiscal_perimeters, lang=state.lang, suffix=lang==="en"?"en":"cs";
@@ -168,7 +182,11 @@ function charts(){
     $("#"+titleId).textContent=`${fiscalLabels[key]} / ${fiscalUnit()}`;
     lineChart(id,fiscalSeries(key),{format:fiscalFormat,source,zero:key==="balance_pct_gdp",color,seriesLabel:fiscalLabels[key]});
   });
-  const gdp=series().metrics[state.currency==="local"?"gdp_per_capita_local":"gdp_per_capita_usd"].values.map(p=>({year:p.year,value:state.currency==="local"?p.value:p.value/fxRate(p.year)}));
+  const gdpKey=state.currency==="local"?"gdp_per_capita_local":"gdp_per_capita_usd";
+  const gdp=series().metrics[gdpKey].values.map(p=>({year:p.year,value:state.currency==="local"?p.value:toEur(p.value,p.year)}));
+  // A basic profile drops the panels whose series has no value in any year.
+  const {tier,metrics}=availability();
+  [["balance-chart","balance_pct_gdp"],["revenue-chart","revenue_pct_gdp"],["expenditure-chart","expenditure_pct_gdp"],["gdp-per-capita-chart",gdpKey],["debt-ratio-chart","gross_debt_pct_gdp"],["ppp-chart","gdp_per_capita_ppp"]].forEach(([id,key])=>{$("#"+id).closest(".country-chart-panel").hidden=tier!=="full"&&!metrics.includes(key)});
   $("#gdp-unit-label").textContent=moneyCode(); lineChart("gdp-per-capita-chart",gdp,{format:v=>money(v),color:"#0b5d4a",source:"IMF WEO · ECB",seriesLabel:T[state.lang].gdpPcTitle});
   lineChart("debt-ratio-chart",series().metrics.gross_debt_pct_gdp.values,{format:v=>fmt(v,"%",false,0),color:"#b13a33",seriesLabel:T[state.lang].debtRatioTitle});
   lineChart("ppp-chart",series().metrics.gdp_per_capita_ppp.values,{format:v=>`${Math.round(v/1000)}k`,color:"#9a7d20",seriesLabel:T[state.lang].pppTitle});
@@ -177,7 +195,7 @@ function specifics(){
   const c=meta(), s=summary(), framework=state.ministries.fiscal_frameworks.find(x=>x.code===state.code);
   const frameworkText=framework?(state.lang==="en"?framework.summary_en:framework.summary_cs):T[state.lang].noRule;
   const architecture=c.fiscal_architecture, suffix=state.lang==="en"?"en":"cs";
-  $("#specific-grid").innerHTML=`<article><span>01</span><h3>${T[state.lang].governmentScope}</h3><strong>${architecture[`national_budget_label_${suffix}`]||scope[c.national_scope]?.[state.lang]||c.national_scope}</strong><p>${state.lang==="en"?"This national legal budget is shown separately from the harmonised general-government comparison.":"Tento národní právní rozpočet zobrazujeme odděleně od harmonizovaného srovnání sektoru vládních institucí."}</p></article><article><span>02</span><h3>${T[state.lang].fiscalRule}</h3><strong>${framework?(state.lang==="en"?framework.label_en:framework.label_cs):"—"}</strong><p>${frameworkText}</p>${framework?`<a href="${framework.source_url}" target="_blank" rel="noreferrer">${T[state.lang].openSource}</a>`:""}</article><article><span>03</span><h3>${T[state.lang].surplusRecord}</h3><strong>${fmt(s.surplus_year_share*100,"%",false,0)}</strong><p>${state.lang==="en"?`Share of years with a general-government surplus in 2005–2024. Median balance: ${fmt(s.median_balance_pct_gdp,"% GDP",true)}.`:`Podíl let s přebytkem vládních institucí v období 2005–2024. Medián salda: ${fmt(s.median_balance_pct_gdp,"% HDP",true)}.`}</p></article>`;
+  $("#specific-grid").innerHTML=`<article><span>01</span><h3>${T[state.lang].governmentScope}</h3><strong>${architecture[`national_budget_label_${suffix}`]||scope[c.national_scope]?.[state.lang]||c.national_scope}</strong><p>${state.lang==="en"?"This national legal budget is shown separately from the harmonised general-government comparison.":"Tento národní právní rozpočet zobrazujeme odděleně od harmonizovaného srovnání sektoru vládních institucí."}</p></article><article><span>02</span><h3>${T[state.lang].fiscalRule}</h3><strong>${framework?(state.lang==="en"?framework.label_en:framework.label_cs):"—"}</strong><p>${frameworkText}</p>${framework?`<a href="${framework.source_url}" target="_blank" rel="noreferrer">${T[state.lang].openSource}</a>`:""}</article><article><span>03</span><h3>${T[state.lang].surplusRecord}</h3><strong>${fmt(Number.isFinite(s.surplus_year_share)?s.surplus_year_share*100:null,"%",false,0)}</strong><p>${state.lang==="en"?`Share of years with a general-government surplus in 2005–2024. Median balance: ${fmt(s.median_balance_pct_gdp,"% GDP",true)}.`:`Podíl let s přebytkem vládních institucí v období 2005–2024. Medián salda: ${fmt(s.median_balance_pct_gdp,"% HDP",true)}.`}</p></article>`;
 }
 function recoveryStory(){
   const section=$("#recovery"),nav=$("#recovery-nav");
@@ -206,8 +224,8 @@ function recoveryStory(){
   $("#recovery-root").innerHTML=`<div class="detail-heading"><div><span class="kicker">${t.kicker}</span><h2 id="recovery-title">${t.title}</h2></div><p>${t.copy}</p></div><div class="recovery-kpis"><article><span>${t.balance}</span><strong>${fmt(balance2024-deficit2009,pointUnit,true)}</strong><small>${t.balanceNote}</small></article><article><span>${t.debt}</span><strong>${fmt(debt2024-debt2020,pointUnit,true)}</strong><small>${t.debtNote}</small></article><article><span>${t.jobs}</span><strong>${fmt(unemployment2024-unemployment2013,pointUnit,true)}</strong><small>${t.jobsNote}</small></article><article><span>${t.income}</span><strong>${fmt(incomeChange,"%",true)}</strong><small>${t.incomeNote}</small></article></div><div class="recovery-timeline"><h3>${t.timeline}</h3><ol><li><b>2009</b><span>${t.y2009}</span><strong>${fmt(deficit2009,ratioUnit,true)}</strong></li><li><b>2013</b><span>${t.y2013}</span><strong>${fmt(unemployment2013,"%",false)}</strong></li><li><b>2020</b><span>${t.y2020}</span><strong>${fmt(debt2020,ratioUnit,false)}</strong></li><li><b>2024</b><span>${t.y2024}</span><strong>${fmt(metric("primary_balance_pct_gdp",2024),ratioUnit,true)}</strong></li></ol></div><p class="recovery-caveat">${t.caveat}</p><p class="recovery-source">${t.source}</p>`;
 }
 function sources(){
-  const list=catalog()?.sources?.length?catalog().sources:[{source_name:`${state.data.source.provider} · ${state.data.source.dataset}`,source_url:state.data.source.download_page,formats:["XLSX"],coverage:`${state.data.period.start_year}–${state.data.period.end_year}`,purpose:"Harmonizovaná makrofiskální řada sektoru vládních institucí."}];
-  $("#source-cards").innerHTML=list.map((s,i)=>`<article><span>${String(i+1).padStart(2,"0")} / ${(s.formats||[]).join(" · ")}</span><h3>${s.source_name}</h3><p>${state.lang==="en"?T[state.lang].sourcePurpose:s.purpose}</p><small>${s.coverage}</small><a href="${s.source_url}" target="_blank" rel="noreferrer">${T[state.lang].openSource}</a></article>`).join("");
+  const list=catalog()?.sources?.length?catalog().sources:[{source_name:`${state.data.source.provider} · ${state.data.source.dataset}`,source_url:state.data.source.download_page,formats:["XLSX"],coverage:`${state.data.period.start_year}–${state.data.period.end_year}`,purpose:"Harmonizovaná makrofiskální řada sektoru vládních institucí.",purpose_en:"Harmonised fiscal and macroeconomic series for general government."}];
+  $("#source-cards").innerHTML=list.map((s,i)=>`<article><span>${String(i+1).padStart(2,"0")} / ${(s.formats||[]).join(" · ")}</span><h3>${s.source_name}</h3><p>${state.lang==="en"?s.purpose_en||T[state.lang].sourcePurpose:s.purpose}</p><small>${s.coverage}</small><a href="${s.source_url}" target="_blank" rel="noreferrer">${T[state.lang].openSource}</a></article>`).join("");
   const raw=state.ministries.countries.find(x=>x.code===state.code);
   $("#ministry-source").innerHTML=raw?`<a class="ministry-source-card" href="${raw.source_url}" target="_blank" rel="noreferrer"><div><span>RAW / ${raw.code} / ${raw.year}</span><h3>${T[state.lang].ministryData}</h3><p>${raw.dimension} · ${raw.stage} · ${(raw.bytes/1024/1024).toLocaleString(loc(),{maximumFractionDigits:1})} MB</p></div><strong>${raw.available?T[state.lang].downloaded:T[state.lang].mappingReady} ↗</strong></a>`:"";
   $("#czech-local-link").innerHTML=state.code==="CZE"?`<div class="czech-view-heading"><span>${T[state.lang].czechViews}</span></div><div class="czech-view-grid"><a class="czech-local-card" href="/cesky-rozpocet.html?lang=${state.lang}"><div><span>CZ / NATIONAL</span><h3>${T[state.lang].czechBudgetTitle}</h3></div><b>${T[state.lang].czechBudgetCta}</b></a><a class="czech-local-card territorial" href="/cz/municipalities/?lang=${state.lang}"><div><span>CZ / LOCAL</span><h3>${T[state.lang].czechLocalTitle}</h3></div><b>${T[state.lang].czechLocalCta}</b></a></div>`:"";
@@ -228,7 +246,21 @@ function notFound(){
   if(!panel){panel=document.createElement("section");panel.id="country-not-found";panel.className="country-section";document.querySelector("main").prepend(panel)}
   panel.innerHTML=`<div class="detail-heading"><div><span class="kicker">${t.notFoundRequested} · ${esc(requested)}</span><h2>${t.notFound}</h2></div><p>${t.notFoundCopy}</p></div><p class="country-not-found-actions"><a href="/?lang=${state.lang}#countries">${t.notFoundCta}</a></p>`;
 }
-function render(){if(!knownCountry()){notFound();return}translate();header();snapshot();scopeProfile();charts();recoveryStory();specifics();sources();dispatchEvent(new CustomEvent("countryprofilechange",{detail:{code:state.code,lang:state.lang,year:state.year,currency:state.currency}}))}
+// Open on 2024, or on the latest published year where the series ends earlier.
+function settleYear(){
+  const {tier,years}=availability();
+  if(state.yearPicked&&(tier==="full"||years.includes(state.year)))return;
+  state.yearPicked=false;state.year=tier==="full"||!years.length?2024:years.at(-1);
+}
+// A short series can end before the price base year. Its real view would be all dashes, so it is not offered.
+function settleChartView(){
+  const views=[...document.querySelectorAll("[data-chart-view]")], thin=!isFull();
+  const usable=view=>!thin||view==="ratio"||["balance_pct_gdp","revenue_pct_gdp","expenditure_pct_gdp"].some(key=>(series()?.metrics[key]?.values||[]).some(point=>Number.isFinite(fiscalAmount(key,point.year,view))));
+  views.forEach(button=>{button.hidden=!usable(button.dataset.chartView)});
+  if(views.some(button=>button.hidden&&button.dataset.chartView===state.chartView))state.chartView="ratio";
+  views.forEach(button=>{const on=button.dataset.chartView===state.chartView;button.classList.toggle("active",on);button.setAttribute("aria-pressed",on)});
+}
+function render(){if(!knownCountry()){notFound();return}settleYear();translate();settleChartView();header();snapshot();scopeProfile();charts();recoveryStory();specifics();sources();dispatchEvent(new CustomEvent("countryprofilechange",{detail:{code:state.code,lang:state.lang,year:state.year,currency:state.currency,availability:availability()}}))}
 // country.html is a single static file authored as the Czech profile of Czechia, and
 // the dataset that corrects it is eight megabytes. language-bootstrap.js therefore holds
 // the first paint for this page (data-shell-pending) until the pass below has rebuilt the
@@ -253,19 +285,29 @@ function shell(){
   // the payload confirms it. Until then the hero stays empty rather than wrong.
   $("#country-code").textContent=""; $("#country-name").textContent=""; document.title=`${t.notFound} — Public Spending Data`;
 }
-function bindLanguage(){document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{state.lang=window.PSDLanguage?.set(b.dataset.lang,{persist:true})||b.dataset.lang;if(state.data){if(knownCountry())history.replaceState(null,"",window.PSDCountryRoutes.href(state.code,state.lang,location.hash));render()}else shell()})}
+function bindLanguage(){document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{state.lang=window.PSDLanguage?.set(b.dataset.lang,{persist:true})||b.dataset.lang;if(state.data){if(knownCountry())history.replaceState(null,"",window.PSDCountryRoutes.href(state.code,state.lang,location.hash));render()}else{shell();if(document.body.classList.contains("data-error"))loadFailed()}})}
 function init(){
   document.querySelectorAll("[data-currency]").forEach(b=>b.onclick=()=>{state.currency=b.dataset.currency;render()});
   $("#country-switch").onchange=e=>{state.code=e.target.value;state.currency="local";history.replaceState(null,"",window.PSDCountryRoutes.href(state.code,state.lang,location.hash));render()};
-  $("#year-switch").onchange=e=>{state.year=+e.target.value;render()};
+  $("#year-switch").onchange=e=>{state.year=+e.target.value;state.yearPicked=true;render()};
   document.querySelectorAll("[data-chart-view]").forEach(b=>b.onclick=()=>{state.chartView=b.dataset.chartView;document.querySelectorAll("[data-chart-view]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)});charts()});
   render();
 }
+// A failed request says so. It must never look like a country without data.
+function loadFailed(){
+  const en=state.lang==="en";
+  document.body.classList.add("data-error");
+  let panel=$("#country-load-error");
+  if(!panel){panel=document.createElement("section");panel.id="country-load-error";panel.className="country-load-error";panel.setAttribute("role","alert");$("#top").after(panel)}
+  panel.innerHTML=`<p>${en?"The country data could not be loaded. Check your connection and try again.":"Data o zemi se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu."}</p><button type="button">${en?"Try again":"Načíst znovu"}</button>`;
+  panel.querySelector("button").onclick=()=>location.reload();
+}
+const getJSON=url=>fetch(url).then(response=>{if(!response.ok)throw new Error(`${url} HTTP ${response.status}`);return response.json()});
 bindLanguage();
 try{shell()}catch(error){console.error(error)}finally{window.psdLanguageReady?.()}
 Promise.all([
-  fetch("/lib/data/sovereign-benchmark.v1.json").then(r=>r.json()),
-  fetch("/data/catalog.v1.json").then(r=>r.json()),
-  fetch("/data/fx-eur-annual.v1.json").then(r=>r.json()),
-  fetch("/data/ministry-budget-sources.v1.json").then(r=>r.json())
-]).then(([data,catalog,fx,ministries])=>{state.data=data;state.catalog=catalog;state.fx=fx;state.ministries=ministries;init()}).catch(error=>{console.error(error);document.body.classList.add("data-error")});
+  getJSON("/lib/data/sovereign-benchmark.v1.json"),
+  getJSON("/data/catalog.v1.json"),
+  getJSON("/data/fx-eur-annual.v1.json"),
+  getJSON("/data/ministry-budget-sources.v1.json")
+]).then(([data,catalog,fx,ministries])=>{window.PSDCountryNames?.apply(data.countries);state.data=data;state.catalog=catalog;state.fx=fx;state.ministries=ministries;init()}).catch(error=>{console.error(error);loadFailed()});

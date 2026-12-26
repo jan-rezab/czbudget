@@ -99,6 +99,18 @@ for (const [name, path] of routes) {
   });
 }
 
+test("a missing page shows the shared 404 page and common country guesses redirect", async ({ page }) => {
+  const missing = await page.goto("/no/such/page?lang=en", { waitUntil: "networkidle" });
+  expect(missing.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("Page not found");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator(".global-nav")).toBeVisible();
+  await page.goto("/countries/hungary?lang=en");
+  await expect(page).toHaveURL(/\/countries\/hun\?lang=en/);
+  await page.goto("/country.html?code=HUN&lang=en");
+  await expect(page).toHaveURL(/\/countries\/hun\?lang=en/);
+});
+
 test("language state survives navigation", async ({ page }) => {
   await page.goto("/?lang=en", { waitUntil: "networkidle" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -162,9 +174,30 @@ test("global macro profiles expose sourced IMF data and explicit module gaps", a
   await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
   await expect(page.locator("#country-name")).toHaveText("Afghanistan");
   await expect(page.locator("#balance-chart")).toBeVisible();
-  await expect(page.locator("#country-parity-root")).toContainText("1 / 11");
-  await expect(page.locator("#country-parity-root")).toContainText("Missing");
+  // A country with one loaded module gets the basic profile: a note, then only sections with data.
+  await expect(page.locator("#country-dashboard-index")).toContainText("We have IMF figures for this country");
+  await expect(page.locator("#country-dashboard-index")).toContainText("We do not have the national budget");
+  await expect(page.locator("#country-subtitle")).toContainText("AFN");
+  for (const id of ["scope", "cash-in", "oecd-benchmark", "spending", "healthcare", "social-system", "transportation", "data-parity"]) await expect(page.locator(`#${id}`)).toBeHidden();
+  await expect(page.locator(".country-context-rail a")).toHaveText(["Overview", "Public finance", "Economy", "Sources"]);
+  await expect(page.locator("main")).not.toContainText("could not be loaded");
   await expect(page.locator("#source-cards")).toContainText("International Monetary Fund");
+});
+
+test("a country without published data shows one note and no empty tiles", async ({ page }) => {
+  await page.goto("/countries/cub?lang=en", {waitUntil:"networkidle"});
+  await expect(page.locator("#country-name")).toHaveText("Cuba");
+  await expect(page.locator("#country-dashboard-index")).toContainText("We have no public finance data for this country");
+  await expect(page.locator("#country-kpis")).toBeHidden();
+  await expect(page.locator(".country-hero-aside")).toBeHidden();
+  await expect(page.locator("main > section:visible")).toHaveCount(2);
+});
+
+test("a failed data request says so and offers a retry", async ({ page }) => {
+  await page.route("**/lib/data/sovereign-benchmark.v1.json", route => route.fulfill({status: 503, body: ""}));
+  await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
+  await expect(page.locator("#country-load-error")).toContainText("could not be loaded");
+  await expect(page.locator("#country-load-error button")).toBeVisible();
 });
 
 test("English remains selected when a municipality card is opened", async ({ page }) => {
@@ -234,8 +267,8 @@ test("comparison and coverage live outside the homepage", async ({ page }) => {
   await expect(page.locator(".status-volume")).toContainText("Structured rows processed");
   await expect(page.locator("#status-data-total")).toHaveText(structuredRowsLabel);
   await expect(page.locator("#status-data-total")).toHaveAttribute("title", formatCount(structuredRowsProcessed));
-  // Validated facts, public profiles, directory, itemized, entity rows, country-years, ledger rows.
-  await expect(page.locator("#data-health-root .data-health-kpis article")).toHaveCount(7);
+  // Validated facts, directory, itemized, entity rows, country-years, ledger rows.
+  await expect(page.locator("#data-health-root .data-health-kpis article")).toHaveCount(6);
   const verifiedDataRelease = qualityReport.status === "passed" && qualityReport.release_id && Number.isFinite(Date.parse(qualityReport.verified_at)) && qualityReport.build_mode !== "local";
   const healthStatus = page.locator("#data-health-root .data-health-status");
   if (verifiedDataRelease) {
@@ -386,7 +419,12 @@ test("homepage compares all fifteen health-system topline metrics", async ({ pag
 
 test("homepage overview scales with the current country coverage", async ({ page }) => {
   await page.goto("/?lang=en", { waitUntil: "networkidle" });
-  // The hero list is a Top 20 design constant (homepage-v2.js ranked.slice(0,20), 630afd708b).
+  // The ranking opens with the 19 countries of the G20; the other groups stay one click away.
+  await expect(page.locator('[data-hero-population="g20"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".hero-top-list .hero-bar")).toHaveCount(19);
+  await expect(page.locator("#hero-chart-note")).toContainText("19 G20 member countries · consolidated general government");
+  await page.locator('[data-hero-population="large"]').click();
+  // The other lists are a Top 20 design constant (homepage-v2.js ranked.slice(0,20), 630afd708b).
   await expect(page.locator(".hero-top-list .hero-bar")).toHaveCount(20);
   await expect(page.locator("#country-count")).toHaveText(String(countryRegistry.countries.length));
   await expect(page.locator("#year-count")).toHaveText("20");

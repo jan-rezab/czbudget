@@ -19,6 +19,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import path from "node:path";
 import { promisify } from "node:util";
+import { labelFor } from "./build-municipal-item-labels.mjs";
 
 const run = promisify(execFile);
 const ROOT = process.env.SITE_ROOT || process.cwd();
@@ -152,7 +153,7 @@ const isTrue = (value) => value === true || value === "true";
 const directory = await readJSON(`data/registry/municipal-entities/${country}.v1.json`);
 const rules = await readJSON("pipeline/config/municipal_headline_rules.json");
 const labelRegistry = await readJSON("data/registry/municipal-item-labels.v1.json");
-const labels = labelRegistry.countries[country] || {};
+const nameOf = (side, code) => labelFor(labelRegistry, country, side, code);
 
 const rule = rules.countries.find((entry) => entry.country_code === country);
 if (!rule || rule.status) {
@@ -160,7 +161,7 @@ if (!rule || rule.status) {
   process.exit(1);
 }
 
-console.log(`${country}: ${directory.entity_count} entities, ${Object.keys(labels).length} item labels`);
+console.log(`${country}: ${directory.entity_count} entities, ${Object.keys(labelRegistry.countries[country] || {}).length} item labels`);
 
 /**
  * Facts come back in batches of entities rather than one query per country. France groups to
@@ -264,7 +265,8 @@ for (const entity of directory.entities) {
     code: fact.economic_item_code,
     // The source's own account name, from the label registry. Not translated: a translated
     // label would not appear in the original filing, so it could not be checked against it.
-    name: labels[fact.economic_item_code] || fact.economic_item_code,
+    // The side is part of the lookup: Italy's title 1 is revenue on one side and spending on the other.
+    name: nameOf(fact.budget_side, fact.economic_item_code) || fact.economic_item_code,
     amount: Number(fact.amount),
     ...(isTrue(fact.is_financing) ? { financing: true } : {}),
   })).sort((a, b) => a.year - b.year || a.side.localeCompare(b.side) || a.code.localeCompare(b.code));

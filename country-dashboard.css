@@ -193,3 +193,26 @@
 .country-page #sources .source-cards p,
 .country-page #sources .source-cards a { color: var(--paper); }
 .country-page .cash-consolidated dd.negative { background: var(--paper); padding: 2px 6px; }
+
+/* Basic profile: a country where only some of the data is loaded. lib/country-profile-model.js
+   decides which sections stay; sections keep using their own `hidden` attribute as well. */
+.country-page main > [data-profile-hidden],
+.country-page .country-chart-panel[hidden],
+.country-profile-basic #oecd-benchmark:not([data-has-data="true"]):not([data-has-data="failed"]),
+.country-profile-none .country-hero-aside,
+.country-profile-none .country-kpis,
+.country-profile-none .country-switch-wrap label + label,
+.country-profile-none .currency-toggle,
+.country-profile-none #country-subtitle { display: none !important; }
+.country-basic-index > p { max-width: 62ch; margin: 0; font: 500 clamp(18px, 1.7vw, 23px)/1.45 Georgia, serif; }
+.country-dashboard-index.country-basic-index > nav { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; }
+.country-dashboard-index.country-basic-index > nav > :is(a, button) { display: inline-block; min-height: 0; padding: 4px 0; border: 0 !important; background: none; color: var(--acid); font: 700 14px/1.4 sans-serif; cursor: pointer; }
+.country-dashboard-index.country-basic-index > nav > :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.country-profile-none .country-hero { grid-template-columns: 1fr; min-height: 0; }
+/* No chapter numbers and no section intros: the note above already says what is here. */
+.country-page.country-profile-basic .dashboard-chapter-start { padding-top: 90px; }
+.country-page.country-profile-basic .dashboard-chapter-start::before,
+.country-profile-basic :is(#trend, #macro, #sources) .detail-heading :is(p, .kicker) { display: none; }
+.country-load-error { padding: 28px 4vw; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border-bottom: 1px solid var(--line); border-left: 8px solid #b13a33; background: #fff; color: #161616; }
+.country-load-error p { margin: 0; font-size: 16px; line-height: 1.5; }
+.country-load-error button { padding: 10px 16px; border: 1px solid #161616; background: transparent; color: #161616; font: 700 14px/1 sans-serif; cursor: pointer; }

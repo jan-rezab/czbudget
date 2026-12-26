@@ -307,7 +307,8 @@ export const COUNTRIES = {
     currency: "JPY",
     codePattern: /^\d{6}$/,
     codeHint: "Expected a six-digit Japanese municipality code.",
-    scopes: ["standalone_municipality"],
+    // The e-Stat loader writes this scope, not standalone_municipality.
+    scopes: ["municipal_general_budget"],
     years: [2024, 2024],
     sourceUrl: "https://www.e-stat.go.jp/stat-search/files?toukei=00200251&tstat=000001077755",
     methodology:
