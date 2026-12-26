@@ -58,8 +58,8 @@
       en: ["Public Spending Data — public budgets in context", "Compare national finances, inspect municipal budgets and open the original sources."],
     },
     "/comparison.html": {
-      cs: ["Srovnání veřejných rozpočtů — Public Spending Data", "Porovnejte dvacet let harmonizovaných ukazatelů veřejných financí deseti zemí."],
-      en: ["Compare public budgets — Public Spending Data", "Compare twenty years of harmonised public-finance indicators across ten countries."],
+      cs: ["Srovnání veřejných rozpočtů — Public Spending Data", "Porovnejte harmonizované ukazatele veřejných financí mezi zeměmi od roku 2005."],
+      en: ["Compare public budgets — Public Spending Data", "Compare harmonised public-finance indicators across countries since 2005."],
     },
     "/map.html": {
       cs: ["Mapa veřejných výdajů — Public Spending Data", "Porovnejte obranu, školství, zdravotnictví a další veřejné výdaje přímo na mapě světa."],
@@ -109,16 +109,16 @@
       en: ["Largest state-owned enterprises — Public Spending Data", "A sourced catalogue of the largest state-controlled companies across ten countries, with 2024 revenue converted to euros."],
     },
     "/deep-dives/ageing/": {
-      cs: ["Stárnutí populace — Public Spending Data", "Oficiální populační projekce a kalkulačka demografické závislosti pro deset zemí; fiskální prognózy neděláme."],
-      en: ["Population ageing — Public Spending Data", "Official population projections and a demographic dependency calculator for ten countries; we do not forecast fiscal outcomes."],
+      cs: ["Stárnutí populace — Public Spending Data", "Oficiální populační projekce a kalkulačka demografické závislosti pro 195 zemí; fiskální prognózy neděláme."],
+      en: ["Population ageing — Public Spending Data", "Official population projections and a demographic dependency calculator for 195 countries; we do not forecast fiscal outcomes."],
     },
     "/deep-dives/capital-cities/": {
       cs: ["Rozpočty hlavních měst — Public Spending Data", "Rozpočty na obyvatele, turistická intenzita a rozpočtové saldo 27 hlavních měst EU a Londýna v porovnatelných skupinách."],
       en: ["Capital-city budgets — Public Spending Data", "Budgets per resident, visitor pressure and fiscal balances across the 27 EU capitals and London in comparable groups."],
     },
     "/deep-dives/revenue/": {
-      cs: ["Odkud stát bere peníze — Public Spending Data", "Daňový mix, první příjemce každé daně a cesta k obecním rozpočtům v deseti zemích podle OECD."],
-      en: ["Where the state gets its money — Public Spending Data", "The tax mix, the first recipient of each tax and the path to municipal budgets across ten countries, based on OECD data."],
+      cs: ["Odkud stát bere peníze — Public Spending Data", "Daňový mix, první příjemce každé daně a cesta k obecním rozpočtům v 17 zemích podle OECD."],
+      en: ["Where the state gets its money — Public Spending Data", "The tax mix, the first recipient of each tax and the path to municipal budgets across 17 countries, based on OECD data."],
     },
     "/deep-dives/migration/": {
       cs: ["Evropská migrace v čase — Public Spending Data", "Přistěhování, vystěhování a rozhodnutí o statusu ochrany ve 33 evropských zemích podle Eurostatu."],
