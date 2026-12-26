@@ -109,7 +109,7 @@
   // The menu works without it, so a failed load never blocks the country list.
   const loadCountryNames = () => window.PSDCountryNames ? Promise.resolve() : new Promise((resolve) => {
     const script = document.createElement("script");
-    script.src = `${assetRoot}country-names.js?v=20261226-un-names`;
+    script.src = `${assetRoot}country-names.js?v=20261226-weo-2025`;
     script.onload = script.onerror = () => resolve();
     document.head.append(script);
   });

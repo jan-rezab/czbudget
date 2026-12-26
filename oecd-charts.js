@@ -212,7 +212,7 @@
   const shared=(present,src)=>present?Promise.resolve():new Promise(resolve=>{const script=document.createElement("script");script.src=src;script.onload=script.onerror=()=>resolve();document.head.append(script);});
   Promise.all([
     fetch("/data/countries/profiles/oecd-key-metrics.v2.json").then(r=>{if(!r.ok)throw new Error(`OECD charts HTTP ${r.status}`);return r.json()}),
-    shared(window.PSDCountryNames,"/country-names.js?v=20261226-un-names"),
+    shared(window.PSDCountryNames,"/country-names.js?v=20261226-weo-2025"),
     shared(window.PSDCountryRoutes,"/country-routes.js?v=20260824-readable-country-routes")
   ]).then(([payload])=>{data=payload;render()}).catch(error=>{console.error(error);roots.forEach(root=>{root.innerHTML=`<p class="oecd-chart-empty">${esc(t().failed)}</p>`;})});
 })();
