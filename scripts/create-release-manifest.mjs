@@ -23,7 +23,8 @@ const selected = [
   "cityvizor/index.html", "cityvizor.js", "cityvizor.css",
   "data/cityvizor-catalogue.v1.json", "data/cityvizor-explorer-release.v1.json", "data/cityvizor-current.v1.json", "data/contracts/official-registry/manifest.v1.json", "data/contracts/official-registry/lineage.v1.json",
   "data/contracts/00075370.plzen-projects.v1.json", "data/money-reports/cze-arad-native.v1.json", "data/money-reports/cze.v1.json",
-  "data/industry/CZE.json.gz", "data/registry/source-provenance.v1.json", "data/registry/run-log.v1.json",
+  "data/industry/CZE.json.gz", "data/registry/source-provenance.v1.json",
+  // run-log.v1.json is left out: every production build rewrites it, so a pinned hash always fails.
 ];
 // Datasets served from the static-asset packs are listed and hashed from the lock when they
 // are not checked out, so the manifest is identical with or without them.
