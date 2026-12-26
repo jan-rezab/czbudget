@@ -76,3 +76,10 @@ test('the production trigger cannot omit localization helpers or metadata verifi
     }
   } finally {rmSync(directory,{recursive:true,force:true});}
 });
+
+test('the release manifest never pins the run log that each build rewrites',()=>{
+  const build=readFileSync(new URL('../../cloudbuild.yaml',import.meta.url),'utf8');
+  assert.match(build,/scripts\/build-run-log\.mjs, --write/);
+  const {artifacts}=JSON.parse(readFileSync(new URL('../../data/release-manifest.v1.json',import.meta.url),'utf8'));
+  assert.ok(!artifacts.some(({path})=>path==='data/registry/run-log.v1.json'));
+});
