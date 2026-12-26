@@ -17,13 +17,14 @@
   <link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand">
   <link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives">
   <link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional">
-  <link rel="stylesheet" href="../../oecd-charts.css?v=20260921-redistribution">
+  <link rel="stylesheet" href="../../oecd-charts.css?v=20261226-more-countries">
   <link rel="stylesheet" href="../../redistribution-report.css?v=20260921-redistribution">
+  <script src="../../country-names.js?v=20261226-un-names" defer></script>
   <script src="../../deep-dives.js?v=d8127453cf6c1c3849df250e3fdcbcb2cadb163e6dc24c1841bb49db9b6f93a6" defer></script>
   <link rel="stylesheet" href="../../psd-chart.css">
   <script src="../../psd-chart.js" defer></script>
   <script src="../../chart-runtime.js?v=20260921-shared" defer></script>
-  <script src="../../oecd-charts.js?v=20261226-not-loaded" defer></script>
+  <script src="../../oecd-charts.js?v=20261226-more-countries" defer></script>
   <script src="../../global-footer.js?v=20260824-compact" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +39,7 @@
         <div data-oecd-chart="redistribution_hero_stat" aria-live="polite"></div>
       </div>
       <div class="deep-hero-aside deep-filter-panel">
-        <label><span data-deep-copy="selectCountry">Filtrovat podle země</span><select id="deep-dive-country" data-country-codes="CZE,DEU,DNK,FIN,FRA,GBR,POL,SWE,CHE,USA,ESP,JPN,NLD,NOR,GRC"></select></label>
+        <label><span data-deep-copy="selectCountry">Filtrovat podle země</span><select id="deep-dive-country" data-country-codes="CZE,DEU,DNK,FIN,FRA,GBR,POL,SWE,CHE,USA,ESP,JPN,NLD,NOR,GRC" data-country-source="/data/countries/profiles/oecd-key-metrics.v2.json"></select></label>
         <div class="deep-country-readout"><b id="deep-dive-country-code">CZE</b><strong id="deep-dive-country-name">Česko</strong><a id="deep-dive-country-profile" href="/countries/czechia?lang=cs" data-deep-copy="countryProfile">Otevřít celý profil země</a></div>
       </div>
     </section>
@@ -61,7 +62,7 @@
     </section>
 
     <section class="oecd-deep-section" id="comparison">
-      <div class="deep-section-heading"><div><span class="kicker">OECD Income Distribution Database</span><h2><span data-lang-copy="cs">Stejná otázka napříč zeměmi</span><span data-lang-copy="en">The same question across countries</span></h2></div><p><span data-lang-copy="cs">Zobrazujeme země dostupné ve filtru. Každý údaj nese vlastní rok; řazení není kauzální žebříček.</span><span data-lang-copy="en">These are the countries in the selector. Each observation carries its own year; the ordering is not a causal ranking.</span></p></div>
+      <div class="deep-section-heading"><div><span class="kicker">OECD Income Distribution Database</span><h2><span data-lang-copy="cs">Stejná otázka napříč zeměmi</span><span data-lang-copy="en">The same question across countries</span></h2></div><p><span data-lang-copy="cs">Zobrazujeme základní skupinu zemí a zemi z filtru, ostatní přidáte tlačítkem. Každý údaj nese vlastní rok; řazení není kauzální žebříček.</span><span data-lang-copy="en">These are a base group of countries and the one in the selector; a button adds the rest. Each observation carries its own year; the ordering is not a causal ranking.</span></p></div>
       <div data-oecd-chart="redistribution_comparison" data-country-codes="CZE,DEU,DNK,FIN,FRA,GBR,POL,SWE,CHE,USA,ESP,JPN,NLD,NOR,GRC"></div>
     </section>
 

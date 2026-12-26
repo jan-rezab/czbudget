@@ -21,6 +21,14 @@ const counts = await loadExpectedCounts();
 // Checkout first; datasets served from the static-asset packs are read from the lock.
 const readJson = (relative) => readDataJSON(relative, { root: fileURLToPath(new URL("../..", import.meta.url)) });
 
+// The country profile datasets are published outside this repository, so the expected
+// counts come from the same response the page reads.
+const published = async (page, name) => {
+  const response = await page.request.get(`/data/countries/profiles/${name}.v2.json`);
+  expect(response.ok(), name).toBe(true);
+  return response.json();
+};
+
 // The homepage shows the twenty most populous profiles (homepage-v2.js cards(),
 // commit d884c3fb4c); derive that list from the benchmark the page fetches so the
 // check never goes stale. Population mirrors populationMillions() in homepage-v2.js.
@@ -371,20 +379,20 @@ test("municipality country pages open their own methodology records", async ({ p
 
 test("homepage compares all fifteen health-system topline metrics", async ({ page }) => {
   // Groups, metrics and coverage are measured from the artifact the module fetches
-  // (homepage-health-performance.js -> data/country-health-performance.v1.json), so
+  // (homepage-health-performance.js -> country-health-performance.v2.json), so
   // the expectations follow the data instead of going stale with it.
-  const health = await readJson("data/country-health-performance.v1.json");
+  const health = await published(page, "country-health-performance");
   const healthCountries = Object.values(health.countries);
   const metricsByGroup = new Map();
   for (const country of healthCountries) {
     for (const [group, metrics] of Object.entries(country)) {
+      if (!["spending", "workforce", "capacity", "utilisation", "outcomes"].includes(group)) continue;
       if (!metricsByGroup.has(group)) metricsByGroup.set(group, new Set());
       for (const key of Object.keys(metrics || {})) metricsByGroup.get(group).add(key);
     }
   }
   const totalMetrics = [...metricsByGroup.values()].reduce((sum, keys) => sum + keys.size, 0);
   expect(totalMetrics).toBe(15);
-  const rankedCountries = (group, key) => healthCountries.filter((country) => Number.isFinite(Number(country[group]?.[key]?.value))).length;
 
   await page.goto("/?lang=en", { waitUntil: "networkidle" });
   const comparison = page.locator("#health-performance-compare");
@@ -402,7 +410,11 @@ test("homepage compares all fifteen health-system topline metrics", async ({ pag
   // The ranking is capped at the Top 20 available values (630afd708b). Selecting the
   // outcomes tab resets the metric to the group's first entry, life expectancy.
   await comparison.locator('[data-home-health-group="outcomes"]').click();
-  await expect(comparison.locator(".health-compare-rank-row")).toHaveCount(Math.min(20, rankedCountries("outcomes", "life_expectancy_years")));
+  // The chosen country (Czechia at first) joins the list with its true rank when it is not in the Top 20.
+  const lifeExpectancy = Object.entries(health.countries).map(([code, country]) => [code, country.outcomes?.life_expectancy_years?.value]).filter(([, value]) => Number.isFinite(value)).sort((a, b) => b[1] - a[1]);
+  const czechRank = lifeExpectancy.findIndex(([code]) => code === "CZE") + 1;
+  await expect(comparison.locator(".health-compare-rank-row")).toHaveCount(Math.min(20, lifeExpectancy.length) + (czechRank > 20 ? 1 : 0));
+  await expect(comparison.locator(".health-compare-rank-row.selected")).toContainText(String(czechRank));
   await comparison.locator('[data-home-health-group="workforce"]').click();
   await expect(comparison.locator(".health-compare-cards button")).toHaveCount(metricsByGroup.get("workforce").size);
   // The anchor picker is a search input backed by a datalist (8cfb97958d); it accepts
@@ -558,15 +570,18 @@ test("deep dives expose dedicated topic hierarchies for countries and capital ci
   await expect(page.locator("#capital-pressure-city")).toHaveValue("prague-cz");
   await expect(page.locator(".capital-bubble-group")).toHaveCount(28);
   await expect(page.locator("#capital-city-readout")).toContainText("Prague");
+  const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
   await page.goto("/deep-dives/transportation/?code=CZE&lang=en", { waitUntil: "networkidle" });
   await expect(page.locator("#deep-dive-country")).toHaveValue("CZE");
+  // Every country with a series, plus the full profiles that have only transport figures.
+  expect(await page.locator("#deep-dive-country option").count()).toBeGreaterThanOrEqual(functionalCount);
   await expect(page.locator(".transport-network-year")).toHaveCount(10);
   await expect(page.locator(".transport-budget-detail")).toContainText("Budget anatomy");
   await expect(page.locator(".transport-budget-legend > div")).toHaveCount(6);
   await expect(page.locator(".transport-investment-trend span")).toHaveCount(10);
   await expect(page.locator(".transport-budget-detail")).toContainText("291,427 mil.");
-  await expect(page.locator(".transport-comparison tbody tr")).toHaveCount(16);
-  await expect(page.locator(".transport-coverage-matrix tbody tr")).toHaveCount(16);
+  await expect(page.locator(".transport-comparison tbody tr")).toHaveCount(functionalCount);
+  await expect(page.locator(".transport-coverage-matrix tbody tr")).toHaveCount(functionalCount);
   await expect(page.locator(".transport-coverage-audit")).toContainText("Public data and gaps");
   await expect(page.locator(".transport-comparison tr.scope-exception")).toHaveCount(2);
   await expect(page.locator(".transport-money-answers")).toContainText("What the money supports");
@@ -712,18 +727,20 @@ test("German municipality directory opens the Bayreuth detail profile", async ({
 });
 
 test("country profiles expose sortable ten-year health, social and transport comparisons", async ({ page }) => {
+  const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
   await page.goto("/country.html?code=CZE&lang=en", { waitUntil: "networkidle" });
   for (const id of ["healthcare", "social-system"]) {
     const section=page.locator(`#${id}`);
     await expect(section.locator(".function-bar-column")).toHaveCount(10);
-    await expect(section.locator("tbody tr")).toHaveCount(16);
+    await expect(section.locator("tbody tr")).toHaveCount(functionalCount);
+    await expect(section.locator("tbody tr.selected")).toHaveCount(1);
     await expect(section.locator(".sortable-header-button")).toHaveCount(5);
   }
   const transport=page.locator("#transportation");
   await expect(transport.locator(".function-bar-column")).toHaveCount(10);
   await expect(transport.locator(".transport-network-year")).toHaveCount(10);
   await expect(transport.locator(".transport-kpis article")).toHaveCount(5);
-  await expect(transport.locator("tbody tr")).toHaveCount(16);
+  await expect(transport.locator("tbody tr")).toHaveCount(functionalCount);
   await expect(transport.locator(".sortable-header-button")).toHaveCount(7);
   await expect(transport.locator(".transport-contract")).toContainText("Absolute kilometres alone are not a quality ranking");
   await expect(transport).toContainText("1,486 km");
@@ -756,9 +773,11 @@ test("public-entity profiles expose broad perimeters, economics and the full sea
 });
 
 test("health deep dive keeps system profiles and the expanded spending comparison", async ({ page }) => {
+  const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
+  const performanceCount = Object.keys((await published(page, "country-health-performance")).countries).length;
   await page.goto("/deep-dives/health/?code=CZE&lang=en", { waitUntil: "networkidle" });
-  await expect(page.locator("#deep-dive-country option")).toHaveCount(10);
-  await expect(page.locator("#country-function-health tbody tr")).toHaveCount(16);
+  await expect(page.locator("#deep-dive-country option")).toHaveCount(performanceCount);
+  await expect(page.locator("#country-function-health tbody tr")).toHaveCount(functionalCount);
   await expect(page.locator("#healthcare-system")).toBeVisible();
   await expect(page.locator("#hospital-benchmark")).toBeVisible();
   await expect(page.locator("#country-health-kpis article")).toHaveCount(4);

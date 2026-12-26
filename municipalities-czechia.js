@@ -72,8 +72,8 @@
     const yearSelect=document.querySelector("#cz-history-year");
     if(state.history&&yearSelect){yearSelect.innerHTML=[...state.history.annual].reverse().map((row)=>`<option value="${row.year}"${row.year===state.historyYear?" selected":""}>${row.year}</option>`).join("");yearSelect.setAttribute("aria-label",t().historyYear);}
     document.querySelectorAll("[data-currency]").forEach((button)=>button.setAttribute("aria-pressed",String(button.dataset.currency===state.currency)));
-    const fxNote=document.querySelector("#cz-fx-note"),rate=state.fx?.local_per_eur?.CZK;
-    if(fxNote)fxNote.textContent=Number.isFinite(rate)?(english()?`ECB reference rate · 18 Aug 2026 · EUR 1 = CZK ${rate}`:`Referenční kurz ECB · 18. 8. 2026 · 1 EUR = ${rate.toLocaleString("cs-CZ")} CZK`):"";
+    const fxNote=document.querySelector("#cz-fx-note"),rate=state.fx?.local_per_eur?.CZK,day=state.fx?.reference_date?new Date(`${state.fx.reference_date}T00:00:00Z`).toLocaleDateString(english()?"en-GB":"cs-CZ",{day:"numeric",month:english()?"short":"numeric",year:"numeric",timeZone:"UTC"}):"";
+    if(fxNote)fxNote.textContent=Number.isFinite(rate)?(english()?`ECB reference rate${day?` · ${day}`:""} · EUR 1 = CZK ${rate}`:`Referenční kurz ECB${day?` · ${day}`:""} · 1 EUR = ${rate.toLocaleString("cs-CZ")} CZK`):"";
     renderHistoryChart();
   }
 

@@ -5,7 +5,8 @@
   if (!root) return;
   const params = new URLSearchParams(location.search);
   const state = {code: (params.get("code") || "CZE").toUpperCase(), sex: params.get("pensionSex") || "total", kind: params.get("pensionType") || "all", metric:params.get("pensionMetric") === "poverty" ? "poverty" : "income", population:params.get("pensionPopulation") === "new" ? "new" : "paid", awardYear:params.get("pensionYear") || "2025", detail:params.get("pensionDetail") === "native" ? "native" : "summary", scope:params.get("pensionScope") === "all" ? "all" : "report", data: null};
-  const reportCodes = ["CZE","DEU","DNK","FIN","FRA","GBR","POL","SWE","CHE","UKR","USA","BRA","ESP","JPN","NLD","NOR","GRC"];
+  // The countries of this report are the ones its country filter offers.
+  const reportCodes = document.querySelector("#deep-dive-country")?.dataset.countryCodes?.split(",") || Object.keys(window.PSDCountryRoutes?.slugs || {});
   if (!["total", "male", "female"].includes(state.sex)) state.sex = "total";
   if (!["all", "regular", "early"].includes(state.kind)) state.kind = "all";
   const lang = () => document.documentElement.lang === "en" ? "en" : "cs";

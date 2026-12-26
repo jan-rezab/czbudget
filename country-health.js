@@ -4,12 +4,12 @@
     cs:{
       flowKicker:"Zdravotní systém",flowTitle:"Financování zdravotnictví",flowCopy:"Přehled ukazuje, kdo zdravotnictví financuje a kam peníze směřují.",architecture:"Jak systém funguje",financeView:"Kdo platí",providerView:"Kam peníze míří",editable:"Podtržené podíly lze upravit; celkový tok se přepočítá okamžitě.",reset:"Obnovit data",
       benchKicker:"Benchmark nemocnic",benchTitle:"Srovnání rozpočtu nemocnice",benchCopy:"Zadejte roční rozpočet a počet lůžek. Model porovná výdaje na lůžko s národním benchmarkem.",budgetInput:"Roční provozní rozpočet",bedsInput:"Dostupná lůžka",beds:"lůžek",yourSpendBed:"Váš rozpočet na lůžko",halfBenchmark:"½ benchmarku",doubleBenchmark:"2× benchmark",
-      healthGdp:"Zdravotnictví / HDP",perCapita:"Výdaje na obyvatele",publicShare:"Veřejné + povinné",hospitalShare:"Podíl nemocnic",publicCompulsory:"Veřejné a povinné systémy",voluntaryOther:"Dobrovolné a ostatní",outOfPocket:"Přímé platby domácností",hospitals:"Nemocnice",residentialLtc:"Rezidenční dlouhodobá péče",ambulatory:"Ambulantní péče",retailers:"Lékárny a zdravotnické zboží",other:"Ostatní poskytovatelé",currentHealth:"Běžné výdaje",flowBalanced:"tok uzavřen",flowOver:"nad 100 %",flowUnder:"do 100 % chybí",openOfficial:"Otevřít národní zdroj ↗",source:"Zdroj",nationalBenchmark:"Národní benchmark",above:"nad benchmarkem",below:"pod benchmarkem",atBenchmark:"na benchmarku",bedsDensity:"Lůžka / 1 000 obyvatel",spendPerBed:"Odhad na lůžko",dataYear:"Rok dat",estimated:"odhad OECD",breakSeries:"zlom řady",sourcesKickerShort:"05 / Primární zdroje",healthPpp:"OECD SHA · zdravotní PPP",dataUnavailable:"Data nejsou k dispozici",flowUnavailable:"Pro tuto zemi nejsou podíly financování ani poskytovatelů k dispozici.",hospitalUnavailable:"Benchmark nemocnic není pro tuto zemi k dispozici.",rowUnavailable:"není k dispozici"
+      healthGdp:"Zdravotnictví / HDP",perCapita:"Výdaje na obyvatele",publicShare:"Veřejné + povinné",hospitalShare:"Podíl nemocnic",publicCompulsory:"Veřejné a povinné systémy",voluntaryOther:"Dobrovolné a ostatní",outOfPocket:"Přímé platby domácností",hospitals:"Nemocnice",residentialLtc:"Rezidenční dlouhodobá péče",ambulatory:"Ambulantní péče",retailers:"Lékárny a zdravotnické zboží",other:"Ostatní poskytovatelé",currentHealth:"Běžné výdaje",flowBalanced:"tok uzavřen",flowOver:"nad 100 %",flowUnder:"do 100 % chybí",openOfficial:"Otevřít národní zdroj ↗",source:"Zdroj",nationalBenchmark:"Národní benchmark",above:"nad benchmarkem",below:"pod benchmarkem",atBenchmark:"na benchmarku",bedsDensity:"Lůžka / 1 000 obyvatel",spendPerBed:"Odhad na lůžko",dataYear:"Rok dat",estimated:"odhad OECD",breakSeries:"zlom řady",sourcesKickerShort:"Primární zdroje",healthPpp:"OECD SHA · zdravotní PPP",dataUnavailable:"Data nejsou k dispozici",flowUnavailable:"Pro tuto zemi nejsou podíly financování ani poskytovatelů k dispozici.",hospitalUnavailable:"Benchmark nemocnic není pro tuto zemi k dispozici.",rowUnavailable:"není k dispozici"
     },
     en:{
       flowKicker:"Healthcare system",flowTitle:"How healthcare is funded",flowCopy:"This overview shows who funds healthcare and where the money goes.",architecture:"How the system works",financeView:"Who pays",providerView:"Where money goes",editable:"Edit any underlined share; the total flow recalculates instantly.",reset:"Reset data",
       benchKicker:"Hospital benchmark",benchTitle:"Hospital budget comparison",benchCopy:"Enter an annual budget and staffed beds to compare spending per bed with the national benchmark.",budgetInput:"Annual operating budget",bedsInput:"Available beds",beds:"beds",yourSpendBed:"Your budget per bed",halfBenchmark:"½ benchmark",doubleBenchmark:"2× benchmark",
-      healthGdp:"Health / GDP",perCapita:"Spending per person",publicShare:"Public + compulsory",hospitalShare:"Hospital share",publicCompulsory:"Government and compulsory schemes",voluntaryOther:"Voluntary and other schemes",outOfPocket:"Household out-of-pocket",hospitals:"Hospitals",residentialLtc:"Residential long-term care",ambulatory:"Ambulatory care",retailers:"Retailers and medical goods",other:"Other providers",currentHealth:"Current health spending",flowBalanced:"flow closes",flowOver:"above 100%",flowUnder:"missing to 100%",openOfficial:"Open national source ↗",source:"Source",nationalBenchmark:"National benchmark",above:"above benchmark",below:"below benchmark",atBenchmark:"at benchmark",bedsDensity:"Beds / 1,000 people",spendPerBed:"Estimated per bed",dataYear:"Data year",estimated:"OECD estimate",breakSeries:"series break",sourcesKickerShort:"05 / Primary sources",healthPpp:"OECD SHA · health PPP",dataUnavailable:"Data unavailable",flowUnavailable:"Financing and provider shares are not available for this country.",hospitalUnavailable:"The hospital benchmark is not available for this country.",rowUnavailable:"not available"
+      healthGdp:"Health / GDP",perCapita:"Spending per person",publicShare:"Public + compulsory",hospitalShare:"Hospital share",publicCompulsory:"Government and compulsory schemes",voluntaryOther:"Voluntary and other schemes",outOfPocket:"Household out-of-pocket",hospitals:"Hospitals",residentialLtc:"Residential long-term care",ambulatory:"Ambulatory care",retailers:"Retailers and medical goods",other:"Other providers",currentHealth:"Current health spending",flowBalanced:"flow closes",flowOver:"above 100%",flowUnder:"missing to 100%",openOfficial:"Open national source ↗",source:"Source",nationalBenchmark:"National benchmark",above:"above benchmark",below:"below benchmark",atBenchmark:"at benchmark",bedsDensity:"Beds / 1,000 people",spendPerBed:"Estimated per bed",dataYear:"Data year",estimated:"OECD estimate",breakSeries:"series break",sourcesKickerShort:"Primary sources",healthPpp:"OECD SHA · health PPP",dataUnavailable:"Data unavailable",flowUnavailable:"Financing and provider shares are not available for this country.",hospitalUnavailable:"The hospital benchmark is not available for this country.",rowUnavailable:"not available"
     }
   };
 
@@ -29,7 +29,8 @@
   const money = (value,currency,compact=false) => isNum(value)?new Intl.NumberFormat(locale(),{style:"currency",currency,maximumFractionDigits:0,notation:compact?"compact":"standard"}).format(Number(value)):dash;
   const esc = value => String(value??"").replace(/[&<>'"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[char]));
   const country = () => state.data?.countries[state.code];
-  const profileUnavailable = profile => profile.status==="not_loaded"||!(isNum(profile.health_gdp_pct)&&isNum(profile.per_capita_ppp)&&isNum(profile.financing?.public_compulsory));
+  // One missing figure is a dash; the section gives way to a note only when there is nothing at all.
+  const profileUnavailable = profile => profile.status==="not_loaded"||![profile.health_gdp_pct,profile.per_capita_ppp,...Object.values(profile.financing||{}),...Object.values(profile.providers||{})].some(isNum);
 
   function translateStatic() {
     document.querySelectorAll("[data-health-key]").forEach(element=>{
@@ -39,7 +40,7 @@
   }
 
   function defaults(profile,mode) {
-    return Object.fromEntries(modes[mode].map(key=>[key,profile[mode==="finance"?"financing":"providers"][key]]));
+    return Object.fromEntries(modes[mode].map(key=>[key,profile[mode==="finance"?"financing":"providers"]?.[key]]));
   }
 
   function values(profile,mode=state.mode) {
@@ -151,6 +152,17 @@
     updateHospital();
   }
 
+  // Only some countries have a written description and a national source; the rest show neither.
+  function renderArchitecture(profile) {
+    const text=profile[`architecture_${state.lang}`]||"", copy=$("#country-health-architecture-copy"), link=$("#country-health-official");
+    const linked=Boolean(profile.official_url&&profile.official_title);
+    copy.textContent=text; copy.hidden=!text;
+    link.hidden=!linked; link.textContent=linked?`${profile.official_title} ↗`:"";
+    if(linked) link.href=profile.official_url; else link.removeAttribute("href");
+    const block=copy.closest(".country-health-architecture");
+    if(block) block.style.display=text||linked?"":"none";
+  }
+
   function render() {
     if(!state.data) return;
     const profile=country(), supported=Boolean(profile);
@@ -162,8 +174,7 @@
       return;
     }
     translateStatic();
-    $("#country-health-architecture-copy").textContent=profile[`architecture_${state.lang}`];
-    $("#country-health-official").href=profile.official_url; $("#country-health-official").textContent=`${profile.official_title} ↗`;
+    renderArchitecture(profile);
     document.querySelectorAll("[data-health-mode]").forEach(button=>button.setAttribute("aria-selected",String(button.dataset.healthMode===state.mode)));
     const unavailable=profileUnavailable(profile);
     $("#hospital-benchmark").hidden=unavailable;

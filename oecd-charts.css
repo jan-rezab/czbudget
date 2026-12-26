@@ -41,3 +41,13 @@ html[lang="en"] [data-lang-copy="cs"],html:not([lang="en"]) [data-lang-copy="en"
 .oecd-bridge-column strong{font-variant-numeric:tabular-nums}
 .oecd-bridge-change{min-width:90px}
 @media(max-width:620px){.oecd-bridge{grid-template-columns:1fr}.oecd-bridge-change{padding:12px}.oecd-bridge-column{min-height:0}}
+/* Long country tables scroll inside their frame; the selected country stays in view while they do. */
+.oecd-chart-canvas.oecd-matrix-wrap,.oecd-chart-canvas.oecd-outcomes-wrap,.oecd-chart-canvas.oecd-corporate-wrap{max-height:640px;padding-block:0;overflow:auto}
+.oecd-chart-canvas .oecd-data-table{margin-block:0 24px}
+.oecd-chart-canvas .oecd-data-table thead th{position:sticky;top:0;z-index:3}
+.oecd-chart-canvas .oecd-data-table tr.is-selected>*{position:sticky;top:32px;bottom:0;z-index:2}
+.oecd-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;color:#555a56;font:700 12px monospace}
+.oecd-more button{min-height:40px;padding:9px 14px;border:1px solid #192e2a;background:transparent;color:#171918;cursor:pointer;font:700 12px monospace}.oecd-more button:hover{background:#192e2a;color:#fff}
+[data-oecd-chart="redistribution_comparison"] .oecd-more{margin:0;padding:0 24px 22px}
+@media(max-width:620px){.oecd-chart-canvas.oecd-matrix-wrap,.oecd-chart-canvas.oecd-outcomes-wrap,.oecd-chart-canvas.oecd-corporate-wrap{max-height:520px}}
+.oecd-chart-canvas .oecd-data-table tr.is-selected>th{background:#e4e8bd;color:#171918}

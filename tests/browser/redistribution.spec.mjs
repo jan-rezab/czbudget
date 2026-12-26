@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 test("redistribution report leads with the measured gap and keeps context separate", async ({ page }) => {
+  // The expected figures follow the published file, which the OECD revises.
+  const { market_gini: market, disposable_gini: disposable } = (await (await page.request.get("/data/countries/profiles/oecd-key-metrics.v2.json")).json()).countries.CZE.distribution;
+  const fall = ((1 - disposable.value / market.value) * 100).toFixed(1);
   const response = await page.goto("/deep-dives/redistribution/?code=CZE&lang=en", { waitUntil: "networkidle" });
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle("Taxes, transfers and income inequality — Public Spending Data");
 
-  await expect(page.locator('[data-oecd-chart="redistribution_hero_stat"]')).toContainText("−43.6 %");
-  await expect(page.locator('[data-oecd-chart="redistribution_summary"]')).toContainText("43.6%");
-  await expect(page.locator('[data-oecd-chart="redistribution_summary"]')).toContainText("0.429 → 0.242");
+  await expect(page.locator('[data-oecd-chart="redistribution_hero_stat"]')).toContainText(`−${fall} %`);
+  await expect(page.locator('[data-oecd-chart="redistribution_summary"]')).toContainText(`${fall}%`);
+  await expect(page.locator('[data-oecd-chart="redistribution_summary"]')).toContainText(`${market.value.toFixed(3)} → ${disposable.value.toFixed(3)}`);
   await expect(page.locator('[data-oecd-chart="redistribution_bridge"] .oecd-bridge-track')).toHaveCount(2);
   await expect(page.locator('[data-oecd-chart="redistribution_comparison"] tbody tr.is-selected th')).toHaveText("Czechia");
   await expect(page.locator('[data-oecd-chart="socx_composition"]')).toContainText("Separate aggregate");

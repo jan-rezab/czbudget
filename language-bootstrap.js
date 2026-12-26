@@ -97,12 +97,12 @@
       en: ["Reports | Public Spending Data", "Cross-country reports connect public budgets with infrastructure and public-service capacity."],
     },
     "/deep-dives/transportation/": {
-      cs: ["Výdaje na dopravu — Public Spending Data", "Srovnání výdajů na dopravu, silnic, dálnic a růstu sítě v deseti zemích."],
-      en: ["Transport spending — Public Spending Data", "Compare transportation spending, roads, motorways and network growth across ten countries."],
+      cs: ["Výdaje na dopravu — Public Spending Data", "Srovnání výdajů na dopravu, silnic, dálnic a růstu sítě podle zemí."],
+      en: ["Transport spending — Public Spending Data", "Compare transportation spending, roads, motorways and network growth by country."],
     },
     "/deep-dives/health/": {
-      cs: ["Financování zdravotnictví — Public Spending Data", "Srovnání výdajů na zdraví, financování, poskytovatelů, lůžek a kapacity systému v deseti zemích."],
-      en: ["Health-care funding — Public Spending Data", "Compare health spending, financing, providers, hospital beds and system capacity across ten countries."],
+      cs: ["Financování zdravotnictví — Public Spending Data", "Srovnání výdajů na zdraví, financování, poskytovatelů, lůžek a kapacity systému podle zemí."],
+      en: ["Health-care funding — Public Spending Data", "Compare health spending, financing, providers, hospital beds and system capacity by country."],
     },
     "/deep-dives/state-owned-enterprises/": {
       cs: ["Největší státní podniky — Public Spending Data", "Zdrojovaný katalog největších státem ovládaných podniků v deseti zemích s výnosy za rok 2024 v eurech."],

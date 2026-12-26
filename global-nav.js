@@ -95,7 +95,6 @@
   const countryHref = (code, lang = language()) => window.PSDCountryRoutes?.href
     ? window.PSDCountryRoutes.href(code, lang)
     : `/countries/${countrySlugs[code] || String(code).toLowerCase()}?lang=${lang}`;
-  const flagEmoji = (iso2) => String(iso2 || "").toUpperCase().replace(/[A-Z]/g, (letter) => String.fromCodePoint(127397 + letter.charCodeAt(0)));
   // These levels mirror the published municipal contracts: a searchable directory,
   // municipality-level headline finance, and native itemized budget lines.
   const itemizedMunicipalities = new Set(["BOL","BRA","CHL","CZE","DNK","SLV","FIN","FRA","GEO","GTM","ITA","JPN","MEX","NLD","NOR","PER","ESP"]);
@@ -131,8 +130,7 @@
       .then(([coverage]) => {
         if (!Array.isArray(coverage.countries) || !coverage.countries.length) return;
         window.PSDCountryNames?.apply(coverage.countries);
-        const flags = Object.fromEntries(countries.map(([code,,,flag]) => [code, flag]));
-        countries = coverage.countries.map((country) => [country.country_code, country.name_cs, country.name_en, flags[country.country_code] || `:${country.iso2 || ""}`]);
+        countries = coverage.countries.map((country) => [country.country_code, country.name_cs, country.name_en, (country.iso2 || "").toLowerCase()]);
         const menu = document.querySelector(`${HEADER_TAG} .country-menu:not(.municipality-menu)`);
         const open = Boolean(menu?.open), query = menu?.querySelector(".country-menu-search input")?.value || "";
         refresh();
@@ -204,7 +202,7 @@
       const t = copy[lang];
       const nav = this.querySelector(".global-nav");
       if (!nav) return;
-      const countryLinks = [...countries].sort((a,b)=>a[lang === "en" ? 2 : 1].localeCompare(b[lang === "en" ? 2 : 1],lang)).map(([code, cs, en, flag]) => `<a href="${countryHref(code,lang)}" data-country-code="${code}">${flag && !flag.startsWith(":") ? `<img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async">` : `<i class="country-menu-flag-emoji" aria-hidden="true">${flagEmoji(flag.slice(1))}</i>`}<span>${lang === "en" ? en : cs}</span></a>`).join("");
+      const countryLinks = [...countries].sort((a,b)=>a[lang === "en" ? 2 : 1].localeCompare(b[lang === "en" ? 2 : 1],lang)).map(([code, cs, en, flag]) => `<a href="${countryHref(code,lang)}" data-country-code="${code}">${flag ? `<img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async">` : ""}<span>${lang === "en" ? en : cs}</span></a>`).join("");
       const municipalityLinks = municipalityCountries.map(([code, cs, en, flag, slug]) => {
         const destination = slug ? `${assetRoot}municipalities/${slug}/?lang=${lang}` : `${assetRoot}municipalities/?lang=${lang}&country=${code}#directory`;
         return `<a href="${destination}" data-country-code="${code}"><img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async"><span>${lang === "en" ? en : cs}</span>${depthIcon(municipalityDepth(code), t)}</a>`;
