@@ -24,10 +24,10 @@ const readJson = (relative) => readDataJSON(relative, { root: fileURLToPath(new 
 // The homepage shows the twenty most populous profiles (homepage-v2.js cards(),
 // commit d884c3fb4c); derive that list from the benchmark the page fetches so the
 // check never goes stale. Population mirrors populationMillions() in homepage-v2.js.
-const benchmark = await readJson("data/sovereign-benchmark-slim.v1.json");
+const benchmark = await readJson("data/countries/profiles/sovereign-benchmark-slim.v2.json");
 const benchmarkValue = (code, key, year) => benchmark.series.find((s) => s.country_code === code)?.metrics[key]?.values.find((v) => v.year === year)?.value ?? null;
 const populationMillions = (code) => {
-  const gdp = benchmarkValue(code, "nominal_gdp_usd_bn", 2024), perCapita = benchmarkValue(code, "gdp_per_capita_usd", 2024);
+  const gdp = benchmarkValue(code, "nominal_gdp_usd_bn", benchmark.period.end_year), perCapita = benchmarkValue(code, "gdp_per_capita_usd", benchmark.period.end_year);
   return Number.isFinite(gdp) && Number.isFinite(perCapita) && perCapita > 0 ? gdp * 1000 / perCapita : null;
 };
 const homepageCountryCodes = benchmark.countries
@@ -43,7 +43,7 @@ const countryRegistry = await readJson("data/registry/countries.v1.json");
 
 // global-nav.js loadCoverage() fills the header country menu from this file, so the
 // menu size is measured from it rather than typed here (191 -> 195 moved it once).
-const countryParity = await readJson("data/country-parity.v1.json");
+const countryParity = await readJson("data/countries/profiles/country-parity.v2.json");
 
 // The Coverage header prints the cumulative structured-row count from
 // data/coverage-metrics.v1.json, capped at "100M+" with the exact integer in the
@@ -174,27 +174,56 @@ test("global macro profiles expose sourced IMF data and explicit module gaps", a
   await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
   await expect(page.locator("#country-name")).toHaveText("Afghanistan");
   await expect(page.locator("#balance-chart")).toBeVisible();
-  // A country with one loaded module gets the basic profile: a note, then only sections with data.
+  // A country with few loaded modules gets the basic profile: a note, then only sections with data.
   await expect(page.locator("#country-dashboard-index")).toContainText("We have IMF figures for this country");
   await expect(page.locator("#country-dashboard-index")).toContainText("We do not have the national budget");
   await expect(page.locator("#country-subtitle")).toContainText("AFN");
-  for (const id of ["scope", "cash-in", "oecd-benchmark", "spending", "healthcare", "social-system", "transportation", "data-parity"]) await expect(page.locator(`#${id}`)).toBeHidden();
-  await expect(page.locator(".country-context-rail a")).toHaveText(["Overview", "Public finance", "Economy", "Sources"]);
+  for (const id of ["scope", "tax-detail", "oecd-benchmark", "spending", "healthcare", "social-system", "transportation", "data-parity"]) await expect(page.locator(`#${id}`)).toBeHidden();
+  await expect(page.locator(".country-context-rail a")).toHaveText(["Overview", "Public finance", "Revenue", "Economy", "Demography", "Sources"]);
   await expect(page.locator("main")).not.toContainText("could not be loaded");
   await expect(page.locator("#source-cards")).toContainText("International Monetary Fund");
 });
 
-test("a country without published data shows one note and no empty tiles", async ({ page }) => {
+test("a country without fiscal data shows its projection and no empty tiles", async ({ page }) => {
   await page.goto("/countries/cub?lang=en", {waitUntil:"networkidle"});
   await expect(page.locator("#country-name")).toHaveText("Cuba");
   await expect(page.locator("#country-dashboard-index")).toContainText("We have no public finance data for this country");
   await expect(page.locator("#country-kpis")).toBeHidden();
   await expect(page.locator(".country-hero-aside")).toBeHidden();
-  await expect(page.locator("main > section:visible")).toHaveCount(2);
+  await expect(page.locator("#country-dashboard-index")).toContainText("We only have population projections");
+  await expect(page.locator("main > section:visible")).toHaveCount(3);
+  await page.locator("#demography").scrollIntoViewIfNeeded();
+  await expect(page.locator("#demography")).toContainText("UN World Population Prospects 2024, medium variant");
+  await expect(page.locator("#demography")).toContainText("All values are projections, not counts.");
+});
+
+test("a profile downloads the projections of all countries only when the reader gets near them", async ({ page }) => {
+  let requested = 0;
+  page.on("request", request => { if (request.url().includes("country-demography.v2.json")) requested++; });
+  await page.goto("/countries/germany?lang=en", {waitUntil:"networkidle"});
+  await expect(page.locator("#demography")).toBeVisible();
+  expect(requested).toBe(0);
+  await page.locator("#demography").scrollIntoViewIfNeeded();
+  await expect(page.locator("#demography .demography-year")).toHaveCount(5);
+  expect(requested).toBe(1);
+  await page.goto("/countries/ken?lang=en", {waitUntil:"networkidle"});
+  await page.locator("#demography").scrollIntoViewIfNeeded();
+  await expect(page.locator('#demography a[href$="demography/ken.v2.json"]')).toBeVisible();
+});
+
+test("open IMF years are labelled on the country profile", async ({ page }) => {
+  await page.goto("/countries/japan?lang=en", {waitUntil:"networkidle"});
+  await expect(page.locator("#year-switch")).toHaveValue(String(benchmark.period.end_year));
+  await expect(page.locator("#country-kpis")).toContainText(`${benchmark.period.end_year} · estimate`);
+  await page.goto("/countries/zaf?lang=cs", {waitUntil:"networkidle"});
+  await expect(page.locator(".country-hero-aside")).toContainText("* MMF neuvádí, zda jde o konečný údaj");
+  await expect(page.locator("main")).not.toContainText(/unresolved|not_available/);
+  await page.goto("/countries/germany?lang=en", {waitUntil:"networkidle"});
+  await expect(page.locator("#country-kpis")).not.toContainText(/estimate|IMF does not say/);
 });
 
 test("a failed data request says so and offers a retry", async ({ page }) => {
-  await page.route("**/lib/data/sovereign-benchmark.v1.json", route => route.fulfill({status: 503, body: ""}));
+  await page.route("**/data/countries/profiles/sovereign-benchmark.v2.json", route => route.fulfill({status: 503, body: ""}));
   await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
   await expect(page.locator("#country-load-error")).toContainText("could not be loaded");
   await expect(page.locator("#country-load-error button")).toBeVisible();
@@ -427,7 +456,7 @@ test("homepage overview scales with the current country coverage", async ({ page
   // The other lists are a Top 20 design constant (homepage-v2.js ranked.slice(0,20), 630afd708b).
   await expect(page.locator(".hero-top-list .hero-bar")).toHaveCount(20);
   await expect(page.locator("#country-count")).toHaveText(String(countryRegistry.countries.length));
-  await expect(page.locator("#year-count")).toHaveText("20");
+  await expect(page.locator("#year-count")).toHaveText(String(benchmark.period.year_count));
   await expect(page.locator("#hero-chart-note")).toContainText("Top 20 · consolidated general government");
   // Native budget lines stay inside one country. The old 33.1% / 17-country median
   // ranked unlike accounting boundaries and is no longer the homepage contract.
@@ -458,7 +487,7 @@ test("about page and footer credit Hlidac statu in both languages", async ({ pag
 
 test("stored English never paints the Czech fallback", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("psd-lang", "en"));
-  await page.route("**/lib/data/sovereign-benchmark.v1.json", async (route) => {
+  await page.route("**/data/countries/profiles/sovereign-benchmark-slim.v2.json", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 3000));
     await route.continue();
   });
@@ -616,10 +645,12 @@ test("every deep dive keeps its comparison selector in the sticky section rail",
 
 test("ageing deep dive stays inside official projections and transparent arithmetic", async ({ page }) => {
   await page.goto("/deep-dives/ageing/?code=CZE&lang=en", { waitUntil: "networkidle" });
-  const countryCodes = (await page.locator("#deep-dive-country").getAttribute("data-country-codes")).split(",");
-  await expect(page.locator("#deep-dive-country option")).toHaveCount(countryCodes.length);
+  // Every country with a projection can be chosen, not only those with a pension profile.
+  const projected = await page.evaluate(() => fetch("/data/countries/profiles/country-demography.v2.json").then(r => r.json()).then(d => Object.keys(d.countries).length));
+  expect(projected).toBeGreaterThan(17);
+  await expect(page.locator("#deep-dive-country option")).toHaveCount(projected);
   await expect(page.locator("#ageing-bill-root .aging-kpis article")).toHaveCount(4);
-  await expect(page.locator(".aging-table tbody tr")).toHaveCount(17);
+  await expect(page.locator(".aging-table tbody tr")).toHaveCount(projected);
   await expect(page.locator("#aging-calculator-results")).toContainText("This is not a forecast of employment, pensions, healthcare costs, taxes or public debt");
   await expect(page.locator("#aging-calculator-results")).toContainText("5,936,188");
   await page.locator("#aging-boundary").fill("70");
@@ -630,6 +661,11 @@ test("ageing deep dive stays inside official projections and transparent arithme
   await expect(page).toHaveURL(/code=POL/);
   await expect(page.locator("#deep-dive-country-name")).toHaveText("Poland");
   await expect(page.locator(".aging-source-card").first()).toContainText("EUROPOP2023 baseline scenario");
+  await page.locator("#deep-dive-country").selectOption("KEN");
+  await expect(page.locator("#deep-dive-country-name")).toHaveText("Kenya");
+  await expect(page.locator("#projection .kicker").first()).toHaveText("UN projection");
+  await expect(page.locator(".aging-source-card").first()).toContainText("UN World Population Prospects 2024, medium variant");
+  await expect(page.locator(".aging-source-card a").last()).toHaveAttribute("href", /data\/countries\/profiles\/demography\/ken\.v2\.json$/);
 });
 
 test("international municipality directory filters by country, year and search", async ({ page }) => {
@@ -806,6 +842,7 @@ test("all countries use the Czech-style dashboard chapters and loaded-data secti
       // The register is fetched when its section approaches the viewport.
       await page.locator("#public-entities").scrollIntoViewIfNeeded();
       await expect(page.locator("#public-entities .pe-directory")).toBeVisible();
+      await page.locator("#demography").scrollIntoViewIfNeeded();
       await expect(page.locator("#demography .demography-year")).toHaveCount(5);
       await expect(page.locator("#data-parity")).toBeVisible();
       const order = await page.locator("main > section").evaluateAll(sections => sections.map(section => section.id));

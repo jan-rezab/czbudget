@@ -12,7 +12,7 @@ async function fixtures(page,{delay=0,longHistory=false}={}){
   const demography={contract:'fixture-demography',generated_at:'2026-09-08',countries:Object.fromEntries(['CZE','USA'].map(code=>[code,{projection:'Middle variant',reference_date:'1 January',detail:`data/countries/${code.toLowerCase()}/demography.v1.json`,years:Array.from({length:21},(_,i)=>({year:2025+i,total:1000000+i*1000,old_age_dependency_per_100_working_age:30+i}))}]))};
   const detail={contract:'fixture-detail',generated_at:'2026-09-08',source,rows:Array.from({length:76},(_,i)=>[[2025+i,0,0,10000,11000,21000],[2025+i,1,1,10000,11000,21000],[2025+i,100,null,100+i,200+i,300+2*i]]).flat()};
   const systems={countries:Object.fromEntries(['CZE','USA'].map(code=>[code,{architecture_en:'Documented health insurance system.',architecture_cs:'Doložený systém zdravotního pojištění.',official_url:'https://example.org/health',official_title:'Official health system'}]))};
-  const data={'/lib/data/sovereign-benchmark.v1.json':sovereign,'/data/country-health-performance.v1.json':health,'/data/europe-demographic-pressure.v1.json':pressure,'/data/oecd-key-metrics.v1.json':oecd,'/data/pensions-today.v1.json':pensions,'/data/country-demography.v1.json':demography,'/data/country-health.v1.json':systems,'/data/countries/cze/demography.v1.json':detail,'/data/countries/usa/demography.v1.json':detail};
+  const data={'/data/countries/profiles/sovereign-benchmark.v2.json':sovereign,'/data/countries/profiles/country-health-performance.v2.json':health,'/data/europe-demographic-pressure.v1.json':pressure,'/data/countries/profiles/oecd-key-metrics.v2.json':oecd,'/data/pensions-today.v1.json':pensions,'/data/countries/profiles/country-demography.v2.json':demography,'/data/countries/profiles/country-health.v2.json':systems,'/data/countries/cze/demography.v1.json':detail,'/data/countries/usa/demography.v1.json':detail};
   if(longHistory){
     for(const c of Object.values(health.countries))for(const g of Object.values(c))for(const m of Object.values(g))if(m?.series)m.series=[{year:1980,value:m.series[0].value},...m.series];
     for(const c of sovereign.series)c.metrics.gdp_per_capita_ppp.values.unshift({year:1980,value:10000,status:'actual'});
@@ -55,7 +55,7 @@ test('slow old view cannot overwrite the latest selection and Czech copy remains
 
 test('failed source load keeps selection and retry recovers',async({page})=>{
   await fixtures(page);let failed=true;
-  await page.route('**/data/country-health-performance.v1.json',route=>failed?route.fulfill({status:503,body:'Unavailable'}):route.fallback());
+  await page.route('**/data/countries/profiles/country-health-performance.v2.json',route=>failed?route.fulfill({status:503,body:'Unavailable'}):route.fallback());
   await page.goto('/deep-dives/rosling/?lang=en&view=progress&country=USA');await expect(page.locator('.rosling-error')).toBeVisible();await expect(page.locator('#rosling-country')).toHaveValue('USA');failed=false;await page.locator('#rosling-retry').click();await ready(page);await expect(page.locator('.rosling-grid [data-chart-slug]')).toHaveCount(4);
 });
 

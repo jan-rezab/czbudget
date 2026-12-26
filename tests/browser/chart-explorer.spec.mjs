@@ -11,25 +11,32 @@ async function ready(page) {
 
 test('explorer keeps trend, exact table, calculation and shared URL consistent', async ({ page }) => {
   await ready(page);
-  await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('42.858%');
+  await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('43.109273%');
   await page.locator('[data-action="png"]').click();
   await expect(page.locator('[data-action="png"]')).toHaveAttribute('data-export-status', 'complete');
   const point = page.locator('#explorer-plot [data-point]').first();
   await point.focus(); await page.keyboard.press('ArrowRight');
   await expect(page.locator('.psd-plot-tooltip')).toContainText('2006');
-  await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('41.468%');
+  await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('41.46789%');
   await page.keyboard.press('Escape');
   await expect(page.locator('.psd-plot-tooltip')).toBeHidden();
   await page.locator('#view-table').click();
-  await expect(page.locator('.psd-chart-table')).toContainText('42.858');
+  await expect(page.locator('.psd-chart-table')).toContainText('43.109273');
   await expect(page.locator('.psd-chart-table thead')).toContainText('Government spending · % of GDP');
   await page.locator('#mode-change').click();
-  await expect(page.locator('.psd-chart-table')).toContainText('0.525');
+  await expect(page.locator('.psd-chart-table')).toContainText('0.776752');
   await page.reload();
   await expect(page.locator('#view-table')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.psd-chart-table')).toContainText('0.525');
+  await expect(page.locator('.psd-chart-table')).toContainText('0.776752');
   await page.locator('#view-bar').click();
   await expect(page.locator('#explorer-plot')).toHaveAttribute('data-chart-component', 'bar');
+});
+
+test('years the IMF has not closed are named under the chart', async ({ page }) => {
+  await page.goto('/explore/government-finances/?countries=CZE,JPN,ZAF');
+  await expect(page.locator('#explorer-open-years')).toHaveText('Japan 2025: estimate · South Africa 2025: IMF does not say whether this is final');
+  await page.locator('#explorer-end').selectOption('2020');
+  await expect(page.locator('#explorer-open-years')).toBeHidden();
 });
 
 test('country picker preserves a readable maximum and restores focus', async ({ page }) => {
@@ -49,7 +56,7 @@ test('country picker preserves a readable maximum and restores focus', async ({ 
 test('timeline moves existing geometry continuously and commits exact years only on release', async ({ page }) => {
   await ready(page);
   await page.locator('#range-5').click();
-  expect(await range(page)).toEqual([2020, 2024]);
+  expect(await range(page)).toEqual([2021, 2025]);
   // Grab the handle only after the preset's motion has settled; a redraw mid-drag
   // drops the pointer (about one run in twenty on mobile).
   await expect(page.locator('#explorer-plot')).toHaveAttribute('data-motion-progress', /^1(\.0+)?$/);
@@ -61,7 +68,7 @@ test('timeline moves existing geometry continuously and commits exact years only
   const track = await page.locator('.psd-range-track').boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + 25);
   await page.mouse.down();
-  await page.mouse.move(track.x + track.width * 10.2 / 19, box.y + 25, { steps: 12 });
+  await page.mouse.move(track.x + track.width * 10.2 / 20, box.y + 25, { steps: 12 });
   await expect(page.locator('#explorer-start')).toHaveValue('2015');
   await expect(page.locator('#explorer-plot clipPath')).toHaveAttribute('id', clip);
   expect(await page.locator('#explorer-plot [data-series=CZE]').getAttribute('d')).not.toEqual(before);
@@ -74,10 +81,10 @@ test('timeline moves existing geometry continuously and commits exact years only
   await expect(page.locator('#explorer-navigator')).toHaveAttribute('data-dragging', '');
   await page.mouse.up();
   await expect(page).toHaveURL(/start=2015/);
-  await expect(page.locator('#explorer-plot [data-point]')).toHaveCount(10);
+  await expect(page.locator('#explorer-plot [data-point]')).toHaveCount(11);
   await expect(page.locator('#explorer-navigator')).not.toHaveAttribute('data-dragging', '');
   await page.locator('#range-5').click();
-  expect(await range(page)).toEqual([2020, 2024]);
+  expect(await range(page)).toEqual([2021, 2025]);
 });
 
 test('plot brush zooms without triggering a point click; All and double-click restore ranges', async ({ page }) => {
@@ -93,10 +100,10 @@ test('plot brush zooms without triggering a point click; All and double-click re
   expect(await range(page)).toEqual([2010, 2017]);
   await expect(page.locator('#explorer-year')).toHaveValue('2017');
   await page.locator('#range-all').click();
-  expect(await range(page)).toEqual([2005, 2024]);
+  expect(await range(page)).toEqual([2005, 2025]);
   await page.locator('#range-3').click();
   await page.locator('#explorer-plot [data-point="1"]').dblclick();
-  expect(await range(page)).toEqual([2005, 2024]);
+  expect(await range(page)).toEqual([2005, 2025]);
 });
 
 test('first inspection and dismissal keep timeline controls in place and clickable', async ({ page }) => {
@@ -117,7 +124,7 @@ test('first inspection and dismissal keep timeline controls in place and clickab
   expect(await documentTop(all)).toBeCloseTo(initialAllTop, 1);
   expect(await documentTop(navigator)).toBeCloseTo(initialNavigatorTop, 1);
   await all.click();
-  expect(await range(page)).toEqual([2005, 2024]);
+  expect(await range(page)).toEqual([2005, 2025]);
 });
 
 test('keyboard range movement keeps window width, table rows and reduced-motion behavior', async ({ page }) => {
@@ -125,12 +132,12 @@ test('keyboard range movement keeps window width, table rows and reduced-motion 
   await ready(page);
   await page.locator('#range-5').click();
   await page.locator('[data-drag=window]').press('ArrowLeft');
-  expect(await range(page)).toEqual([2019, 2023]);
+  expect(await range(page)).toEqual([2020, 2024]);
   await page.locator('[data-drag=start]').press('ArrowRight');
-  expect(await range(page)).toEqual([2020, 2023]);
+  expect(await range(page)).toEqual([2021, 2024]);
   await page.locator('#view-table').click();
   await expect(page.locator('.psd-chart-table tbody tr')).toHaveCount(4);
-  await expect(page.locator('.psd-chart-table tbody tr').first()).toContainText('2020');
+  await expect(page.locator('.psd-chart-table tbody tr').first()).toContainText('2021');
 });
 
 
@@ -146,14 +153,14 @@ test('line motion keeps complete context and animates axes and direct labels wit
   await page.locator('#range-5').click();
   await expect(page.locator('#explorer-plot')).toHaveAttribute('data-motion-progress', '1.000');
   expect(await page.locator('[data-y-tick="40"] line').getAttribute('y1')).not.toEqual(oldAxis);
-  if (isMobile) await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('42.858%');
+  if (isMobile) await expect(page.locator('#focus-CZE .explorer-chip-value')).toHaveText('43.109273%');
   else expect(await page.locator('[data-end-series=CZE] text').getAttribute('y')).not.toEqual(oldLabel);
   // Earlier points remain in the clipped path so zooming out reveals continuous geometry.
   const path = await page.locator('[data-series=CZE]').getAttribute('d');
-  expect(path.match(/[ML]/g)).toHaveLength(20);
+  expect(path.match(/[ML]/g)).toHaveLength(21);
   await page.locator('#range-all').click();
   await expect(page.locator('#explorer-plot')).toHaveAttribute('data-motion-progress', '1.000');
-  await page.locator('#explorer-start').selectOption('2024');
+  await page.locator('#explorer-start').selectOption('2025');
   await expect(page.locator('#explorer-plot [data-point]')).toHaveCount(1);
   expect(await page.locator('[data-series=CZE]').getAttribute('d')).not.toMatch(/NaN|Infinity/);
 });

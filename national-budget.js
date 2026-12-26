@@ -18,6 +18,9 @@
   const t = () => C[lang()];
   const metric = (series, key) => latest(series.metrics[key]);
   const pct = (point) => point ? `${number(point.value)}%` : "—";
+  const FV = window.PSDFiscalValues;
+  // Year of an IMF value, with the wording for a year the IMF has not closed.
+  const when = (point) => point ? [point.year, FV.note(point.status, lang())].filter(Boolean).join(" · ") : "—";
   const kpi = (label, value, note = "") => `<article><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(note)}</small></article>`;
   const table = (rows) => `<table class="nb-data-table"><thead><tr><th>${lang()==="en"?"Category":"Kategorie"}</th><th>${lang()==="en"?"Value":"Hodnota"}</th></tr></thead><tbody>${rows.map(row=>`<tr><th>${esc(row.label)}</th><td>${esc(row.formatted)}</td></tr>`).join("")}</tbody></table>`;
   function bars(host, rows, title, unit) {
@@ -51,8 +54,8 @@
     $("#country-switch").addEventListener("change", (event) => { location.href = `${event.target.value}?lang=${lang()}`; });
 
     const revenuePoint = metric(sovereign, "revenue_pct_gdp"), expensePoint = metric(sovereign, "expenditure_pct_gdp"), balancePoint = metric(sovereign, "balance_pct_gdp"), debtPoint = metric(sovereign, "gross_debt_pct_gdp");
-    $("#headline-snapshot").innerHTML = `<span>${t().fiscalSnapshot} · ${balancePoint?.year || "—"}</span><strong>${pct(balancePoint)}</strong><small>${t().balance} / GDP</small><div><span>${t().revenueMetric}</span><b>${pct(revenuePoint)}</b><span>${t().expenseMetric}</span><b>${pct(expensePoint)}</b><span>${t().debt}</span><b>${pct(debtPoint)}</b></div>`;
-    $("#budget-kpis").innerHTML = [[t().revenueMetric,revenuePoint],[t().expenseMetric,expensePoint],[t().balance,balancePoint],[t().debt,debtPoint]].map(([label,point]) => kpi(label,pct(point),`${point?.year || "—"} · % GDP`)).join("");
+    $("#headline-snapshot").innerHTML = `<span>${t().fiscalSnapshot} · ${when(balancePoint)}</span><strong>${pct(balancePoint)}</strong><small>${t().balance} / GDP</small><div><span>${t().revenueMetric}</span><b>${pct(revenuePoint)}</b><span>${t().expenseMetric}</span><b>${pct(expensePoint)}</b><span>${t().debt}</span><b>${pct(debtPoint)}</b></div>`;
+    $("#budget-kpis").innerHTML = [[t().revenueMetric,revenuePoint],[t().expenseMetric,expensePoint],[t().balance,balancePoint],[t().debt,debtPoint]].map(([label,point]) => kpi(label,pct(point),`${when(point)} · % GDP`)).join("");
     lines($("#budget-trend"),[{label:t().revenueMetric,points:sovereign.metrics.revenue_pct_gdp.values},{label:t().expenseMetric,points:sovereign.metrics.expenditure_pct_gdp.values}],t().budgetTitle,"% GDP");
 
     const revenueLabels = lang() === "en" ? {personal_income:"Personal income tax",corporate_income:"Corporate income tax",vat:"VAT",excise:"Excise taxes",social_security:"Social contributions",property:"Property taxes",other:"Other taxes"} : {personal_income:"Daň z příjmů fyzických osob",corporate_income:"Daň z příjmů právnických osob",vat:"DPH",excise:"Spotřební daně",social_security:"Sociální pojistné",property:"Majetkové daně",other:"Ostatní daně"};
@@ -61,7 +64,7 @@
     bars($("#spending-bars"),[...spending.rows].sort((a,b) => b.amounts.current-a.amounts.current).slice(0,18).map((row) => ({label:lang()==="en"?(row.label_en||row.label_native):row.label_native,value:row.amounts.current,formatted:`${number(row.amounts.current,2)} ${lang()==="en"?"bn":"mld."} ${spending.currency}`})),t().spendingTitle,spending.currency);
 
     const growth = metric(sovereign,"real_gdp_growth_pct"), inflation = metric(sovereign,"inflation_pct"), unemployment = metric(sovereign,"unemployment_pct"), capita = metric(sovereign,"gdp_per_capita_usd");
-    $("#economy-kpis").innerHTML = kpi(t().growth,pct(growth),String(growth?.year||"—"))+kpi(t().inflation,pct(inflation),String(inflation?.year||"—"))+kpi(t().unemployment,pct(unemployment),String(unemployment?.year||"—"))+kpi(t().gdpCapita,capita?`$${number(capita.value,0)}`:"—",String(capita?.year||"—"));
+    $("#economy-kpis").innerHTML = kpi(t().growth,pct(growth),when(growth))+kpi(t().inflation,pct(inflation),when(inflation))+kpi(t().unemployment,pct(unemployment),when(unemployment))+kpi(t().gdpCapita,capita?`$${number(capita.value,0)}`:"—",when(capita));
 
     const healthSpend = health?.health_gdp_pct, healthPpp = health?.per_capita_ppp, beds = health?.beds_per_1000, oop = health?.financing?.out_of_pocket;
     $("#health-kpis").innerHTML = kpi(t().healthGdp,finite(healthSpend)?`${number(healthSpend)}%`:"—",String(health?.year||"—"))+kpi(t().healthPpp,finite(healthPpp)?`intl$ ${number(healthPpp,0)}`:"—",String(health?.year||"—"))+kpi(t().beds,finite(beds)?number(beds,2):"—",`${health?.bed_year||"—"} · per 1,000`)+kpi(t().oop,finite(oop)?`${number(oop)}%`:"—",String(health?.year||"—"));

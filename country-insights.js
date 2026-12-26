@@ -12,6 +12,7 @@
     native: null,
     common: null,
     demography: null,
+    demographyFailed: false,
   };
   const copy = {
     cs: {
@@ -22,9 +23,11 @@
       entitiesKicker: "Státní podniky", entitiesTitle: "Veřejné subjekty a dostupné účty",
       entitiesCopy: "Oddělujeme počet subjektů v oficiálním portfoliu od počtu účetních výkazů, které lze skutečně srovnat. Obrat firem nepřičítáme k příjmům rozpočtu.",
       officialPortfolio: "Oficiální portfolio", statements: "Výkazy ve zdroji", statementCoverage: "Pokrytí výkazy", period: "Období", scope: "Koho zdroj zahrnuje", boundary: "Národní hranice portfolia", fullRoster: "Detailní seznam uložen", sourceOnly: "Zdroj a rozsah uloženy; řádkový seznam zatím ne", records: "Otevřít uložené záznamy", source: "Otevřít oficiální zdroj", inventory: "Přehled portfolií", notRanking: "Počty nejsou žebříček: definice veřejného subjektu se mezi zeměmi liší.", accounts: "výkazů", entities: "subjektů",
-      demoKicker: "Demografický tlak", demoTitle: "Projekce obyvatel rok po roce",
-      demoCopy: "Oficiální hlavní varianta je uložena po věku a pohlaví. Pásma níže jsou dopočítána přímo z těchto řádků, nikoli z předem zaokrouhlených souhrnů.",
-      populationChange: "Změna populace", workingChange: "Změna věku 20–64", olderGrowth: "Změna populace 80+", dependency: "65+ na 100 lidí 20–64", ageStructure: "Věková struktura", men: "Muži", women: "Ženy", referenceDate: "Referenční datum", detailRows: "uložených řádků", downloadDetail: "Stáhnout věk × pohlaví × rok", projection: "Varianta", years: "2025 → 2045", age0: "0–19", age20: "20–64", age65: "65–79", age80: "80+",
+      demoKicker: "Demografický tlak", demoTitle: "Projekce počtu obyvatel",
+      demoCopy: "Všechny hodnoty jsou projekce, ne sčítání.",
+      populationChange: "Změna populace", workingChange: "Změna věku 20–64", olderGrowth: "Změna populace 80+", dependency: "65+ na 100 lidí 20–64", ageStructure: "Věková struktura", men: "Muži", women: "Ženy", referenceDate: "Referenční datum", detailRows: "uložených řádků", downloadDetail: "Stáhnout věk × pohlaví × rok", projection: "Varianta", age0: "0–19", age20: "20–64", age65: "65–79", age80: "80+",
+      variants: {"UN World Population Prospects 2024, medium variant": "OSN, World Population Prospects 2024, střední varianta", "EUROPOP2023 baseline scenario": "EUROPOP2023, základní scénář", "ONS 2024-based principal projection": "ONS, hlavní projekce z roku 2024", "2023 National Population Projections, middle series": "Národní populační projekce USA 2023, střední řada"},
+      loading: "Načítám populační projekci.", failed: "Populační projekci se nepodařilo načíst.", retry: "Zkusit znovu", dates: {"1 July": "1. července", "1 January": "1. ledna", "mid-year": "polovina roku"},
     },
     en: {
       navBudget: "Translation", navEntities: "Entities", navDemography: "Demography",
@@ -34,9 +37,11 @@
       entitiesKicker: "State-owned enterprises", entitiesTitle: "Public entities and available accounts",
       entitiesCopy: "The official portfolio count is kept separate from the financial statements that can actually be compared. Company turnover is not added to budget revenue.",
       officialPortfolio: "Official portfolio", statements: "Statements in source", statementCoverage: "Statement coverage", period: "Period", scope: "Who the source includes", boundary: "National portfolio boundary", fullRoster: "Detailed records stored", sourceOnly: "Source and scope stored; row-level roster not yet loaded", records: "Open stored records", source: "Open official source", inventory: "Portfolio inventory", notRanking: "Counts are not a ranking: countries define public entities differently.", accounts: "statements", entities: "entities",
-      demoKicker: "Demographic pressure", demoTitle: "The population projection, year by year",
-      demoCopy: "The official central variant is stored by age and sex. The bands below are calculated directly from those rows, not from pre-rounded summaries.",
-      populationChange: "Population change", workingChange: "Change in ages 20–64", olderGrowth: "Change in population 80+", dependency: "People 65+ per 100 aged 20–64", ageStructure: "Age structure", men: "Men", women: "Women", referenceDate: "Reference date", detailRows: "stored rows", downloadDetail: "Download age × sex × year", projection: "Variant", years: "2025 → 2045", age0: "0–19", age20: "20–64", age65: "65–79", age80: "80+",
+      demoKicker: "Demographic pressure", demoTitle: "Population projection",
+      demoCopy: "All values are projections, not counts.",
+      populationChange: "Population change", workingChange: "Change in ages 20–64", olderGrowth: "Change in population 80+", dependency: "People 65+ per 100 aged 20–64", ageStructure: "Age structure", men: "Men", women: "Women", referenceDate: "Reference date", detailRows: "stored rows", downloadDetail: "Download age × sex × year", projection: "Variant", age0: "0–19", age20: "20–64", age65: "65–79", age80: "80+",
+      variants: {"ČSÚ 2023–2100, střední varianta": "Czech Statistical Office 2023–2100, medium variant", "UN World Population Prospects 2024, medium variant": "UN World Population Prospects 2024, medium variant"},
+      loading: "Loading the population projection.", failed: "The population projection could not be loaded.", retry: "Try again", dates: {},
     },
   };
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -67,7 +72,7 @@
     const t = copy[state.lang], native = nativeCountry(), common = commonCountry();
     if (!native || !common) return;
     const categories = new Map(state.common.categories.map(category => [category.id, category]));
-    const groups = [...common.groups].sort((a, b) => b.amounts.current - a.amounts.current);
+    const groups = common.groups.filter(group => group.source_rows.length || group.amounts.current).sort((a, b) => b.amounts.current - a.amounts.current);
     const biggest = groups[0], topThree = groups.slice(0, 3).reduce((sum, group) => sum + group.shares_pct.current, 0);
     const rise = [...groups].sort((a, b) => (b.shares_pct.current - b.shares_pct.previous) - (a.shares_pct.current - a.shares_pct.previous))[0];
     const label = group => categories.get(group.category_id)[`label_${state.lang}`];
@@ -81,14 +86,22 @@
 
   function renderDemography() {
     const t = copy[state.lang], profile = state.demography?.countries[state.code];
-    if (!profile) return;
+    if (!profile) {
+      // Only the plain state of the request: the projection itself is fetched when the reader gets near.
+      if (state.demographyFailed) {
+        roots.demography.innerHTML = `<p>${t.failed} <button type="button">${t.retry}</button></p>`;
+        roots.demography.querySelector("button").addEventListener("click", loadDemography);
+      } else roots.demography.innerHTML = state.demography ? "" : `<p>${t.loading}</p>`;
+      return;
+    }
+    const variant = t.variants[profile.projection] || profile.projection, reference = t.dates[profile.reference_date] || profile.reference_date;
     const first = profile.years[0], last = profile.years.at(-1), shownYears = new Set([2025, 2030, 2035, 2040, 2045]);
     const populationDelta = pctChange(first.total, last.total), workingDelta = pctChange(first.age_20_64, last.age_20_64), olderDelta = pctChange(first.age_80_plus, last.age_80_plus);
     const bands = [{key:"age_0_19",label:t.age0},{key:"age_20_64",label:t.age20},{key:"age_65_79",label:t.age65},{key:"age_80_plus",label:t.age80}];
     roots.demography.innerHTML = `<div class="detail-heading"><div><span class="kicker">${t.demoKicker}</span><h2 id="country-demography-title">${t.demoTitle}</h2></div><p>${t.demoCopy}</p></div>
-      <div class="insight-kpis demography-kpis"><article><span>${t.populationChange}</span><strong>${signed(populationDelta)}</strong><small>${t.years}</small></article><article><span>${t.workingChange}</span><strong>${signed(workingDelta)}</strong><small>${integer(first.age_20_64)} → ${integer(last.age_20_64)}</small></article><article><span>${t.olderGrowth}</span><strong>${signed(olderDelta)}</strong><small>${integer(first.age_80_plus)} → ${integer(last.age_80_plus)}</small></article><article><span>${t.dependency}</span><strong>${number(last.old_age_dependency_per_100_working_age)}</strong><small>${number(first.old_age_dependency_per_100_working_age)} → ${number(last.old_age_dependency_per_100_working_age)}</small></article></div>
-      <article class="demography-structure"><header><div><span>${t.ageStructure}</span><h3>${esc(profile.projection)}</h3></div><div class="age-legend">${bands.map(band => `<span class="${band.key}"><i></i>${band.label}</span>`).join("")}</div></header><div class="demography-years">${profile.years.filter(row => shownYears.has(row.year)).map(row => `<div class="demography-year"><b>${row.year}</b><div class="demography-stack">${bands.map(band => `<i class="${band.key}" style="width:${row.shares_pct[band.key]}%" title="${band.label}: ${number(row.shares_pct[band.key])}%"></i>`).join("")}</div><strong>${integer(row.total)}</strong><small>${t.men} ${number(row.male / row.total * 100)}% · ${t.women} ${number(row.female / row.total * 100)}%</small></div>`).join("")}</div></article>
-      <div class="demography-source"><div><span>${t.projection}</span><strong>${esc(profile.projection)}</strong><small>${t.referenceDate}: ${esc(profile.reference_date)} · ${profile.source.period}</small></div><div><span>${integer(profile.detail_row_count)} ${t.detailRows}</span><a href="${esc(rooted(profile.detail))}">${t.downloadDetail} ↗</a><a href="${esc(profile.source.url)}" target="_blank" rel="noreferrer">${esc(profile.source.publisher)} ↗</a></div></div>`;
+      <div class="insight-kpis demography-kpis"><article><span>${t.populationChange}</span><strong>${signed(populationDelta)}</strong><small>${first.year} → ${last.year}</small></article><article><span>${t.workingChange}</span><strong>${signed(workingDelta)}</strong><small>${integer(first.age_20_64)} → ${integer(last.age_20_64)}</small></article><article><span>${t.olderGrowth}</span><strong>${signed(olderDelta)}</strong><small>${integer(first.age_80_plus)} → ${integer(last.age_80_plus)}</small></article><article><span>${t.dependency}</span><strong>${number(last.old_age_dependency_per_100_working_age)}</strong><small>${number(first.old_age_dependency_per_100_working_age)} → ${number(last.old_age_dependency_per_100_working_age)}</small></article></div>
+      <article class="demography-structure"><header><div><span>${t.ageStructure}</span><h3>${esc(variant)}</h3></div><div class="age-legend">${bands.map(band => `<span class="${band.key}"><i></i>${band.label}</span>`).join("")}</div></header><div class="demography-years">${profile.years.filter(row => shownYears.has(row.year)).map(row => `<div class="demography-year"><b>${row.year}</b><div class="demography-stack">${bands.map(band => `<i class="${band.key}" style="width:${row.shares_pct[band.key]}%" title="${band.label}: ${number(row.shares_pct[band.key])}%"></i>`).join("")}</div><strong>${integer(row.total)}</strong><small>${t.men} ${number(row.male / row.total * 100)}% · ${t.women} ${number(row.female / row.total * 100)}%</small></div>`).join("")}</div></article>
+      <div class="demography-source"><div><span>${t.projection}</span><strong>${esc(variant)}</strong><small>${t.referenceDate}: ${esc(reference)} · ${profile.source.period}</small></div><div><span>${integer(profile.detail_row_count)} ${t.detailRows}</span><a href="${esc(rooted(profile.detail))}">${t.downloadDetail} ↗</a><a href="${esc(profile.source.url)}" target="_blank" rel="noreferrer">${esc(profile.source.publisher)} ↗</a></div></div>`;
   }
 
   function render() {
@@ -96,7 +109,7 @@
     document.querySelector('[data-insight-nav="entities"]')?.replaceChildren(document.createTextNode(copy[state.lang].navEntities));
     document.querySelector('[data-insight-nav="demography"]')?.replaceChildren(document.createTextNode(copy[state.lang].navDemography));
     if (state.native && state.common) renderBudgetMap();
-    if (state.demography) renderDemography();
+    renderDemography();
   }
   addEventListener("countryprofilechange", event => {
     state.code = event.detail.code;
@@ -106,10 +119,28 @@
   });
   Promise.all([
     fetch("/data/countries/profiles/country-spending-2025-2026.v2.json"), fetch("/data/countries/profiles/country-spending-comparison.v2.json"),
-    fetch("/data/countries/profiles/country-demography.v2.json"),
   ]).then(async responses => {
     for (const response of responses) if (!response.ok) throw new Error(response.status);
-    [state.native, state.common, state.demography] = await Promise.all(responses.map(response => response.json()));
+    [state.native, state.common] = await Promise.all(responses.map(response => response.json()));
     render();
   }).catch(error => console.error("Country insight parity", error));
+
+  // The projections of 195 countries are the largest file on this page and sit near its end,
+  // so they are fetched only when the section comes near the screen.
+  function loadDemography() {
+    state.demographyFailed = false;
+    renderDemography();
+    fetch("/data/countries/profiles/country-demography.v2.json")
+      .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
+      .then(data => { state.demography = data; }, error => { console.error("Country demography", error); state.demographyFailed = true; })
+      .then(renderDemography);
+  }
+  const section = roots.demography.closest("section");
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect(); loadDemography();
+    }, {rootMargin: "1200px 0px"});
+    near.observe(section);
+  } else loadDemography();
 })();

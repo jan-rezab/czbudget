@@ -18,7 +18,7 @@ test("every perimeter in the registry renders a control", async ({ page }) => {
   await openCompare(page);
   const [registry, oecd] = await page.evaluate(() => Promise.all([
     fetch("data/compare-metrics.v1.json").then((r) => r.json()),
-    fetch("data/oecd-key-metrics.v1.json").then((r) => r.json()),
+    fetch("data/countries/profiles/oecd-key-metrics.v2.json").then((r) => r.json()),
   ]));
   // compare-contract.js folds the OECD topics in at runtime as oecd_<topic>
   // perimeters; pensions shares the social pill (see topicPerimeter there).
@@ -75,6 +75,26 @@ test("the October WEO keeps dated actuals, estimates and excluded fiscal perimet
   await expect(page.locator("#compare-provenance")).toContainText("October 2026");
 });
 
+test("the latest year opens first and an open IMF year is labelled in plain words", async ({ page }) => {
+  await page.route("**/data/countries/imf-weo-fiscal-2026-10.v1.json", (route) => route.fulfill({ status: 404, body: "" }));
+  await openCompare(page);
+  const sovereign = await page.evaluate(() => fetch("data/countries/profiles/sovereign-benchmark.v2.json").then((r) => r.json()));
+  const latest = String(sovereign.period.end_year);
+  await expect(page.locator("#year-select")).toHaveValue(latest);
+  await expect(page.locator(`#year-select option[value="${latest}"]`)).toHaveCount(1);
+  for (const code of ["JPN", "ZAF"]) {
+    await page.locator("#comparison-country").fill(code);
+    await page.locator("#comparison-country").press("Enter");
+  }
+  const row = (slug) => page.locator("#compare-result li", { has: page.locator(`a[href*="${slug}"]`) });
+  await expect(row("japan").locator(".cmp-chip")).toHaveText("odhad MMF");
+  await expect(row("zaf").locator(".cmp-chip")).toHaveText("*");
+  await expect(page.locator("#compare-result")).toContainText("* = MMF neuvádí, zda jde o konečný údaj");
+  await expect(page.locator("#compare-result")).not.toContainText(/unresolved|stav nejasný/);
+  await page.locator("#year-select").selectOption("2010");
+  await expect(page.locator("#compare-result")).not.toContainText("odhad MMF");
+});
+
 test("the explorer can switch to Top 20 and build a custom country set", async ({ page }) => {
   await openCompare(page);
   await page.locator("#year-select").selectOption("2024");
@@ -83,7 +103,7 @@ test("the explorer can switch to Top 20 and build a custom country set", async (
   // The datalist and the "N × years" figure both come from the sovereign benchmark
   // file the page fetches, so derive them from it rather than pinning a count.
   const sovereign = await page.evaluate(() =>
-    fetch("lib/data/sovereign-benchmark.v1.json").then((r) => r.json()));
+    fetch("data/countries/profiles/sovereign-benchmark.v2.json").then((r) => r.json()));
   await expect(page.locator("#comparison-country-options option")).toHaveCount(sovereign.countries.length);
   await expect(page.locator("#comparison-coverage-count"))
     .toHaveText(`${sovereign.countries.length} × ${sovereign.period.year_count}`);
@@ -147,7 +167,7 @@ test("a national-only metric refuses and its substitute button works", async ({ 
   // Default view is the selected set; a health metric's universe is the SHA file, so only
   // selected countries present there render (UKR is not in it). Derive, do not hardcode.
   const health = await page.evaluate(() =>
-    fetch("data/country-health.v1.json").then((r) => r.json()));
+    fetch("data/countries/profiles/country-health.v2.json").then((r) => r.json()));
   const selected = await page.locator("#comparison-selection [data-remove-country]")
     .evaluateAll((els) => els.map((el) => el.dataset.removeCountry));
   const expected = selected.filter((code) => code in health.countries);

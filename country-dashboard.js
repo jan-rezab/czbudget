@@ -76,7 +76,7 @@
 
   function applyView(view) {
     document.body.classList.toggle("country-profile-basic", view.kind !== "full");
-    document.body.classList.toggle("country-profile-none", view.kind === "none");
+    document.body.classList.toggle("country-profile-none", !view.fiscal);
     for (const section of main.querySelectorAll(":scope > section")) section.toggleAttribute("data-profile-hidden", view.hidden.includes(section.id));
   }
 
