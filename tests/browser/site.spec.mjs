@@ -332,7 +332,8 @@ test("comparison and coverage live outside the homepage", async ({ page }) => {
   await expect(page.locator("#data-health-root")).toContainText(`${formatCount(counts.itemizedWarehouseOnlyProfiles)} in warehouse`);
   await expect(page.locator("#data-health-root .data-health-kpis article", { hasText: "Municipalities · itemized budgets" })).toContainText(String(counts.publishedItemizedCountries));
   await expect(page.locator("#data-health-root")).toContainText("66");
-  await expect(page.locator("#surface-coverage-atlas .surface-map")).toBeVisible();
+  // The atlas waits for freshness (12s) and parallel live layers (two 12s attempts).
+  await expect(page.locator("#surface-coverage-atlas .surface-map")).toBeVisible({ timeout: 45_000 });
   await expect(page.locator("#accounting-boundaries")).toContainText("Accounting boundaries in each country");
   await expect(page.locator("#fiscal-architecture-body tr")).toHaveCount(counts.pinned.sovereignCountries);
   await expect(page.locator("#surface-coverage-atlas [data-surface-country]")).toHaveCount(counts.pinned.sovereignCountries);

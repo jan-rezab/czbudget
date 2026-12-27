@@ -125,6 +125,7 @@ test("high-risk static and generated templates switch their visible copy", async
 });
 
 test("shared page modules do not retain Czech UI copy in English", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/methodology.html?lang=en", { waitUntil: "domcontentloaded" });
   // Expected copy comes from site-pages.js above, so the check is that the
   // English page renders the English entry and not the Czech one.
@@ -132,7 +133,8 @@ test("shared page modules do not retain Czech UI copy in English", async ({ page
   expect(atlasTitleEn).not.toBe(atlasTitleCs);
   await expect(page.locator('[data-page-copy="atlasTitle"]')).toHaveText(atlasTitleEn);
   await expect(page.locator('[data-page-copy="atlasTitle"]')).not.toHaveText(atlasTitleCs);
-  await expect(page.locator("#surface-coverage-atlas .surface-map")).toBeVisible();
+  // The atlas waits for freshness (12s) and parallel live layers (two 12s attempts).
+  await expect(page.locator("#surface-coverage-atlas .surface-map")).toBeVisible({ timeout: 45_000 });
   await expect(page.locator(".atlas-table thead th").first()).toContainText("Country");
 
   await page.goto("/cesky-rozpocet.html?lang=en", { waitUntil: "domcontentloaded" });
