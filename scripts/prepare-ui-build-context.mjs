@@ -113,6 +113,8 @@ const files = [
   "russia-trade.css",
   "lib/russia-trade-model.mjs",
   "nginx.conf.template",
+  "site-country-picker.js",
+  "site-country-picker.css",
   "portal-ui.js",
   "portal-ui.css",
   "ux-refinements.css",

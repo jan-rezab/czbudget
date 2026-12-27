@@ -211,9 +211,13 @@
     document.body.append(dialog);
     let loading = trade() && !countryCatalog, applying = false;
     function list() {
-      const query = dialog.querySelector('input[type=search]').value.toLowerCase();
-      const countries = (countryCatalog || dataset.countries).filter(c => `${c.name_en} ${c.country_code} ${window.PSDCountryNames?.searchText(c.country_code) || ''}`.toLowerCase().includes(query)).sort((a, b) => Number(selected.has(b.country_code)) - Number(selected.has(a.country_code)) || a.name_en.localeCompare(b.name_en));
-      dialog.querySelector('.explorer-country-list').innerHTML = countries.length ? countries.map(c => `<label><input type="checkbox" value="${c.country_code}"${selected.has(c.country_code) ? ' checked' : ''}${applying || (selected.size >= 4 && !selected.has(c.country_code)) ? ' disabled' : ''}>${esc(c.name_en)}<small>${c.country_code}</small></label>`).join('') : '<p>No countries match your search.</p>';
+      const query = dialog.querySelector('input[type=search]').value.trim().toLowerCase();
+      const flag = code => {
+        const iso = window.PSDCountryNames?.iso2(code)?.toLowerCase();
+        return iso ? `<img width="24" height="16" loading="lazy" alt="" src="/assets/flags/${iso}.svg">` : '';
+      };
+      const countries = (countryCatalog || dataset.countries).filter(c => window.PSDCountryNames?.matches(c.country_code,query) || `${c.name_en} ${c.country_code} ${window.PSDCountryNames?.iso2(c.country_code) || ''}`.toLowerCase().includes(query)).sort((a, b) => Number(selected.has(b.country_code)) - Number(selected.has(a.country_code)) || a.name_en.localeCompare(b.name_en));
+      dialog.querySelector('.explorer-country-list').innerHTML = countries.length ? countries.map(c => `<label><input type="checkbox" value="${c.country_code}"${selected.has(c.country_code) ? ' checked' : ''}${applying || (selected.size >= 4 && !selected.has(c.country_code)) ? ' disabled' : ''}>${flag(c.country_code)}${esc(c.name_en)}<small>${c.country_code}</small></label>`).join('') : '<p>No countries match your search.</p>';
       dialog.querySelector('.explorer-status').textContent = loading ? 'Loading available countries…' : `${selected.size} of 4 selected${selected.size === 4 ? ' · Remove one to add another' : ''}`;
       dialog.querySelector('.explorer-dialog-apply').disabled = selected.size === 0 || loading || applying;
     }

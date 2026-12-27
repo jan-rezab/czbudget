@@ -81,3 +81,46 @@ test("country interactions survive delayed shared-footer rendering", async ({ pa
   await expect(page).toHaveURL(/\/countries\/germany\?lang=en$/);
   expect(failures).toEqual([]);
 });
+
+test("country search filters the budget in both languages and keeps keyboard focus", async ({ page }) => {
+  await page.goto("/?lang=en");
+  const trigger = page.locator("#category-country + button");
+  await expect(trigger.locator("img")).toHaveAttribute("src", "/assets/flags/cz.svg");
+  await trigger.click();
+  const search = page.getByRole("combobox", { name: "Search countries…" });
+  await expect(search).toBeFocused();
+  await search.fill("nemecko");
+  const option = page.getByRole("option", {name: "Germany DEU"});
+  await expect(option.locator("img")).toHaveAttribute("src", "/assets/flags/de.svg");
+  await search.press("Enter");
+  await expect(trigger).toBeFocused();
+  await expect(page.locator(".category-boundary")).toContainText("Germany");
+  await expect(page.locator(".category-icon")).toHaveCount(12);
+  await trigger.click();
+  await search.fill("USA");
+  await search.press("Enter");
+  await expect(page.locator(".category-ranking.signed .negative")).toBeVisible();
+  await page.locator('[data-measure="eur"]').click();
+  await expect(page.locator(".category-ranking.signed .negative")).toBeVisible();
+  await page.locator('[data-lang="cs"]').click();
+  await trigger.click();
+  await page.getByRole("combobox", {name:"Hledat zemi…"}).fill("Germany");
+  await page.getByRole("option", {name:"Německo DEU"}).click();
+  await expect(trigger).toContainText("Německo");
+});
+
+test("economic country search adds a flagged row to just the chosen chart", async ({ page }) => {
+  await page.goto("/?lang=en");
+  const inputs = page.locator(".macro-country-picker input");
+  await expect(inputs).toHaveCount(4);
+  const gdp = inputs.first();
+  await gdp.fill("CZE");
+  await page.getByRole("option", {name:"Czechia CZE"}).click();
+  await expect(gdp).toHaveValue("Czechia");
+  await expect(inputs.nth(1)).toHaveValue("");
+  await expect(page.locator("#home-gdp-chart .is-picked img")).toHaveAttribute("src", /flags\/cz\.svg$/);
+  await gdp.fill("no-match-anywhere");
+  await expect(page.getByText("No countries found", {exact:true})).toBeVisible();
+  await gdp.press("Escape");
+  await expect(gdp).toHaveValue("Czechia");
+});

@@ -574,7 +574,7 @@ map $request_uri $index_redirect_path {
 # HTML-serving location must therefore inject this itself, and keeping the
 # payload in one map is what stops the blocks from silently drifting apart (the
 # /countries/... block previously shipped with no analytics for exactly this
-# reason). Every page already loads /language-bootstrap.js as the first child of
+# reason). Each page already loads the versioned language bootstrap at the start of
 # its own <head>, so it is deliberately not injected here - injecting it added a
 # second copy under a different ?v, i.e. a duplicate download on every page.
 # Analytics must not join the ordered defer queue ahead of every page script.

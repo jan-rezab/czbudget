@@ -18,7 +18,7 @@
   <script src="global-nav.js?v=20260824-logo-120" defer></script>
   <script src="psd-chart.js?v=20260919-history-state" defer></script>
   <script src="funding-views.js?v=20260920-funding-guide" type="module"></script>
-  <script src="funding-systems.js?v=20260919" type="module"></script>
+  <script src="funding-systems.js?v=ce793bf8151d8d40a46139d99d02a46135f0b879cba3cf32a8987782febef03b" type="module"></script>
 </head>
 <body class="systems-page">
   <a class="systems-skip" href="#system-map" data-i18n="skip">Skip to funding routes</a>
@@ -29,6 +29,8 @@
       <div><p class="systems-kicker" data-i18n="eyebrow">FOLLOW THE MONEY / FIVE FUNDING SYSTEMS</p><h1 data-i18n="title">How does the money<br>actually arrive?</h1><p class="systems-intro" data-i18n="intro">A tax payment is only the beginning. Follow the institutions between your contribution and a classroom, a doctor or a hospital.</p></div>
       <aside class="systems-hero-note"><span aria-hidden="true">↳</span><p data-i18n="heroNote">Who collects it.<br>Who passes it on.<br>Who finally pays.</p><a href="#benchmark" data-i18n="jump">Compare all five countries ↓</a></aside>
     </header>
+    <input id="system-country-search" type="search" list="system-country-options" autocomplete="off" aria-label="Search countries">
+    <datalist id="system-country-options"></datalist>
     <div id="country-picker" class="systems-country-picker" role="group" aria-label="Country"></div>
     <section id="system-map" class="systems-map" aria-labelledby="map-title">
       <div class="systems-map-top"><div><span class="systems-kicker" id="map-country"></span><h2 id="map-title"></h2></div><div id="topic-picker" class="systems-topics" role="group" aria-label="Funding topic"></div></div>

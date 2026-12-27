@@ -65,6 +65,15 @@ function render() {
   document.title = text('How public money reaches schools and healthcare', 'Jak veřejné peníze dorazí do škol a zdravotnictví') + ' — Public Spending Data';
   document.querySelector('meta[name="description"]').content = t(copy.intro);
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(copy[el.dataset.i18n]); });
+  const search = $('#system-country-search');
+  search.placeholder = text('Search countries…', 'Hledat zemi…');
+  search.setAttribute('aria-label', search.placeholder);
+  search.value = '';
+  $('#system-country-options').innerHTML = countries.map(c => `<option value="${escape(t(c.name))}">${c.code}</option>`).join('');
+  search.onchange = () => {
+    const chosen = countries.find(c => t(c.name) === search.value || c.code === search.value.toUpperCase());
+    if (chosen) select({country:chosen.code}, '#system-country-search');
+  };
   $('#country-picker').setAttribute('aria-label', text('Country', 'Země'));
   $('#topic-picker').setAttribute('aria-label', text('Funding topic', 'Téma financování'));
   $('.systems-table-scroll').setAttribute('aria-label', text('Country comparison', 'Srovnání zemí'));

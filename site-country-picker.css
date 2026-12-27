@@ -1,0 +1,51 @@
+/* Also used by standalone pages that do not load the site navigation. */
+.custom-select-searchable,.psd-country-popup {
+  --portal-red:#c93237; --portal-ink:#171918; --portal-white:#faf7ef;
+}
+.custom-select-searchable { position:relative; display:block; min-width:0; width:100%; }
+.custom-select-searchable select.custom-select-native {
+  position:absolute!important; clip-path:inset(50%); pointer-events:none; width:1px!important;
+  height:1px!important; margin:0!important; padding:0!important; border:0!important;
+}
+.custom-select-searchable button.custom-select-button {
+  display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px;
+  padding:6px 12px; text-align:left; font:700 14px/1.3 Arial,sans-serif;
+  color:#171918; background:#faf7ef; border:1px solid #9da39c; cursor:pointer;
+}
+.custom-select-searchable button:disabled { opacity:.6; cursor:default; }
+/* The shared country menu sits outside chart clipping and sticky report rails. */
+.custom-select-searchable .custom-select-button { gap:8px; padding-block:6px; }
+.custom-select-searchable .custom-select-button > .custom-select-value { display:flex; align-items:center; gap:10px; min-width:0; overflow-wrap:anywhere; }
+.custom-select-searchable .custom-select-button > .custom-select-arrow { font:700 17px/1 Arial; color:var(--portal-red); }
+.custom-select-searchable button[aria-expanded=true] .custom-select-arrow { transform:rotate(180deg); }
+.psd-country-popup {
+  position:fixed; z-index:10000; display:flex; flex-direction:column; box-sizing:border-box;
+  background:var(--portal-white); color:var(--portal-ink); padding:6px;
+  border:1px solid var(--portal-ink); box-shadow:0 10px 24px #12151230;
+  text-align:left; font:600 15px/1.3 Arial,sans-serif;
+}
+.psd-country-popup input.custom-select-search {
+  display:block; box-sizing:border-box; width:100%; min-height:42px; margin:0 0 5px;
+  border:1px solid #676a63; border-radius:0; padding:8px 12px; background:white;
+  color:var(--portal-ink); font:400 16px/1.2 Arial,sans-serif;
+}
+.psd-country-popup input:focus { outline:2px solid #78832a; outline-offset:-2px; }
+.psd-country-popup [role=listbox] { position:relative; overflow-y:auto; overscroll-behavior:contain; }
+.psd-country-popup [role=option] {
+  display:flex; align-items:center; gap:12px; min-height:44px; padding:6px 12px;
+  box-sizing:border-box; cursor:pointer; border-bottom:1px solid #17191818;
+}
+.psd-country-popup [role=option][aria-selected=true] { box-shadow:inset 3px 0 var(--portal-red); background:#eeebde; }
+.psd-country-popup [role=option]:hover,.psd-country-popup [role=option].active { background:#e6ebbc; }
+.psd-country-popup [role=option].active { outline:2px solid #677120; outline-offset:-2px; }
+.psd-country-popup small { margin-left:auto; color:#51564b; font:600 12px monospace; }
+.psd-country-popup [role=status] { padding:14px; font-weight:400; }
+.psd-country-popup [hidden] { display:none; }
+.psd-country-popup .psd-picker-flag,.custom-select-value .psd-picker-flag {
+  flex:none; width:27px; height:18px; object-fit:cover; box-shadow:0 0 0 1px #17191820;
+}
+input.psd-country-input.has-country-flag {
+  background-image:var(--country-flag); background-position:12px center;
+  background-repeat:no-repeat; background-size:24px 16px; padding-left:45px;
+}
+#system-country-search { display:block; width:100%; min-height:44px; padding:8px 12px; margin-bottom:8px; border:1px solid #95978d; font:16px Arial,sans-serif; }

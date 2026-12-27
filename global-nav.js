@@ -48,7 +48,18 @@
   const existingPortalStyles = document.querySelector("link[data-portal-ui]");
   if (existingPortalStyles) { if (new URL(existingPortalStyles.getAttribute("href"), location.href).href !== new URL(portalStylesHref, location.href).href) existingPortalStyles.href = portalStylesHref; }
   else { const styles = document.createElement("link"); styles.rel = "stylesheet"; styles.href = portalStylesHref; styles.dataset.portalUi = "true"; document.head.append(styles); }
-  if (!document.querySelector("script[data-portal-ui]")) { const script = document.createElement("script"); script.src = `${assetRoot}portal-ui.js?v=20260823`; script.defer = true; script.dataset.portalUi = "true"; document.head.append(script); }
+  // Install the country controls before the generic select enhancement.
+  if (!document.querySelector('script[data-country-picker]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = `${assetRoot}site-country-picker.css?v=b19e887387d60fbfdef8703c2945bdaf2c9b3db6e4cf049db713c58633e4378f`;
+    const picker = document.createElement('script');
+    picker.src = `${assetRoot}site-country-picker.js?v=4aeba0962b10e12a91f134ea2602b3401f614ee54b2af5537e8e16d68b830240`;
+    picker.async = false;
+    picker.dataset.countryPicker = 'true';
+    document.head.append(css,picker);
+  }
+  if (!document.querySelector("script[data-portal-ui]")) { const script = document.createElement("script"); script.src = `${assetRoot}portal-ui.js?v=20260823`; script.async = false; script.dataset.portalUi = "true"; document.head.append(script); }
   if (!document.querySelector("link[data-ux-refinements]")) { const styles = document.createElement("link"); styles.rel = "stylesheet"; styles.href = `${assetRoot}ux-refinements.css?v=20260827`; styles.dataset.uxRefinements = "true"; document.head.append(styles); }
   const HEADER_TAG = "psd-site-header";
   let countries = [
