@@ -105,6 +105,11 @@ for (const [name, path] of routes) {
     const response = await page.goto(path, { waitUntil: profile ? "load" : "networkidle" });
     expect(response?.ok()).toBeTruthy();
     await expect(page.locator("body")).toBeVisible();
+    if (name === "methodology") {
+      // Audit the populated atlas and municipal index, never just their loading states.
+      await expect(page.locator("#transparency-atlas .atlas-table tbody tr")).toHaveCount(counts.pinned.sovereignCountries, { timeout: 45_000 });
+      await expect(page.locator("#bi-rows .bi-row summary").first()).toBeVisible({ timeout: 45_000 });
+    }
     if (profile) {
       // Wait for the asynchronously imported panels that axe must actually audit.
       await expect(page.locator("#profile-history-chart svg")).toBeVisible({ timeout: 45_000 });
