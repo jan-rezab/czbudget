@@ -629,17 +629,16 @@ test("deep dives expose dedicated topic hierarchies for countries and capital ci
   await expect(page.locator(".transport-budget-detail")).toContainText("125,864 mil.");
 });
 
-test("every deep dive keeps its comparison selector in the sticky section rail", async ({ page }) => {
-  const profiles = [
-    ["/deep-dives/transportation/?code=CZE&lang=en", "#deep-dive-country", "POL"],
-    ["/deep-dives/health/?code=CZE&lang=en", "#deep-dive-country", "POL"],
-    ["/deep-dives/ageing/?code=CZE&lang=en", "#deep-dive-country", "POL"],
-    ["/deep-dives/revenue/?code=CZE&lang=en", "#deep-dive-country", "POL"],
-    ["/deep-dives/capital-cities/?city=prague-cz&lang=en", "#capital-pressure-city", "warsaw-pl"],
-    ["/deep-dives/state-owned-enterprises/?lang=en", "#soe-country", "SWE"],
-  ];
-
-  for (const [route, sourceSelector, nextValue] of profiles) {
+// Each independently loaded report gets the standard test deadline and its own trace.
+for (const [route, sourceSelector, nextValue] of [
+  ["/deep-dives/transportation/?code=CZE&lang=en", "#deep-dive-country", "POL"],
+  ["/deep-dives/health/?code=CZE&lang=en", "#deep-dive-country", "POL"],
+  ["/deep-dives/ageing/?code=CZE&lang=en", "#deep-dive-country", "POL"],
+  ["/deep-dives/revenue/?code=CZE&lang=en", "#deep-dive-country", "POL"],
+  ["/deep-dives/capital-cities/?city=prague-cz&lang=en", "#capital-pressure-city", "warsaw-pl"],
+  ["/deep-dives/state-owned-enterprises/?lang=en", "#soe-country", "SWE"],
+]) {
+  test(`${route} keeps its comparison selector in the sticky section rail`, async ({ page }) => {
     await page.goto(route, { waitUntil: "networkidle" });
     const rail = page.locator(".deep-topic-rail.has-sticky-filter");
     const stickySelect = rail.locator(".deep-sticky-filter select");
@@ -655,8 +654,8 @@ test("every deep dive keeps its comparison selector in the sticky section rail",
     await stickySelect.selectOption(nextValue);
     await expect(page.locator(sourceSelector)).toHaveValue(nextValue);
     await expect(stickySelect).toHaveValue(nextValue);
-  }
-});
+  });
+}
 
 test("ageing deep dive stays inside official projections and transparent arithmetic", async ({ page }) => {
   await page.goto("/deep-dives/ageing/?code=CZE&lang=en", { waitUntil: "networkidle" });
