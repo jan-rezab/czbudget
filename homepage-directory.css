@@ -80,18 +80,34 @@
 }
 .directory a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* Keep search, actions and ranking together under the directory. */
-.home-v2 .home-hero > div:first-child {
-  justify-content: flex-start;
-  padding-block: clamp(44px, 5vw, 96px);
+/* Lead with the search field alongside the headline. */
+.home-v2 .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5vw;
+  padding: clamp(26px, 2.8vw, 48px) max(4vw, (100% - 1580px) / 2);
+  min-height: 0;
+  border-bottom: 1px solid var(--ink);
 }
 .home-v2 .home-hero h1 {
   margin: 0;
-  font-size: clamp(46px, 5vw, 92px) !important;
+  max-width: none;
+  font-size: clamp(36px, 4.8vw, 82px) !important;
   line-height: 1 !important;
 }
 .home-v2 .home-hero h1 em { font-size: .94em; }
-.home-v2 .home-search { margin-top: 36px; max-width: none; }
+.home-v2 .home-search { margin: 0; max-width: none; }
+.home-v2 .home-hero .hero-actions {
+  flex-direction: row;
+  margin-top: 16px;
+  gap: 6px 24px;
+}
+.home-v2 .home-hero .primary-button {
+  align-items: center;
+  padding: 11px 16px;
+  gap: 16px;
+}
 .home-search label > span {
   position: absolute;
   width: 1px;
@@ -122,8 +138,29 @@
 .directory-note p { color: var(--muted); font-size: 13px; margin: 0; }
 .home-v2 main :is(section[id], #spending, #home-search) { scroll-margin-top: 100px; }
 
-@media (min-width: 1001px) and (max-width: 1150px) {
-  .home-v2 .home-hero h1 { font-size: 4.2vw !important; }
+/* With the chart below the directory, both ranking columns have room for bars. */
+/* Reserve the ranking height while the benchmark loads so lower anchors stay put. */
+.home-v2 #spending { min-height: 528px; }
+@media (max-width: 900px) {
+  .home-v2 #spending { min-height: 760px; }
+}
+@media (max-width: 620px) {
+  .home-v2 #spending { min-height: 820px; }
+}
+@media (min-width: 901px) {
+  /* Put the gutter between columns so the same percentage has the same width. */
+  .home-v2 #spending .hero-top-list { column-gap: 4vw; }
+  .home-v2 #spending .hero-bar:nth-child(-n+11) { border-right: 0; padding-right: 0; }
+}
+@media (min-width: 621px) {
+  .home-v2 #spending .hero-bar {
+    grid-template-columns: 24px 34px minmax(110px, 28%) 1fr 64px;
+    gap: 10px;
+  }
+  .home-v2 #spending .hero-bar > i { display: block; }
+  .home-v2 #spending .hero-bar strong { font-size: 14px; }
+  .home-v2 #spending .hero-bar em { font-size: 13px; }
+  .home-v2 #spending .visual-head { justify-content: flex-start; gap: 18px; font-size: 14px; }
 }
 @media (max-width: 1000px) {
   .directory .home-path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -135,12 +172,15 @@
   .directory .home-path-grid > :is(:nth-child(5), :nth-child(6)) { border-left: 0; }
   .directory .directory-links:nth-child(-n+4) { padding-bottom: 8px; }
   .directory-art { width: 66px; }
-  .home-v2 .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .home-v2 .home-hero > div:first-child { padding: 32px 4vw; }
-  .home-v2 .home-hero h1 { font-size: clamp(30px, 8.6vw, 56px) !important; }
-  .home-v2 .home-search { margin-top: 22px; }
-  .home-v2 .home-hero .hero-actions { flex-direction: row; margin-top: 20px; }
+  .home-v2 .home-hero { gap: 3vw; }
+  .home-v2 .home-hero .hero-actions { gap: 4px 12px; }
+  .home-v2 .home-hero .primary-button { padding: 11px 12px; gap: 8px; }
   .home-v2 main :is(section[id], #spending, #home-search) { scroll-margin-top: 152px; }
+}
+@media (max-width: 860px) {
+  .home-v2 .home-hero { grid-template-columns: 1fr; gap: 20px; padding-block: 24px; }
+  .home-v2 .home-hero h1 { font-size: clamp(30px, 8.6vw, 50px) !important; }
+  .home-v2 .home-hero .hero-actions { margin-top: 12px; }
 }
 @media (max-width: 620px) {
   /* Keep the country picker beside Sources, clear of the chart title below. */

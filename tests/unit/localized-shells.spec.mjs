@@ -63,7 +63,7 @@ test('first-response shells carry the requested country and language', () => {
     assert.match(home, /Follow public money/);
     assert.ok(home.indexOf('class="home-path-grid"') > 0 && home.indexOf('class="home-path-grid"') < home.indexOf('id="hero-bars"'));
     assert.ok(home.includes('href="#categories"><span data-i18n="budgetSample">Sample budgets</span>'));
-    const sections = ['home-path-grid', 'home-hero"', 'id="hero-bars"', 'class="home-stats"', 'id="deficits"', 'id="categories"', 'id="macro"', 'id="health-performance-compare"', 'id="countries"'];
+    const sections = ['class="home-hero"', '<h1>', 'id="home-search"', 'class="home-path-grid"', 'id="spending"', 'id="hero-bars"', 'class="home-stats"', 'id="deficits"', 'id="categories"', 'id="macro"', 'id="health-performance-compare"', 'id="countries"'];
     for (const [i, section] of sections.entries()) {
       assert.ok(home.indexOf(section) > (i ? home.indexOf(sections[i-1]) : -1), section);
     }

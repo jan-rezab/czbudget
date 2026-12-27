@@ -7,9 +7,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://publicspendingdata.org/assets/og.png">
   <link rel="alternate" type="application/json+oembed" href="https://publicspendingdata.org/api/v1/oembed?url=https%3A%2F%2Fpublicspendingdata.org%2Findex.html" title="Public Spending Data — embeddable chart">
-<link rel="stylesheet" href="homepage-directory.css?v=62b0ba7cc483abe5c334553b71cef649d7083f86e595b982a3642484109e9417">
+<link rel="stylesheet" href="homepage-directory.css?v=2898247c8c578f6c9e1dfa8f02699753d13d810f47155119a5f0687e9e7bc67e">
 </head>
 <body class="home-v2"><psd-site-header></psd-site-header><main id="top">
+<section class="home-hero">
+  <h1><span data-i18n="hero1">Sledujte veřejné peníze</span><br><em data-i18n="hero2">Od státu po obec</em></h1>
+  <div class="home-finder">
+    <form class="home-search" id="home-search" role="search">
+      <label>
+        <span data-i18n="homeSearchLabel">Hledat obec, zemi nebo report</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input id="home-search-input" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Hledat obec, zemi nebo report" aria-controls="home-search-results">
+      </label>
+      <div id="home-search-results" class="home-search-results" role="listbox" hidden></div>
+    </form>
+    <div class="hero-actions"><a class="primary-button" id="hero-primary" href="/cesky-rozpocet.html?lang=cs"><span data-i18n="heroCta">Český státní rozpočet</span> <b>↗</b></a><a class="home-secondary-link" href="/municipalities/?lang=cs" data-i18n="heroMunicipalCta">Procházet obce →</a></div>
+  </div>
+</section>
 <div class="directory">
   <svg class="directory-defs" width="0" height="0" aria-hidden="true">
     <defs>
@@ -146,23 +162,9 @@
     </ul>
   </div>
 </div>
-<section class="home-hero">
-  <div>
-    <h1><span data-i18n="hero1">Sledujte veřejné peníze</span><br><em data-i18n="hero2">Od státu po obec</em></h1>
-    <form class="home-search" id="home-search" role="search">
-      <label>
-        <span data-i18n="homeSearchLabel">Hledat obec, zemi nebo report</span>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-        </svg>
-        <input id="home-search-input" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Hledat obec, zemi nebo report" aria-controls="home-search-results">
-      </label>
-      <div id="home-search-results" class="home-search-results" role="listbox" hidden></div>
-    </form>
-    <div class="hero-actions"><a class="primary-button" id="hero-primary" href="/cesky-rozpocet.html?lang=cs"><span data-i18n="heroCta">Český státní rozpočet</span> <b>↗</b></a><a class="home-secondary-link" href="/municipalities/?lang=cs" data-i18n="heroMunicipalCta">Procházet obce →</a></div>
-  </div>
-  <div id="spending" class="home-hero-chart chart-with-source" data-psd-chart="home-government-expenditure-gdp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF World Economic Outlook ↗</a></div>
-  </div><div class="visual-head"><span data-i18n="heroChart">Výdaje sektoru vládních institucí</span><span data-i18n="heroChartPeriod">2025 · % HDP</span></div><div id="hero-bars" class="hero-distribution"></div><small id="hero-chart-note">Top 20</small></div></section>
+<section id="spending" aria-labelledby="spending-title" class="home-hero-chart chart-with-source" data-psd-chart="home-government-expenditure-gdp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF World Economic Outlook ↗</a></div>
+  </div><div class="visual-head"><span id="spending-title" data-i18n="heroChart">Výdaje sektoru vládních institucí</span><span data-i18n="heroChartPeriod">2025 · % HDP</span></div><div id="hero-bars" class="hero-distribution"></div><small id="hero-chart-note">Top 20</small>
+</section>
 <section class="home-stats"><article><span data-i18n="statCountries">Profily zemí</span><strong id="country-count">—</strong></article><article><span data-i18n="statYears">Let harmonizovaných dat</span><strong id="year-count">—</strong></article><article><span data-i18n="statExpense">Medián výdajů</span><strong id="median-expense">—</strong></article><article><span data-i18n="statDebt">Medián dluhu</span><strong id="median-debt">—</strong></article></section>
 <div class="home-guide">
     <div class="overview-links">
