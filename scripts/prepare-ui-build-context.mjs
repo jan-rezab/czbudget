@@ -90,6 +90,8 @@ const files = [
   "lib/municipal-budget-views.js",
   "lib/praha-budget-model.js",
   "municipal-peer-panel.css",
+  "lib/municipal-grants.mjs",
+  "municipal-grants.css",
   "municipal-expanded-profile.css",
   "cz-history.js",
   "tests/browser/stories.spec.mjs",

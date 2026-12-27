@@ -107,6 +107,7 @@
         <p class="pb-note" id="budget-currency-note"></p>
         <div class="pb-metrics" id="headline-metrics"></div>
         <div id="municipal-peers"></div>
+        <div id="municipal-grants"></div>
         <details class="pb-disclosure" id="exact-figures"><summary>${T('Exact figures and definitions', 'Přesné částky a definice')}</summary><div id="exact-figures-body"></div></details>
         <div class="pb-card">
           <div class="pb-card-head"><h3 id="trajectory-title"></h3><div class="pb-segmented" role="group" aria-label="${T('Chart series', 'Řady grafu')}"><button type="button" data-trend="balance">${T('Revenue and spending', 'Příjmy a výdaje')}</button><button type="button" data-trend="split">${T('Operating and capital', 'Běžné a kapitálové')}</button></div></div>
@@ -246,6 +247,10 @@
   // ---------------------------------------------------------------- overview
   function renderOverview() {
     const row = yearRow(), previous = state.overview.history.find(item => item.year === state.year - 1);
+    const grants = $('#municipal-grants');
+    import('/lib/municipal-grants.mjs?v=e30883646db24aa9c409473aa3ea0ca77cf145ade3a200101e0fdbcd95d38bf4')
+      .then(module => module.mount(grants, {id: ico, lang, entity: state.overview.entity}))
+      .catch(() => { grants.textContent = T('Grants unavailable.', 'Přehled dotací není dostupný.'); });
     const peerHost = $('#municipal-peers');
     const options = {
       lang, unit: state.unit, entity: state.overview.entity, fetchEntity,

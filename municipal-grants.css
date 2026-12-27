@@ -1,0 +1,57 @@
+#municipal-grants {
+  container-type:inline-size; color:#191c19; background:#fffdf7; font-size:15px;
+  line-height:1.45; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; scroll-margin-top:135px;
+  --mg-line:1px solid #d5d1c5;
+}
+#municipal-grants:empty {display:none}
+#municipal-grants * {box-sizing:border-box;min-width:0}
+#municipal-grants .mg-wrap {max-width:1550px;margin:auto;padding:clamp(24px,4cqw,56px) 5%}
+.budget-page #municipal-grants .mg-wrap {padding-inline:2%}
+#municipal-grants :is(h2,h3,p,dl,dd,details,summary) {margin:0;line-height:1.4;color:inherit;text-transform:none;letter-spacing:normal}
+#municipal-grants h2 {font-size:clamp(24px,3.8cqw,46px);line-height:1.08;letter-spacing:-.04em}
+#municipal-grants h2 span {white-space:nowrap}
+#municipal-grants h3 {font-size:19px;margin-bottom:12px}
+#municipal-grants p {font-size:14px;color:#53584e;margin:12px 0;max-width:90ch}
+#municipal-grants small {font-size:13px;font-weight:450;color:#565c51}
+#municipal-grants :is(select,input,button) {color:inherit;font:inherit;border:1px solid #aaa99d;background:#fff;padding:8px;max-width:100%;min-height:42px}
+#municipal-grants :is(select,button,summary,a) {cursor:pointer;color:inherit;text-underline-offset:3px}
+#municipal-grants :is(button,summary,a):hover {text-decoration:underline}
+#municipal-grants :focus-visible {outline:3px solid #526800;outline-offset:2px}
+#municipal-grants .mg-metrics {display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;background:#f1efe6}
+#municipal-grants .mg-metrics div {padding:clamp(15px,2.1cqw,32px);display:grid;gap:7px}
+#municipal-grants .mg-metrics div:first-child {background:#202d25;color:white}
+#municipal-grants .mg-metrics div:first-child small {color:#ebf1d0}
+#municipal-grants .mg-metrics div:first-child strong {color:#d8e776}
+#municipal-grants .mg-metrics strong {font-size:clamp(22px,3.3cqw,42px);letter-spacing:-.04em;line-height:1.1}
+#municipal-grants :is(.mg-period,.mg-tools) {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+#municipal-grants label {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:15px;font-weight:600;text-transform:none;letter-spacing:normal}
+#municipal-grants .mg-period strong {font-size:clamp(21px,2.7cqw,32px);letter-spacing:-.03em}
+#municipal-grants .mg-pair {display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:20px 0;border-top:2px solid #191c19}
+#municipal-grants dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:10px 0;border-top:var(--mg-line)}
+#municipal-grants dd {margin-left:auto;font-weight:650}
+#municipal-grants details {border:0;border-top:var(--mg-line);background:none;padding:0 0 10px}
+#municipal-grants summary {display:list-item;padding:13px 0 4px;font-size:16px;font-weight:650}
+#municipal-grants summary::marker {color:#667900}
+#municipal-grants .mg-years {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+#municipal-grants .mg-years div {display:grid;gap:6px;padding:14px;background:#f1efe6}
+#municipal-grants .mg-result {display:grid;grid-template-columns:3.3em 1fr auto;align-items:baseline;gap:6px;border-top:var(--mg-line);padding:10px 6px}
+#municipal-grants .mg-result[aria-current] {background:#eef1cc}
+#municipal-grants button {margin:10px 0}
+@container (max-width:900px) {
+  #municipal-grants .mg-years {grid-template-columns:1fr 1fr}
+  #municipal-grants .mg-pair {grid-template-columns:1fr;gap:18px}
+}
+@container (max-width:660px) {
+  #municipal-grants .mg-metrics {grid-template-columns:1fr 1fr}
+  #municipal-grants .mg-metrics div:first-child {grid-column:1/-1}
+  #municipal-grants .mg-metrics div {padding:12px;font-size:14px}
+  #municipal-grants .mg-metrics div:first-child strong {font-size:32px}
+  #municipal-grants .mg-result small {display:block}
+  #municipal-grants .mg-result {font-size:13px}
+}
+@container (max-width:470px) {
+  #municipal-grants .mg-years {grid-template-columns:1fr}
+  #municipal-grants .mg-metrics strong {font-size:19px}
+  #municipal-grants .mg-metrics div {padding:10px}
+  #municipal-grants .mg-pair {font-size:14px}
+}
