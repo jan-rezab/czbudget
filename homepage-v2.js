@@ -50,25 +50,21 @@ Object.assign(I.cs,{heroCta:"Český státní rozpočet",pathPaidTag:"Česko",pa
 Object.assign(I.en,{pathPaidTag:"Czechia",pathPaid:"Who was paid",pathPaidCopy:"Published payments, grants and contracts. Contracts so far cover Plzeň, the Road and Motorway Directorate and the Railway Administration. The layers are not added together.",homeSearchLabel:"Find a municipality, country or report",searchEmpty:"Nothing matches.",searchCountry:"Country",searchReport:"Report",searchPlace:"Page",searchMunicipality:"Municipality"});
 Object.assign(I.en, {
   countryGuide: "Countries",
-  countryGuideIntro: "Explore national spending, revenue and debt as a share of GDP.",
+  budgetSample: "Sample budgets",
   worldMap: "World map",
   rankingLink: "Spending rankings",
   townGuide: "Cities & regions",
-  townGuideIntro: "Look up a town’s budget and see how it spends local revenue.",
   czechTowns: "Czech municipalities",
   capitalLink: "Capital cities",
   regionLink: "Czech regions",
   reportGuide: "Reports & stories",
-  reportGuideIntro: "Explore how countries fund schools, hospitals and other public services.",
   healthLink: "Health",
   educationLink: "Education",
   storiesLink: "Data stories",
-  pathPaidIntro: "Find recipients of public payments and grants in Czechia.",
   invoiceLink: "Municipal payments",
   grantLink: "Grants and contracts",
   flowLink: "Czech money flows",
   coverageLink: "Data coverage",
-  overviewTitle: "Government finances",
   deficitsLink: "Deficits over time",
   categoriesLink: "Spending by category",
   macroLink: "Economic indicators",
@@ -76,25 +72,21 @@ Object.assign(I.en, {
 });
 Object.assign(I.cs, {
   countryGuide: "Země",
-  countryGuideIntro: "Projděte si výdaje, příjmy a dluh států v poměru k HDP.",
+  budgetSample: "Ukázky rozpočtů",
   worldMap: "Mapa světa",
   rankingLink: "Žebříček výdajů",
   townGuide: "Obce a kraje",
-  townGuideIntro: "Najděte rozpočet obce a zjistěte, za co utrácí.",
   czechTowns: "České obce",
   capitalLink: "Hlavní města",
   regionLink: "České kraje",
   reportGuide: "Reporty a příběhy",
-  reportGuideIntro: "Projděte si analýzy školství, zdravotnictví a dalších služeb.",
   healthLink: "Zdravotnictví",
   educationLink: "Školství",
   storiesLink: "Datové příběhy",
-  pathPaidIntro: "Komu v Česku stát a obce platí a kdo dostává dotace?",
   invoiceLink: "Platby obcí",
   grantLink: "Dotace a smlouvy",
   flowLink: "Toky peněz v Česku",
   coverageLink: "Pokrytí dat",
-  overviewTitle: "Veřejné finance",
   deficitsLink: "Vývoj schodků",
   categoriesLink: "Výdaje podle kategorií",
   macroLink: "Ekonomické ukazatele",
@@ -132,7 +124,7 @@ function translate(){
   if($("#metric-select")){$("#metric-select").innerHTML=keys.map(k=>`<option value="${k}">${I[state.lang].metricLabels[k]}</option>`).join("");$("#metric-select").value=state.metric}
   if(state.data&&$("#benchmark-country")){$("#benchmark-country").innerHTML=countries().map(c=>`<option value="${c.country_code}">${name(c)}</option>`).join("");$("#benchmark-country").value=state.benchmark}
   // Preserve report parameters, nested paths and section anchors in both languages.
-  document.querySelectorAll('.directory a[href*="lang="], .home-deficits-heading a, .home-macro-panel a[href^="methodology.html"]').forEach(anchor=>{
+  document.querySelectorAll('.directory a[href*="lang="], .home-secondary-link, .directory-note a, .home-deficits-heading a, .home-macro-panel a[href^="methodology.html"]').forEach(anchor=>{
     const url=new URL(anchor.href);
     if(url.origin!==location.origin)return;
     url.searchParams.set("lang",state.lang);
