@@ -55,6 +55,11 @@ const countries = scriptValue(await read('country-names.js'), 'const countries =
 const slugs = scriptValue(await read('country-routes.js'), 'const slugs =', 'const codes =', 'slugs');
 
 let home = translated(await read('index.html'), 'data-i18n', homeCopy.en);
+// The directory is usable before hydration, including the language-specific first shortcut.
+home = home.replace(/<a\b[^>]*href="[^"]*lang=cs[^"]*"[^>]*>/g, tag => tag.includes('id="hero-primary"')
+  ? tag.replace('/cesky-rozpocet.html?lang=cs', '/comparison.html?lang=en')
+  : tag.replace('lang=cs', 'lang=en'))
+  .replace(`placeholder="${homeCopy.cs.homeSearchLabel}"`, `placeholder="${escape(homeCopy.en.homeSearchLabel)}"`);
 home = home.replace('Načítám srovnání…', 'Loading comparison…').replace('Načítám zdravotní ukazatele…', 'Loading health indicators…');
 home = metadata(home, { lang: 'en', title: 'Public Spending Data — public budgets in context', description: 'Compare national finances, inspect municipal budgets and open the original sources.' });
 await write('index.en.html', home);

@@ -1,17 +1,186 @@
 <!doctype html><html lang="cs"><head><script src="/language-bootstrap.js?v=20260824-english-home-default&amp;r=home-structure"></script><script src="country-routes.js?v=20260824-readable-country-routes" defer></script><link rel="stylesheet" href="site-header.css?v=20260824-header-lockup" data-psd-site-header>
 <script src="global-nav.js?v=20260908-industrial-diagnostics-final" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public Spending Data — veřejné rozpočty v souvislostech</title><meta name="description" content="Porovnejte finance zemí, projděte rozpočty obcí a otevřete původní zdroje."><link rel="canonical" href="https://publicspendingdata.org/"><link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/?lang=en"><link rel="alternate" hreflang="x-default" href="https://publicspendingdata.org/"><meta property="og:url" content="https://publicspendingdata.org/"><meta property="og:title" content="Public Spending Data"><meta property="og:description" content="Porovnejte finance zemí, projděte rozpočty obcí a otevřete původní zdroje."><meta property="og:image" content="https://publicspendingdata.org/assets/og.png"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="styles-v2.css?v=20261226-hero-narrow"><link rel="stylesheet" href="chart-system.css?v=20260828-home-top20">
 <link rel="stylesheet" href="psd-chart.css?v=20260830-chart-object-b"><link rel="stylesheet" href="homepage-category.css?v=20261206-one-budget"><link rel="stylesheet" href="homepage-health-performance.css?v=20260828-home-picker"><link rel="stylesheet" href="global-footer.css?v=20260822-hlidac"><script src="psd-chart.js?v=20260919-history-state" defer></script><script src="psd-embed.js?v=20260831-embed-c" defer></script>
-<script src="/country-names.js?v=20261226-weo-2025" defer></script><script src="/lib/fiscal-values.js?v=20261226-weo-2025" defer></script><script src="homepage-v2.js?v=20261226-weo-2025" defer></script><script src="homepage-category.js?v=20261226-more-countries" defer></script><script src="homepage-health-performance.js?v=20261226-more-countries" defer></script><script src="global-footer.js?v=20260822-hlidac" defer></script>  <meta property="og:image:width" content="1200">
+<script src="/country-names.js?v=20261226-weo-2025" defer></script><script src="/lib/fiscal-values.js?v=20261226-weo-2025" defer></script><script src="homepage-v2.js?v=fe52b7b991c2d431e2035b638366fff2200cb61575e72dfa975a5ed8f68d5a91" defer></script><script src="homepage-category.js?v=20261226-more-countries" defer></script><script src="homepage-health-performance.js?v=20261226-more-countries" defer></script><script src="global-footer.js?v=20260822-hlidac" defer></script>  <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Public Spending Data">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://publicspendingdata.org/assets/og.png">
   <link rel="alternate" type="application/json+oembed" href="https://publicspendingdata.org/api/v1/oembed?url=https%3A%2F%2Fpublicspendingdata.org%2Findex.html" title="Public Spending Data — embeddable chart">
+<link rel="stylesheet" href="homepage-directory.css?v=d608ba3cd16443d378747f02c1efdf8ddca1c83da18b7f36537d90307c50d523">
 </head>
 <body class="home-v2"><psd-site-header></psd-site-header><main id="top">
-<section class="home-hero"><div><span class="eyebrow"><i class="live-dot"></i><span data-i18n="eyebrow">Veřejné finance s odkazy na zdroje</span></span><h1><span data-i18n="hero1">Sledujte veřejné peníze</span><br><em data-i18n="hero2">Od státu po obec</em></h1><p data-i18n="heroCopy">Porovnejte finance zemí, projděte rozpočty obcí a otevřete původní zdroj za každým údajem.</p><form class="home-search" id="home-search" role="search"><label><span data-i18n="homeSearchLabel">Hledat obec, zemi nebo report</span><input id="home-search-input" type="search" autocomplete="off" placeholder="Říčany, Česko, důchody…" aria-controls="home-search-results"></label><div id="home-search-results" role="listbox" hidden></div></form><div class="hero-actions"><a class="primary-button" id="hero-primary" href="cesky-rozpocet.html?lang=cs"><span data-i18n="heroCta">Český státní rozpočet</span> <b>↗</b></a><a class="home-secondary-link" href="municipalities/?lang=cs" data-i18n="heroMunicipalCta">Procházet obce →</a></div></div><div class="home-hero-chart chart-with-source" data-psd-chart="home-government-expenditure-gdp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF World Economic Outlook ↗</a></div></div><div class="visual-head"><span data-i18n="heroChart">Výdaje sektoru vládních institucí</span><span data-i18n="heroChartPeriod">2025 · % HDP</span></div><div id="hero-bars" class="hero-distribution"></div><small id="hero-chart-note">Top 20</small></div></section>
-<section class="home-stats"><article><span data-i18n="statCountries">Profily zemí</span><strong id="country-count">—</strong></article><article><span data-i18n="statYears">Let harmonizovaných dat</span><strong id="year-count">—</strong></article><article><span data-i18n="statExpense">Medián výdajů</span><strong id="median-expense">—</strong></article><article><span data-i18n="statDebt">Medián dluhu</span><strong id="median-debt">—</strong></article></section>
-<section class="home-paths" aria-labelledby="home-paths-title"><div class="home-paths-heading"><h2 id="home-paths-title" data-i18n="pathsKicker">Procházet data</h2><p data-i18n="pathsDescription">Vyberte zemi, obec nebo tematický report.</p><p data-i18n="coverageLimit">Položkové rozpočty obcí jsou publikované jen pro část zemí. Přesný rozsah, nenahrané zdroje a vrstvy pouze ve skladu ukazuje stránka Pokrytí.</p></div><div class="home-path-grid"><a href="#countries"><span data-i18n="pathCountriesTag">Národní úroveň</span><strong data-i18n="pathCountries">Profily zemí</strong><p data-i18n="pathCountriesCopy">Řady od roku 2005, fiskální ukazatele a primární zdroje.</p><b>↓</b></a><a href="municipalities/?lang=cs"><span data-i18n="pathMunicipalTag">Místní úroveň</span><strong data-i18n="pathMunicipal">Obce a regiony</strong><p data-i18n="pathMunicipalCopy">Rozpočty obcí v Česku i srovnatelné adresáře dalších zemí.</p><b>↗</b></a><a href="deep-dives/?lang=cs"><span data-i18n="pathDeepTag">Témata</span><strong data-i18n="pathDeep">Reporty</strong><p data-i18n="pathDeepCopy">Zdraví, obrana, migrace, doprava a veřejné podniky.</p><b>↗</b></a><a href="czech-sources.html?lang=cs"><span data-i18n="pathPaidTag">Česko</span><strong data-i18n="pathPaid">Kdo peníze dostal</strong><p data-i18n="pathPaidCopy">Zveřejněné platby, dotace a smlouvy. Smlouvy zatím jen pro Plzeň, ŘSD a Správu železnic. Vrstvy se nesčítají.</p><b>↗</b></a></div></section>
+<section class="home-hero directory" aria-labelledby="directory-title">
+  <header class="directory-head">
+    <h1 id="directory-title" data-i18n="hero1">Sledujte veřejné peníze</h1>
+    <form class="home-search" id="home-search" role="search">
+      <label>
+        <span data-i18n="homeSearchLabel">Hledat obec, zemi nebo report</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input id="home-search-input" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Hledat obec, zemi nebo report" aria-controls="home-search-results">
+      </label>
+      <div id="home-search-results" class="home-search-results" role="listbox" hidden></div>
+    </form>
+  </header>
+  <svg class="directory-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="engraving" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M1 0v3" stroke="currentColor" stroke-width="1"/>
+      </pattern>
+      <pattern id="stipple" width="4" height="4" patternUnits="userSpaceOnUse">
+        <path d="M0 1h1.3M2 3h1.3" stroke="currentColor" stroke-width="1.3"/>
+      </pattern>
+      <path id="ground" d="M17 117h163m-148 4h52m19 0h52m-2-8h35m-178 4h3" stroke="currentColor" stroke-width="1.2"/>
+    </defs>
+  </svg>
+  <div class="home-path-grid">
+    <a class="directory-path" href="#countries">
+      <svg class="directory-art" viewBox="0 0 200 130" aria-hidden="true">
+        <circle class="sun" cx="117" cy="63" r="51"/>
+        <ellipse fill="url(#stipple)" cx="105" cy="114" rx="66" ry="5"/>
+        <use href="#ground"/>
+        <g class="drawing">
+          <path d="M83 86h13l-2 16 6 5 13 3 3 6H63l3-6 13-3 6-5Z"/>
+          <path class="solid" d="M85 92h9v12l6 3H78l8-5zm-18 20h46v4H65z"/>
+          <g transform="rotate(25 89 53)">
+            <path d="M85 3h8v6h-8zm1 91h6v9h-6z"/>
+            <path d="M89 5a48 48 0 0 0 0 96v-4a44 44 0 0 1 0-88Z"/>
+            <circle cx="89" cy="53" r="40"/>
+            <path class="solid" d="M55 32l11-11 13-6 8 3-4 5-9 2-1 6-7 2-5 8-7-2zm-5 14 9 2 4 7 11 2 4 6 9 2-1 7-5 3-1 7-8 6-2-10-4-7-2-9-6-4-6-7zm35 3 8-6 10-1 5 5 5 2 3 7 7-2-5 9-5 3-1 10-8 5-6-14-2-5-8 1-5-6zm4-11 6-5-1-5 7-10 5 5 1 5 8-3 11 15-1 8-7-1-7-7-5 3-7-6-3 5-5-1zm-5-7 4 1 1 4-5 1z"/>
+            <g fill="none" stroke-width=".8">
+              <ellipse cx="89" cy="53" rx="20" ry="40"/>
+              <ellipse cx="89" cy="53" rx="34" ry="40"/>
+              <path d="M89 13v80M49 53h80M52 38q37 8 74 0M59 26q30 10 60 0M52 68q37-8 74 0M59 80q30-10 60 0"/>
+            </g>
+            <path fill="url(#engraving)" stroke="none" d="M67 20a40 40 0 1 0 60 46Q72 89 67 20"/>
+          </g>
+        </g>
+      </svg>
+      <h2 data-i18n="countryGuide">Země</h2>
+      <p data-i18n="countryGuideIntro">Projděte si výdaje, příjmy a dluh států v poměru k HDP.</p>
+    </a>
+    <ul class="directory-links">
+      <li><a id="hero-primary" class="primary-button" href="/cesky-rozpocet.html?lang=cs"><span data-i18n="heroCta">Český státní rozpočet</span></a></li>
+      <li><a href="/map.html?lang=cs"><span data-i18n="worldMap">Mapa světa</span></a></li>
+      <li><a href="#spending"><span data-i18n="rankingLink">Žebříček výdajů</span></a></li>
+    </ul>
+    <a class="directory-path" href="/municipalities/?lang=cs">
+      <svg class="directory-art" viewBox="0 0 200 130" aria-hidden="true">
+        <circle class="sun" cx="112" cy="63" r="51"/>
+        <use href="#ground"/>
+        <g class="drawing">
+          <path d="M27 114V73l19-14 27 3 12 16v36zm93-2V66l18-20 23 24v42Z"/>
+          <path fill="url(#engraving)" d="M46 59l15 15v38h14V69zm92-13 12 24v42h11V70Z"/>
+          <path d="M81 89V36h26v53Z"/>
+          <path class="solid" d="M78 36q6-5 10-11l6-18 6 18 10 11zm16-28V2l11 3-11 3M79 40h30"/>
+          <circle cx="94" cy="52" r="8"/>
+          <path fill="none" d="M94 46v6l4 2M42 70v10m-7-5v5m15-5v6m82-16v8m7-12v10m-54-7h18"/>
+          <path d="M48 85h94v30H48z"/>
+          <path fill="url(#engraving)" d="M43 85l15-18h74l15 18z"/>
+          <path d="M76 115V82l18-15 18 15v33zm-5-32 23-21 23 21z"/>
+          <circle cx="94" cy="76" r="2" class="solid"/>
+          <path class="solid" d="M87 115v-14a7 7 0 0 1 14 0v14M53 91h4v8h-4zm10 0h4v8h-4zm55 0h4v8h-4zm10 0h4v8h-4zM53 104h4v8h-4zm10 0h4v8h-4zm55 0h4v8h-4zm10 0h4v8h-4z"/>
+          <path d="M82 88h24m-26 24h28M95 115V96" stroke-width="1"/>
+          <path class="solid" d="M21 115q-7-10 3-14-1-15 9-15t8 16q10 3 1 13zm120 0q-7-10 3-14-2-19 9-22 11 3 9 18 13-8 11 7 7 6 0 11Z"/>
+          <path d="M33 115V97l-4 5m124 14V95l5 8m-136-66 6 2 6-4m13 13 6 2 6-5m-18-20 5 2 5-3" fill="none" stroke-width="1.3"/>
+        </g>
+      </svg>
+      <h2 data-i18n="townGuide">Obce a kraje</h2>
+      <p data-i18n="townGuideIntro">Najděte rozpočet obce a zjistěte, za co utrácí.</p>
+    </a>
+    <ul class="directory-links">
+      <li><a href="/municipalities/czechia/?lang=cs"><span data-i18n="czechTowns">České obce</span></a></li>
+      <li><a href="/deep-dives/capital-cities/?city=prague-cz&amp;lang=cs"><span data-i18n="capitalLink">Hlavní města</span></a></li>
+      <li><a href="/cz/kraje/?lang=cs"><span data-i18n="regionLink">České kraje</span></a></li>
+    </ul>
+    <a class="directory-path" href="/deep-dives/?lang=cs">
+      <svg class="directory-art" viewBox="0 0 200 130" aria-hidden="true">
+        <circle class="sun" cx="111" cy="63" r="51"/>
+        <ellipse fill="url(#stipple)" cx="102" cy="112" rx="78" ry="6"/>
+        <use href="#ground"/>
+        <g class="drawing">
+          <path fill="url(#engraving)" d="m43 101 14-91 74 13-14 91Z"/>
+          <path d="M54 111V13h74v98Z"/>
+          <g transform="rotate(-10 101 64)">
+            <path class="solid" d="M66 18h77v97H66Z"/>
+            <path d="M64 13h76v98H64Z"/>
+            <path d="M73 23h37v4H73zm0 10h57M73 81h57m-57 6h57m-57 6h57m-57 6h36" stroke-width="1.5"/>
+            <path class="solid" d="M73 23h35v4H73zm0 42h5v9h-5zm9-8h5v17h-5zm9-10h5v27h-5z"/>
+            <circle cx="117" cy="60" r="14" fill="url(#engraving)"/>
+            <path class="solid" d="M117 60h14a14 14 0 0 1-23 11Z"/>
+            <path class="sun" d="M119 57V43a14 14 0 0 1 14 14Z"/>
+          </g>
+          <path d="m144 101 20-54 8 3-21 54-7 7z"/>
+          <path class="solid" d="m164 48 2-6 8 3-2 6zm-20 53 7 3-7 7zm4 0 19-50-16 51Z"/>
+        </g>
+      </svg>
+      <h2 data-i18n="reportGuide">Reporty a příběhy</h2>
+      <p data-i18n="reportGuideIntro">Projděte si analýzy školství, zdravotnictví a dalších služeb.</p>
+    </a>
+    <ul class="directory-links">
+      <li><a href="/deep-dives/health/?code=CZE&amp;lang=cs"><span data-i18n="healthLink">Zdravotnictví</span></a></li>
+      <li><a href="/deep-dives/education/?lang=cs"><span data-i18n="educationLink">Školství</span></a></li>
+      <li><a href="/stories/?lang=cs"><span data-i18n="storiesLink">Datové příběhy</span></a></li>
+    </ul>
+    <a class="directory-path" href="/czech-sources.html?lang=cs">
+      <svg class="directory-art" viewBox="0 0 200 130" aria-hidden="true">
+        <circle class="sun" cx="105" cy="63" r="51"/>
+        <ellipse fill="url(#stipple)" cx="104" cy="112" rx="77" ry="7"/>
+        <use href="#ground"/>
+        <g class="drawing">
+          <g transform="rotate(-14 96 75)">
+            <path d="M33 43h121v57H33Z"/>
+            <path d="M31 38h121v57H31Z"/>
+            <path d="M29 33h121v57H29Z"/>
+            <path fill="url(#engraving)" d="M43 38h92q0 10 10 10v27q-10 0-10 10H43q0-10-9-10V48q9 0 9-10Z"/>
+            <circle cx="54" cy="61" r="10"/>
+            <circle cx="54" cy="61" r="6" class="solid"/>
+            <circle cx="128" cy="61" r="10"/>
+            <ellipse cx="90" cy="61" rx="23" ry="27"/>
+          </g>
+          <path d="m127 74 13 12-6 6-14-13Z"/>
+          <path class="solid" d="m132 92 9-9 27 24q3 6-6 10z"/>
+          <circle cx="104" cy="54" r="35"/>
+          <circle cx="104" cy="54" r="30" fill="url(#stipple)"/>
+          <circle cx="104" cy="54" r="23"/>
+          <g transform="rotate(-14 104 54)" class="solid">
+            <path d="m93 67 18-28 4 2-18 28Z"/>
+            <circle cx="96" cy="46" r="4"/>
+            <circle cx="112" cy="62" r="4"/>
+          </g>
+          <path d="m141 22 8-9m-4 19 14-6m-7 15h13" fill="none"/>
+        </g>
+      </svg>
+      <h2 data-i18n="pathPaid">Kdo peníze dostal</h2>
+      <p data-i18n="pathPaidIntro">Komu v Česku stát a obce platí a kdo dostává dotace?</p>
+    </a>
+    <ul class="directory-links">
+      <li><a href="/cityvizor/?lang=cs"><span data-i18n="invoiceLink">Platby obcí</span></a></li>
+      <li><a href="/czech-sources.html?lang=cs#source-datasets"><span data-i18n="grantLink">Dotace a smlouvy</span></a></li>
+      <li><a href="/deep-dives/economic-flows/?lang=cs"><span data-i18n="flowLink">Toky peněz v Česku</span></a></li>
+    </ul>
+  </div>
+  <div class="directory-note">
+    <p data-i18n="coverageLimit">Položkové rozpočty obcí jsou dostupné jen pro některé země.</p>
+    <a href="/methodology.html?lang=cs"><span data-i18n="coverageLink">Pokrytí dat</span></a>
+  </div>
+</section>
+<section class="directory-overview" id="spending" aria-labelledby="overview-title">
+  <div class="overview-body">
+    <h2 id="overview-title"><span data-i18n="overviewTitle">Veřejné finance</span></h2>
+    <p><span data-i18n="heroChartPeriod">2025 · % HDP</span> · IMF World Economic Outlook</p>
+    <section class="home-stats"><article><span data-i18n="statCountries">Profily zemí</span><strong id="country-count">—</strong></article><article><span data-i18n="statYears">Let harmonizovaných dat</span><strong id="year-count">—</strong></article><article><span data-i18n="statExpense">Medián výdajů</span><strong id="median-expense">—</strong></article><article><span data-i18n="statDebt">Medián dluhu</span><strong id="median-debt">—</strong></article></section>
+    <div class="overview-links">
+      <a href="#deficits"><span data-i18n="deficitsLink">Vývoj schodků</span></a>
+      <a href="#categories"><span data-i18n="categoriesLink">Výdaje podle kategorií</span></a>
+      <a href="#macro"><span data-i18n="macroLink">Ekonomické ukazatele</span></a>
+      <a href="#health-performance-compare"><span data-i18n="outcomesLink">Výkon zdravotních systémů</span></a>
+    </div>
+  </div>
+  <div class="home-hero-chart chart-with-source" data-psd-chart="home-government-expenditure-gdp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF World Economic Outlook ↗</a></div></div><div class="visual-head"><span data-i18n="heroChart">Výdaje sektoru vládních institucí</span><span data-i18n="heroChartPeriod">2025 · % HDP</span></div><div id="hero-bars" class="hero-distribution"></div><small id="hero-chart-note">Top 20</small></div>
+</section>
 <section class="home-deficits" id="deficits" aria-labelledby="home-deficits-title"><div class="home-deficits-heading"><h2 id="home-deficits-title" data-i18n="deficitTitle">Tři ze čtyř vládních rozpočtů od roku 2005 skončily schodkem</h2><a href="comparison.html?lang=cs" data-i18n="deficitCompare">Srovnat všechny země →</a></div><article class="home-deficit-panel chart-with-source" data-psd-chart="home-deficit-years"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF World Economic Outlook ↗</a></div></div><header class="home-deficit-head"><h3 data-i18n="deficitUnit">Jedno pole = jedna vláda · 195 států · šest vybraných let</h3><ul class="home-deficit-legend"><li><i class="is-surplus" aria-hidden="true"></i><span data-i18n="deficitLegendSurplus">Přebytek nebo vyrovnaný rozpočet</span></li><li><i class="is-deficit" aria-hidden="true"></i><span data-i18n="deficitLegendDeficit">Schodek do 5 % HDP</span></li><li><i class="is-deep" aria-hidden="true"></i><span data-i18n="deficitLegendDeep">Schodek přes 5 % HDP</span></li><li><i class="is-missing" aria-hidden="true"></i><span data-i18n="deficitLegendMissing">Bez dat</span></li></ul></header><div class="home-deficit-years" id="home-deficit-years"></div><p class="home-deficit-note" id="home-deficit-note"></p></article></section>
 <section class="category-comparison" id="categories"><div id="category-comparison-root" aria-live="polite"><p class="category-loading">Načítám srovnání…</p></div></section>
 <section class="home-macro-section" id="macro"><div class="compact-title"><div><span class="kicker" data-i18n="macroKicker">Ekonomický kontext</span><h2 data-i18n="macroTitle">Ekonomické ukazatele</h2></div><p data-i18n="macroCopy">Měnové srovnání je konsolidované do EUR. Dluh zůstává v % HDP a PPP v mezinárodních dolarech, aby se nemíchaly různé významy jednotek.</p></div><div class="home-macro-grid"><article class="home-macro-panel chart-with-source" data-psd-chart="home-gdp-per-capita"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF WEO ↗</a><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noreferrer">ECB ↗</a></div></div><header><span data-i18n="gdpTag">HDP / OBYV.</span><span>EUR</span></header><h3 data-i18n="gdpPc">HDP na obyvatele</h3><p data-i18n="gdpPcCopy">Nominální hodnoty převedené ročním kurzem ECB.</p><div class="home-macro-chart" id="home-gdp-chart"></div></article><article class="home-macro-panel chart-with-source" data-psd-chart="home-gross-debt-gdp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF WEO ↗</a></div></div><header><span data-i18n="debtTag">DLUH / HDP</span><span>%</span></header><h3 data-i18n="debtRatio">Hrubý dluh k HDP</h3><p data-i18n="debtRatioCopy">Sektor vládních institucí, harmonizovaná definice IMF.</p><div class="home-macro-chart" id="home-debt-chart"></div></article><article class="home-macro-panel chart-with-source" data-psd-chart="home-gdp-per-capita-ppp"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF WEO ↗</a></div></div><header><span data-i18n="pppTag">PPP / OBYV.</span><span>intl$</span></header><h3 data-i18n="ppp">HDP na obyvatele v PPP</h3><p data-i18n="pppCopy">Mezinárodní dolar vyjadřuje srovnatelnou kupní sílu.</p><div class="home-macro-chart" id="home-ppp-chart"></div></article><article class="home-macro-panel chart-with-source" data-psd-chart="home-surplus-frequency"><div class="chart-source-hover"><button type="button" data-i18n="sources">Zdroje ↗</button><div><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noreferrer">IMF WEO ↗</a><a href="methodology.html">PSD method ↗</a></div></div><header><span data-i18n="surplusTag">ROKY S PŘEBYTKEM</span><span id="surplus-period">2005–25</span></header><h3 data-i18n="surplus">Četnost přebytku</h3><p data-i18n="surplusCopy">Podíl let, kdy saldo vládních institucí bylo kladné.</p><div class="home-macro-chart" id="home-surplus-chart"></div></article></div></section>

@@ -44,10 +44,62 @@ Object.assign(I.cs,{addCountry:"Přidat zemi",noExtraCountry:"Bez další země"
 Object.assign(I.en,{addCountry:"Add a country",noExtraCountry:"No extra country",top20:"Top 20",outsideTop20:"Added outside the Top 20",allCountriesCta:"Open all comparisons",sources:"Sources ↗"});
 Object.assign(I.cs,{explorerView:"Pohled",selectedCountries:"Moje země",compareCopy:"Vyberte ukazatel, rok a vlastní sadu zemí. U každého pohledu ukazujeme definici, hranici srovnání a cestu k původnímu zdroji."});
 Object.assign(I.en,{explorerView:"View",selectedCountries:"My countries",compareCopy:"Choose a metric, year and your own set of countries. Every view shows its definition, comparison boundary and path back to the original source."});
-Object.assign(I.cs,{coverageLimit:"Položkové rozpočty obcí jsou publikované jen pro část zemí. Přesný rozsah, nenahrané zdroje a vrstvy pouze ve skladu ukazuje stránka Pokrytí."});
-Object.assign(I.en,{coverageLimit:"Itemized municipal budgets are published for only some countries. The Coverage page shows the exact scope, sources not yet loaded and warehouse-only layers."});
-Object.assign(I.cs,{heroCta:"Český státní rozpočet",pathPaidTag:"Česko",pathPaid:"Kdo peníze dostal",pathPaidCopy:"Zveřejněné platby, dotace a smlouvy. Smlouvy zatím jen pro Plzeň, ŘSD a Správu železnic. Vrstvy se nesčítají.",homeSearchLabel:"Hledat obec, zemi nebo report",homeSearchPlaceholder:"Říčany, Česko, důchody…",searchEmpty:"Nic neodpovídá.",searchCountry:"Země",searchReport:"Report",searchPlace:"Stránka",searchMunicipality:"Obec"});
-Object.assign(I.en,{pathPaidTag:"Czechia",pathPaid:"Who was paid",pathPaidCopy:"Published payments, grants and contracts. Contracts so far cover Plzeň, the Road and Motorway Directorate and the Railway Administration. The layers are not added together.",homeSearchLabel:"Find a municipality, country or report",homeSearchPlaceholder:"Prague, Czechia, pensions…",searchEmpty:"Nothing matches.",searchCountry:"Country",searchReport:"Report",searchPlace:"Page",searchMunicipality:"Municipality"});
+Object.assign(I.cs,{coverageLimit:"Položkové rozpočty obcí jsou dostupné jen pro některé země."});
+Object.assign(I.en,{coverageLimit:"Itemized municipal budgets are published for only some countries."});
+Object.assign(I.cs,{heroCta:"Český státní rozpočet",pathPaidTag:"Česko",pathPaid:"Kdo peníze dostal",pathPaidCopy:"Zveřejněné platby, dotace a smlouvy. Smlouvy zatím jen pro Plzeň, ŘSD a Správu železnic. Vrstvy se nesčítají.",homeSearchLabel:"Hledat obec, zemi nebo report",searchEmpty:"Nic neodpovídá.",searchCountry:"Země",searchReport:"Report",searchPlace:"Stránka",searchMunicipality:"Obec"});
+Object.assign(I.en,{pathPaidTag:"Czechia",pathPaid:"Who was paid",pathPaidCopy:"Published payments, grants and contracts. Contracts so far cover Plzeň, the Road and Motorway Directorate and the Railway Administration. The layers are not added together.",homeSearchLabel:"Find a municipality, country or report",searchEmpty:"Nothing matches.",searchCountry:"Country",searchReport:"Report",searchPlace:"Page",searchMunicipality:"Municipality"});
+Object.assign(I.en, {
+  countryGuide: "Countries",
+  countryGuideIntro: "Explore national spending, revenue and debt as a share of GDP.",
+  worldMap: "World map",
+  rankingLink: "Spending rankings",
+  townGuide: "Cities & regions",
+  townGuideIntro: "Look up a town’s budget and see how it spends local revenue.",
+  czechTowns: "Czech municipalities",
+  capitalLink: "Capital cities",
+  regionLink: "Czech regions",
+  reportGuide: "Reports & stories",
+  reportGuideIntro: "Explore how countries fund schools, hospitals and other public services.",
+  healthLink: "Health",
+  educationLink: "Education",
+  storiesLink: "Data stories",
+  pathPaidIntro: "Find recipients of public payments and grants in Czechia.",
+  invoiceLink: "Municipal payments",
+  grantLink: "Grants and contracts",
+  flowLink: "Czech money flows",
+  coverageLink: "Data coverage",
+  overviewTitle: "Government finances",
+  deficitsLink: "Deficits over time",
+  categoriesLink: "Spending by category",
+  macroLink: "Economic indicators",
+  outcomesLink: "Health system performance",
+});
+Object.assign(I.cs, {
+  countryGuide: "Země",
+  countryGuideIntro: "Projděte si výdaje, příjmy a dluh států v poměru k HDP.",
+  worldMap: "Mapa světa",
+  rankingLink: "Žebříček výdajů",
+  townGuide: "Obce a kraje",
+  townGuideIntro: "Najděte rozpočet obce a zjistěte, za co utrácí.",
+  czechTowns: "České obce",
+  capitalLink: "Hlavní města",
+  regionLink: "České kraje",
+  reportGuide: "Reporty a příběhy",
+  reportGuideIntro: "Projděte si analýzy školství, zdravotnictví a dalších služeb.",
+  healthLink: "Zdravotnictví",
+  educationLink: "Školství",
+  storiesLink: "Datové příběhy",
+  pathPaidIntro: "Komu v Česku stát a obce platí a kdo dostává dotace?",
+  invoiceLink: "Platby obcí",
+  grantLink: "Dotace a smlouvy",
+  flowLink: "Toky peněz v Česku",
+  coverageLink: "Pokrytí dat",
+  overviewTitle: "Veřejné finance",
+  deficitsLink: "Vývoj schodků",
+  categoriesLink: "Výdaje podle kategorií",
+  macroLink: "Ekonomické ukazatele",
+  outcomesLink: "Výkon zdravotních systémů",
+});
 const keys=["expenditure_pct_gdp","revenue_pct_gdp","balance_pct_gdp","primary_balance_pct_gdp","gross_debt_pct_gdp","real_gdp_growth_pct","unemployment_pct","inflation_pct"];
 const flagCodes={CZE:"cz",DEU:"de",DNK:"dk",FIN:"fi",FRA:"fr",GBR:"gb",POL:"pl",SWE:"se",CHE:"ch",UKR:"ua",USA:"us",BRA:"br",ESP:"es",JPN:"jp",NLD:"nl",NOR:"no",GRC:"gr"};
 const meta=code=>state.data.countries.find(x=>x.country_code===code),series=code=>state.data.series.find(x=>x.country_code===code);
@@ -79,14 +131,19 @@ function translate(){
   document.querySelector('meta[property="og:description"]')?.setAttribute("content",state.lang==="en"?"Public budgets in context.":"Veřejné rozpočty v souvislostech.");
   if($("#metric-select")){$("#metric-select").innerHTML=keys.map(k=>`<option value="${k}">${I[state.lang].metricLabels[k]}</option>`).join("");$("#metric-select").value=state.metric}
   if(state.data&&$("#benchmark-country")){$("#benchmark-country").innerHTML=countries().map(c=>`<option value="${c.country_code}">${name(c)}</option>`).join("");$("#benchmark-country").value=state.benchmark}
-  document.querySelectorAll('a[href^="cesky-rozpocet.html"]').forEach(a=>a.href=`cesky-rozpocet.html?lang=${state.lang}`);document.querySelectorAll('a[href^="eu-capitals.html"]').forEach(a=>a.href=`eu-capitals.html?lang=${state.lang}`);document.querySelectorAll('a[href^="cz/mesta/"]').forEach(a=>a.href=`cz/mesta/?lang=${state.lang}`);document.querySelectorAll('a[href^="municipalities/"]').forEach(a=>a.href=`municipalities/?lang=${state.lang}`);document.querySelectorAll('a[href^="deep-dives/"]').forEach(a=>a.href=`deep-dives/?lang=${state.lang}`);document.querySelectorAll('a[href^="comparison.html"]').forEach(a=>a.href=`comparison.html?lang=${state.lang}`);document.querySelectorAll('a[href^="czech-sources.html"]').forEach(a=>a.href=`czech-sources.html?lang=${state.lang}`);document.querySelectorAll('a[href^="cityvizor/"]').forEach(a=>a.href=`cityvizor/?lang=${state.lang}`);document.querySelectorAll('a[href^="methodology.html"]').forEach(a=>a.href=`methodology.html?lang=${state.lang}`);
+  // Preserve report parameters, nested paths and section anchors in both languages.
+  document.querySelectorAll('.directory a[href*="lang="], .home-deficits-heading a, .home-macro-panel a[href^="methodology.html"]').forEach(anchor=>{
+    const url=new URL(anchor.href);
+    if(url.origin!==location.origin)return;
+    url.searchParams.set("lang",state.lang);
+    anchor.setAttribute("href",url.pathname+url.search+url.hash);
+  });
   const primary=$("#hero-primary");
   if(primary)primary.href=state.lang==="cs"?`cesky-rozpocet.html?lang=cs`:`comparison.html?lang=en`;
   const searchInput=$("#home-search-input");
   if(searchInput){
-    searchInput.placeholder=I[state.lang].homeSearchPlaceholder||"";
-    if(searchInput.value.trim().length>=2)runSearch(searchInput.value);
-    else{const box=$("#home-search-results");if(box){box.hidden=true;box.innerHTML="";}}
+    searchInput.placeholder=I[state.lang].homeSearchLabel;
+    if(document.activeElement===searchInput && searchInput.value.trim().length>=2)runSearch(searchInput.value);
   }
 }
 const populationMillions=code=>{const gdp=value(code,"nominal_gdp_usd_bn",latest()),perCapita=value(code,"gdp_per_capita_usd",latest());return Number.isFinite(gdp)&&Number.isFinite(perCapita)&&perCapita>0?gdp*1000/perCapita:null};
@@ -258,15 +315,20 @@ function renderSearchResults(groups){
   const box=$("#home-search-results"),t=I[state.lang];
   if(!box)return;
   const flat=groups.flatMap(group=>group.items.map(item=>({...item,kind:group.kind})));
-  searchState.selected=flat.length?0:-1;
+  // A slower municipal lookup appends results after local matches. Keep the keyboard choice.
+  searchState.selected=flat.length?Math.max(0,Math.min(searchState.selected,flat.length-1)):-1;
+  const input=$("#home-search-input");
+  input.setAttribute("aria-expanded","true");
+  input.removeAttribute("aria-activedescendant");
   if(!flat.length){box.hidden=false;box.innerHTML=`<p>${t.searchEmpty}</p>`;return;}
   box.hidden=false;
-  box.innerHTML=flat.map((item,index)=>`<a role="option" href="${item.href}" aria-selected="${index===0}"><small>${item.kind}</small><strong>${item.title}</strong></a>`).join("");
+  input.setAttribute("aria-activedescendant",`home-option-${searchState.selected}`);
+  box.innerHTML=flat.map((item,index)=>`<a id="home-option-${index}" role="option" href="${item.href}" aria-selected="${index===searchState.selected}"><small>${item.kind}</small><strong>${item.title}</strong></a>`).join("");
 }
 async function runSearch(query){
-  const box=$("#home-search-results"),t=I[state.lang];
+  const t=I[state.lang];
   const needle=query.trim().toLocaleLowerCase(loc());
-  if(needle.length<2){if(box){box.hidden=true;box.innerHTML="";}return;}
+  if(needle.length<2)return;
   const request=++searchState.request;
   const countries=(state.data?.countries||[]).filter(country=>`${name(country)} ${country.country_code}`.toLocaleLowerCase(loc()).includes(needle)||window.PSDCountryNames?.matches(country.country_code,needle)).slice(0,3).map(country=>({title:name(country),href:link(country.country_code)}));
   if(!searchState.reports){
@@ -294,23 +356,39 @@ function bindSearch(){
   const form=$("#home-search"),input=$("#home-search-input");
   if(!form||!input||form.dataset.bound)return;
   form.dataset.bound="true";
+  const box=$("#home-search-results");
   let timer=0;
+  function dismiss(){
+    clearTimeout(timer);
+    searchState.request++;
+    searchState.selected=-1;
+    box.hidden=true;
+    box.replaceChildren();
+    input.setAttribute("aria-expanded","false");
+    input.removeAttribute("aria-activedescendant");
+  }
   form.addEventListener("submit",event=>{
     event.preventDefault();
     const chosen=form.querySelector("[aria-selected='true']");
     if(chosen)location.href=chosen.href;
   });
-  input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>runSearch(input.value),180);});
+  input.addEventListener("focus",()=>{if(input.value.trim().length>=2)runSearch(input.value);});
+  input.addEventListener("input",()=>{
+    dismiss();
+    if(input.value.trim().length>=2)timer=setTimeout(()=>runSearch(input.value),180);
+  });
   input.addEventListener("keydown",event=>{
     const options=[...form.querySelectorAll("[role='option']")];
-    if(event.key==="Escape"){$("#home-search-results").hidden=true;return;}
+    if(event.key==="Escape"){dismiss();return;}
     if(!options.length||(event.key!=="ArrowDown"&&event.key!=="ArrowUp"))return;
     event.preventDefault();
     searchState.selected=event.key==="ArrowDown"?Math.min(options.length-1,searchState.selected+1):Math.max(0,searchState.selected-1);
     options.forEach((option,index)=>option.setAttribute("aria-selected",index===searchState.selected));
+    input.setAttribute("aria-activedescendant",options[searchState.selected].id);
     options[searchState.selected]?.scrollIntoView({block:"nearest"});
   });
-  document.addEventListener("click",event=>{if(!form.contains(event.target)){const box=$("#home-search-results");if(box)box.hidden=true;}});
+  form.addEventListener("focusout",event=>{if(!form.contains(event.relatedTarget))dismiss();});
+  document.addEventListener("click",event=>{if(!form.contains(event.target)&&document.activeElement!==input)dismiss();});
 }
 bindLanguage();render();bindSearch();
 // The slim slice carries the ten metrics these pages plot; the full twenty-year, fifteen-metric

@@ -61,6 +61,13 @@ test('first-response shells carry the requested country and language', () => {
     const home = readFileSync(path.join(output, 'index.en.html'), 'utf8');
     assert.match(home, /<html lang="en">/);
     assert.match(home, /Follow public money/);
+    assert.ok(home.indexOf('class="home-path-grid"') > 0 && home.indexOf('class="home-path-grid"') < home.indexOf('id="hero-bars"'));
+    assert.equal((home.match(/class="directory-path"/g) || []).length, 4);
+    assert.match(home, /placeholder="Find a municipality, country or report"/);
+    assert.ok(home.includes('href="/comparison.html?lang=en"'));
+    assert.ok(home.includes('href="/deep-dives/capital-cities/?city=prague-cz&amp;lang=en"'));
+    assert.ok(home.includes('href="/czech-sources.html?lang=en#source-datasets"'));
+    assert.doesNotMatch(home, /<a\b[^>]*href="[^"]*lang=cs/);
     assert.match(home, /Itemized municipal budgets are published for only some countries/);
     assert.match(home, /Loading comparison…/);
     assert.match(home, /Loading health indicators…/);
