@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
+import { mockPublishedCoverage } from "../fixtures/published-coverage.mjs";
 import { formatCount, loadExpectedCounts } from "../../scripts/lib/expected-counts.mjs";
 
 // Measured from the published artifacts rather than typed out here; see
@@ -126,6 +127,8 @@ test("high-risk static and generated templates switch their visible copy", async
 
 test("shared page modules do not retain Czech UI copy in English", async ({ page }) => {
   test.setTimeout(90_000);
+  // This checks the rendered translation. Replay the same two warehouse APIs as site.spec.
+  await mockPublishedCoverage(page);
   await page.goto("/methodology.html?lang=en", { waitUntil: "domcontentloaded" });
   // Expected copy comes from site-pages.js above, so the check is that the
   // English page renders the English entry and not the Czech one.

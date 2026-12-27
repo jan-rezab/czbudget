@@ -97,13 +97,21 @@ for (const [name, path] of routes) {
     page.on("console", (message) => {
       if (message.type() === "error") failures.push(message.text());
     });
-    const response = await page.goto(path, { waitUntil: "networkidle" });
+    const profile = name === "municipality";
+    const response = await page.goto(path, { waitUntil: profile ? "load" : "networkidle" });
     expect(response?.ok()).toBeTruthy();
     await expect(page.locator("body")).toBeVisible();
+    if (profile) {
+      // Wait for the asynchronously imported panels that axe must actually audit.
+      await expect(page.locator("#profile-history-chart svg")).toBeVisible({ timeout: 45_000 });
+      await expect(page.locator("#municipal-peers .mp-row").first()).toBeVisible({ timeout: 45_000 });
+      await expect(page.locator("#municipal-grants .mg-wrap h2")).toBeVisible({ timeout: 45_000 });
+    }
     expect(failures).toEqual([]);
     const results = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
     const serious = results.violations.filter((item) => ["serious", "critical"].includes(item.impact));
     expect(serious).toEqual([]);
+    expect(failures).toEqual([]);
   });
 }
 

@@ -92,7 +92,8 @@ server/routing, country directories and CI changes select the full lane.
 
 `node scripts/run-component-gate.mjs [plan.json]` runs model contracts followed
 by the selected desktop/mobile browser checks with immediate line reporting,
-zero automatic retries and first-failure termination. Without a plan it runs all
+zero automatic retries and a five-failure diagnostic limit. Any failure blocks
+promotion. The production image and exhaustive browser suites use the same limit. Without a plan it runs all
 component groups; it cannot silently run an empty test set.
 
 The full gate still exercises published-data integration. Data releases remain

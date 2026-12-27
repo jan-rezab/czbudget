@@ -154,7 +154,7 @@ steps:
       - -ceu
       - |
         test -d node_modules/@playwright/test || npm ci
-        npx playwright test --config=playwright.release.config.mjs --max-failures=1
+        npx playwright test --config=playwright.release.config.mjs --max-failures=5 --retries=0
 
   # Full lane: the exhaustive suite runs here against the published immutable data
   # releases, in place of a separate verification build and a second push.
@@ -241,7 +241,7 @@ steps:
         node --test tests/industrial-data.test.cjs
         # One run, one data server, sixteen browsers on the 32-CPU worker. Mobile runs the
         # layout tests here; the preview verifier runs every test on mobile (PSD_MOBILE_SCOPE=all).
-        node scripts/run-bounded.mjs -- npx playwright test --workers=16 --max-failures=1 --retries=0 --reporter=line --global-timeout=420000 --output=/workspace/test-results/full
+        node scripts/run-bounded.mjs -- npx playwright test --workers=16 --max-failures=5 --retries=0 --reporter=line --global-timeout=420000 --output=/workspace/test-results/full
 
 
   - id: push

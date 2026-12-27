@@ -43,7 +43,11 @@ test('production cannot promote before focused or exhaustive verification and ca
   // with the candidate-image browser pool.
   assert.match(block('full-verification'),/waitFor: \[verify-published-releases, image-browser-contract, full-python-contracts, warm-browser-worker\]/);
   assert.match(block('full-python-contracts'),/pipeline\/tests/);
-  assert.match(block('full-verification'),/npx playwright test --workers=16 --max-failures=1 --retries=0/);
+  assert.match(block('full-verification'),/npx playwright test --workers=16 --max-failures=5 --retries=0/);
+  assert.match(block('image-browser-contract'),/--max-failures=5 --retries=0/);
+  const component=readFileSync(new URL('../../scripts/run-component-gate.mjs',import.meta.url),'utf8');
+  assert.match(component, /'--max-failures=5','--retries=0'/);
+  assert.match(component, /if\(result.status!==0\) process.exit/);
   assert.match(block('hydrate-published-releases'),/gcloud storage cp -I/);
   assert.match(yaml,/machineType: E2_HIGHCPU_32/);
   assert.match(block('verify-published-releases'),/validate-cityvizor-cloud-release\.mjs/);

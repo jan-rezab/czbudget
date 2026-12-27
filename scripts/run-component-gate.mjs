@@ -12,7 +12,7 @@ if(!specs.length) throw new Error('Empty component gate is forbidden');
 const started=Date.now();
 for(const [command,args] of [
   [process.execPath,['--test',...new Set([...registryContracts(),...unit])]],
-  ['npx',['playwright','test',...specs,'--config=playwright.ui.config.mjs','--workers=2','--max-failures=1','--retries=0','--reporter=line']],
+  ['npx',['playwright','test',...specs,'--config=playwright.ui.config.mjs','--workers=2','--max-failures=5','--retries=0','--reporter=line']],
 ]) {
   const result=spawnSync(command,args,{stdio:'inherit',env:process.env});
   if(result.status!==0) process.exit(result.status||1);
