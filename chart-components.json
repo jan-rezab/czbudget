@@ -482,6 +482,29 @@
         "municipalities/czechia/index.html",
         "tests/browser/czech-budget-map.spec.mjs"
       ]
+    },
+    {
+      "id": "deficits-report",
+      "adapter": "deficits-report.js",
+      "families": [
+        "line",
+        "column",
+        "bar",
+        "stacked"
+      ],
+      "tests": [
+        "tests/browser/deficits-report.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/deficits/"
+      ],
+      "change_paths": [
+        "deficits-report.js",
+        "deficits-report.css",
+        "deep-dives/deficits/index.html",
+        "tests/browser/deficits-report.spec.mjs",
+        "tests/fixtures/government-deficits.mjs"
+      ]
     }
   ],
   "legacy": {
@@ -602,7 +625,9 @@
       "global-footer.css",
       "municipalities.js",
       "trust-pages.js",
-      "trust-pages.css"
+      "trust-pages.css",
+      "deficits-report.js",
+      "deficits-report.css"
     ]
   }
 }

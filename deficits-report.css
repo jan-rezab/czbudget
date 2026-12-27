@@ -1,0 +1,54 @@
+/* Government deficits report. Site tokens and type; every class is prefixed dr-. */
+html[lang="en"] [data-lang-copy="cs"],html:not([lang="en"]) [data-lang-copy="en"]{display:none!important}
+.deficits-page{--dr-paper:#faf7ef;--dr-panel:#f1ede3;--dr-ink:#171918;--dr-muted:#55584f;--dr-line:#d2ccc1;--dr-red:#c93237;--dr-deep:#6e1216;--dr-green:#a8b63f;background:var(--dr-paper);color:var(--dr-ink)}
+.deficits-page main{overflow-x:clip}
+.dr-hero{background:var(--dr-ink);color:#f1ede3;padding:64px 0 60px}
+.dr-hero>div,.dr-body{max-width:1160px;margin:auto}
+.dr-hero>div{padding:0 24px}
+.dr-hero h1{max-width:17em;margin:0 0 20px;color:inherit;font:500 clamp(36px,5.4vw,64px)/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.dr-hero p{max-width:46em;margin:0;color:#dcd7cb;font:400 clamp(17px,1.6vw,20px)/1.55 Georgia,serif}
+.dr-body{padding:36px 24px 80px;font:17px/1.62 Georgia,serif}
+.dr-body>p,.dr-study p{max-width:42em;margin:0 0 16px}
+.dr-body a{color:inherit;text-decoration-color:var(--dr-red);text-underline-offset:3px}
+.dr-body h2{max-width:22em;margin:76px 0 16px;font:500 clamp(28px,3.4vw,40px)/1.1 Georgia,serif;letter-spacing:-.03em;text-wrap:balance;scroll-margin-top:90px}
+.dr-body h3{margin:0 0 14px;font:500 21px/1.25 Georgia,serif;letter-spacing:-.01em}
+.dr-status{margin:0 0 20px;font:700 13px/1.5 monospace}.dr-status[hidden]{display:none}
+.dr-status button{min-height:44px;margin-left:8px;padding:0 16px;border:1px solid var(--dr-ink);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.dr-figure{min-width:0;margin:30px 0 40px;padding:22px 24px 18px;border:1px solid var(--dr-line);background:#fff;box-shadow:6px 6px 0 #d7d0c4;scroll-margin-top:90px}
+.dr-figure figcaption{max-width:90ch;margin-top:14px;padding-top:12px;border-top:1px solid var(--dr-line);color:var(--dr-muted);font:12.5px/1.55 monospace}
+.dr-figure .psd-shared-plot{--chart-paper:#fff;border:0;padding-inline:0}
+.dr-figure .psd-shared-plot+.psd-shared-plot{margin-top:14px}
+.dr-figure .psd-plot-playhead[hidden]{display:none}
+.dr-chart{min-height:120px}
+.dr-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 16px;padding:0;list-style:none;font:700 12px/1.4 monospace}
+.dr-legend li{display:flex;align-items:center;gap:8px}.dr-legend i{width:12px;height:12px;flex:none}
+.is-deep{background:var(--dr-deep)}.is-deficit{background:var(--dr-red)}.is-surplus{background:var(--dr-green)}
+.dr-grid,.dr-grid-years{display:grid;grid-template-columns:repeat(76,minmax(0,1fr))}
+.dr-grid{align-items:end}
+.dr-year{display:flex;flex-direction:column;min-width:0;cursor:pointer;outline-offset:1px}
+.dr-year i{display:block;height:9px;margin:0 1px 1px 0}
+.dr-grid:hover .dr-year:not(.is-active),.dr-grid:focus-within .dr-year:not(.is-active){opacity:.5}
+.dr-year:focus-visible{outline:2px solid var(--dr-ink)}
+.dr-grid-years{margin-top:6px;color:var(--dr-muted);font:12px/1.3 monospace}
+.dr-readout{min-height:3em;margin:12px 0 0;font:700 13px/1.5 monospace}
+.dr-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:44px 0 36px;padding:24px 0;border-block:1px solid var(--dr-ink)}
+.dr-facts strong{display:block;font:500 clamp(34px,4.2vw,50px)/1.05 Georgia,serif;letter-spacing:-.035em}
+.dr-facts p{margin:8px 0 0;font-size:15.5px;line-height:1.42}
+.dr-rail{display:flex;flex-wrap:wrap;gap:0 22px;font:700 12.5px/1.4 monospace}.dr-rail a{display:inline-flex;align-items:center;min-height:44px}
+.dr-scroll{overflow-x:auto}.dr-scroll:focus-visible{outline:2px solid var(--dr-ink);outline-offset:3px}
+.dr-scroll table{width:100%;border-collapse:collapse;font:13.5px/1.45 monospace;font-variant-numeric:tabular-nums}
+.dr-scroll th,.dr-scroll td{padding:9px 12px 9px 0;border-bottom:1px solid var(--dr-line);text-align:right;vertical-align:top;font-weight:400}
+.dr-scroll thead th{color:var(--dr-muted)}.dr-scroll th:first-child{text-align:left}
+.dr-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font:700 13px/1.4 monospace}
+.dr-picker select{min-height:44px;max-width:100%;padding:6px 12px;border:1px solid var(--dr-ink);border-radius:0;background:var(--dr-paper);color:inherit;font:16px/1.3 Georgia,serif}
+.dr-country-summary{min-height:1.5em;margin:0 0 14px;font:13.5px/1.55 monospace}
+.dr-study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 48px;align-items:start;margin:44px 0 20px;padding-top:26px;border-top:1px solid var(--dr-line);scroll-margin-top:90px}
+.dr-study>h3{grid-column:1/-1;margin-bottom:18px;font-size:26px}
+.dr-study>div{min-width:0}.dr-study .dr-figure{margin:4px 0 28px}
+.dr-body sup{line-height:0}.dr-body sup a{padding:0 2px;color:#a3262b;font:700 12px/1 monospace;text-decoration:none}
+.dr-body sup a:hover,.dr-body sup a:focus-visible{text-decoration:underline}
+.dr-sources{padding-left:0;list-style:none;font:13.5px/1.7 monospace}
+.dr-refs{padding-left:1.7em}.dr-refs li{max-width:46em;margin:0 0 12px;scroll-margin-top:90px}.dr-refs li:target{background:#f0efc9}
+.dr-refs small{color:var(--dr-muted);font-size:15px}
+@media(max-width:860px){.dr-study{grid-template-columns:minmax(0,1fr)}.dr-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dr-hero{padding:40px 0 38px}.dr-hero>div{padding:0 18px}.dr-body{padding:24px 18px 60px}.dr-body h2{margin-top:56px}.dr-figure{padding:16px 12px 14px;box-shadow:4px 4px 0 #d7d0c4}.dr-year i{height:6px;margin:0 .5px .5px 0}.dr-grid-years .is-minor{visibility:hidden}.dr-scroll table{font-size:12.5px}.dr-scroll th:first-child{position:sticky;left:0;background:#fff}}

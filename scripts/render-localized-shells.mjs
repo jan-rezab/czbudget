@@ -184,7 +184,7 @@ const reportAdapters = {
   'money-cze':['money-report.js','data-money-copy'], 'money-usa':['money-report.js','data-money-copy'],
   'plzen-contracts':['plzen-contract-timeline.js','data-ct-copy'], rosling:['rosling-tribute.js','data-rosling-copy'],
   // These carry both languages in HTML or already have an English source body.
-  'water-resilience':null, 'industrial-diagnostics':null, 'energy-trade':null, 'russia-trade':null, automotive:null, 'economic-flows':null,
+  'water-resilience':null, 'industrial-diagnostics':null, 'energy-trade':null, 'russia-trade':null, automotive:null, 'economic-flows':null, deficits:null,
 };
 const sourceCopies = new Map();
 async function applyAdapter(html, [file, attribute, name='copy', htmlValues=false], language='en') {
