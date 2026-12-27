@@ -40,6 +40,7 @@ const files = [
   "chart-explorer.html",
   "tests/browser/trade.spec.mjs",
   "tests/fixtures/trade-explorer.mjs",
+  "tests/fixtures/trade-report.mjs",
   "deep-dives/trade/index.html",
   "trade-deep-dive.js",
   "trade-deep-dive.css",
