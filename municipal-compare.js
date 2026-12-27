@@ -29,6 +29,7 @@ function clear() {
   chart=null;
   output.replaceChildren();
 }
+const plotContainer = '<div id="comparison-plot" data-psd-chart="municipal-comparison"></div>';
 async function plot(title,rows,labels,unit,source) {
   const host=$("#comparison-plot");
   if (!host || !rows.length) return;
@@ -69,7 +70,7 @@ function worked() {
   output.innerHTML=`<h2>${title} · ${unit}</h2>
     ${cards([[names[0],result.v0,t("Šest služeb","Six services")],[names[1],result.local,t("Městská část","Borough")],
       [names[2],result.share,t("Odhad","Estimate")],[names[3],result.combined,t("Odhad celkem","Estimated total")]])}
-    <div id="comparison-plot"></div>
+    ${plotContainer}
     ${table(unit,[t("Služba","Service"),...names],rows.map((r,i)=>[(paragraphs[i]?.[0] || "")+" "+r.label,...[r.v0,r.local,r.share,r.combined].map(n=>fmt(n))]))}
     <p>${t("Podíl města na obyvatele","City share per resident")} = (${fmt(sum[2])} − ${fmt(grants?0:sum[3])}) ÷ ${fmt(c)} = <strong>${fmt(result.share)} CZK</strong>.
     ${t("Jde o odhad podle počtu obyvatel. Skutečné výdaje města na území Prahy 2 se mohou lišit.","This is a population-based estimate. Actual city spending within Prague 2 may differ.")}</p>
@@ -526,7 +527,7 @@ function calculate(adjustment=entered) {
       ${allocation?`${fmt(allocation.local)} + (${fmt(allocation.cost)} − ${fmt(allocation.out)}) ÷ ${fmt(allocation.n)} = ${fmt(allocation.combined)} ${esc(unit)}. ${t("Přidělený podíl","Allocated share")} ${fmt(allocation.assigned)} ${esc(a.currency)}.`:""}</p>`:""}
     ${people.some(n=>!n)?`<p>${t("Bez počtu obyvatel nelze spočítat částku na osobu. Doplňte ho níže nebo zvolte částky.","Per-resident spending requires a population. Enter it below or use amounts.")}</p>`:""}
     ${manualForm(key)}
-    <div id="comparison-plot"></div>
+    ${plotContainer}
     ${table(a.currency+" · "+t("Zdrojové částky a přepočet","Reported amounts and calculation"),
       [t("Obec","Municipality"),t("Obyvatelé","Residents"),parts.total,parts.current,parts.capital,parts[part]+" / "+t("osoba","person")],amountRows)}
     <small>${t("Pomlčka značí chybějící údaj. Nula je vykázaná hodnota.","A dash means unavailable. Zero is a reported amount.")}</small>
