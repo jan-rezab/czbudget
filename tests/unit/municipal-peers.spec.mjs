@@ -72,7 +72,11 @@ test("same interface in both languages, cohort and plan remain separate",async t
     directory:directory(peer("00000002",100,300),peer("00000003",100,500)),
     entity:entity(own),fetchEntity:async code=>entity(options.directory.entities.find(row=>row.code===code)),
     plan:{expenditure:180}};
-  await mount(host, options);
+  await mount(host, {...options,source:"/data/profile.json"});
+  assert.match(host.innerHTML,/href="\/data\/profile.json"/);
+  await mount(host, {...options,rawDownloads:false});
+  assert.match(host.innerHTML,/MONITOR MF/);
+  assert.doesNotMatch(host.innerHTML,/href="[^"]+\.json/);
   assert.match(host.innerHTML,/Srovnávané obce · 2/);
   assert.match(host.innerHTML,/Medián<\/dt><dd>4 Kč/);
   click({tab:"plan"});
@@ -82,6 +86,7 @@ test("same interface in both languages, cohort and plan remain separate",async t
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(host.innerHTML,/Školy a vzdělávání/);
   assert.match(host.innerHTML,/Obce s údajem · 2 \/ 2/);
+  assert.doesNotMatch(host.innerHTML,/href="[^"]+\.json/);
   click({peer:"00000002"});
   assert.match(host.innerHTML,/Zpět k mediánu/);
   click({reset:""});

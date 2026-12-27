@@ -26,6 +26,12 @@ test("average population, separate payer and origin, both languages", () => {
   assert.equal(row.pc,4100/2500);
   assert.equal(row.group,4);
   const cs = panel(index,row,"cs"), en = panel(index,row,"en");
+  assert.match(cs,/CIS_NASTROJ.CSV/);
+  for (const lang of ["cs","en"]) {
+    const budget = panel(index,row,lang,false);
+    assert.match(budget,/MONITOR MF/);
+    assert.doesNotMatch(budget,/href="[^"]+\.(?:csv|json)/i);
+  }
   for (const word of ["IROP","15,00 Kč","České spolufinancování","Neurčený původ","Státní rozpočet","Další zahraniční"]) assert.ok(cs.includes(word),word);
   for (const word of ["IROP","15.00 CZK","Czech co-financing","Unattributed","State budget","foreign"]) assert.ok(en.includes(word),word);
 });

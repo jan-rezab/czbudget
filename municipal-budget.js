@@ -248,14 +248,14 @@
   function renderOverview() {
     const row = yearRow(), previous = state.overview.history.find(item => item.year === state.year - 1);
     const grants = $('#municipal-grants');
-    import('/lib/municipal-grants.mjs?v=e30883646db24aa9c409473aa3ea0ca77cf145ade3a200101e0fdbcd95d38bf4')
-      .then(module => module.mount(grants, {id: ico, lang, entity: state.overview.entity}))
+    import('/lib/municipal-grants.mjs?v=d7dd3b90e8cc7d67582f181a9b193e4f3791f5c7837c8b39f226dc72cd7ff727')
+      .then(module => module.mount(grants, {id: ico, lang, entity: state.overview.entity, rawDownloads: false}))
       .catch(() => { grants.textContent = T('Grants unavailable.', 'Přehled dotací není dostupný.'); });
     const peerHost = $('#municipal-peers');
     const options = {
       lang, unit: state.unit, entity: state.overview.entity, fetchEntity,
       conversion: {currency: state.currency, factor: fxFactor(row.year)},
-      source: `/data/municipal-history/${ico}.json`,
+      rawDownloads: false,
       profile: {
         country: 'CZE', code: ico, name: city().name, currency: 'CZK', year: row.year, basis: 'actual',
         population: row.population_mid_year, revenue: row.revenue_actual, expenditure: row.expense_actual,
@@ -263,7 +263,7 @@
       },
       plan: {revenue: row.revenue_approved, expenditure: row.expense_approved},
     };
-    import('/lib/municipal-peer-panel.mjs?v=b079308b0d92bd286523ab301ae8c27f95b55f6cb5f50cbebc886c06c6bd1c50')
+    import('/lib/municipal-peer-panel.mjs?v=2569aeef22a673114347dc95911752bab06755e3700f46dccad0edcbf4e9f121')
       .then(module => module.mount(peerHost, options))
       .catch(() => { peerHost.textContent = T('Comparison unavailable.', 'Srovnání není dostupné.'); });
     const rate = fxData?.rates?.CZE?.years?.[state.year]?.local_per_usd;

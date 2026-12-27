@@ -1073,7 +1073,7 @@
     contextRail();
     if (profile.country === "CZE") {
       const grants = document.querySelector("#municipal-grants");
-      import(new URL("lib/municipal-grants.mjs?v=e30883646db24aa9c409473aa3ea0ca77cf145ade3a200101e0fdbcd95d38bf4", assetRoot).href)
+      import(new URL("lib/municipal-grants.mjs?v=d7dd3b90e8cc7d67582f181a9b193e4f3791f5c7837c8b39f226dc72cd7ff727", assetRoot).href)
         .then(module => module.mount(grants, {id: profile.code, lang, entity: czechEntity}))
         .catch(() => { grants.textContent = lang === "cs" ? "Přehled dotací není dostupný." : "Grants unavailable."; });
     }
@@ -1105,7 +1105,7 @@
           expenditure: headline(yearRows, "enacted", "expenditure", year),
         } : null,
       };
-      import(new URL("lib/municipal-peer-panel.mjs?v=b079308b0d92bd286523ab301ae8c27f95b55f6cb5f50cbebc886c06c6bd1c50", assetRoot).href)
+      import(new URL("lib/municipal-peer-panel.mjs?v=2569aeef22a673114347dc95911752bab06755e3700f46dccad0edcbf4e9f121", assetRoot).href)
         .then(module => module.mount(peerHost, options))
         .catch(() => { peerHost.textContent = lang === "cs" ? "Srovnání není dostupné." : "Comparison unavailable."; });
     }
