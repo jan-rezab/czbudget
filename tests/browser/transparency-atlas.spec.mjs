@@ -70,3 +70,28 @@ test("the atlas explains the marker in both languages", async ({ page }) => {
   await page.goto("/methodology.html?lang=cs", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#transparency-atlas .atlas-research-notes")).toContainText("nepřidává žádný bonus");
 });
+
+test("the municipal index separates source stages, stored profiles and public lines", async ({page}) => {
+  await page.goto(ATLAS + "&country=CZE", {waitUntil:"domcontentloaded"});
+  const index = page.locator("#budget-index");
+  const search = index.locator("#bi-search");
+  const row = index.locator(".bi-row");
+  await expect(row).toHaveCount(1);
+  await expect(row.locator("summary")).toContainText("4 / 4");
+  await expect(row.locator("tr").filter({hasText:"Revised budget"})).toContainText("2010–2025");
+  await expect(row.getByRole("link",{name:/Example budget/})).toHaveAttribute("href",/praha/);
+  await search.fill("DEU");
+  await expect(row).toContainText("Warehouse only");
+  await row.locator("summary").press("Enter");
+  await expect(row.locator("table")).toContainText("Unpublished");
+  await expect(row.getByRole("link",{name:/Example budget/})).toHaveCount(0);
+  await search.fill("COL");
+  await expect(row).toContainText("Totals only");
+  await expect(row).toContainText("4 / 4");
+  await search.fill("AFG");
+  await expect(row).toContainText("Source unreviewed");
+  await expect(row).not.toContainText("0 / 4");
+  await search.fill("cesko");
+  await expect(row).toContainText("Czechia");
+  expect(await index.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+});

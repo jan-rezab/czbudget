@@ -12,8 +12,10 @@ test('coverage QA and release requests validate cached data on every page load',
   const end = js.indexOf(']).then', start) + 2;
   assert.ok(start > 0 && end > start);
   const calls = [];
-  await vm.runInNewContext(js.slice(start, end), {fetch: async (url, options) => {calls.push({url, options}); return {ok:true, json: async () => ({})};}});
-  for (const path of ['data/data-quality-report.v1.json', 'data/release-manifest.v1.json', 'data/transport-performance.v1.json']) {
+  const context = {window: {}, AbortSignal, fetch: async (url, options) => {calls.push({url, options}); return {ok:true, json: async () => ({})};}};
+  vm.runInNewContext(await source('published-coverage.js'), context);
+  await vm.runInNewContext(js.slice(start, end), context);
+  for (const path of ['data/data-quality-report.v1.json', 'data/release-manifest.v1.json', 'data/transport-performance.v1.json', '/data/municipal-itemized-coverage.v1.json']) {
     const call = calls.find(item => item.url === path);
     assert.equal(call?.options?.cache, 'no-cache', path);
   }
@@ -46,6 +48,8 @@ test('every changed metadata consumer has a deterministic version in all HTML co
   for (const [asset, files] of [
     ['site-pages.js', ['about.html', 'methodology.html']],
     ['published-coverage.js', ['map.html', 'methodology.html']],
+    ['municipal-transparency.js', ['methodology.html']],
+    ['municipal-transparency.css', ['methodology.html']],
     ['coverage-map.js', ['map.html', 'methodology.html']],
   ]) {
     const sha = crypto.createHash('sha256').update(await source(asset)).digest('hex');

@@ -12,7 +12,11 @@
     return (monthly ? /^(19|20)\d{2}(0[1-9]|1[0-2])$/ : /^(19|20)\d{2}$/).test(value) ? value : null;
   };
   function merge(base, trade, jobs, reports, unavailable = [], education = null) {
-    const records = base.records.filter(row => !liveModules.some(item => item.id === row.module));
+    // The freshness ledger includes negative audit findings. A directory can
+    // be public while its underlying itemized accounts remain unpublished.
+    const records = base.records.filter(row => !liveModules.some(item => item.id === row.module)
+      && (row.module !== 'municipal_detail' ||
+        (['full', 'partial'].includes(row.coverage_status) && row.entity_count > 0)));
     const countries = new Map(base.countries.map(country => [country.code, country]));
     const knownCountry = code => countries.has(code);
     for (const country of trade?.data?.countries || []) {
@@ -84,5 +88,41 @@
     })().catch(error => { promise = null; throw error; });
     return promise;
   }
-  window.PSDCoverage = { load, merge };
+  const stages = ['enacted', 'revised', 'execution', 'actual'];
+  function budgetIndex(registry, audit) {
+    const byCode = new Map(audit.countries.map(item => [item.code, item]));
+    return registry.countries.map(country => {
+      const source = country.municipal_item_level;
+      const item = byCode.get(country.iso3);
+      const reviewed = source?.research_status === 'researched';
+      const fragmented = reviewed && source.category === 'decentralized';
+      // Count only verified stages in a comparable, classified municipal
+      // source. Neither OBS nor PSD's own loading activity earns points.
+      const features = source?.features || {};
+      const comparable = reviewed && !fragmented && source.source &&
+        (features.economic === true || features.function === true);
+      const score = comparable ? stages.filter(stage => features[stage] === true).length : null;
+      const pending = comparable && stages.some(stage => features[stage] == null);
+      const codes = item?.distinct_classification_code_count;
+      const thin = codes != null && codes < (item.minimum_distinct_classification_codes ?? 5);
+      const count = item?.published_profile_count ?? item?.profile_count;
+      let status = 'unknown';
+      if (item?.publication_status === 'warehouse_only') status = 'warehouse';
+      else if (item?.publication_status === 'headline_only' || thin) status = 'totals';
+      else if (item?.publication_status === 'published' && count > 0) status = 'published';
+      const published = status === 'published' ? count : null;
+      const years = published ? String(item.period).match(/\d{4}/g) : null;
+      const span = years ? Number(years.at(-1)) - Number(years[0]) + 1 : 0;
+      return {country, source, item, reviewed, fragmented, score, pending, status, published, span};
+    });
+  }
+  let itemPromise;
+  function itemized() {
+    return itemPromise ??= fetch('/data/municipal-itemized-coverage.v1.json',
+      {cache: 'no-cache', signal: AbortSignal.timeout(12000)}).then(response => {
+      if (!response.ok) throw new Error('Municipal itemization audit unavailable');
+      return response.json();
+    });
+  }
+  window.PSDCoverage = { load, merge, budgetIndex, itemized, stages };
 })();

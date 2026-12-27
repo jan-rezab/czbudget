@@ -22,7 +22,7 @@
       rel="stylesheet"
       href="site-pages.css?v=20260828-accounting-depth"
     />
-    <link rel="stylesheet" href="municipal-transparency.css?v=20260827-evidence-status" />
+    <link rel="stylesheet" href="municipal-transparency.css?v=1eb5ee4771bc1db672856a2fc59885ecc25213bb919d7ca76b0701562ef724e0" />
     <link rel="stylesheet" href="data-freshness.css?v=20260827-cross-layer" />
     <link rel="stylesheet" href="coverage-map.css?v=20260927-live-coverage" />
     <link rel="stylesheet" href="global-footer.css?v=20260824-dark" />
@@ -47,9 +47,9 @@
     <script src="country-routes.js?v=20260824-readable-country-routes" defer></script>
     <script src="/data-loader.js?v=20260920-retry" defer></script>
     <script src="/country-names.js?v=20261226-weo-2025" defer></script>
-    <script src="published-coverage.js?v=cebe38ee4fec104f1b7683dd4763840136f260d13a16343f4fdddcb599fdf124" defer></script>
-    <script src="site-pages.js?v=f48ddee2864eea827dfac86e5008c2e2d20799f2e6a1f1de9ab235af00bd952f" defer></script>
-    <script src="municipal-transparency.js?v=20261226-un-names" defer></script>
+    <script src="published-coverage.js?v=6dffde3c35c31ab3b7a124a154efbacb279e4e3421f007c408e938b853ef9340" defer></script>
+    <script src="site-pages.js?v=cb4ec96c684355933dcf9695e90905a318fb11c4dcfe8f034e02224396eaed47" defer></script>
+    <script src="municipal-transparency.js?v=fef2372b5f787983c1ef7c40359e78b6ceaa7da3cf8d949eb66149f2bc97c8a0" defer></script>
     <script src="data-freshness.js?v=657f09135e5019cc956e36c048943b20ddf7d5cb046bc8f91610dd5c8fffc5ed" defer></script>
     <script src="coverage-map.js?v=9f9344207c974c1fda54134b088b3f924ddb3cc32feae4f37a7e42d1888dbc3a" defer></script>
     <script src="coverage-accounting-boundaries.js?v=20261226-weo-2025" defer></script>
@@ -67,7 +67,7 @@
       <header class="status-header">
         <div>
           <h1 data-status-copy="pageTitle">Pokrytí</h1>
-          <p data-status-copy="pageIntro">Co publikujeme podle země, sekce, období a primárního zdroje.</p>
+          <p data-status-copy="pageIntro">Porovnejte, co úřady zveřejňují, co Public Spending Data zpracovává a co si zde můžete prohlédnout.</p>
           <p><a href="#sources" data-status-copy="sourceRegistry">Přejít na registr všech zdrojů ↓</a></p>
         </div>
         <a class="status-volume" href="data/data-quality-report.v1.json" target="_blank" rel="noreferrer">
@@ -76,12 +76,17 @@
         </a>
       </header>
       <nav class="method-toc" aria-label="Sekce stránky pokrytí">
+        <a href="#country-index" data-toc-link="country-index"><b data-status-copy="indexNav">Index zemí</b><span data-status-copy="indexScope">Rozpočty obcí</span></a>
         <a href="#release" data-toc-link="release"><b data-status-copy="tocStartKicker">Přehled</b><span data-status-copy="tocStart">Stav vydání</span></a>
         <a href="#release-architecture" data-toc-link="release-architecture"><b data-status-copy="tocProcessKicker">Proces</b><span data-status-copy="tocProcess">Architektura a deník</span></a>
         <a href="#published" data-toc-link="published"><b data-status-copy="tocAct1Kicker">Část 1</b><span data-status-copy="tocAct1">Co publikujeme</span></a>
         <a href="#freshness" data-toc-link="freshness"><b data-status-copy="tocAct2Kicker">Část 2</b><span data-status-copy="tocAct2">Jak jsou data aktuální</span></a>
         <a href="#sources" data-toc-link="sources"><b data-status-copy="tocAct3Kicker">Část 3</b><span data-status-copy="tocAct3">Zdroje a mezery</span></a>
       </nav>
+      <section id="country-index" aria-labelledby="country-index-title">
+        <h2 id="country-index-title" data-status-copy="indexTitle">Index transparentnosti podle zemí</h2>
+        <div id="budget-index"><p data-status-copy="loading">Načítám…</p></div>
+      </section>
       <section class="data-health" id="release" aria-labelledby="data-health-title">
         <header class="section-bar">
           <h2 id="data-health-title" data-status-copy="releaseTitle">Stav vydání</h2>
@@ -257,8 +262,8 @@
       <section id="municipal-transparency" class="methodology-atlas" aria-labelledby="municipal-transparency-title">
         <header class="methodology-atlas-head">
           <span class="kicker" data-page-copy="atlasEyebrow">Zdrojové systémy · celý svět</span>
-          <h2 id="municipal-transparency-title" data-page-copy="atlasTitle">Kde zdroje existují, ale nejsou načtené</h2>
-          <p data-page-copy="atlasLead">Atlas 195 států ukazuje rozpočtovou transparentnost, obecní datové systémy a země, jejichž zdroje jsme ještě nenačetli.</p>
+          <h2 id="municipal-transparency-title" data-page-copy="atlasTitle">Dostupnost rozpočtových zdrojů</h2>
+          <p data-page-copy="atlasLead">Atlas 195 států spojuje průzkum státních rozpočtů s dostupností obecních zdrojů. Samostatný index výše hodnotí položkové fáze rozpočtu a ukazuje, co PSD zveřejňuje.</p>
         </header>
         <div id="transparency-atlas" class="transparency-atlas" aria-live="polite"><p data-status-copy="loadingAtlas">Načítám atlas…</p></div>
       </section>

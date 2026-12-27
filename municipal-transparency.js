@@ -17,9 +17,9 @@
       available:"Available in researched national layer", unavailable:"Not in researched national layer", verify:"Needs verification", notResearched:"Not researched / no verified score",
       caveat:"The PSD composite source readiness combines the OBS central-government score with up to 20 points for verified municipal depth. Missing municipal research adds no bonus and remains provisional. Dark gray means not researched or not scored—never “publishes nothing.” The tan colour is the middle band.",
       bestTitle:"Governments publishing sufficient central-budget information", worstTitle:"Scant or no central-budget information", municipalTitle:"Municipal item-level findings", tableTitle:"All 195 states · evidence and scoring matrix",
-      country:"Country", psdScore:"PSD composite source readiness", obsScore:"OBS central-government score", municipalColumn:"Municipal layer", loadColumn:"PSD coverage", loadedProfile:"Loaded", crawlStarted:"Crawl started", notLoaded:"Not loaded", stages:["Approved","Revised","In-year","Final","Function","Economic","API / bulk"], outside:"Outside the 195-state universe",
+      country:"Country", psdScore:"PSD composite source readiness", obsScore:"OBS central-government score", municipalColumn:"Municipal layer", loadColumn:"PSD country profile", loadedProfile:"Loaded", crawlStarted:"Crawl started", notLoaded:"Not loaded", stages:["Approved","Revised","In-year","Final","Function","Economic","API / bulk"], outside:"Outside the 195-state universe",
       source:"Official municipal source ↗", status:{loaded:"Loaded",loaded_partial:"Partly loaded",upgrading:"Detail upgrade running",crawling:"Crawl started",candidate:"Recommended next",assessed:"Assessed"},
-      sources:"Research sources", nationalNote:"OBS 2023 is the latest complete global round: 125 countries, central government only.", municipalNote:"Municipal score weights: approved 20, revised 15, in-year 15, final 20, function 10, economic 10, API/bulk 10. PSD adds 20% of that municipal score to OBS, capped at 100.",
+      sources:"Research sources", nationalNote:"OBS 2023 covers 125 countries and central government only. A country profile can contain just national totals.", municipalNote:"Municipal score weights: approved 20, revised 15, in-year 15, final 20, function 10, economic 10, API/bulk 10. PSD adds 20% of that municipal score to OBS, capped at 100.",
       scoreWhy:"Why this score", obs:"OBS central government", municipalCapability:"municipal capability", municipalBonus:"municipal bonus", noObs:"OBS did not assess this country", noMunicipal:"municipal layer not yet researched", completeEvidence:"central and municipal evidence", nationalOnly:"central evidence; municipal review pending", municipalOnly:"municipal evidence; no OBS score", noEvidence:"no verified score component", provisionalNote:"† The index is the OBS central-government score alone: the municipal layer has not been researched, so it adds no bonus. A dash in the score column means no OBS survey exists, not that a government publishes nothing."
     },
     cs: {
@@ -32,9 +32,9 @@
       available:"Dostupné v prověřené národní vrstvě", unavailable:"Není v prověřené národní vrstvě", verify:"Nutno ověřit", notResearched:"Neprověřeno / bez ověřeného skóre",
       caveat:"Složené hodnocení dostupnosti zdrojů PSD kombinuje skóre OBS pro centrální vládu s až 20 body za ověřenou hloubku obecních dat. Chybějící obecní průzkum nepřidává bonus a skóre zůstává předběžné. Tmavě šedá znamená neprověřeno či nehodnoceno—nikoli „vláda nic nezveřejňuje“. Béžová barva je prostřední pásmo.",
       bestTitle:"Vlády zveřejňující dostatek informací o centrálním rozpočtu", worstTitle:"Skrovné nebo žádné informace o centrálním rozpočtu", municipalTitle:"Zjištění k položkovým obecním datům", tableTitle:"Všech 195 států · matice důkazů a skóre",
-      country:"Země", psdScore:"Složené hodnocení dostupnosti zdrojů PSD", obsScore:"Skóre OBS centrální vlády", municipalColumn:"Obecní vrstva", loadColumn:"Pokrytí v PSD", loadedProfile:"Načteno", crawlStarted:"Crawl spuštěn", notLoaded:"Nenačteno", stages:["Schválený","Upravený","Během roku","Skutečnost","Funkce","Ekonomika","API / bulk"], outside:"Mimo univerzum 195 států",
+      country:"Země", psdScore:"Složené hodnocení dostupnosti zdrojů PSD", obsScore:"Skóre OBS centrální vlády", municipalColumn:"Obecní vrstva", loadColumn:"Profil země v PSD", loadedProfile:"Načteno", crawlStarted:"Crawl spuštěn", notLoaded:"Nenačteno", stages:["Schválený","Upravený","Během roku","Skutečnost","Funkce","Ekonomika","API / bulk"], outside:"Mimo univerzum 195 států",
       source:"Oficiální obecní zdroj ↗", status:{loaded:"Načteno",loaded_partial:"Částečně načteno",upgrading:"Běží detailní upgrade",crawling:"Crawl spuštěn",candidate:"Doporučený další",assessed:"Posouzeno"},
-      sources:"Výzkumné zdroje", nationalNote:"OBS 2023 je poslední úplné globální kolo: 125 zemí, pouze centrální vláda.", municipalNote:"Váhy obecního skóre: schválený rozpočet 20, upravený 15, průběžné plnění 15, skutečnost 20, funkce 10, ekonomika 10, API/bulk 10. PSD přičte 20 % obecního skóre k OBS, nejvýše do 100.",
+      sources:"Výzkumné zdroje", nationalNote:"OBS 2023 pokrývá 125 zemí a pouze centrální vládu. Profil země může obsahovat jen celostátní souhrny.", municipalNote:"Váhy obecního skóre: schválený rozpočet 20, upravený 15, průběžné plnění 15, skutečnost 20, funkce 10, ekonomika 10, API/bulk 10. PSD přičte 20 % obecního skóre k OBS, nejvýše do 100.",
       scoreWhy:"Proč má toto skóre", obs:"OBS centrální vláda", municipalCapability:"obecní schopnosti", municipalBonus:"obecní bonus", noObs:"OBS tuto zemi neposuzoval", noMunicipal:"obecní vrstva zatím neprověřena", completeEvidence:"státní i obecní důkazy", nationalOnly:"státní důkazy; obecní průzkum čeká", municipalOnly:"obecní důkazy; bez skóre OBS", noEvidence:"bez ověřené složky skóre", provisionalNote:"† Index je pouze skóre OBS pro ústřední vládu: obecní vrstva nebyla prověřena, a tak nepřidává žádný bonus. Pomlčka ve sloupci skóre znamená, že chybí průzkum OBS, nikoli že vláda nic nezveřejňuje."
     }
   };
@@ -160,7 +160,216 @@
       path.addEventListener("click",activate); path.addEventListener("keydown",(event) => { if (event.key === "Enter" || event.key === " ") activate(); });
     });
   }
-  const transparencyDataPromise = window.psdTransparencyDataPromise || (window.psdTransparencyDataPromise = Promise.all([fetch(`${assetRoot}data/global-budget-transparency.v1.json`).then((response) => response.json()),fetch(`${assetRoot}data/world-map.v1.json`).then((response) => response.json())]));
+  const indexRoot = document.getElementById("budget-index");
+  const indexCopy = {
+    en: {
+      intro: "How far can you follow a municipal budget? Each country earns one point for each itemized stage verified at the source. Open a row to compare it with PSD’s records.",
+      method: "How the index works", rules: "We check for an approved budget, revisions, in-year execution and final accounts in a common national source with functional or economic codes. Each confirmed stage adds one point. A question mark means at least one stage is unverified. Decentralized and unreviewed sources stay unscored.",
+      scope: "PSD counts municipal profiles with budget lines, using a minimum of five distinct classification codes across the country. The two audits may cover different sources. The denominator is the number of municipalities in the publication audit. Periods can vary by profile. A budget line can group many payments. This index does not measure individual invoices, central budget openness or every government transaction.",
+      sourceAudit: "Source review", publicationAudit: "PSD itemization audit", country: "Country", source: "Source index", processed: "Processed by PSD", public: "Public itemized profiles",
+      all: "All countries", published: "Published items", warehouse: "Warehouse only", totals: "Totals only", unknown: "Processing unverified",
+      gap: "Source found, no public items verified", unreviewed: "Source unreviewed", local: "Decentralized", unscored: "Unscored",
+      search: "Search countries", placeholder: "Name or ISO code", filter: "Coverage", sort: "Sort by", span: "Longest public period", profiles: "Most public profiles", score: "Most stages verified",
+      processedStage: "Processed", confirmed: "Confirmed", absent: "Not found in review", unclear: "Unverified", stage: "Budget stage", atSource: "At source", inPSD: "Public on PSD", missing: "Unverified", withheld: "Unpublished",
+      names: {enacted:"Approved budget", revised:"Revised budget", execution:"In-year execution", actual:"Final accounts", cash:"Cash flows", paid:"Paid", proposal:"Proposal"},
+      warehouseNote: "Processed profiles in the warehouse", below: "Classification codes below the itemization threshold", partial: "Partial scope", full: "Full audit scope", lines: "Budget lines", codes: "Classification codes",
+      link: "Reviewed source", data: "Dataset", browse: "Browse municipalities", example: "Example budget", national: "Central budget documents · OBS 2023", separate: "Separate from the municipal index", centralLink: "Open Budget Survey",
+      noResults: "No countries match these filters.", clear: "Reset", more: "Show more", error: "The country index could not be verified. Reload to try again.",
+      profileLabel: "profiles", of: "of", reviewCount: "Countries with a source review", scored: "Comparable sources", four: "All four stages verified", publicCount: "Countries with public items", stored: "Countries with warehouse items only"
+    },
+    cs: {
+      intro: "Jak podrobně lze sledovat rozpočet obce? Země získá bod za každou ověřenou fázi s položkami u zdroje. Rozbalením řádku porovnáte zdroj s daty v PSD.",
+      method: "Jak index počítáme", rules: "Ve společném celostátním zdroji s funkčními nebo ekonomickými kódy ověřujeme schválený rozpočet, úpravy, průběžné plnění a závěrečný účet. Za každou doloženou fázi přidáváme bod. Otazník znamená, že alespoň jedna fáze zůstává neověřená. Roztříštěné a neprověřené zdroje nebodujeme.",
+      scope: "PSD počítá profily obcí s položkami rozpočtu. V celé zemi musí být alespoň pět různých klasifikačních kódů. Oba audity mohou vycházet z různých zdrojů. Jmenovatel udává počet obcí v auditu zveřejněných dat. Období se mohou mezi profily lišit. Jedna položka může zahrnovat mnoho plateb. Index nehodnotí jednotlivé faktury, otevřenost státního rozpočtu ani všechny veřejné transakce.",
+      sourceAudit: "Průzkum zdrojů", publicationAudit: "Audit položek PSD", country: "Země", source: "Index zdroje", processed: "Zpracováno v PSD", public: "Veřejné položkové profily",
+      all: "Všechny země", published: "Zveřejněné položky", warehouse: "Pouze ve skladu", totals: "Pouze souhrny", unknown: "Zpracování neověřeno",
+      gap: "Zdroj nalezen, veřejné položky v PSD nedoloženy", unreviewed: "Zdroj neprověřen", local: "Roztříštěné zdroje", unscored: "Bez skóre",
+      search: "Hledat zemi", placeholder: "Název nebo kód ISO", filter: "Pokrytí", sort: "Řadit podle", span: "Nejdelší zveřejněné období", profiles: "Nejvíce veřejných profilů", score: "Nejvíce ověřených fází",
+      processedStage: "Zpracováno", confirmed: "Doloženo", absent: "Průzkum nedoložil", unclear: "Neověřeno", stage: "Fáze rozpočtu", atSource: "U zdroje", inPSD: "Veřejné v PSD", missing: "Neověřeno", withheld: "Nezveřejněno",
+      names: {enacted:"Schválený rozpočet", revised:"Upravený rozpočet", execution:"Průběžné plnění", actual:"Závěrečný účet", cash:"Peněžní toky", paid:"Zaplaceno", proposal:"Návrh"},
+      warehouseNote: "Zpracované profily v datovém skladu", below: "Počet kódů pod hranicí pro položkové členění", partial: "Část rozsahu auditu", full: "Celý rozsah auditu", lines: "Rozpočtové položky", codes: "Klasifikační kódy",
+      link: "Prověřený zdroj", data: "Datová sada", browse: "Procházet obce", example: "Ukázkový rozpočet", national: "Dokumenty státního rozpočtu · OBS 2023", separate: "Mimo obecní index", centralLink: "Open Budget Survey",
+      noResults: "Filtrům neodpovídá žádná země.", clear: "Zrušit filtry", more: "Zobrazit další", error: "Index zemí se nepodařilo ověřit. Zkuste obnovit stránku.",
+      profileLabel: "profilů", of: "z", reviewCount: "Země s prověřeným zdrojem", scored: "Srovnatelné zdroje", four: "Doloženy všechny čtyři fáze", publicCount: "Země s veřejnými položkami", stored: "Země s položkami jen ve skladu"
+    }
+  };
+  const pageSize = 8;
+  const normalize = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  const indexState = {query:"", filter:"all", sort:"span", limit:pageSize, expanded:new Set()};
+  let rows, audit;
+  const matches = (row, filter) => {
+    if (filter === "gap") return row.score > 0 && !row.published;
+    if (filter === "unreviewed") return !row.reviewed;
+    if (filter === "local") return row.fragmented;
+    return filter === "all" || row.status === filter;
+  };
+
+  // Routes exercised by the municipal profile suite. Only show examples
+  // while the audit records public line items for that country.
+  const examples = {
+    CZE: "/cz/municipalities/praha/",
+    FRA: "/municipalities/france/profile/?code=31555",
+    BRA: "/municipalities/brazil/sao-paulo-3550308/",
+    DNK: "/municipalities/denmark/aabenraa-580/",
+    ESP: "/municipalities/spain/ababuj-44001aa000/",
+    JPN: "/municipalities/japan/municipality-242144/",
+    GEO: "/municipalities/georgia/municipality-mof-033/",
+    BOL: "/municipalities/bolivia/autonomia-del-territorio-indigena-originario-campesino-guarani-chaqueno-de-huacaya-3101/",
+    SLV: "/municipalities/el-salvador/acajutla-8301/",
+    MEX: "/municipalities/mexico/aguascalientes-01001/",
+    GTM: "/municipalities/guatemala/cahabon-12101612/",
+    PER: "/municipalities/peru/aramango-300023/",
+    CHL: "/municipalities/chile/antofagasta-02101/",
+    NOR: "/municipalities/norway/oslo-oslove-0301/",
+    NLD: "/municipalities/netherlands/laarbeek-1659/",
+    FIN: "/municipalities/finland/saarijarvi-729/"
+  };
+  function evidence(row, t, lang, fmt) {
+    const {country, source, item, published, status} = row;
+    const url = (href, label) => /^https?:\/\//i.test(href) ? `<a href="${esc(href)}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>` : "";
+    const periods = published ? item.stage_periods || {} : {};
+    const stored = status === "warehouse" || published ? item.warehouse?.stages || [] : [];
+    const stages = new Set([...PSDCoverage.stages, ...Object.keys(periods), ...stored]);
+    const example = published && examples[country.iso3];
+    const directory = country.iso3 === "ITA" ? `/municipalities/italy/?lang=${lang}#directory`
+      : `/municipalities.html?country=${country.iso3}&lang=${lang}`;
+    const lines = [...stages].map(stage => {
+      const field = row.reviewed ? source.features?.[stage] : null;
+      const verified = field === true ? t.confirmed : field === false ? t.absent : t.unclear;
+      return `<tr><th scope="row">${esc(t.names[stage] || stage)}</th><td>${verified}</td><td>${periods[stage] || stored.includes(stage) ? t.confirmed : t.unclear}</td><td>${esc(periods[stage] || (status === "warehouse" || status === "totals" ? t.withheld : t.missing))}</td></tr>`;
+    }).join("");
+    const facts = [];
+    if (published) {
+      facts.push(item["detail_kind_"+lang]);
+      if (item.line_item_count != null) facts.push(t.lines+" · "+fmt(item.line_item_count));
+      if (item.distinct_classification_code_count != null) facts.push(t.codes+" · "+fmt(item.distinct_classification_code_count));
+    } else if (status === "warehouse") {
+      facts.push(t.warehouseNote+" · "+fmt(item.warehouse_profile_count ?? item.warehouse?.profile_count));
+      facts.push(item.warehouse?.["detail_kind_"+lang], item.warehouse?.period);
+    } else if (status === "totals") {
+      facts.push(t.below+" · "+fmt(item.distinct_classification_code_count)+" / "+fmt(item.minimum_distinct_classification_codes));
+    } else if (row.reviewed) facts.push(source["note_"+lang]);
+    const obs = country.national_budget?.score;
+    const obsSource = registry.sources.find(s => s.id === "obs-2023");
+    return `<div class="bi-evidence">
+      <table><thead><tr><th scope="col">${t.stage}</th><th scope="col">${t.atSource}</th><th scope="col">${t.processedStage}</th><th scope="col">${t.inPSD}</th></tr></thead><tbody>${lines}</tbody></table>
+      <div><strong>${t[status]}</strong>
+        <p>${facts.filter(Boolean).map(esc).join(" · ")}</p>
+        <div class="bi-links">${url(source?.source,t.link)}
+          ${item?.source_url && item.source_url !== source?.source ? url(item.source_url, t.data) : ""}
+          ${published ? `<a href="${esc(directory)}">${t.browse} →</a>` : ""}
+          ${example ? `<a href="${example}${example.includes("?") ? "&amp;" : "?"}lang=${lang}">${t.example} →</a>` : ""}
+        </div>
+        <p>${t.national} · <b>${obs == null ? t.unscored : esc(obs)+"/100"}</b><br>${t.separate} · ${url(obsSource?.url,t.centralLink)}</p>
+      </div></div>`;
+  }
+  function renderIndex() {
+    if (!rows || !indexRoot) return;
+    const lang = language(), t = indexCopy[lang];
+    const fmt = value => value == null ? "—" : new Intl.NumberFormat(lang === "en" ? "en-GB" : "cs-CZ").format(value);
+    const name = row => row.country["name_"+lang] || row.country.iso3;
+    const count = test => fmt(rows.filter(test).length);
+    const audits = `<a href="/data/global-budget-transparency.v1.json">${t.sourceAudit} · ${esc(registry.updated)}</a>
+      <a href="/data/municipal-itemized-coverage.v1.json">${t.publicationAudit} · ${esc(audit.generated_at)}</a>`;
+    const metrics = [
+      [count(r => r.reviewed)+" / "+fmt(rows.length), t.reviewCount],
+      [count(r => r.score != null), t.scored],
+      [count(r => r.score === 4), t.four],
+      [count(r => r.published), t.publicCount],
+      [count(r => r.status === "warehouse"), t.stored]
+    ];
+    const select = (key, keys) => `<label>${t[key]}<select id="bi-${key}" aria-label="${t[key]}">${keys.map(k =>
+      `<option value="${k}"${indexState[key] === k ? " selected" : ""}>${t[k]}${key === "filter" ? " ("+count(r => matches(r,k))+")" : ""}</option>`).join("")}</select></label>`;
+    indexRoot.innerHTML = `<p>${t.intro}</p>
+      <div class="bi-meta"><details class="bi-method"><summary>${t.method}</summary><p>${t.rules}</p><p>${t.scope}</p></details>${audits}</div>
+      <div class="bi-metrics">${metrics.map(([n,label]) => `<div><b>${n}</b>${label}</div>`).join("")}</div>
+      <div class="bi-controls">
+        <label>${t.search}<input type="search" id="bi-search" placeholder="${t.placeholder}" value="${esc(indexState.query)}"></label>
+        ${select("filter", ["all","published","warehouse","totals","gap","local","unreviewed"])}
+        ${select("sort", ["span","score","profiles","country"])}
+        <button type="button" id="bi-clear">${t.clear}</button>
+      </div>
+      <div class="bi-head" aria-hidden="true">${[t.country,t.source,t.processed,t.public].map(label => `<span>${label}</span>`).join("")}</div>
+      <div id="bi-rows"></div>
+      <div class="bi-footer"><span role="status" id="bi-results"></span><button type="button" id="bi-more">${t.more}</button>
+      </div>`;
+    const get = id => indexRoot.querySelector("#bi-"+id);
+    function draw() {
+      const {query,filter,sort,limit,expanded} = indexState;
+      const term = normalize(query);
+      const rank = r => sort === "score" ? r.score ?? -1 : sort === "profiles" ? r.published ?? -1 : sort === "span" ? r.span : 0;
+      const exact = rows.find(r => normalize(r.country.iso3) === term);
+      const visible = rows.filter(r => matches(r, filter) && (exact ? r === exact :
+        [r.country.name_en, r.country.name_cs, r.country.iso3, r.country.iso2].some(v => normalize(v).includes(term))))
+        .sort((a,b) => rank(b)-rank(a) || (sort === "country" ? 0 : (b.published || 0)-(a.published || 0)) || name(a).localeCompare(name(b),lang));
+      const cell = (label, text, note) => `<span><small>${label}</small><b>${esc(text)}</b>${note ? `<em>${esc(note)}</em>` : ""}</span>`;
+      get("rows").innerHTML = visible.slice(0,limit).map(r => {
+        const {country, published, item, status, score} = r;
+        const level = score == null ? (r.fragmented ? t.local : r.reviewed ? t.unscored : t.unreviewed) : score+" / 4"+(r.pending ? " ?" : "");
+        const number = published ? fmt(published)+" / "+fmt(item.municipal_scope) : status === "unknown" ? t.unclear : "0";
+        const detail = published ? item.period : status === "warehouse" ? fmt(item.warehouse_profile_count)+" "+t.profileLabel : "";
+        const open = expanded.has(country.iso3);
+        return `<details class="bi-row" data-iso3="${esc(country.iso3)}" data-status="${status}"${open ? " open" : ""}>
+          <summary><span><b>${esc(name(r))}</b><em>${esc(country.iso3)}</em></span>
+            ${cell(t.source,level)}${cell(t.processed,t[status],detail)}${cell(t.public,number,published ? item.status === "full" ? t.full : t.partial : "")}
+          </summary>${open ? evidence(r,t,lang,fmt) : ""}</details>`;
+      }).join("");
+      get("rows").querySelectorAll("details").forEach((el,i) => {
+        el.addEventListener("toggle", () => {
+          if (!el.isConnected) return;
+          const code = el.dataset.iso3;
+          if (!el.open) { expanded.delete(code); return; }
+          expanded.add(code);
+          if (!el.querySelector(".bi-evidence")) el.insertAdjacentHTML("beforeend",evidence(visible[i],t,lang,fmt));
+        });
+      });
+      get("more").hidden = visible.length <= limit;
+      get("results").textContent = visible.length ? fmt(Math.min(limit,visible.length))+" "+t.of+" "+fmt(visible.length) : t.noResults;
+    }
+    get("search").oninput = e => { indexState.query=e.target.value; indexState.limit=pageSize; draw(); };
+    for (const key of ["filter","sort"]) get(key).onchange = e => { indexState[key]=e.target.value; indexState.limit=pageSize; draw(); };
+    get("clear").onclick = () => {
+      Object.assign(indexState,{query:"",filter:"all",sort:"span",limit:pageSize});
+      indexState.expanded.clear();
+      renderIndex();
+      get("search").focus();
+    };
+    get("more").onclick = () => {
+      const start = indexState.limit;
+      indexState.limit += pageSize;
+      draw();
+      get("rows").children[start]?.querySelector("summary").focus();
+    };
+    draw();
+  }
+
+  const registryPromise = window.psdTransparencyDataPromise?.then(([data]) => data) ??
+    fetch(`${assetRoot}data/global-budget-transparency.v1.json`, {cache:"no-cache"}).then(response => {
+      if (!response.ok) throw new Error("Source review unavailable");
+      return response.json();
+    });
+  const transparencyDataPromise = window.psdTransparencyDataPromise ??= Promise.all([
+    registryPromise, fetch(`${assetRoot}data/world-map.v1.json`).then(response => response.json())
+  ]);
   transparencyDataPromise.then(([data,map]) => { window.PSDCountryNames?.apply(data.countries); registry=data; geometry=map; render(); }).catch((error) => { console.error(error); root.textContent=language() === "en" ? "Transparency atlas could not be loaded." : "Atlas transparentnosti se nepodařilo načíst."; });
+  if (indexRoot) {
+    Promise.all([registryPromise, PSDCoverage.itemized()]).then(([data, items]) => {
+      registry = data;
+      window.PSDCountryNames?.apply(registry.countries);
+      audit = items;
+      rows = PSDCoverage.budgetIndex(data, audit);
+      const code = new URLSearchParams(location.search).get("country")?.toUpperCase();
+      if (rows.some(row => row.country.iso3 === code)) {
+        indexState.query = code;
+        indexState.expanded.add(code);
+      }
+      document.dispatchEvent(new CustomEvent("psd:budget-index", {detail:rows}));
+      renderIndex();
+    }).catch(error => {
+      console.error(error);
+      indexRoot.textContent = indexCopy[language()].error;
+    });
+    addEventListener("psdlanguagechange", renderIndex);
+  }
   document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click",() => setTimeout(render)));
 })();
