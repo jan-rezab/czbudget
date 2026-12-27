@@ -34,7 +34,7 @@ for (const required of [
   "id: full-verification",
   "npx playwright test --workers=16",
   "--global-timeout=420000",
-  "waitFor: [assert-single-production, component-verification, full-verification,",
+  "waitFor: [assert-single-production, component-verification, full-verification, full-source-verification,",
 ]) {
   if (!cloudbuild.includes(required)) throw new Error(`Production must run the exhaustive gate before deploy: ${required}`);
 }

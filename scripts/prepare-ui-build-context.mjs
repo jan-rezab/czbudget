@@ -70,6 +70,7 @@ const files = [
   "ui-environment.json",
   "chart-runtime.js",
   "scripts/run-component-gate.mjs",
+  "scripts/browser-timings.mjs",
   "tests/unit/chart-renderer.spec.mjs",
   "tests/unit/verification-plan.spec.mjs",
   "tests/unit/verification-plan-sparse.spec.mjs",

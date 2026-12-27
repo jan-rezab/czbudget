@@ -120,3 +120,43 @@ separately. A missing selected browser spec blocks component verification.
 Do not start duplicate builds for the same candidate. A failed candidate needs a
 new commit and new verification. The production image is tested before immutable
 promotion; no data processing or alternate hosting is introduced.
+
+## Full verification performance
+
+The source and browser steps share read-only published inputs. The source branch
+runs the complete API glob with two workers, validation, funding and industrial
+tests. The browser branch waits for the image browser contract. Both must finish
+successfully before the main check and rollout. A component release still runs
+its selected tests and the image contract. Look for `browser_case` records and
+the longest 12 attempts in `browser_summary` in each step's log.
+
+In a clean worktree the queue runs `python3 -B scripts/prepush-evidence.py prepare`
+under the serial guard. Only the validator batch in `scripts/prepush-validators.sh`
+can be reused for 24 hours. An alternate local input, dirty or ignored file, stale
+receipt, changed commit, toolchain, dependency lock or published pointer forces
+live validation. All identity, visibility, privacy, cache, trigger, admission and
+cloud gates remain mandatory.
+
+## Preparing verification images
+
+Image creation requires separate approval. No release trigger creates these images.
+The baseline uses pinned upstream images with fresh dependency installs.
+To prepare a refresh, run `node scripts/verification-images.mjs context NEW_DIRECTORY`
+with a new destination outside the checkout. Review the seven files, including
+the generated Cloud Build configuration. Use that directory alone as source
+with its `cloudbuild.json` after the delivery guard and explicit environment
+build authorization. Use the website project in europe-west1 with an approved
+verification image writer. No service deployment, data jobs or runtime source
+belong in this build.
+
+Review the successful build, exact source, identity, region and returned image
+digests. Save its Cloud Build description as JSON outside the checkout.
+Run `node scripts/verification-images.mjs pin BUILD_JSON PROJECT_ID` from the
+worktree and review both config changes. The worker contains the locked Node
+installation and Python packages. The second image mirrors the pinned Cloud SDK
+for admission and subsequent SDK steps. Run `node scripts/verification-images.mjs verify`
+and the image contract unit tests, then queue the changed config for a full
+release. Never deploy a mutable tag. Changed inputs invalidate the pins.
+Until new images are approved, revert the pin change to resume fresh installs.
+Time pull, preparation, browser execution and overall release before evaluating
+savings, including any extra time spent downloading the larger image.

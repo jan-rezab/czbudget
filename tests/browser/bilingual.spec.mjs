@@ -13,6 +13,8 @@ const counts = await loadExpectedCounts();
 const sitePagesSource = await readFile(new URL("../../site-pages.js", import.meta.url), "utf8");
 const [atlasTitleCs, atlasTitleEn] = [...sitePagesSource.matchAll(/atlasTitle:"([^"]+)"/g)].map((match) => match[1]);
 
+// Keep both languages in the same page context for each route.
+test.describe.configure({ mode: "parallel" });
 const previewRoutes = [
   "/",
   "/comparison.html",
@@ -47,9 +49,9 @@ function withLanguage(path, lang) {
   return `${url.pathname}${url.search}`;
 }
 
-test("every public page family publishes language-matched social metadata", async ({ page }) => {
-  test.setTimeout(180_000);
-  for (const path of previewRoutes) {
+for (const path of previewRoutes) {
+  test(`every public page family publishes language-matched social metadata — ${path}`, async ({ page }) => {
+    test.setTimeout(180_000);
     for (const lang of ["cs", "en"]) {
       await page.goto(withLanguage(path, lang), { waitUntil: "domcontentloaded" });
       await expect(page.locator('meta[property="og:locale"]'), `${path} (${lang}) metadata readiness`)
@@ -87,8 +89,8 @@ test("every public page family publishes language-matched social metadata", asyn
       expect(metadata.twitterDescription).toBe(metadata.description);
       expect(metadata.twitterImage).toBe(metadata.ogImage);
     }
-  }
-});
+  });
+}
 
 test("the state-as-owner story is fully bilingual", async ({ page }) => {
   await page.goto("/cesko.html?lang=en", { waitUntil: "domcontentloaded" });
@@ -205,19 +207,19 @@ test("warehouse-only itemized coverage reads honestly in both languages", async 
   await expect(page.locator("#status-data-total")).toHaveAttribute("title", formatCount(processedRows));
 });
 
-test("representative pages contain no standalone labels from the other language", async ({ page }) => {
-  test.setTimeout(180_000);
-  const forbidden = {
-    en: ["Domů", "Srovnání", "Obce a města", "Metodika", "Pokrytí", "O projektu", "Přehled", "Výdaje", "Příjmy", "Výsledek", "Stav účtů", "Zdroje", "Vybraný rok", "Hledat", "Nahoru ↑", "Rozpočet", "Data a metodika"],
-    cs: ["Home", "Compare", "Municipalities", "Methodology", "Coverage", "About", "Overview", "Expenditure", "Revenue", "Result", "Cash and deposits", "Sources", "Selected year", "Search", "Back to top ↑", "Budget", "Data and methodology"],
-  };
+const forbidden = {
+  en: ["Domů", "Srovnání", "Obce a města", "Metodika", "Pokrytí", "O projektu", "Přehled", "Výdaje", "Příjmy", "Výsledek", "Stav účtů", "Zdroje", "Vybraný rok", "Hledat", "Nahoru ↑", "Rozpočet", "Data a metodika"],
+  cs: ["Home", "Compare", "Municipalities", "Methodology", "Coverage", "About", "Overview", "Expenditure", "Revenue", "Result", "Cash and deposits", "Sources", "Selected year", "Search", "Back to top ↑", "Budget", "Data and methodology"],
+};
 
-  for (const path of previewRoutes) {
+for (const path of previewRoutes) {
+  test(`representative pages contain no standalone labels from the other language — ${path}`, async ({ page }) => {
+    test.setTimeout(180_000);
     for (const lang of ["cs", "en"]) {
       await page.goto(withLanguage(path, lang), { waitUntil: "domcontentloaded" });
       const lines = new Set((await page.locator("body").innerText()).split("\n").map((line) => line.trim()).filter(Boolean));
       const leaked = forbidden[lang].filter((label) => lines.has(label));
       expect(leaked, `${path} (${lang}) contains labels from the other language`).toEqual([]);
     }
-  }
-});
+  });
+}

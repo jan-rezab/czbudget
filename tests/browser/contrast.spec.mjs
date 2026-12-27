@@ -3,7 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 
 // Whole-page checks for the repaired families, including both translations.
 // No element exclusions: new low-contrast content must fail the release gate.
-const routes = ['/', '/comparison.html', '/countries/czechia', '/cz/municipalities/brno/', '/municipalities/brazil/sao-paulo-3550308/'];
+// The municipal cases each run four audits. Start them first in both projects.
+test.describe.configure({ mode: 'parallel' });
+const routes = ['/cz/municipalities/brno/', '/municipalities/brazil/sao-paulo-3550308/', '/', '/comparison.html', '/countries/czechia'];
 for (const route of routes) for (const lang of ['en', 'cs']) {
   test(`${route} has readable text in ${lang}`, async ({ page }) => {
     test.setTimeout(90_000);

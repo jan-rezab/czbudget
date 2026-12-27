@@ -221,14 +221,16 @@ if (registry) {
     .filter((rel) => rel.endsWith(".json") && rel !== "manifest.v1.json" && !rel.split("/").slice(0, -1).some((part) => SKIP_DIRS.has(part)));
   const artifacts = [...new Set([...await jsonFiles(path.join(ROOT, "data")), ...offloaded])].sort();
 
-  for (const artifact of artifacts) {
-    let parsed;
-    try {
-      parsed = JSON.parse(await readDataText(`data/${artifact}`, { root: ROOT }));
-    } catch {
-      continue;
+  // Bound remote range reads to six at a time (each pack entry is at most
+  // 32 MiB, below the local reader's 256 MiB in-flight budget even at peak).
+  // Parse and inspect one at a time in the original deterministic order.
+  const width = 6;
+  for (let start = 0; start < artifacts.length; start += width) {
+    const batch = artifacts.slice(start, start + width);
+    const texts = await Promise.all(batch.map(file => readDataText(`data/${file}`, { root: ROOT })));
+    for (const [index, artifact] of batch.entries()) {
+      inspect(JSON.parse(texts[index]), artifact);
     }
-    inspect(parsed, artifact);
   }
 
   /**

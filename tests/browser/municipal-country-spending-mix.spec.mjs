@@ -7,7 +7,7 @@ const percent = (value, total, locale) => `${(value / total * 100).toLocaleStrin
 
 test("France publishes its country-native operating and investment expenditure split", async ({ page }) => {
   const france = split("FRA");
-  await page.goto("/municipalities/france/?lang=cs", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/france/?lang=cs", { waitUntil: "load" });
 
   const section = page.locator("#spending-mix");
   await expect(section).toBeVisible();
@@ -18,14 +18,14 @@ test("France publishes its country-native operating and investment expenditure s
   await expect(section).toContainText("splátky jistiny dluhu");
   await expect(section.locator(".municipal-spending-bar")).toHaveAttribute("role", "img");
 
-  await page.goto("/municipalities/france/?lang=en#spending-mix", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/france/?lang=en#spending-mix", { waitUntil: "load" });
   await expect(section).toContainText("France: operating versus investment expenditure");
   await expect(section).toContainText("not identical to corporate CAPEX");
 });
 
 test("Finland publishes the available financial-statement split and unsupported countries stay hidden", async ({ page }) => {
   const finland = split("FIN");
-  await page.goto("/municipalities/finland/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/finland/?lang=en", { waitUntil: "load" });
 
   const section = page.locator("#spending-mix");
   await expect(section).toBeVisible();

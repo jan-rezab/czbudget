@@ -15,7 +15,20 @@ steps:
     waitFor: [build-admission]
     name: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
     entrypoint: bash
-    args: [-ceu, 'npm ci --no-audit --no-fund']
+    args:
+      - -ceu
+      - |
+        node scripts/verification-images.mjs check
+        if [ "$$(node -p 'Boolean(require("./ui-environment.json").prepared)')" = true ]; then
+          cd /opt/verification
+          sha256sum --check dependencies.sha256
+          cp -a node_modules /workspace/
+          cd /workspace
+          npm ls --all
+        else
+          npm ci --no-audit --no-fund
+        fi
+        node scripts/validate-ui-environment.mjs --runtime
 
   - id: verification-input
     waitFor: [build-admission]
@@ -93,7 +106,7 @@ steps:
       - -ceu
       - |
         if [ "$$(node scripts/release-verification.mjs .verification-plan.json)" = component ]; then
-          test -d node_modules/@playwright/test || npm ci
+          test -d node_modules/@playwright/test
           node scripts/run-component-gate.mjs .verification-plan.json
         else
           echo "Full candidate: exhaustive verification runs in full-verification."
@@ -153,8 +166,8 @@ steps:
     args:
       - -ceu
       - |
-        test -d node_modules/@playwright/test || npm ci
-        npx playwright test --config=playwright.release.config.mjs --max-failures=5 --retries=0
+        test -d node_modules/@playwright/test
+        npx playwright test --config=playwright.release.config.mjs --max-failures=5 --retries=0 --reporter=line,./scripts/browser-timings.mjs
 
   # Full lane: the exhaustive suite runs here against the published immutable data
   # releases, in place of a separate verification build and a second push.
@@ -206,15 +219,45 @@ steps:
     waitFor: [source-contracts]
     name: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
     entrypoint: bash
-    env: [PYTHONPATH=/workspace/.python-deps]
+    env: [PYTHONPATH=/workspace/.python-deps:/opt/verification/python]
     args:
       - -ceu
       - |
         if [ "$$(python3 -c 'import json; print(json.load(open("/workspace/.verification-plan.json"))["lane"])')" != full ]; then echo "Component lane."; exit 0; fi
-        if ! python3 -m pip --version; then apt-get update -qq; apt-get install -y --no-install-recommends python3-pip; fi
-        python3 -m pip install --disable-pip-version-check --target=/workspace/.python-deps -r pipeline/requirements.txt
+        if [ "$$(node -p 'Boolean(require("./ui-environment.json").prepared)')" = true ]; then
+          node scripts/verification-images.mjs check
+          export PYTHONPATH=/opt/verification/python
+          python3 -m pip check
+        else
+          if ! python3 -m pip --version; then apt-get update -qq; apt-get install -y --no-install-recommends python3-pip; fi
+          python3 -m pip install --disable-pip-version-check --target=/workspace/.python-deps -r pipeline/requirements.txt
+        fi
         python3 -m unittest discover -s pipeline/tests -p 'test_*.py'
         python3 -m unittest tests.test_cloud_verification
+
+  # Both branches read the same verified snapshot. Only the warm step installs Node dependencies.
+  - id: full-source-verification
+    timeout: 1320s
+    waitFor: [verify-published-releases, full-python-contracts, warm-browser-worker]
+    name: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+    entrypoint: bash
+    env:
+      - CI=true
+      - PYTHONPATH=/workspace/.python-deps:/opt/verification/python
+      - DATA_ASSET_LOCK=/workspace/.published/assets/lock.json
+      - DATA_ASSET_PACK_ROOT=/workspace/.published/assets
+      - PUBLIC_SNAPSHOT_RELEASE_ROOT=/workspace/.published/municipal
+      - CITYVIZOR_SNAPSHOT_RELEASE_ROOT=/workspace/.published/cityvizor
+    args:
+      - -ceu
+      - |
+        if [ "$$(node scripts/release-verification.mjs .verification-plan.json)" != full ]; then echo "Component lane verified in component-verification."; exit 0; fi
+        test -d node_modules/@playwright/test
+        node scripts/validate-build-planes.mjs
+        npm run test:api:release
+        PSD_BUILD_MODE=local npm run validate
+        node --test --test-concurrency=2 tests/unit/funding-ledgers.spec.mjs tests/unit/funding-deep-dive.spec.mjs tests/unit/funding-systems.spec.mjs
+        node --test --test-concurrency=2 tests/industrial-data.test.cjs
 
   - id: full-verification
     timeout: 1320s
@@ -224,7 +267,7 @@ steps:
     entrypoint: bash
     env:
       - CI=true
-      - PYTHONPATH=/workspace/.python-deps
+      - PYTHONPATH=/workspace/.python-deps:/opt/verification/python
       - DATA_ASSET_LOCK=/workspace/.published/assets/lock.json
       - DATA_ASSET_PACK_ROOT=/workspace/.published/assets
       - PUBLIC_SNAPSHOT_RELEASE_ROOT=/workspace/.published/municipal
@@ -233,15 +276,10 @@ steps:
       - -ceu
       - |
         if [ "$$(node scripts/release-verification.mjs .verification-plan.json)" != full ]; then echo "Component lane verified in component-verification."; exit 0; fi
-        test -d node_modules/@playwright/test || npm ci
-        node scripts/validate-build-planes.mjs
-        npm run test:api
-        PSD_BUILD_MODE=local npm run validate
-        node --test tests/unit/funding-ledgers.spec.mjs tests/unit/funding-deep-dive.spec.mjs tests/unit/funding-systems.spec.mjs
-        node --test tests/industrial-data.test.cjs
+        test -d node_modules/@playwright/test
         # One run, one data server, sixteen browsers on the 32-CPU worker. Mobile runs the
         # layout tests here; the preview verifier runs every test on mobile (PSD_MOBILE_SCOPE=all).
-        node scripts/run-bounded.mjs -- npx playwright test --workers=16 --max-failures=5 --retries=0 --reporter=line --global-timeout=420000 --output=/workspace/test-results/full
+        node scripts/run-bounded.mjs -- npx playwright test --workers=16 --max-failures=5 --retries=0 --reporter=line,./scripts/browser-timings.mjs --global-timeout=420000 --output=/workspace/test-results/full
 
 
   - id: push
@@ -250,7 +288,7 @@ steps:
     args: [push, europe-west1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/czbudget-public:$COMMIT_SHA-$BUILD_ID]
 
   - id: assert-current-main
-    waitFor: [assert-single-production, component-verification, full-verification, image-contract, image-browser-contract, push]
+    waitFor: [assert-single-production, component-verification, full-verification, full-source-verification, image-contract, image-browser-contract, push]
     name: node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1
     entrypoint: node
     args: [scripts/assert-current-main.mjs, $COMMIT_SHA, /workspace/.deploy-current-main]

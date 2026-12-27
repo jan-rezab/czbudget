@@ -42,6 +42,25 @@ test('production cannot promote before focused or exhaustive verification and ca
   // The exhaustive suite uses the pinned published releases and never shares the worker
   // with the candidate-image browser pool.
   assert.match(block('full-verification'),/waitFor: \[verify-published-releases, image-browser-contract, full-python-contracts, warm-browser-worker\]/);
+  const source = block('full-source-verification');
+  assert.match(source, /waitFor: \[verify-published-releases, full-python-contracts, warm-browser-worker\]/);
+  for (const command of ['validate-build-planes.mjs','npm run test:api:release','PSD_BUILD_MODE=local npm run validate',
+    'funding-ledgers.spec.mjs','funding-deep-dive.spec.mjs','funding-systems.spec.mjs','industrial-data.test.cjs']) {
+    assert.ok(source.includes(command), command);
+  }
+  const scripts = JSON.parse(readFileSync(new URL('../../package.json',import.meta.url))).scripts;
+  assert.equal(scripts['test:api:release'].replace(' --test-concurrency=2', ''), scripts['test:api']);
+  for (const step of ['full-source-verification','full-verification']) {
+    assert.match(block(step), /- -ceu/);
+    assert.match(block(step), /release-verification.mjs .verification-plan.json/);
+    assert.ok(!block(step).includes('npm ci'));
+    for (const key of ['DATA_ASSET_LOCK','DATA_ASSET_PACK_ROOT','PUBLIC_SNAPSHOT_RELEASE_ROOT','CITYVIZOR_SNAPSHOT_RELEASE_ROOT']) {
+      assert.ok(block(step).includes(key+'=/workspace/.published/'), key);
+    }
+  }
+  for (const step of ['image-browser-contract','full-verification']) {
+    assert.match(block(step), /--reporter=line,.\/scripts\/browser-timings.mjs/);
+  }
   assert.match(block('full-python-contracts'),/pipeline\/tests/);
   assert.match(block('full-verification'),/npx playwright test --workers=16 --max-failures=5 --retries=0/);
   assert.match(block('image-browser-contract'),/--max-failures=5 --retries=0/);
@@ -52,7 +71,7 @@ test('production cannot promote before focused or exhaustive verification and ca
   assert.match(yaml,/machineType: E2_HIGHCPU_32/);
   assert.match(block('verify-published-releases'),/validate-cityvizor-cloud-release\.mjs/);
   assert.match(block('hydrate-published-releases'),/verify-runtime-assets-cloud\.py/);
-  assert.match(block('assert-current-main'),/waitFor: \[assert-single-production, component-verification, full-verification, image-contract, image-browser-contract, push\]/);
+  assert.match(block('assert-current-main'),/waitFor: \[assert-single-production, component-verification, full-verification, full-source-verification, image-contract, image-browser-contract, push\]/);
   assert.match(block('verification-input'),/git diff --no-renames --name-only "\$\$base" "\$COMMIT_SHA"/);
   assert.match(yaml,/\ntimeout: 1800s\n/);
 });

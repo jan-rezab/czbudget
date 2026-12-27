@@ -7,7 +7,8 @@ const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
 const lock=JSON.parse(readFileSync(resolve(root,'package-lock.json'),'utf8'));
 for(const file of ['cloudbuild.ui.yaml','cloudbuild.verify.yaml','cloudbuild.yaml']) {
   const source=readFileSync(resolve(root,file),'utf8');
-  if(!source.includes(contract.image)) throw new Error(`${file} does not use the pinned UI image`);
+  const image = file==='cloudbuild.yaml' && contract.prepared ? contract.prepared.worker : contract.image;
+  if(!source.split('\n').some(line=>line.trim()==='name: '+image)) throw new Error(`${file} does not use the pinned UI image`);
 }
 if(pkg.devDependencies['@playwright/test']!==contract.playwright) throw new Error('package.json Playwright differs from UI environment contract');
 if(lock.packages['node_modules/@playwright/test']?.version!==contract.playwright) throw new Error('package-lock Playwright differs from UI environment contract');

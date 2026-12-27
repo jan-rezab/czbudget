@@ -128,7 +128,7 @@ for (const [name, path] of routes) {
 }
 
 test("a missing page shows the shared 404 page and common country guesses redirect", async ({ page }) => {
-  const missing = await page.goto("/no/such/page?lang=en", { waitUntil: "networkidle" });
+  const missing = await page.goto("/no/such/page?lang=en", { waitUntil: "load" });
   expect(missing.status()).toBe(404);
   await expect(page.locator("h1")).toHaveText("Page not found");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
@@ -140,15 +140,15 @@ test("a missing page shows the shared 404 page and common country guesses redire
 });
 
 test("language state survives navigation", async ({ page }) => {
-  await page.goto("/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/?lang=en", { waitUntil: "load" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.goto("/country.html?code=DEU&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/country.html?code=DEU&lang=en", { waitUntil: "load" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#country-name")).toContainText("Germany");
 });
 
 test("header logo links to the canonical homepage URL", async ({ page }) => {
-  await page.goto("/comparison.html?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/comparison.html?lang=en", { waitUntil: "load" });
   const logo = page.locator("psd-site-header a.brand");
   await expect(logo).toHaveAttribute("href", "/?lang=en");
   await logo.click();
@@ -156,7 +156,7 @@ test("header logo links to the canonical homepage URL", async ({ page }) => {
 });
 
 test("country links are readable and data-layer cards keep accessible contrast", async ({ page }) => {
-  await page.goto("/country.html?code=CHE&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/country.html?code=CHE&lang=en", { waitUntil: "load" });
   // A ?lang= URL canonicalises to itself. Pointing it at the bare path made the hreflang
   // alternates canonicalise away, so search engines dropped the language pair entirely.
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://publicspendingdata.org/countries/switzerland?lang=en");
@@ -190,7 +190,7 @@ test("country links are readable and data-layer cards keep accessible contrast",
 
 test("new countries expose the full national dashboard and native spending", async ({ page }) => {
   for (const [slug, name, rows] of [["finland","Finland",10],["brazil","Brazil",10],["spain","Spain",10],["japan","Japan",15],["netherlands","Netherlands",10],["norway","Norway",10]]) {
-    await page.goto(`/countries/${slug}/?lang=en`, {waitUntil:"networkidle"});
+    await page.goto(`/countries/${slug}/?lang=en`, {waitUntil:"load"});
     await expect(page.locator("#country-name")).toContainText(name);
     await expect(page.locator("#country-spending-root .spending-row")).toHaveCount(rows);
     await expect(page.locator("#country-spending-root")).toContainText("Where the money goes");
@@ -199,7 +199,7 @@ test("new countries expose the full national dashboard and native spending", asy
 });
 
 test("global macro profiles expose sourced IMF data and explicit module gaps", async ({ page }) => {
-  await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/countries/afg?lang=en", {waitUntil:"load"});
   await expect(page.locator("#country-name")).toHaveText("Afghanistan");
   await expect(page.locator("#balance-chart")).toBeVisible();
   // A country with few loaded modules gets the basic profile: a note, then only sections with data.
@@ -213,7 +213,7 @@ test("global macro profiles expose sourced IMF data and explicit module gaps", a
 });
 
 test("a country without fiscal data shows its projection and no empty tiles", async ({ page }) => {
-  await page.goto("/countries/cub?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/countries/cub?lang=en", {waitUntil:"load"});
   await expect(page.locator("#country-name")).toHaveText("Cuba");
   await expect(page.locator("#country-dashboard-index")).toContainText("We have no public finance data for this country");
   await expect(page.locator("#country-kpis")).toBeHidden();
@@ -234,16 +234,16 @@ test("a profile downloads the projections of all countries only when the reader 
   await page.locator("#demography").scrollIntoViewIfNeeded();
   await expect(page.locator("#demography .demography-year")).toHaveCount(5);
   expect(requested).toBe(1);
-  await page.goto("/countries/ken?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/countries/ken?lang=en", {waitUntil:"load"});
   await page.locator("#demography").scrollIntoViewIfNeeded();
   await expect(page.locator('#demography a[href$="demography/ken.v2.json"]')).toBeVisible();
 });
 
 test("open IMF years are labelled on the country profile", async ({ page }) => {
-  await page.goto("/countries/japan?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/countries/japan?lang=en", {waitUntil:"load"});
   await expect(page.locator("#year-switch")).toHaveValue(String(benchmark.period.end_year));
   await expect(page.locator("#country-kpis")).toContainText(`${benchmark.period.end_year} · estimate`);
-  await page.goto("/countries/zaf?lang=cs", {waitUntil:"networkidle"});
+  await page.goto("/countries/zaf?lang=cs", {waitUntil:"load"});
   await expect(page.locator(".country-hero-aside")).toContainText("* MMF neuvádí, zda jde o konečný údaj");
   await expect(page.locator("main")).not.toContainText(/unresolved|not_available/);
   await page.goto("/countries/germany?lang=en", {waitUntil:"networkidle"});
@@ -252,7 +252,7 @@ test("open IMF years are labelled on the country profile", async ({ page }) => {
 
 test("a failed data request says so and offers a retry", async ({ page }) => {
   await page.route("**/data/countries/profiles/sovereign-benchmark.v2.json", route => route.fulfill({status: 503, body: ""}));
-  await page.goto("/countries/afg?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/countries/afg?lang=en", {waitUntil:"load"});
   await expect(page.locator("#country-load-error")).toContainText("could not be loaded");
   await expect(page.locator("#country-load-error button")).toBeVisible();
 });
@@ -269,7 +269,7 @@ test("English remains selected when a municipality card is opened", async ({ pag
 });
 
 test("state budget translates its Czech static body on an initial English visit", async ({ page }) => {
-  await page.goto("/cesky-rozpocet.html?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/cesky-rozpocet.html?lang=en", { waitUntil: "load" });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator(".budget-hero h1")).toHaveText("Czech state budget");
   await expect(page.locator(".budget-hero")).toContainText("Twenty-five years of revenue and expenditure");
@@ -294,7 +294,7 @@ test("state-budget revenue stays finite against the aggregate-only production co
     delete dataset.tax_detail;
     await route.fulfill({ response, json:dataset });
   });
-  await page.goto("/cesky-rozpocet.html?lang=en#cesko", { waitUntil:"networkidle" });
+  await page.goto("/cesky-rozpocet.html?lang=en#cesko", { waitUntil:"load" });
   await expect(page.locator("#revenue-pie-legend button")).toHaveCount(7);
   await expect(page.locator('#revenue-pie-legend button', {hasText:"Personal income tax"})).toContainText("196.0");
   expect(await page.locator(".finance-structure-section, #income-stack-chart").allTextContents()).not.toContain("NaN");
@@ -309,7 +309,7 @@ test("comparison and coverage live outside the homepage", async ({ page }) => {
   await expect(page.locator(".home-hero .primary-button")).toBeVisible();
   await expect(page.locator(".glorious-footer .footer-hlidac")).toHaveAttribute("href", "https://www.hlidacstatu.cz/");
 
-  await page.goto("/comparison.html?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/comparison.html?lang=en", { waitUntil: "load" });
   // Comparison starts as a small editable country set; Top 20 remains an
   // alternate explorer view rather than the page's information architecture.
   await expect(page.locator("#compare-result .cmp-row")).toHaveCount(4);
@@ -319,7 +319,7 @@ test("comparison and coverage live outside the homepage", async ({ page }) => {
   await expect(page.locator("#fiscal-architecture-body")).toHaveCount(0);
   await expect(page.locator('[data-global-nav="compare"]')).toHaveClass(/active/);
 
-  await page.goto("/methodology.html?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/methodology.html?lang=en", { waitUntil: "load" });
   await expect(page.locator(".status-header")).toContainText("Coverage");
   await expect(page.locator(".status-volume")).toContainText("Structured rows processed");
   await expect(page.locator("#status-data-total")).toHaveText(structuredRowsLabel);
@@ -414,7 +414,7 @@ test("comparison and coverage live outside the homepage", async ({ page }) => {
 });
 
 test("municipality country pages open their own methodology records", async ({ page }) => {
-  await page.goto("/municipalities/finland/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/finland/?lang=en", { waitUntil: "load" });
   const methodologyLink = page.locator('[data-global-nav="method"]');
   await expect(methodologyLink).toHaveAttribute("href", /methodology\.html\?lang=en&country=FIN#sources$/);
 
@@ -444,7 +444,7 @@ test("homepage compares all fifteen health-system topline metrics", async ({ pag
   const totalMetrics = [...metricsByGroup.values()].reduce((sum, keys) => sum + keys.size, 0);
   expect(totalMetrics).toBe(15);
 
-  await page.goto("/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/?lang=en", { waitUntil: "load" });
   const comparison = page.locator("#health-performance-compare");
   await expect(comparison).toBeVisible();
   await expect(comparison.locator(".health-compare-tabs button")).toHaveCount(metricsByGroup.size);
@@ -480,7 +480,7 @@ test("homepage compares all fifteen health-system topline metrics", async ({ pag
 });
 
 test("homepage overview scales with the current country coverage", async ({ page }) => {
-  await page.goto("/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/?lang=en", { waitUntil: "load" });
   // The ranking opens with the 19 countries of the G20; the other groups stay one click away.
   await expect(page.locator('[data-hero-population="g20"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".hero-top-list .hero-bar")).toHaveCount(19);
@@ -505,7 +505,7 @@ test("homepage overview scales with the current country coverage", async ({ page
 });
 
 test("about page and footer credit Hlidac statu in both languages", async ({ page }) => {
-  await page.goto("/about.html?lang=cs", { waitUntil: "networkidle" });
+  await page.goto("/about.html?lang=cs", { waitUntil: "load" });
   await expect(page.locator(".maker-showcase")).toContainText("Hlidac statu, z.u.");
   await expect(page.locator(".maker-showcase")).toContainText("nezisková organizace");
   await expect(page.locator(".glorious-footer .footer-hlidac")).toHaveAttribute("aria-label", "Hlídač státu, z. ú.");
@@ -536,7 +536,7 @@ test("stored English never paints the Czech fallback", async ({ page }) => {
 });
 
 test("homepage defaults every independently rendered module to English", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "load" });
 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator('[data-lang="en"]')).toHaveClass(/active/);
@@ -615,13 +615,13 @@ test("deep dives expose dedicated topic hierarchies for countries and capital ci
   const reportsLink = page.locator('psd-site-header [data-global-nav="deep-dives"]');
   await expect(reportsLink.locator(".reports-menu-all")).toHaveAttribute("href", /deep-dives\/\?lang=en$/);
   await expect(reportsLink).toHaveClass(/active/);
-  await page.goto("/deep-dives/capital-cities/?city=prague-cz&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/deep-dives/capital-cities/?city=prague-cz&lang=en", { waitUntil: "load" });
   await expect(page.locator("h1")).toContainText("Capital-city budgets and visitor load");
   await expect(page.locator("#capital-pressure-city")).toHaveValue("prague-cz");
   await expect(page.locator(".capital-bubble-group")).toHaveCount(28);
   await expect(page.locator("#capital-city-readout")).toContainText("Prague");
   const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
-  await page.goto("/deep-dives/transportation/?code=CZE&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/deep-dives/transportation/?code=CZE&lang=en", { waitUntil: "load" });
   await expect(page.locator("#deep-dive-country")).toHaveValue("CZE");
   // Every country with a series, plus the full profiles that have only transport figures.
   expect(await page.locator("#deep-dive-country option").count()).toBeGreaterThanOrEqual(functionalCount);
@@ -660,7 +660,7 @@ for (const [route, sourceSelector, nextValue] of [
   ["/deep-dives/state-owned-enterprises/?lang=en", "#soe-country", "SWE"],
 ]) {
   test(`${route} keeps its comparison selector in the sticky section rail`, async ({ page }) => {
-    await page.goto(route, { waitUntil: "networkidle" });
+    await page.goto(route, { waitUntil: "load" });
     const rail = page.locator(".deep-topic-rail.has-sticky-filter");
     const stickySelect = rail.locator(".deep-sticky-filter select");
     await expect(stickySelect).toBeVisible();
@@ -679,7 +679,7 @@ for (const [route, sourceSelector, nextValue] of [
 }
 
 test("ageing deep dive stays inside official projections and transparent arithmetic", async ({ page }) => {
-  await page.goto("/deep-dives/ageing/?code=CZE&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/deep-dives/ageing/?code=CZE&lang=en", { waitUntil: "load" });
   // Every country with a projection can be chosen, not only those with a pension profile.
   const projected = await page.evaluate(() => fetch("/data/countries/profiles/country-demography.v2.json").then(r => r.json()).then(d => Object.keys(d.countries).length));
   expect(projected).toBeGreaterThan(17);
@@ -704,7 +704,7 @@ test("ageing deep dive stays inside official projections and transparent arithme
 });
 
 test("international municipality directory filters by country, year and search", async ({ page }) => {
-  await page.goto("/municipalities/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#country-grid .municipal-country-card")).toHaveCount(27);
   await expect(page.locator("#country-filter + .custom-select-button")).toBeVisible();
   await expect(page.locator("#year-filter + .custom-select-button")).toBeVisible();
@@ -745,7 +745,7 @@ test("every covered country homepage exists and the navigator connects them", as
     const response = await request.get(`/municipalities/${slug}/?lang=en`);
     expect(response.ok(), `${slug} municipality homepage failed`).toBeTruthy();
   }
-  await page.goto("/municipalities/denmark/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/denmark/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#country-title")).toContainText("Budgets of Danish municipalities");
   await expect(page.locator(".dynamic-country-picker")).toContainText("Municipality country");
   await expect(page.locator(".country-picker-readout")).toContainText("Denmark");
@@ -765,7 +765,7 @@ test("every covered country homepage exists and the navigator connects them", as
 });
 
 test("German municipality directory opens the Bayreuth detail profile", async ({ page }) => {
-  await page.goto("/municipalities/germany/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/municipalities/germany/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#country-title")).toContainText("Budgets of German municipalities");
   await page.locator("#country-municipality-search").fill("Bayreuth");
   const card = page.locator("#country-municipality-grid .municipality-card");
@@ -831,7 +831,7 @@ test("public-entity profiles expose broad perimeters, economics and the full sea
 test("health deep dive keeps system profiles and the expanded spending comparison", async ({ page }) => {
   const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
   const performanceCount = Object.keys((await published(page, "country-health-performance")).countries).length;
-  await page.goto("/deep-dives/health/?code=CZE&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/deep-dives/health/?code=CZE&lang=en", { waitUntil: "load" });
   await expect(page.locator("#deep-dive-country option")).toHaveCount(performanceCount);
   await expect(page.locator("#country-function-health tbody tr")).toHaveCount(functionalCount);
   await expect(page.locator("#healthcare-system")).toBeVisible();
@@ -846,7 +846,7 @@ test("health deep dive keeps system profiles and the expanded spending compariso
 });
 
 test("country cash-in keeps municipal and company layers separate", async ({ page }) => {
-  await page.goto("/country.html?code=CZE&lang=en", { waitUntil: "networkidle" });
+  await page.goto("/country.html?code=CZE&lang=en", { waitUntil: "load" });
   await expect(page.locator("#cash-in .cash-consolidated")).toContainText("The only comparable total");
   await expect(page.locator("#cash-in .cash-layer-card")).toHaveCount(4);
   await expect(page.locator("#cash-in")).toContainText("534.1 bn CZK");
@@ -873,7 +873,7 @@ test("all countries use the Czech-style dashboard chapters and loaded-data secti
       page.removeAllListeners("console");
       page.on("pageerror", error => failures.push(error.message));
       page.on("console", message => { if (message.type() === "error") failures.push(message.text()); });
-      await page.goto(`/country.html?code=${code}&lang=${lang}`, {waitUntil:"networkidle"});
+      await page.goto(`/country.html?code=${code}&lang=${lang}`, {waitUntil:"load"});
       await expect(page.locator("#country-dashboard-index > div > a")).toHaveCount(8);
       await expect(page.locator("#country-dashboard-index .country-national-budget-link")).toHaveCount(["CZE", "UKR"].includes(code) ? 0 : 1);
       await expect(page.locator(".country-context-rail a")).toHaveCount(9);
@@ -894,7 +894,7 @@ test("all countries use the Czech-style dashboard chapters and loaded-data secti
 });
 
 test("municipal directory explains the aggregate balance in both languages", async ({ page }) => {
-  await page.goto("/cz/municipalities/?lang=cs", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/?lang=cs", { waitUntil: "load" });
   const story = page.locator(".municipal-aggregate-story");
   await expect(story).toContainText("43,4 mld. Kč vytvořily přebytkové obce.");
   await expect(story.locator(".aggregate-cohort")).toHaveCount(3);
@@ -902,13 +902,13 @@ test("municipal directory explains the aggregate balance in both languages", asy
   await expect(story.locator(".piggy-panel li")).toHaveCount(5);
   await expect(story).toContainText("16,9 mld. Kč");
 
-  await page.goto("/cz/municipalities/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/?lang=en", { waitUntil: "load" });
   await expect(page.locator(".municipal-aggregate-story")).toContainText("CZK 43.4bn generated by surplus municipalities.");
   await expect(page.locator(".piggy-panel")).toContainText("The five largest deficits reduced the result by CZK 2bn.");
 });
 
 test("nationwide municipal explorer drives the aggregate story and directory year", async ({ page }) => {
-  await page.goto("/cz/municipalities/?lang=cs&year=2010", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/?lang=cs&year=2010", { waitUntil: "load" });
   await expect(page.locator("#municipality-year")).toHaveValue("2010");
   await expect(page.locator("#municipality-year-coverage")).toContainText("6 245 obcí");
   await expect(page.locator("#nationwide-history-kpis")).toContainText("283,6 mld. Kč");
@@ -938,7 +938,7 @@ test("nationwide municipal explorer drives the aggregate story and directory yea
 });
 
 test("municipal profiles draw interactive history and preserve genuine coverage gaps", async ({ page }) => {
-  await page.goto("/cz/municipalities/plzen/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/plzen/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#profile-history-chart svg")).toBeVisible();
   await expect(page.locator("#profile-history-chart .psd-plot-line")).toHaveCount(2);
   await expect(page.locator("#profile-position-chart .psd-plot-line")).toHaveCount(1);
@@ -949,17 +949,17 @@ test("municipal profiles draw interactive history and preserve genuine coverage 
   await expect(page.locator("#profile-history-chart .psd-plot-tooltip")).toBeVisible();
   await expect(page.locator("#profile-history-chart .psd-plot-tooltip")).toContainText("2025");
 
-  await page.goto("/cz/municipalities/abertamy/?lang=cs", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/abertamy/?lang=cs", { waitUntil: "load" });
   await expect(page.locator("#history-explorer .kicker")).toHaveText("Vývoj · 2010–2025");
   await expect(page.locator("#history-table-body tr")).toHaveCount(16);
   await expect(page.locator("#history-kpis")).toContainText("Součet výsledků za 16 let");
   await expect(page.locator('.source-list a[href^="/public-data/municipality-history?"]')).toBeVisible();
 
-  await page.goto("/cz/municipalities/abertamy/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/abertamy/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#history-explorer .kicker")).toHaveText("Trend · 2010–2025");
   await expect(page.locator("#history-kpis")).toContainText("Sum of results over 16 years");
 
-  await page.goto("/cz/municipalities/policna/?lang=cs", { waitUntil: "networkidle" });
+  await page.goto("/cz/municipalities/policna/?lang=cs", { waitUntil: "load" });
   await expect(page.locator("#history-table-body tr")).toHaveCount(13);
   await expect(page.locator("#history-kpis")).toContainText("Součet výsledků za 13 let");
   await expect(page.locator("#history-table-body")).not.toContainText("2010");
@@ -971,7 +971,7 @@ test("municipal history tables preserve source amounts and annual currency conve
   const fx = await readJson("data/municipal-fx-rates.v1.json");
   const latest = history.series.at(-1);
   const money = (value, currency) => new Intl.NumberFormat("en-GB", {style:"currency",currency,maximumFractionDigits:0}).format(value);
-  await page.goto("/cz/municipalities/arnoltice/?lang=en", {waitUntil:"networkidle"});
+  await page.goto("/cz/municipalities/arnoltice/?lang=en", {waitUntil:"load"});
   await expect(page).toHaveTitle(/Arnoltice — Czechia municipal budget/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/cz\/municipalities\/arnoltice\/$/);
   expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('"inLanguage":"en"');
@@ -1017,7 +1017,8 @@ test("all representative page menus resolve and primary navigation routes correc
   await expect(municipalityMenu.locator(".country-menu-panel a")).toHaveCount(28);
   const municipalCardCountries = await page.locator("#country-cards .country-card-link").evaluateAll(cards=>cards.map(card=>new URL(card.href).pathname));
   const municipalMenuCountries = await municipalityMenu.locator(".country-groups a[data-country-code]").evaluateAll(links=>links.map(link=>link.dataset.countryCode));
-  await page.goto("/municipalities/?lang=cs", { waitUntil:"networkidle" });
+  await page.goto("/municipalities/?lang=cs", { waitUntil:"load" });
+  await expect(page.locator("#country-grid .municipal-country-card")).toHaveCount(27);
   const municipalCoverageCountries = await page.locator("#country-grid .municipal-country-card").evaluateAll((cards) => cards.map((card) => card.dataset.country));
   // The navigation groups the same coverage by continent in the active language.
   expect([...municipalMenuCountries].sort()).toEqual([...municipalCoverageCountries].sort());
@@ -1097,7 +1098,7 @@ test("state-owned enterprise catalogue includes the Czech inventory and handles 
   const merged=modelContext.StateEnterpriseModel.merge(dataset,shard);
   const revenueRows = merged.filter(row => row.source_revenue_m > 0);
   const total = revenueRows.reduce((sum,row)=>sum+row.source_revenue_m/dataset.fx.rates[row.currency]/1000,0);
-  await page.goto("/deep-dives/state-owned-enterprises/?lang=en", { waitUntil: "networkidle" });
+  await page.goto("/deep-dives/state-owned-enterprises/?lang=en", { waitUntil: "load" });
   await expect(page.locator("#soe-map .map-company-link")).toHaveCount(revenueRows.length);
   await expect(page.locator("#soe-map-total")).toContainText(`€${total.toFixed(1)} bn`);
   await expect(page.locator("#soe-map-detail-name")).toHaveText("EDF Group");
@@ -1172,7 +1173,7 @@ test("cities use the functional unified menu on desktop and mobile", async ({ pa
   expect(panelScroll.scrollHeight).toBeGreaterThan(panelScroll.clientHeight);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload({ waitUntil: "networkidle" });
+  await page.reload({ waitUntil: "load" });
   await expect(page.locator(".global-nav")).toBeVisible();
   await expect(page.locator('[data-global-nav="cities"]')).toBeVisible();
   await page.locator(".site-header .brand").click();
