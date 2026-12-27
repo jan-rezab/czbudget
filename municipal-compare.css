@@ -1,0 +1,83 @@
+#compare {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px clamp(14px, 3vw, 40px) 80px;
+  color: #171918;
+  font: 16px/1.48 Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#compare *, #compare *::before { box-sizing: border-box; min-width: 0 }
+#compare h1 { font: 700 clamp(32px,5vw,58px)/1.07 Arial,sans-serif; letter-spacing: -.045em; margin: 32px 0 24px }
+#compare h2 { font: 700 clamp(21px,3vw,29px)/1.18 Arial,sans-serif; margin: 32px 0 14px; letter-spacing: -.022em }
+#compare h3 { margin-bottom: 6px }
+#compare p { max-width: 86ch; margin: 12px 0 }
+#compare small, #compare dt { font-size: 14px; color: #50544b }
+#compare small { display: block; margin-top: 6px }
+#compare a { color: #253e52; text-decoration: underline; text-underline-offset: 3px }
+#compare-nav, #compare .tools, #compare .sources { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px }
+#compare-nav { border-bottom: 1px solid #d2ccc1; padding-bottom: 14px }
+#compare-nav a[aria-current] { color: #171918; text-decoration-color: #899727; text-decoration-thickness: 3px; font-weight: bold }
+#compare-nav button { margin-left: auto }
+#compare .fields, #compare .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px }
+#compare .fields, #compare .tools { margin: 12px 0 }
+#compare .tools { align-items: flex-end }
+#compare .fields:empty, #compare p:empty, #compare [hidden] { display: none }
+#compare label { display: block; font-size: 14px; font-weight: bold }
+#compare input, #compare select, #compare button:not([data-action]) {
+  padding: 10px 12px;
+  border: 1px solid #919287;
+  font: 16px Arial,sans-serif;
+  background: white;
+  color: inherit;
+  border-radius: 5px;
+  min-height: 44px;
+}
+#compare input, #compare select { width: 100%; margin-top: 5px; max-width: 100%; text-overflow: ellipsis }
+#compare .check { display: flex; align-items: center; min-height: 44px; gap: 12px; cursor: pointer }
+#compare input[type=checkbox] { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: #435522; flex-shrink: 0 }
+#compare button:not([data-action]) { background: #171918; color: #fff; cursor: pointer; border-color: #171918 }
+#compare button:hover:not([data-action]) { background: #42501c }
+#compare button:disabled { opacity: .6 }
+#compare :focus-visible { outline: 3px solid #366d98; outline-offset: 2px }
+#compare fieldset, #compare details { border: 1px solid #d2ccc1; border-radius: 7px; padding: 14px; margin: 18px 0 }
+#compare summary { cursor: pointer; font-weight: bold }
+#compare form button { margin-top: 12px }
+#compare .cards { grid-template-columns: repeat(auto-fit,minmax(min(215px,100%),1fr)); gap: 1px; border-block: 1px solid #d2ccc1; background: #d2ccc1 }
+#compare .cards>div { background: #faf7ef; padding: 16px }
+#compare .cards>div:first-child { border-top: 4px solid #253e52 }
+#compare .cards>div:last-child { border-top: 4px solid #a8b63f }
+#compare dd { font-weight: bold; font-size: clamp(24px,3vw,34px); letter-spacing: -.035em; margin: 5px 0 0 }
+#comparison-plot { position: relative; margin: 18px 0; background: #faf7ef }
+#compare .scroll { overflow-x: auto; margin: 18px 0; max-width: 100% }
+#compare .scroll table { border-collapse: collapse; width: 100%; font-size: 15px; color: inherit }
+#compare .scroll caption { text-align: left; font-weight: bold; padding: 6px 0 }
+#compare .scroll th, #compare .scroll td { padding: 10px 12px; border-bottom: 1px solid #d2ccc1; text-align: right; white-space: nowrap }
+#compare .scroll thead th { background: #253e52; color: #fff }
+#compare .scroll th:first-child { text-align: left }
+#compare .scroll tr:nth-child(even) { background: #faf7ef }
+#compare .sources { font-size: 14px; padding: 10px 0 }
+#tails { max-height: 450px; overflow: auto }
+@media (max-width: 640px) {
+  #compare .fields { grid-template-columns: 1fr }
+  #compare .cards { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #compare .cards>div { padding: 10px }
+  #compare .scroll th, #compare .scroll td { padding: 8px; font-size: 14px }
+  #compare-nav { gap: 12px; font-size: 14px }
+  #compare-nav button { margin-left: 0 }
+  #compare .scroll th:first-child { white-space: normal; min-width: 100px; max-width: 150px }
+}
+@media print {
+  psd-site-header, footer, #compare-nav, #compare button, #compare .psd-chart-rail, #manual, #tails, #compare input[type=search] { display: none !important }
+  #compare { padding: 0; font-size: 11pt; print-color-adjust: exact }
+  #compare h1 { font-size: 22pt; margin-top: 0 }
+  #compare h2 { font-size: 15pt; break-after: avoid }
+  #compare .cards { grid-template-columns: repeat(4,1fr) }
+  #compare .scroll, #comparison-plot { overflow: visible; break-inside: avoid }
+  #compare .scroll th, #compare .scroll td { white-space: normal; font-size: 9pt; padding: 4px }
+}
+
+#coverage .scroll { max-height: 55vh }
+#coverage .scroll th, #coverage .scroll td { text-align: left; white-space: normal; min-width: 115px }
+#coverage .scroll thead th { position: sticky; top: 0 }
+@media print { #coverage { display: none } }

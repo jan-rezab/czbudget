@@ -26,6 +26,8 @@
   Object.assign(C.en,{resultDiffers:"national result",resultDiffersHint:"The reported national result differs materially from revenue minus expenditure shown alongside it — it is a different accounting concept, not a data error."});
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+  C.cs.compareMunicipalities = "Porovnat obce";
+  C.en.compareMunicipalities = "Compare municipalities";
   const t = () => C[state.lang];
   const name = (country) => country[`name_${state.lang}`];
   const fmt = (number) => new Intl.NumberFormat(state.lang === "en" ? "en-GB" : "cs-CZ").format(number);
@@ -84,6 +86,10 @@
     history.replaceState(null, "", `${url.pathname}${url.search}${location.hash}`);
   }
   function setLanguage() {
+    const compare = document.getElementById("compare-municipalities");
+    if (compare) {
+      compare.href = "/municipal-compare.html?lang=" + state.lang;
+    }
     document.documentElement.lang = state.lang;
     document.title=state.lang==="en"?"Municipal budgets by country — Public Spending Data":"Rozpočty obcí podle zemí — Public Spending Data";
     document.querySelector('meta[name="description"]')?.setAttribute("content",state.lang==="en"?"Find a municipality in Europe, Asia or the Americas, check which years are available and open its budget.":"Najděte obec v Evropě, Asii nebo Americe, zkontrolujte dostupné roky a otevřete její rozpočet.");

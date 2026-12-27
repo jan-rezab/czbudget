@@ -93,7 +93,7 @@
     const scopeNote = ext()?.scopeNote?.[lang] || T('The municipality’s own budget as reported to the Ministry of Finance, after consolidation.', 'Vlastní rozpočet obce vykázaný Ministerstvu financí, po konsolidaci.');
     app.innerHTML = `
       <header class="pb-head"><div class="pb-shell">
-        <nav class="pb-crumbs" aria-label="${T('Breadcrumb', 'Drobečková navigace')}"><a href="/cz-obce.html">${T('Czech municipalities', 'České obce')}</a><span aria-hidden="true">/</span>${c.profilePath ? `<a href="${esc(c.profilePath)}">${esc(c.name)}</a>` : esc(c.name)}<span aria-hidden="true">/</span><span>${T('Budget', 'Rozpočet')}</span></nav>
+        <nav class="pb-crumbs" aria-label="${T('Breadcrumb', 'Drobečková navigace')}"><a href="/cz-obce.html">${T('Czech municipalities', 'České obce')}</a><span aria-hidden="true">/</span>${c.profilePath ? `<a href="${esc(c.profilePath)}">${esc(c.name)}</a>` : esc(c.name)}<span aria-hidden="true">/</span><span>${T('Budget', 'Rozpočet')}</span><span aria-hidden="true">/</span><a href="/municipal-compare.html?lang=${lang}&amp;country=CZE&amp;a=${encodeURIComponent(ico)}">${T('Compare municipalities', 'Porovnat obce')}</a></nav>
         <h1>${esc(c.name)} <span>${T('budget', 'rozpočet')}</span></h1>
         <p class="pb-sub">${[typeLabel(c.type), c.region, `IČO ${esc(c.ico)}`, Number.isFinite(c.population) ? `${number(c.population)} ${T('residents', 'obyvatel')}` : null].filter(Boolean).map(esc).join(' · ')}</p>${ext()?.capital ? `<ul class="pb-chips">${ext().capital.chips.map(chip => `<li>${esc(chip[lang] || chip.en)}</li>`).join('')}</ul>` : ''}
       </div></header>

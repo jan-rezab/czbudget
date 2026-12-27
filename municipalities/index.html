@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../global-footer.css?v=20260825-shared-lifecycle">
 
   <script src="../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
-  <script src="../municipalities.js?v=20261226-site-pages" defer></script>
+  <script src="../municipalities.js?v=43f84f534d1f67c62774e242aee010174b00b6e4cb8c6dd5d426aaf9c74b80a3" defer></script>
   <script src="../global-footer.js?v=20260825-shared-lifecycle" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <main id="top">
     <nav class="municipality-switch" aria-label="Municipality views"><a class="active" href="./?lang=cs" data-view-link="europe" data-copy="viewEurope">Všechny země</a><label><span data-copy="countryHomepage">Stránka země</span><select id="municipality-country-switch" aria-label="Stránka obcí podle země"></select></label></nav>
     <section class="municipal-hero"><div><span class="eyebrow"><i class="live-dot"></i><span data-copy="eyebrow">Místní rozpočty · víceletá řada</span></span><h1 data-copy="title">Rozpočty obcí podle zemí</h1><p data-copy="intro">Jedno místo pro dohledání obcí, kontrolu dostupných let a pochopení, co lze mezi zeměmi opravdu srovnávat.</p></div><div class="municipal-hero-stat"><span data-copy="covered">Obce s vlastním záznamem</span><strong id="total-entities">—</strong><small data-copy="sourceYears">2015–2025 · národní zdroje</small></div></section>
-    <nav class="municipal-rail"><a href="#countries" data-copy="navCountries">Země</a><a href="#insights" data-copy="navInsights">Co data říkají</a><a href="#benchmark" data-copy="navBenchmark">Srovnání OECD</a><a href="#directory" data-copy="navDirectory">Adresář</a><a href="#method" data-copy="navMethod">Metodika</a><a href="#about-project" data-copy="navAbout">O projektu</a></nav>
+    <nav class="municipal-rail"><a href="/municipal-compare.html?lang=cs" id="compare-municipalities" data-copy="compareMunicipalities">Porovnat obce</a><a href="#countries" data-copy="navCountries">Země</a><a href="#insights" data-copy="navInsights">Co data říkají</a><a href="#benchmark" data-copy="navBenchmark">Srovnání OECD</a><a href="#directory" data-copy="navDirectory">Adresář</a><a href="#method" data-copy="navMethod">Metodika</a><a href="#about-project" data-copy="navAbout">O projektu</a></nav>
     <section id="countries" class="municipal-section"><div class="section-heading"><div><span class="kicker" data-copy="countriesKicker">Přehled pokrytí</span><h2 data-copy="countriesTitle">Pokrytí dat podle země</h2></div><p data-copy="countriesCopy">Počty, roky, rozpočtové fáze a účetní rozsah zůstávají viditelné. Skutečnost nikdy nevydáváme za schválený rozpočet.</p></div><div id="country-grid" class="municipal-country-grid"></div></section>
     <section id="insights" class="municipal-section municipal-insights"><div class="section-heading"><div><span class="kicker" data-copy="insightsKicker">První zjištění</span><h2 data-copy="insightsTitle">Rozdíly mezi zeměmi</h2></div><p data-copy="insightsCopy">Největší překážkou srovnání je odlišná účetní fáze a rozsah, nikoli formát souboru.</p></div><div id="insight-grid" class="insight-grid"></div></section>
     <section id="benchmark" class="municipal-section municipal-benchmark" aria-labelledby="benchmark-title">

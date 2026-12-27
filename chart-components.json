@@ -505,6 +505,29 @@
         "tests/browser/deficits-report.spec.mjs",
         "tests/fixtures/government-deficits.mjs"
       ]
+    },
+    {
+      "id": "municipal-comparison",
+      "adapter": "municipal-compare.js",
+      "families": [
+        "bar"
+      ],
+      "tests": [
+        "tests/browser/municipal-comparison.spec.mjs"
+      ],
+      "routes": [
+        "/municipal-compare.html"
+      ],
+      "change_paths": [
+        "municipal-compare.js",
+        "municipal-compare.css",
+        "municipal-compare.html",
+        "lib/municipal-comparison.mjs",
+        "lib/municipal-example.mjs",
+        "lib/municipal-releases.mjs",
+        "tests/unit/municipal-comparison.spec.mjs",
+        "tests/browser/municipal-comparison.spec.mjs"
+      ]
     }
   ],
   "legacy": {
@@ -627,7 +650,9 @@
       "trust-pages.js",
       "trust-pages.css",
       "deficits-report.js",
-      "deficits-report.css"
+      "deficits-report.css",
+      "municipal-compare.js",
+      "municipal-compare.css"
     ]
   }
 }
