@@ -16,24 +16,13 @@ psd-site-header .site-header.has-global-nav details[open] summary>.menu-chevron{
 psd-site-header .site-header.has-global-nav .country-menu{position:static;align-self:stretch}
 psd-site-header .site-header.has-global-nav .country-menu-panel{position:absolute;z-index:50;top:calc(100% + 8px);left:4vw;right:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:min(820px,92vw);max-height:calc(100dvh - 96px);padding:22px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-sizing:border-box;border:1px solid var(--line,#d2ccc1);border-radius:5px;background:var(--white,#faf7ef);box-shadow:0 16px 40px #17191820}
 psd-site-header .site-header.has-global-nav .country-menu:not([open]) .country-menu-panel{display:none}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a{grid-column:span 2;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;min-height:46px;padding:10px 12px;border:0;border-radius:3px;background:transparent;color:var(--ink,#171918);text-decoration:none;text-transform:none;letter-spacing:0}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a:hover{background:var(--paper,#f1ede3)}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a img,psd-site-header .site-header.has-global-nav .country-menu-flag-placeholder{display:block;width:21px;height:15px;object-fit:cover;border:1px solid #17191818;border-radius:2px;box-shadow:none}
 .country-menu-flag-emoji{display:inline-grid;place-items:center;width:21px;height:15px;font-size:17px;font-style:normal;line-height:1}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a span{min-width:0;font:500 13px/1.3 Arial,sans-serif}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a b{color:var(--ink,#171918);font:600 10px/1 monospace}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a.capital-menu-feature{grid-column:span 3;grid-template-columns:24px minmax(0,1fr);min-height:44px;padding:12px;background:var(--paper,#f1ede3)}
 psd-site-header .site-header.has-global-nav .country-menu-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:36px;padding:0 2px 12px;background:none;color:var(--ink,#171918)}
 psd-site-header .site-header.has-global-nav .country-menu-head>span{color:var(--ink,#171918);font:500 25px/1.15 Georgia,serif;text-transform:none;letter-spacing:-.025em}
 psd-site-header .site-header.has-global-nav .country-menu-head a{color:var(--ink,#171918);font:600 11px/1.4 Arial,sans-serif;text-decoration:none;text-underline-offset:4px}
 psd-site-header .site-header.has-global-nav .country-menu-head a:hover{text-decoration:underline}
-psd-site-header .site-header.has-global-nav .country-menu-search{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0 16px;background:transparent;color:var(--ink,#171918)}
-psd-site-header .site-header.has-global-nav .country-menu-search>span{font:600 11px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none}
-psd-site-header .site-header.has-global-nav .country-menu-search input{grid-column:1/-1;grid-row:2;width:100%;min-width:0;height:44px;padding:10px 12px;box-sizing:border-box;border:1px solid var(--line,#d2ccc1);border-radius:3px;background:var(--paper,#f1ede3);color:var(--ink,#171918);font:400 14px/1.3 Arial,sans-serif}
-psd-site-header .site-header.has-global-nav .country-menu-search output{color:var(--muted,#656963);font:11px/1.3 monospace}
 psd-site-header .site-header.has-global-nav .country-menu-empty{grid-column:1/-1;margin:0;padding:28px 12px;background:transparent;color:var(--muted,#656963);font:400 13px/1.5 Arial,sans-serif;text-align:center}
-psd-site-header .site-header.has-global-nav .country-menu-panel>a[hidden],psd-site-header .site-header.has-global-nav .country-menu-empty[hidden]{display:none}
-psd-site-header .site-header.has-global-nav .municipality-menu .country-menu-panel>a{grid-template-columns:24px minmax(0,1fr) 24px}
+psd-site-header .site-header.has-global-nav .country-menu-empty[hidden]{display:none}
 psd-site-header .site-header.has-global-nav .municipal-depth{width:22px;height:22px;display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;justify-self:end}
 psd-site-header .site-header.has-global-nav .municipal-depth i{display:block;width:100%;height:3px;border-radius:1px;background:var(--line,#d2ccc1)}
 psd-site-header .site-header.has-global-nav .municipal-depth-1 i:nth-child(1),psd-site-header .site-header.has-global-nav .municipal-depth-2 i:nth-child(-n+2),psd-site-header .site-header.has-global-nav .municipal-depth-3 i{background:var(--acid,#a8b63f)}
@@ -102,11 +91,7 @@ psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li 
 }
 @media(max-width:600px){
   psd-site-header .site-header.has-global-nav .country-menu-panel{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px;gap:2px}
-  psd-site-header .site-header.has-global-nav .country-menu-panel>a{padding:10px 6px;gap:7px}
-  psd-site-header .site-header.has-global-nav .country-menu-panel>a.capital-menu-feature{grid-column:1/-1}
-  psd-site-header .site-header.has-global-nav .country-menu-panel>a span{font-size:12px}
   psd-site-header .site-header.has-global-nav .country-menu-head>span{font-size:24px}
-  psd-site-header .site-header.has-global-nav .country-menu-search input{font-size:16px}
   psd-site-header .site-header.has-global-nav .municipal-depth-key{gap:12px}
   psd-site-header .site-header.has-global-nav .municipal-depth-key>strong{width:100%}
 }
@@ -114,8 +99,7 @@ psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li 
 @media(max-width:360px){psd-site-header .site-header.has-global-nav .global-nav>a,psd-site-header .site-header.has-global-nav .global-nav summary{font-size:12px;padding-inline:5px;gap:5px}psd-site-header .site-header.has-global-nav .municipal-depth-key .municipal-depth{grid-template-columns:12px auto;column-gap:4px}psd-site-header .site-header.has-global-nav .municipal-depth-key .municipal-depth em{font-size:9px}}
 
 /* Menu sheets: every dropdown is one sheet with the same ink side column (section name,
-   count, one green action) beside its list. Country links stay direct children of the
-   panel so the search filter and the published menu contracts are unchanged. */
+   count, one green action) beside its list. */
 psd-site-header>.site-header.has-global-nav{grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 20px}
 psd-site-header .site-header.has-global-nav .header-search{grid-column:3;grid-row:1;align-self:center;position:relative;display:block;width:42px;height:42px;box-sizing:border-box;border:1px solid var(--line,#d2ccc1);border-radius:4px;color:var(--ink,#171918)}
 psd-site-header .site-header.has-global-nav .header-search:before{content:'';position:absolute;left:12px;top:11px;width:11px;height:11px;border:2px solid currentColor;border-radius:50%}
@@ -123,8 +107,8 @@ psd-site-header .site-header.has-global-nav .header-search:after{content:'';posi
 psd-site-header .site-header.has-global-nav .header-search:hover{background:#17191808}
 psd-site-header .site-header.has-global-nav .lang-switch{grid-column:4}
 psd-site-header .site-header.has-global-nav .menu-sheet{top:100%;left:4vw;right:4vw;width:auto;max-width:1280px;margin:0 auto;border:1px solid var(--ink,#171918);border-radius:0;background:var(--white,#faf7ef);box-shadow:8px 8px 0 #17191826}
-psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:236px repeat(4,minmax(0,1fr));grid-auto-rows:auto;column-gap:12px;row-gap:0;padding:0 24px 0 0}
-psd-site-header .site-header.has-global-nav .menu-side{grid-column:1;grid-row:1/span 240;align-self:stretch;margin-right:12px;background-color:var(--ink,#171918);background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:28px 28px;color:var(--white,#faf7ef)}
+psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:236px minmax(0,1fr);gap:0 12px;padding:0 24px 0 0}
+psd-site-header .site-header.has-global-nav .menu-side{grid-column:1;grid-row:auto;align-self:stretch;margin-right:12px;background-color:var(--ink,#171918);background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:28px 28px;color:var(--white,#faf7ef)}
 psd-site-header .site-header.has-global-nav .menu-side-inner{position:sticky;top:0;display:flex;flex-direction:column;gap:16px;padding:26px 22px 22px}
 psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-head{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-height:0;padding:0;color:var(--white,#faf7ef)}
 psd-site-header .site-header.has-global-nav .menu-side .menu-side-title{color:var(--white,#faf7ef);font:500 28px/1.05 Georgia,serif;letter-spacing:-.03em;text-transform:none}
@@ -135,12 +119,57 @@ psd-site-header .site-header.has-global-nav .menu-side-links{display:flex;flex-d
 psd-site-header .site-header.has-global-nav .menu-side-links a{display:flex;align-items:center;gap:10px;min-height:40px;border-top:1px solid #ffffff2b;color:var(--white,#faf7ef);font:500 14px/1.25 Arial,sans-serif;text-decoration:none;text-transform:none;letter-spacing:0}
 psd-site-header .site-header.has-global-nav .menu-side-links a:hover{color:var(--acid,#a8b63f)}
 psd-site-header .site-header.has-global-nav .menu-side-links a b{min-width:24px;color:var(--acid,#a8b63f);font:700 10px/1 ui-monospace,Menlo,monospace}
-psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-search{grid-column:2/-1;padding:24px 0 12px}
-psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-search input{border-color:var(--ink,#171918);border-radius:0;background:#fff}
-psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-empty{grid-column:2/-1}
-psd-site-header .site-header.has-global-nav .menu-sheet>a{grid-column:auto;min-height:40px;padding:8px 10px;border-radius:0}
-psd-site-header .site-header.has-global-nav .menu-sheet>a:hover{background:var(--paper,#f1ede3)}
-psd-site-header .site-header.has-global-nav .menu-sheet>a:last-child{margin-bottom:18px}
+/* Both directories share the same search and continent headings. */
+psd-site-header .country-menu-body{min-width:0;padding-bottom:20px;--column-gap:clamp(14px,1.8vw,26px)}
+psd-site-header .country-menu-body .country-menu-search{position:sticky;top:0;z-index:1;display:flex;align-items:center;padding:20px 0;background:var(--white,#faf7ef);color:var(--ink,#171918)}
+psd-site-header .country-menu-search:before,psd-site-header .country-menu-search:after{content:"";position:absolute;pointer-events:none}
+psd-site-header .country-menu-search:before{left:14px;top:calc(50% - 8px);width:10px;height:10px;border:2px solid currentColor;border-radius:50%;box-sizing:content-box}
+psd-site-header .country-menu-search:after{left:25px;top:calc(50% + 5px);width:6px;height:2px;background:currentColor;transform:rotate(45deg)}
+psd-site-header .country-menu-body .country-menu-search input{width:100%;min-width:0;height:44px;padding:0 110px 0 42px;box-sizing:border-box;border:1px solid currentColor;border-radius:0;background:#fff;color:inherit;font:400 14px/1.3 Arial,sans-serif}
+psd-site-header .country-menu-body .country-menu-search input:focus-visible{outline:2px solid var(--acid,#a8b63f);outline-offset:1px}
+psd-site-header .country-menu-body .country-menu-search output{position:absolute;right:13px;color:var(--muted,#656963);font:11px/1.3 ui-monospace,Menlo,monospace;pointer-events:none}
+psd-site-header .country-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px var(--column-gap)}
+psd-site-header .country-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+psd-site-header .country-group h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:0;padding:0 0 9px;border:0;border-bottom:1px solid var(--line,#d2ccc1);color:var(--ink,#171918);font:700 clamp(17px,1.6vw,21px)/1.15 Georgia,serif;letter-spacing:-.03em;text-transform:none;position:relative}
+psd-site-header .country-group h3:after{content:"";position:absolute;left:0;bottom:-1px;width:28px;height:2px;background:var(--acid,#a8b63f)}
+psd-site-header .country-group h3 span{color:var(--muted,#656963);font:500 11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:0}
+psd-site-header .continent-links{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--column-gap);flex:1}
+psd-site-header .country-group:is([data-continent="europe"],[data-continent="asia"],[data-continent="africa"],[data-continent="other"]){grid-column:span 2}
+psd-site-header .country-group:is([data-continent="europe"],[data-continent="asia"],[data-continent="africa"],[data-continent="other"]) .continent-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--half),auto);grid-auto-flow:column}
+psd-site-header .country-group[data-continent="europe"]{grid-row:span 2}
+psd-site-header .municipality-menu [data-continent="asia"] .continent-links{grid-template-rows:auto;grid-auto-flow:row}
+/* The full directory fills the fourth column with South America and Oceania. */
+psd-site-header .country-groups:has([data-continent="oceania"]) [data-continent="north"]{grid-row:span 2}
+psd-site-header .country-group[data-continent="oceania"]{grid-column:4;grid-row:2}
+psd-site-header .country-groups.searching{row-gap:0}
+psd-site-header .site-header.has-global-nav .country-groups a{display:grid;grid-template-columns:21px minmax(0,1fr);align-items:center;gap:10px;min-height:38px;box-sizing:border-box;scroll-margin-top:86px;padding:5px 4px;color:var(--ink,#171918);background:transparent;text-transform:none;text-decoration:none;letter-spacing:0;font:500 13px/1.3 Arial,sans-serif;overflow-wrap:anywhere;white-space:normal}
+psd-site-header .site-header.has-global-nav .municipality-menu .country-groups a{grid-template-columns:21px minmax(0,1fr) 18px}
+psd-site-header .country-groups .municipal-depth{max-width:18px}
+psd-site-header .site-header.has-global-nav .country-groups a:is(:hover,:focus-visible){background:var(--paper,#f1ede3)}
+psd-site-header .country-groups a img{display:block;width:21px;height:15px;object-fit:cover;border:1px solid #17191818;border-radius:2px;box-shadow:none}
+psd-site-header .country-groups a>span:first-child{grid-column:2}
+@media(max-width:1023px){
+  psd-site-header .country-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  psd-site-header .country-groups .country-group[data-continent]{grid-row:auto;grid-column:auto}
+  psd-site-header .country-groups .country-group:is([data-continent="europe"],[data-continent="asia"],[data-continent="africa"],[data-continent="oceania"],[data-continent="other"]){grid-column:span 2}
+  psd-site-header .country-group[data-continent="oceania"] .continent-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--half),auto);grid-auto-flow:column}
+  psd-site-header .country-groups:has([data-continent="oceania"]) [data-continent="south"] .continent-links{flex:none}
+}
+@media(max-width:600px){
+  psd-site-header .country-menu-body{--column-gap:10px}
+  psd-site-header .site-header.has-global-nav .country-menu .country-menu-head{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-title{font-size:clamp(20px,5.7vw,24px)}
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-cta{grid-column:2;grid-row:1/3;padding:0 10px;gap:6px;font-size:12px}
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-links{display:grid;grid-template-columns:1fr 1fr}
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-links a{font-size:12px;gap:5px}
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-links a b{min-width:0}
+  psd-site-header .country-menu-body .country-menu-search{padding:14px 0}
+  psd-site-header .country-menu-body .country-menu-search input{font-size:16px;padding-right:98px}
+  psd-site-header .country-group h3{font-size:16px}
+  psd-site-header .site-header.has-global-nav .country-groups a{padding:5px 2px;gap:6px;font-size:12px;min-height:44px}
+  psd-site-header .site-header.has-global-nav .municipality-menu .country-groups a{grid-template-columns:21px minmax(0,1fr) 14px}
+  psd-site-header .country-groups .municipal-depth{max-width:14px}
+}
 psd-site-header .site-header.has-global-nav .menu-side .municipal-depth-key{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:4px 0 0;padding:14px 0 0;border-top:1px solid #ffffff2b;border-radius:0;background:none;color:var(--white,#faf7ef)}
 psd-site-header .site-header.has-global-nav .menu-side .municipal-depth-key>strong{margin:0;color:#aaa9a1;font:700 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
 psd-site-header .site-header.has-global-nav .menu-side .municipal-depth-key .municipal-depth i{background:#ffffff2b}
@@ -152,7 +181,7 @@ psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.menu
 psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.reports-menu-groups{padding:26px 28px 24px}
 @media(max-width:1200px) and (min-width:1001px){
   psd-site-header>.site-header.has-global-nav{gap:0 12px}
-  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:210px repeat(3,minmax(0,1fr))}
+  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:210px minmax(0,1fr)}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet{grid-template-columns:210px minmax(0,1fr)}
 }
 @media(max-width:1000px){
@@ -162,21 +191,22 @@ psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.repo
   psd-site-header .site-header.has-global-nav .header-search:after{left:22px;top:23px}
   psd-site-header .site-header.has-global-nav .lang-switch{grid-column:3}
   psd-site-header .site-header.has-global-nav .menu-sheet{top:100%;max-height:calc(100dvh - 100% - 12px);overflow-y:auto}
-  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:190px repeat(2,minmax(0,1fr));padding:0 16px 0 0}
+  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:190px minmax(0,1fr);padding:0 16px 0 0}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet{grid-template-columns:190px minmax(0,1fr)}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.reports-menu-groups{padding:22px}
 }
 @media(max-width:600px){
-  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px;padding:0 12px}
+  psd-site-header .site-header.has-global-nav .country-menu-panel.menu-sheet{grid-template-columns:minmax(0,1fr);padding:0 12px}
   psd-site-header .site-header.has-global-nav .menu-side,psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.menu-side{grid-column:1/-1;grid-row:auto;margin:0 -12px}
   psd-site-header .site-header.has-global-nav .menu-side-inner{position:static;padding:18px 16px 16px;gap:12px}
   psd-site-header .site-header.has-global-nav .menu-side .menu-side-title{font-size:24px}
-  psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-search{grid-column:1/-1;padding:16px 0 10px}
-  psd-site-header .site-header.has-global-nav .menu-sheet .country-menu-empty{grid-column:1/-1}
-  psd-site-header .site-header.has-global-nav .menu-sheet>a{padding:8px 6px}
   psd-site-header .site-header.has-global-nav .menu-side .municipal-depth-key{flex-direction:row;flex-wrap:wrap;gap:8px 14px}
   psd-site-header .site-header.has-global-nav .menu-side .municipal-depth-key>strong{width:100%}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet{display:block;padding:0}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.menu-side{margin:0}
   psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.reports-menu-groups{padding:6px 16px 12px}
+}
+@media(max-width:370px){
+  psd-site-header .site-header.has-global-nav .country-menu .menu-side-cta span{display:none}
+  psd-site-header .country-group h3{font-size:14px}
 }

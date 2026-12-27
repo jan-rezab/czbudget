@@ -995,10 +995,11 @@ test("all representative page menus resolve and primary navigation routes correc
   await municipalityMenu.locator("summary").click();
   await expect(municipalityMenu.locator(".country-menu-panel a")).toHaveCount(28);
   const municipalCardCountries = await page.locator("#country-cards .country-card-link").evaluateAll(cards=>cards.map(card=>new URL(card.href).pathname));
-  const municipalMenuCountries = await municipalityMenu.locator(".country-menu-panel > a[data-country-code]").evaluateAll(links=>links.map(link=>link.dataset.countryCode));
+  const municipalMenuCountries = await municipalityMenu.locator(".country-groups a[data-country-code]").evaluateAll(links=>links.map(link=>link.dataset.countryCode));
   await page.goto("/municipalities/?lang=cs", { waitUntil:"networkidle" });
   const municipalCoverageCountries = await page.locator("#country-grid .municipal-country-card").evaluateAll((cards) => cards.map((card) => card.dataset.country));
-  expect(municipalMenuCountries).toEqual(municipalCoverageCountries);
+  // The navigation groups the same coverage by continent in the active language.
+  expect([...municipalMenuCountries].sort()).toEqual([...municipalCoverageCountries].sort());
   // Homepage cards: the twenty most populous profiles, then the "open all comparisons" card.
   expect(municipalCardCountries.filter((path) => path.startsWith("/countries/"))).toHaveLength(homepageCountryCodes.length);
   expect(municipalCardCountries.at(-1)).toBe("/comparison.html");
@@ -1015,19 +1016,19 @@ test("all representative page menus resolve and primary navigation routes correc
   await page.goto("/?lang=cs", { waitUntil: "networkidle" });
   const countryMenu = page.locator(".country-menu:not(.municipality-menu)");
   await countryMenu.locator("summary").click();
-  await expect(countryMenu.locator(".country-menu-panel > a[data-country-code]")).toHaveCount(countryParity.countries.length);
+  await expect(countryMenu.locator(".country-groups a[data-country-code]")).toHaveCount(countryParity.countries.length);
   // Plus the "all profiles" head link and the CZ+ state-budget feature link.
   await expect(countryMenu.locator(".country-menu-panel a")).toHaveCount(countryParity.countries.length + 3);
   await expect(countryMenu.locator('a[href*="money-flow.html"]')).toHaveCount(1);
   const countrySearch = countryMenu.locator(".country-menu-search input");
   await expect(countrySearch).toHaveAttribute("placeholder", "Název země…");
   await countrySearch.fill("novy zeland");
-  await expect(countryMenu.locator('.country-menu-panel > a[data-country-code]:visible')).toHaveCount(1);
+  await expect(countryMenu.locator('.country-groups a[data-country-code]:visible')).toHaveCount(1);
   await expect(countryMenu.locator('a[data-country-code="NZL"]')).toBeVisible();
-  await expect(countryMenu.locator(".country-menu-search output")).toHaveText("1 profilů");
+  await expect(countryMenu.locator(".country-menu-search output")).toHaveText("1 profil");
   await countrySearch.fill("");
   const chartCountries = await page.locator("#country-cards .country-card-link").evaluateAll(cards=>cards.map(card=>new URL(card.href).pathname));
-  const menuCountries = await countryMenu.locator(".country-menu-panel > a[data-country-code]").evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
+  const menuCountries = await countryMenu.locator(".country-groups a[data-country-code]").evaluateAll(links=>links.map(link=>new URL(link.href).pathname));
   // The menu carries the full directory; every homepage profile card must be in it.
   expect(menuCountries).toHaveLength(countryParity.countries.length);
   const chartProfilePaths = chartCountries.filter((path) => path.startsWith("/countries/"));

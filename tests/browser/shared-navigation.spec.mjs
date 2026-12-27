@@ -44,3 +44,40 @@ test('country menus fit the viewport, filter countries and return keyboard focus
   }
   await expect(page.locator('.reports-menu-all')).toHaveAttribute('aria-current', 'page');
 });
+
+test('both directories group every link once, lead North America with the US and flatten search', async ({page}) => {
+  for (const [lang, width] of [['en',1280], ['cs',390]]) {
+    await page.setViewportSize({width,height:720});
+    await page.goto('/deep-dives/?lang=' + lang);
+    for (const section of ['cities','country']) {
+      const menu = page.locator(`[data-global-nav="${section}"]`);
+      await menu.locator('summary').click();
+      const groups = menu.locator('[data-continent]');
+      const expected = section === 'cities' ? 4 : 6;
+      await expect(groups).toHaveCount(expected);
+      await expect(menu.locator('[data-continent="north"] h3')).toContainText(lang === 'en' ? 'North America' : 'Severní Amerika');
+      await expect(menu.locator('[data-continent="north"] a').first()).toHaveAttribute('data-country-code','USA');
+      const codes = await menu.locator('a[data-country-code]').evaluateAll(links => links.map(link => link.dataset.countryCode));
+      expect(new Set(codes).size).toBe(codes.length);
+      expect(await menu.locator('.country-menu-panel').evaluate(panel => panel.scrollWidth <= panel.clientWidth)).toBe(true);
+      for (const group of await groups.all()) {
+        const names = await group.locator('a > span:first-of-type').allTextContents();
+        await expect(group.locator('h3 span')).toHaveText(String(names.length));
+        if (await group.getAttribute('data-continent') === 'north') names.shift();
+        expect(names).toEqual([...names].sort(new Intl.Collator(lang).compare));
+      }
+      const search = menu.locator('input');
+      await search.fill(lang === 'cs' ? 'cesko' : 'Czechia');
+      await expect(groups).toHaveCount(0);
+      await expect(menu.locator('a[data-country-code]')).toHaveCount(1);
+      await expect(menu.locator('a[data-country-code="CZE"]')).toBeVisible();
+      await search.fill('no-matching-country');
+      await expect(menu.locator('.country-menu-empty')).toBeVisible();
+      await search.press('Escape');
+      await expect(groups).toHaveCount(expected);
+      await expect(menu.locator('a[data-country-code]')).toHaveCount(codes.length);
+      await search.press('Escape');
+      await expect(menu.locator('summary')).toBeFocused();
+    }
+  }
+});

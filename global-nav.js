@@ -77,9 +77,21 @@
     ["CHE", "Švýcarsko", "Switzerland", "ch", ""], ["UKR", "Ukrajina", "Ukraine", "ua", "ukraine"],
     ["USA", "Spojené státy", "United States", "us", ""]
   ];
+  // Group by stable ISO codes so both directories share boundaries, even before
+  // the full country list loads. New profiles stay reachable under Other.
+  const continents = [
+    {id:"europe", title:{cs:"Evropa", en:"Europe"}, codes:"ALB AND AUT BLR BEL BIH BGR HRV CZE DNK EST FIN FRA DEU GRC VAT HUN ISL IRL ITA LVA LIE LTU LUX MLT MDA MCO MNE NLD MKD NOR POL PRT ROU RUS SMR SRB SVK SVN ESP SWE CHE UKR GBR"},
+    {id:"north", title:{cs:"Severní Amerika", en:"North America"}, codes:"USA ATG BHS BRB BLZ CAN CRI CUB DMA DOM SLV GRD GTM HTI HND JAM MEX NIC PAN KNA LCA VCT TTO"},
+    {id:"south", title:{cs:"Jižní Amerika", en:"South America"}, codes:"ARG BOL BRA CHL COL ECU GUY PRY PER SUR URY VEN"},
+    {id:"asia", title:{cs:"Asie", en:"Asia"}, codes:"AFG ARM AZE BHR BGD BTN BRN KHM CHN CYP GEO IND IDN IRN IRQ ISR JPN JOR KAZ KWT KGZ LAO LBN MYS MDV MNG MMR NPL PRK OMN PAK PSE PHL QAT SAU SGP KOR LKA SYR TJK THA TLS TUR TKM ARE UZB VNM YEM"},
+    {id:"africa", title:{cs:"Afrika", en:"Africa"}, codes:"DZA AGO BEN BWA BFA BDI CPV CMR CAF TCD COM COG CIV COD DJI EGY GNQ ERI SWZ ETH GAB GMB GHA GIN GNB KEN LSO LBR LBY MDG MWI MLI MRT MUS MAR MOZ NAM NER NGA RWA STP SEN SYC SLE SOM ZAF SSD SDN TZA TGO TUN UGA ZMB ZWE"},
+    {id:"oceania", title:{cs:"Oceánie", en:"Oceania"}, codes:"AUS FJI KIR MHL FSM NRU NZL PLW PNG WSM SLB TON TUV VUT"},
+    {id:"other", title:{cs:"Ostatní", en:"Other"}, codes:""}
+  ];
+  const continentByCode = new Map(continents.flatMap(({id, codes}) => codes.split(" ").filter(Boolean).map(code => [code, id])));
   const countrySlugs = {CZE:"czechia",DEU:"germany",DNK:"denmark",FIN:"finland",FRA:"france",GBR:"united-kingdom",POL:"poland",SWE:"sweden",CHE:"switzerland",UKR:"ukraine",USA:"united-states",BRA:"brazil",ESP:"spain",JPN:"japan",NLD:"netherlands",NOR:"norway",GRC:"greece"};
   const copy = {
-    cs: { home:"Domů", compare:"Srovnání", map:"Mapa", cities:"Obce a města", country:"Země", deepDives:"Reporty", stories:"Příběhy", method:"Pokrytí", about:"O projektu", all:"Všechny profily", allMunicipalities:"Všechny obce", allDeepDives:"Všechny reporty",                                 czechBudget:"Český státní rozpočet", navigation:"Hlavní navigace", language:"Jazyk", searchCountry:"Hledat zemi", searchMunicipality:"Hledat obecní zemi", searchCountryPlaceholder:"Název země…", countryMatches:"profilů", municipalityMatches:"zemí", noCountryMatches:"Žádná země neodpovídá." },
+    cs: { home:"Domů", compare:"Srovnání", map:"Mapa", cities:"Obce a města", country:"Země", deepDives:"Reporty", stories:"Příběhy", method:"Pokrytí", about:"O projektu", all:"Všechny profily", allMunicipalities:"Všechny obce", allDeepDives:"Všechny reporty",                                 czechBudget:"Český státní rozpočet", navigation:"Hlavní navigace", language:"Jazyk", searchCountry:"Hledat zemi", searchMunicipality:"Hledat zemi v přehledu obcí", searchCountryPlaceholder:"Název země…", countryMatches:"profilů", municipalityMatches:"zemí", noCountryMatches:"Žádná země neodpovídá." },
     en: { home:"Home", compare:"Compare", map:"Map", cities:"Municipalities", country:"Country", deepDives:"Reports", stories:"Stories", method:"Coverage", about:"About", all:"All profiles", allMunicipalities:"All municipalities", allDeepDives:"All reports",                                 czechBudget:"Czech state budget", navigation:"Primary navigation", language:"Language", searchCountry:"Search countries", searchMunicipality:"Search municipality countries", searchCountryPlaceholder:"Country name…", countryMatches:"profiles", municipalityMatches:"countries", noCountryMatches:"No countries match." }
   };
   Object.assign(copy.cs,{coverageDepth:"Hloubka dat",depthDirectory:"Adresář",depthHeadline:"Souhrnné finance",depthItemized:"Položkový rozpočet"});
@@ -141,7 +153,7 @@
         const search = reopened.querySelector(".country-menu-search input");
         if (!search) return;
         search.value = query;
-        search.dispatchEvent(new Event("input"));
+        if (query) search.dispatchEvent(new Event("input"));
         search.focus();
       })
       .catch(() => { coverageLoaded = false; });
@@ -202,11 +214,6 @@
       const t = copy[lang];
       const nav = this.querySelector(".global-nav");
       if (!nav) return;
-      const countryLinks = [...countries].sort((a,b)=>a[lang === "en" ? 2 : 1].localeCompare(b[lang === "en" ? 2 : 1],lang)).map(([code, cs, en, flag]) => `<a href="${countryHref(code,lang)}" data-country-code="${code}">${flag ? `<img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async">` : ""}<span>${lang === "en" ? en : cs}</span></a>`).join("");
-      const municipalityLinks = municipalityCountries.map(([code, cs, en, flag, slug]) => {
-        const destination = slug ? `${assetRoot}municipalities/${slug}/?lang=${lang}` : `${assetRoot}municipalities/?lang=${lang}&country=${code}#directory`;
-        return `<a href="${destination}" data-country-code="${code}"><img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async"><span>${lang === "en" ? en : cs}</span>${depthIcon(municipalityDepth(code), t)}</a>`;
-      }).join("");
       const municipalityLegend = `<div class="municipal-depth-key"><strong>${t.coverageDepth}</strong>${depthIcon(1,t,true)}${depthIcon(2,t,true)}${depthIcon(3,t,true)}</div>`;
       const escapeText = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const reportGroups = reportMenuGroups.map(group => `<details class="report-menu-group" data-report-topic="${group.id}" open><summary><span>${escapeText(group.title[lang])}</span><span class="report-topic-count">${group.reports.length}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><ul>${group.reports.map(report => `<li><a data-report-slug="${report.slug}" href="${href(report.path, lang)}">${escapeText(report.title[lang])}</a></li>`).join("")}</ul></details>`).join("");
@@ -216,19 +223,94 @@
         ? `${href("methodology.html", lang)}&country=${encodeURIComponent(contextCountry)}#sources`
         : href("methodology.html", lang);
       nav.setAttribute("aria-label", t.navigation);
-      nav.innerHTML = `<details class="country-menu" data-global-nav="country"><summary><span class="menu-label">${t.country}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><div class="country-menu-panel menu-sheet"><div class="menu-side"><div class="menu-side-inner"><div class="country-menu-head"><span class="menu-side-title">${t.country}</span><span class="menu-side-meta">${countries.length} ${t.countryMatches}</span><a class="menu-side-cta" href="${assetRoot}?lang=${lang}#countries">${t.all}<span aria-hidden="true">→</span></a></div><div class="menu-side-links"><a class="capital-menu-feature" href="${href("cesky-rozpocet.html", lang)}"><b>CZ+</b><span>${t.czechBudget}</span></a><a class="capital-menu-feature" href="${href("money-flow.html", lang)}"><b>↗</b><span>${t.followMoney}</span></a></div></div></div><label class="country-menu-search"><span>${t.searchCountry}</span><input type="search" autocomplete="off" spellcheck="false" placeholder="${t.searchCountryPlaceholder}"><output aria-live="polite">${countries.length} ${t.countryMatches}</output></label><p class="country-menu-empty" hidden>${t.noCountryMatches}</p>${countryLinks}</div></details><details class="country-menu municipality-menu" data-global-nav="cities"><summary><span class="menu-label">${t.cities}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><div class="country-menu-panel menu-sheet"><div class="menu-side"><div class="menu-side-inner"><div class="country-menu-head"><span class="menu-side-title">${t.cities}</span><span class="menu-side-meta">${municipalityCountries.length} ${t.municipalityMatches}</span><a class="menu-side-cta" href="${href("municipalities/", lang)}">${t.allMunicipalities}<span aria-hidden="true">→</span></a></div>${municipalityLegend}</div></div><label class="country-menu-search"><span>${t.searchMunicipality}</span><input type="search" autocomplete="off" spellcheck="false" placeholder="${t.searchCountryPlaceholder}"><output aria-live="polite">${municipalityCountries.length} ${t.municipalityMatches}</output></label><p class="country-menu-empty" hidden>${t.noCountryMatches}</p>${municipalityLinks}</div></details><a href="${href("comparison.html", lang)}" data-global-nav="compare">${t.compare}</a><a href="${href("map.html", lang)}" data-global-nav="map">${t.map}</a>${reportsMenu}<a href="${href("stories/", lang)}" data-global-nav="stories">${t.stories}</a><a href="${methodologyHref}" data-global-nav="method">${t.method}</a><a href="${href("about.html", lang)}" data-global-nav="about">${t.about}</a>`;
+      const directory = (municipal) => {
+        const rows = municipal ? municipalityCountries : countries;
+        const title = municipal ? t.cities : t.country;
+        const label = municipal ? t.municipalityMatches : t.countryMatches;
+        const searchLabel = municipal ? t.searchMunicipality : t.searchCountry;
+        const side = municipal ? municipalityLegend : `<div class="menu-side-links">
+          <a class="capital-menu-feature" href="${href("cesky-rozpocet.html", lang)}"><b>CZ+</b><span>${t.czechBudget}</span></a>
+          <a class="capital-menu-feature" href="${href("money-flow.html", lang)}"><b>↗</b><span>${t.followMoney}</span></a>
+        </div>`;
+        return `<summary><span class="menu-label">${title}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="country-menu-panel menu-sheet">
+            <div class="menu-side"><div class="menu-side-inner"><div class="country-menu-head">
+              <span class="menu-side-title">${title}</span><span class="menu-side-meta">${rows.length} ${label}</span>
+              <a class="menu-side-cta" href="${municipal ? href("municipalities/", lang) : assetRoot + "?lang=" + lang + "#countries"}">${municipal ? t.allMunicipalities : t.all}<span aria-hidden="true">→</span></a>
+            </div>${side}</div></div>
+            <div class="country-menu-body">
+              <label class="country-menu-search">
+                <input type="search" aria-label="${searchLabel}" autocomplete="off" spellcheck="false" placeholder="${t.searchCountryPlaceholder}">
+                <output aria-live="polite">${rows.length} ${label}</output>
+              </label>
+              <p class="country-menu-empty" hidden>${t.noCountryMatches}</p>
+              <div class="country-groups"></div>
+            </div>
+          </div>`;
+      };
+      nav.innerHTML = `<details class="country-menu" data-global-nav="country">${directory(false)}</details>
+        <details class="country-menu municipality-menu" data-global-nav="cities">${directory(true)}</details>
+        <a href="${href("comparison.html", lang)}" data-global-nav="compare">${t.compare}</a><a href="${href("map.html", lang)}" data-global-nav="map">${t.map}</a>${reportsMenu}<a href="${href("stories/", lang)}" data-global-nav="stories">${t.stories}</a><a href="${methodologyHref}" data-global-nav="method">${t.method}</a><a href="${href("about.html", lang)}" data-global-nav="about">${t.about}</a>`;
       const active = activeSection(this);
       const activeItem = nav.querySelector(`[data-global-nav="${active}"]`);
       activeItem?.classList.add("active");
       if (activeItem?.matches("a")) activeItem.setAttribute("aria-current", "page");
       if (active === "country") nav.querySelector(".country-menu")?.classList.add("active");
       if (active === "cities") nav.querySelector(".municipality-menu")?.classList.add("active");
-      const fold=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase(lang==="cs"?"cs":"en");
-      nav.querySelectorAll(".country-menu").forEach(menu=>{
-        const search=menu.querySelector(".country-menu-search input"),output=menu.querySelector(".country-menu-search output"),empty=menu.querySelector(".country-menu-empty"),links=[...menu.querySelectorAll("a[data-country-code]")],label=menu.classList.contains("municipality-menu")?t.municipalityMatches:t.countryMatches;
-        const filter=()=>{const query=fold(search?.value),visible=links.filter(link=>{const match=!query||fold(link.textContent).includes(query)||Boolean(window.PSDCountryNames?.matches(link.dataset.countryCode,query));link.hidden=!match;return match;});if(output)output.textContent=`${visible.length} ${label}`;if(empty)empty.hidden=visible.length!==0;return visible;};
-        search?.addEventListener("input",filter);
-        search?.addEventListener("keydown",event=>{if(event.key==="Enter"){const visible=filter();if(visible.length===1){event.preventDefault();visible[0].click();}}else if(event.key==="Escape"){event.preventDefault();if(search.value){search.value="";filter();}else{menu.open=false;menu.querySelector("summary")?.focus();}}});
+      const fold = value => value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(lang);
+      const collator = new Intl.Collator(lang);
+      nav.querySelectorAll(".country-menu").forEach(menu => {
+        const municipal = menu.classList.contains("municipality-menu");
+        const search = menu.querySelector(".country-menu-search input");
+        const output = menu.querySelector(".country-menu-search output");
+        const empty = menu.querySelector(".country-menu-empty");
+        const groups = menu.querySelector(".country-groups");
+        const units = lang === "en" ? (municipal ? ["country","countries","countries"] : ["profile","profiles","profiles"])
+          : (municipal ? ["země","země","zemí"] : ["profil","profily","profilů"]);
+        const name = row => row[lang === "en" ? 2 : 1];
+        const rows = [...(municipal ? municipalityCountries : countries)].sort((a,b) => collator.compare(name(a), name(b)));
+        const link = row => {
+          const [code, , , flag, slug] = row;
+          const destination = !municipal ? countryHref(code, lang) : slug
+            ? `${assetRoot}municipalities/${slug}/?lang=${lang}`
+            : `${assetRoot}municipalities/?lang=${lang}&country=${code}#directory`;
+          const image = flag ? `<img src="${assetRoot}assets/flags/${flag}.svg" alt="" loading="lazy" decoding="async">` : "";
+          return `<a href="${destination}" data-country-code="${code}">${image}<span>${escapeText(name(row))}</span>${municipal ? depthIcon(municipalityDepth(code), t) : ""}</a>`;
+        };
+        const grouped = continents.map(({id, title}) => {
+          const members = rows.filter(([code]) => (continentByCode.get(code) || "other") === id);
+          if (!members.length) return "";
+          if (id === "north") members.sort(([a],[b]) => Number(b === "USA") - Number(a === "USA"));
+          return `<div class="country-group" data-continent="${id}">
+            <h3>${title[lang]}<span>${members.length}</span></h3>
+            <div class="continent-links" style="--half:${Math.ceil(members.length / 2)}">${members.map(link).join("")}</div>
+          </div>`;
+        }).join("");
+        groups.innerHTML = grouped;
+        const filter = () => {
+          const query = fold(search.value);
+          const matches = query ? rows.filter(row => fold(name(row)).includes(query) ||
+            row[0].toLowerCase() === query || window.PSDCountryNames?.matches(row[0], query)) : rows;
+          groups.classList.toggle("searching", Boolean(query));
+          groups.innerHTML = query ? matches.map(link).join("") : grouped;
+          const n = matches.length;
+          output.textContent = `${n} ${units[n === 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2]}`;
+          empty.hidden = matches.length !== 0;
+          // Keep the search in view even after scrolling through a long continent.
+          const panel = menu.querySelector(".country-menu-panel");
+          panel.scrollTop = Math.min(panel.scrollTop, groups.parentElement.offsetTop);
+        };
+        search.addEventListener("input", filter);
+        search.addEventListener("keydown", event => {
+          if (event.key === "Enter") {
+            const links = groups.querySelectorAll("a");
+            if (links.length === 1) { event.preventDefault(); links[0].click(); }
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            if (search.value) { search.value = ""; filter(); }
+            else { menu.open = false; menu.querySelector("summary").focus(); }
+          }
+        });
       });
       // Topic accordions keep a small-screen menu short; the desktop menu shows all links.
       this.reportMedia?.removeEventListener("change", this.syncReportTopics);
@@ -267,14 +349,14 @@
     }
   }
 
-  const headerStylesHref = `${assetRoot}site-header.css?v=20261209-menu-sheets`;
+  const headerStylesHref = `${assetRoot}site-header.css?v=20261227-continent-menus`;
   const existingHeaderStyles = document.querySelector("link[data-psd-site-header]") || document.querySelector('link[rel="stylesheet"][href*="site-header.css"]');
   if (existingHeaderStyles) {
     // Older open pages can still reference the old header CSS. Upgrade its cache key
     // when the new navigation loads; preserve staging's content-addressed URLs.
     existingHeaderStyles.dataset.psdSiteHeader = "true";
     const version = new URL(existingHeaderStyles.href).searchParams.get("v") || "";
-    if (!/^[a-f0-9]{16,}$/.test(version) && version !== "20261209-menu-sheets") existingHeaderStyles.href = headerStylesHref;
+    if (!/^[a-f0-9]{16,}$/.test(version) && version !== "20261227-continent-menus") existingHeaderStyles.href = headerStylesHref;
   } else {
     const styles = document.createElement("link");
     styles.rel = "stylesheet";
