@@ -9,8 +9,14 @@ import { test, expect } from "@playwright/test";
 
 const ATLAS = "/methodology.html?lang=en";
 
-async function atlas(page) {
-  await page.goto(ATLAS, { waitUntil: "domcontentloaded" });
+async function atlas(page, url = ATLAS) {
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  // The registry and geometry load asynchronously after the deferred scripts run.
+  // Propagate fetch failures and start the visibility check once both inputs exist.
+  await page.evaluate(async () => {
+    const [registry, geometry] = await window.psdTransparencyDataPromise;
+    if (!registry?.countries?.length || !geometry) throw new Error("Missing atlas inputs");
+  });
   await expect(page.locator("#transparency-atlas .atlas-table tbody tr").first()).toBeVisible();
 }
 
@@ -67,7 +73,7 @@ test("the atlas explains the marker in both languages", async ({ page }) => {
   await atlas(page);
   await expect(page.locator("#transparency-atlas .atlas-research-notes")).toContainText("adds no bonus");
 
-  await page.goto("/methodology.html?lang=cs", { waitUntil: "domcontentloaded" });
+  await atlas(page, "/methodology.html?lang=cs");
   await expect(page.locator("#transparency-atlas .atlas-research-notes")).toContainText("nepřidává žádný bonus");
 });
 
