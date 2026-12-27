@@ -13,12 +13,18 @@ export const groups = {
   // the about page; the candidate-image contract then loads the home page and a story
   // from the built image. A broken header script fails all of them.
   shell: ['tests/browser/shared-navigation.spec.mjs', 'tests/browser/reports-menu.spec.mjs', 'tests/browser/stories.spec.mjs'],
+  trade: ['tests/browser/trade.spec.mjs', 'tests/browser/chart-explorer.spec.mjs'],
   reports: ['tests/browser/reports-menu.spec.mjs'],
 };
 const componentSpecs=()=>new Set([...Object.values(groups).flat(),...registry.consumers.flatMap(consumer=>consumer.tests)]);
 // Notes that are never served: the repository root and tooling directories.
 const NOTES = /^(?:[^/]+|(?:scripts|pipeline|tests)\/.+)\.md$/;
 const SHELL = new Set(['global-nav.js', 'global-footer.js', 'site-header.css', 'reports-menu.css']);
+// The component server carries both pages, product snapshot and trade API fixtures.
+const TRADE = new Set([
+  'trade-services.js', 'trade-services.css', 'trade-deep-dive.css',
+  'deep-dives/product-markets/index.html', 'trade-product-intelligence.js', 'trade-product-intelligence.css',
+]);
 const REPORTS_INDEX = new Set(['deep-dives/index.html', 'deep-dives.js', 'deep-dives/reports.json', 'scripts/build-reports-index.mjs']);
 export function selectVerification(files) {
   const selected = new Set(['navigation']);
@@ -29,6 +35,7 @@ export function selectVerification(files) {
     else if (declared.length && /^(stories\/|content\/stories\/)/.test(file)) selected.add('stories');
     else if (/^(stories\.(?:js|css)$|scripts\/publish-stories\.mjs$|tests\/(?:browser|unit)\/stories\.spec\.mjs$)/.test(file)) selected.add('stories');
     else if (declared.length) { /* declaredSpecs below owns the focused consumer coverage */ }
+    else if (TRADE.has(file)) selected.add('trade');
     else if (SHELL.has(file)) selected.add('shell');
     else if (REPORTS_INDEX.has(file)) selected.add('reports');
     else if (NOTES.test(file)) { /* not served and not executed */ }

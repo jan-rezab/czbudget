@@ -39,3 +39,16 @@ test('notes and component-proven tests do not force the exhaustive gate',()=>{
   const unit=selectVerification(['tests/api/russia-trade.spec.mjs','tests/unit/chart-registry.spec.mjs']);
   assert.deepEqual([unit.lane,unit.unit],['component',['tests/api/russia-trade.spec.mjs','tests/unit/chart-registry.spec.mjs']]);
 });
+
+test('trade services and product markets select both consumers and navigation',()=>{
+  for(const file of ['trade-services.js','trade-services.css','trade-deep-dive.css',
+    'trade-product-intelligence.js','trade-product-intelligence.css','deep-dives/product-markets/index.html']) {
+    const plan=selectVerification([file]);
+    assert.equal(plan.lane,'component',file);
+    assert.deepEqual(plan.specs,['tests/browser/chart-explorer.spec.mjs',
+      'tests/browser/shared-navigation.spec.mjs','tests/browser/trade.spec.mjs']);
+    for(const broad of ['server/index.mjs','styles.css','cloudbuild.yaml',
+      'data/trade/product-intelligence.v1.json','deep-dives/unregistered/index.html'])
+      assert.equal(selectVerification([file,broad]).lane,'full',broad);
+  }
+});

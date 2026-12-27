@@ -5,8 +5,10 @@ import { selectVerification, groups } from './verification-plan.mjs';
 const planPath=process.argv[2];
 const plan=planPath ? JSON.parse(readFileSync(planPath,'utf8')) : {groups:Object.keys(groups)};
 const expected=plan.files ? selectVerification(plan.files) : plan;
-// A diff can delete a test; run what the candidate still contains.
-const specs=[...new Set(expected.specs || expected.groups.flatMap(group=>groups[group]||[]))].filter(existsSync);
+// A missing selected spec must never reduce the gate to navigation alone.
+const required = new Set(expected.specs || expected.groups.flatMap(group=>groups[group]||[]));
+for(const file of required) if(!existsSync(file)) throw new Error('Missing selected browser spec: '+file);
+const specs=[...required];
 const unit=(expected.unit || []).filter(existsSync);
 if(!specs.length) throw new Error('Empty component gate is forbidden');
 const started=Date.now();

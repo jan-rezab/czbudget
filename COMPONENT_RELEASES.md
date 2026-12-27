@@ -81,8 +81,9 @@ The first release cannot revoke responses already cached under an older policy.
 ## Verification selection
 
 `node scripts/verification-plan.mjs <base-sha> <head-sha>` computes the affected
-families from an explicit ancestor base. Chart-only and story-only edits use the
-component lane. Navigation smoke is always included. For routine releases, push
+families from an explicit ancestor base. The component lane covers registered charts, stories, the shared shell, the reports
+index and the trade report components listed in verification-plan.mjs. Product markets
+and trade services select trade, chart explorer and navigation tests on desktop and mobile. Navigation smoke is always included. For routine releases, push
 the committed component change after local checks: production runs this lane
 alongside image creation and blocks rollout on any failure. A separate
 `submit-ui-verification.sh` run is optional preview work, not a release prerequisite.
@@ -111,14 +112,10 @@ Record actual timing before claiming a speedup. Full structural migrations can
 take longer and must not be disguised as routine component changes. Evidence
 must identify exact SHA, base, test contract and active fixture releases.
 
-The full lane has four browser batches on the existing 8 GB worker, each with
-four parallel browser workers and one data-server cache. Batches run sequentially
-and release their process trees between runs. Each batch has a 90-second no-output
-watchdog, seven-minute Playwright deadline and eight-minute outer command deadline.
-The browser Cloud Build step is capped at eighteen minutes, the entire full build
-at twenty minutes, and queue time at ten minutes. A stalled run must fail, not
-silently consume forty minutes. These caps do not apply to the independent data
-plane. A larger worker needs a regional quota change and is not assumed available.
+Production runs the full browser suite after the image checks, with 16 workers,
+zero retries and a seven-minute Playwright timeout. The component suite runs
+alongside image creation. Record queue, execution, promotion and live acceptance
+separately. A missing selected browser spec blocks component verification.
 
 Do not start duplicate builds for the same candidate. A failed candidate needs a
 new commit and new verification. The production image is tested before immutable
