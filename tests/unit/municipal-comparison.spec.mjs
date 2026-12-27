@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {allocate,resident,record,put,stats,directory,benchmark,czech,lines} from "../../lib/municipal-comparison.mjs";
+import {comparisonSet, preferredRule, selectPeers} from "../../lib/municipal-peers.mjs";
 import {cases,sources} from "../../lib/municipal-example.mjs";
 import {fields,parser,files,readRelease,native,munifi} from "../../lib/municipal-releases.mjs";
 import {municipalityPage} from "../../server/municipality-page.mjs";
@@ -42,12 +43,12 @@ test("equal weights, ties, sample sizes, zeros and incompatible years or scopes"
   const set=[...rows,{...other,year:2024},{...other,stage:"enacted"},{...other,currency:"DKK"},
     {...other,scope:"region"},sample(80,null)];
   const all=stats(set,rows[0],"expenditure","total",true);
-  assert.deepEqual([all.eligible,all.n,all.median,all.low.length,all.bottom,all.top],[21,20,9.5,3,1,18.5]);
-  assert.equal(stats(set,rows[0],"expenditure","total",false).n,21);
+  assert.deepEqual([all.eligible,all.n,all.median,all.low.length,all.bottom,all.top],[20,19,10,2,1,19]);
+  assert.equal(stats(set,rows[0],"expenditure","total",false).n,20);
   assert.equal(stats(rows.slice(0,2),rows[0],"expenditure","total",true).median,null);
   assert.equal(stats(rows.slice(0,9),rows[0],"expenditure","total",true).bottom,null);
   assert.equal(stats(rows,rows[0],"absent","total",false).n,0);
-  assert.equal(stats([79,80,120,121].map(n=>sample(n,n)),rows[0],"expenditure","total",true,true).n,2);
+  assert.equal(stats([79,80,120,121].map(n=>sample(n,n)),rows[0],"expenditure","total",true,true).n,4);
 });
 test("latest published year governs directory amounts, absent data cannot become zero",()=>{
   const data={country:{code:"ESP"},defaults:{years:[2025,2026],currency:"EUR"},entities:[
@@ -155,7 +156,7 @@ test("English councils use a single subclass and convert net GBP thousands, blan
   assert.equal(rows[0].metrics.get("RS_totsx_net_exp").total,123000);
   assert.equal(rows[0].metrics.get("RS_edu_net_exp").total,0);
   assert.equal(rows[1].metrics.has("RS_edu_net_exp"),false);
-  assert.equal(stats(rows,rows[0],"RS_totsx_net_exp","total",false).eligible,1);
+  assert.equal(stats(rows,rows[0],"RS_totsx_net_exp","total",false).eligible,0);
 });
 test("Irish current budget and Slovenian parent account omit revenue and nested sums",()=>{
   const p=parser("IRL",native.IRL);
@@ -187,4 +188,28 @@ test("a multipart release with missing second shard is never displayed",async t=
   const [row]=await read();
   assert.equal(row.metrics.get("expenditure").total,12);
   assert.equal(row.metrics.get("revenue").total,11);
+});
+
+test("both views use identical weights, outlier rules, accounting basis and self exclusion",()=>{
+  for (const iso of "CZE FRA ESP BRA ITA GEO PER BOL CHL COL CRI SLV GTM JPN MEX KOR USA DEU DNK POL SWE UKR NLD FIN NOR".split(" ")) {
+    for(const population of [100,10000,null]) {
+      const stage=iso==="ITA"?"paid":"actual";
+      const data={country:{code:iso,stages:[stage==="paid"?"cash":stage]},defaults:{currency:"EUR",years:[2025]},
+        entities:Array.from({length:15},(_,i)=>({code:String(i),name:"Town "+i,population:i?100+i:population,
+          expenditure:i?100+i:population?100:500,revenue:130,balance:iso==="JPN"?123:null}))};
+      const rows=directory(data,iso);
+      const subject=rows[0];
+      assert.equal(subject.stage,stage);
+      const set=comparisonSet({...data.entities[0],country:iso,currency:"EUR",year:2025,basis:stage},data);
+      const rule=preferredRule(set);
+      const group=selectPeers(set,rule);
+      const result=stats(rows,subject,"expenditure","total",!!population,true);
+      assert.equal(rule,population===100?"population":population?"nearest":"nearestSpend");
+      assert.equal(result.rule,rule);
+      assert.equal(result.n,group.length,iso);
+      assert.equal(group.some(g=>g.code===subject.code),false);
+      assert.equal(result.median,population?1:109.5,iso);
+      if(iso==="JPN")assert.equal(subject.metrics.get("balance").total,set.own.balance);
+    }
+  }
 });

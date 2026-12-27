@@ -19,7 +19,7 @@ for (const lang of ["en", "cs"]) test(`${lang} report cards show their own light
     await expect(image).toHaveAttribute('loading', 'lazy');
     await expect(image).toHaveAttribute('alt', `${report.title[lang]} — ${catalogue.chrome.headlinePreview[lang]}`);
   }
-  const education = page.locator('#education img');
+  const education = page.locator('#education img[data-report-preview]');
   await education.scrollIntoViewIfNeeded();
   await expect.poll(() => education.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await page.locator('#education').click();
@@ -109,4 +109,22 @@ test("Czech catalogue supports accent-insensitive search and keeps report langua
   await expect(page.locator("#education")).toHaveAttribute("href", /lang=cs/);
   await expect(page.locator(".reports-feature")).toHaveAttribute("href", /lang=cs/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+for (const lang of ["cs","en"]) test("report types and PSD icons match the menu · "+lang, async ({page})=>{
+  await page.goto("/deep-dives/?lang="+lang);
+  const menu=page.locator('psd-site-header .reports-menu');
+  await menu.locator(":scope > summary").click();
+  await expect(menu.locator("[data-report-slug] img")).toHaveCount(listedReports.length);
+  await menu.locator('[data-report-kind="comparison"]').click();
+  const matches=listedReports.filter(r=>r.type==="comparison");
+  await expect(page.locator(".deep-card:visible")).toHaveCount(matches.length);
+  await expect(page.locator(".report-types [data-type=comparison]")).toHaveAttribute("aria-pressed","true");
+  await page.locator("#report-search").fill(lang==="cs"?"skolstvi":"education");
+  await expect(page.locator(".deep-card:visible")).toHaveCount(1);
+  await expect(page.locator("#education header img")).toHaveJSProperty("complete",true);
+  expect(await page.locator("#education header img").evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  await page.locator("#report-search").fill("");
+  await page.locator('.report-types [data-type=""]').click();
+  await expect(page.locator(".deep-card:visible")).toHaveCount(listedReports.length);
 });

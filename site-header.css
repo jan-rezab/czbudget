@@ -61,7 +61,7 @@ psd-site-header .site-header.has-global-nav .reports-menu details.report-menu-gr
 psd-site-header .site-header.has-global-nav .reports-menu details.report-menu-group:not([open])>summary>.menu-chevron{transform:rotate(45deg)}
 psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
 psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li{margin:0;padding:0;min-width:0}
-psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li a{display:block;margin:0 -8px;padding:8px;border:0;border-radius:3px;background:none;color:var(--ink,#171918);font:500 calc(12px + 1pt)/1.4 Arial,sans-serif;text-decoration:none;text-transform:none;letter-spacing:0}
+psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li a{display:flex;align-items:flex-start;gap:10px;margin:0 -8px;padding:8px;border:0;border-radius:3px;background:none;color:var(--ink,#171918);font:500 calc(12px + 1pt)/1.4 Arial,sans-serif;text-decoration:none;text-transform:none;letter-spacing:0}
 psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li a:hover,psd-site-header .site-header.has-global-nav .reports-menu .report-menu-group li a[aria-current="page"]{background:var(--paper,#f1ede3)}
 @media(max-width:1000px){
   psd-site-header .site-header.has-global-nav .reports-menu-panel{top:calc(100% + 6px);max-height:calc(100dvh - 100% - 12px);padding:22px}
@@ -210,3 +210,17 @@ psd-site-header .site-header.has-global-nav .reports-menu-panel.menu-sheet>.repo
   psd-site-header .site-header.has-global-nav .country-menu .menu-side-cta span{display:none}
   psd-site-header .country-group h3{font-size:14px}
 }
+
+psd-site-header .reports-menu a[data-report-slug] img{flex:0 0 21px;color:inherit;margin-top:-1px}
+
+psd-site-header .site-header.has-global-nav .menu-side .report-type-links{display:grid;gap:2px;margin-top:8px}
+psd-site-header .site-header.has-global-nav .menu-side .report-type-links strong{color:#ccc9c0;font:700 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+psd-site-header .site-header.has-global-nav .menu-side .report-type-links a{text-transform:none;letter-spacing:normal;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;color:#faf7ef;font:500 13px/1.4 Arial,sans-serif;text-decoration:none;border:0;border-top:1px solid #ffffff24;background:transparent}
+psd-site-header .site-header.has-global-nav .menu-side .report-type-links b{font:600 12px monospace;color:#c3d656}
+psd-site-header .site-header.has-global-nav .menu-side .report-type-links a:is(:hover,:focus-visible,[aria-current]){color:#d2e273;text-decoration:underline}
+@media(max-width:980px){
+  psd-site-header .site-header.has-global-nav .menu-side .report-type-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+  psd-site-header .site-header.has-global-nav .menu-side .report-type-links strong{grid-column:1/-1}
+  psd-site-header .site-header.has-global-nav .menu-side .report-type-links a{min-height:44px;box-sizing:border-box}
+}
+body:has(psd-site-header .global-nav details[open]) .dr-launch{visibility:hidden}

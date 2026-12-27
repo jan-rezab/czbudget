@@ -7,6 +7,7 @@
 //
 // The generated regions are delimited by BEGIN/END markers. Edit the registry,
 // never the region.
+import { createHash } from "node:crypto";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -49,6 +50,27 @@ for (const report of registry.reports) {
 }
 
 // ------------------------------------------------------------- registry sanity
+const sprite = await readFile(path.join(root,"assets/psd-icons.svg"),"utf8");
+const iconsPath = "assets/psd-icons.svg?v=" + createHash("sha256").update(sprite).digest("hex");
+// Separate artwork lets later additions keep the shared sprite cached.
+const iconOverrides = {};
+for (const slug of ["food-security"].filter(id => listedReports.some(report => report.slug === id))) {
+  const name = `assets/psd-${slug}.svg`;
+  const bytes = await readFile(path.join(root,name));
+  iconOverrides[slug] = name+"?v="+createHash("sha256").update(bytes).digest("hex");
+}
+const icon = slug => `<img alt="" aria-hidden="true" width="32" height="32" src="/${iconOverrides[slug] || iconsPath+"#"+slug}">`;
+const iconIds = [...sprite.matchAll(/<view id="([a-z-]+)"/g)].map(m=>m[1]);
+if (new Set(iconIds).size !== iconIds.length) problems.push("Duplicate icon");
+put("allTypes", {cs:"Všechny typy",en:"All types"});
+for (const [id,label] of Object.entries(registry.types)) {
+  if (!label.cs || !label.en || !/^[a-z]+$/.test(id)) problems.push("Invalid type "+id);
+  put("type"+cap(id),label);
+}
+for (const r of listedReports) {
+  if (!Object.hasOwn(registry.types,r.type)) problems.push("Missing type for "+r.slug);
+  if (!iconIds.includes(r.slug) && !Object.hasOwn(iconOverrides,r.slug)) problems.push("Missing icon for "+r.slug);
+}
 const seen = new Set();
 for (const report of registry.reports) {
   if (report.listing && !["reports", "stories", "hidden"].includes(report.listing)) problems.push(`${report.slug}: unknown listing ${report.listing}`);
@@ -85,11 +107,12 @@ for (const page of pages) if (!registered.has(page)) problems.push(`Page deep-di
 // ------------------------------------------------------------------ index.html
 const preview = (report) => report.preview?.unavailable
   ? `<div class="report-chart-preview preview-unavailable"><span data-deep-copy="previewUnavailable">${escapeHtml(registry.chrome.previewUnavailable.cs)}</span></div>`
-  : `<figure class="report-chart-preview"><img src="../${report.preview.cs}" data-report-preview="${report.key}" data-preview-cs="../${report.preview.cs}" data-preview-en="../${report.preview.en}" alt="${escapeHtml(report.title.cs)} — ${escapeHtml(registry.chrome.headlinePreview.cs)}" width="640" height="320" loading="lazy" decoding="async"><figcaption><span data-deep-copy="headlinePreview">${escapeHtml(registry.chrome.headlinePreview.cs)}</span><span><span data-deep-copy="previewSnapshot">${escapeHtml(registry.chrome.previewSnapshot.cs)}</span> · <time datetime="${report.preview.source.cs.capturedAt.slice(0, 10)}">${report.preview.source.cs.capturedAt.slice(0, 10).split("-").reverse().join(".")}</time></span></figcaption></figure>`;
+  : `<figure class="report-chart-preview"><img src="../${report.preview.cs}" data-report-preview="${report.key}" data-preview-cs="../${report.preview.cs}" data-preview-en="../${report.preview.en}" alt="${escapeHtml(report.title.cs)} — ${escapeHtml(registry.chrome.headlinePreview.cs)}" width="640" height="320" loading="lazy" decoding="async"><figcaption><span data-deep-copy="headlinePreview">${escapeHtml(registry.chrome.headlinePreview.cs)}</span><span><span data-deep-copy="previewSnapshot">${escapeHtml(registry.chrome.previewSnapshot.cs)}</span> · <time datetime="${report.preview.source.cs.capturedAt.slice(0, 10)}">${report.preview.source.cs.capturedAt.slice(0, 10).split("-").reverse().map(Number).join(". ")}</time></span></figcaption></figure>`;
 const card = (report) => {
   const place = report.place ? `<em class="deep-card-place" data-deep-copy="place${cap(report.key)}">${escapeHtml(report.place.cs)}</em>` : "";
-  return `<a class="deep-card available" id="${report.slug}" data-deep-link href="${report.href}">`
-    + `<header><span data-deep-copy="source${cap(report.key)}">${escapeHtml(report.source.cs)}</span><b>${escapeHtml(report.badge)}</b></header>`
+  return `<a class="deep-card available" id="${report.slug}" data-report-type="${report.type}" data-deep-link href="${report.href}">`
+    + `<header>${icon(report.slug)}<span data-deep-copy="source${cap(report.key)}">${escapeHtml(report.source.cs)}</span><b>${escapeHtml(report.badge)}</b></header>`
+    + `<small class="report-kind" data-deep-copy="type${cap(report.type)}">${escapeHtml(registry.types[report.type].cs)}</small>`
     + `${place}<h4 data-deep-copy="${report.key}">${escapeHtml(report.title.cs)}</h4>`
     + `<p data-deep-copy="${report.key}Copy">${escapeHtml(report.card.cs)}</p>`
     + preview(report)
@@ -142,6 +165,10 @@ const catalogueIntro = () => {
     + `<span class="reports-feature-source" data-deep-copy="source${cap(featured.key)}">${escapeHtml(featured.source.cs)}</span></a></section>`
     + `<div class="reports-discovery" id="report-library"><div class="reports-tools"><p class="reports-total"><b>${listedReports.length}</b> ${text('reportLibrary')}</p>`
     + `<label class="reports-search" hidden><span data-deep-copy="searchReports">${escapeHtml(registry.chrome.searchReports.cs)}</span><input type="search" id="report-search" autocomplete="off" aria-controls="reports-results"></label></div>`
+    + `<div class="report-types" hidden role="group" aria-labelledby="reports-title">${["",...Object.keys(registry.types)].map(id=>{
+      const key=id?"type"+cap(id):"allTypes";
+      return `<button type="button" aria-controls="reports-results" aria-pressed="${!id}" data-type="${id}"><span data-deep-copy="${key}">${escapeHtml(copy.cs[key])}</span> <b>${listedReports.filter(r=>!id||r.type===id).length}</b></button>`;
+    }).join("")}</div>`
     + `<nav class="reports-topics" aria-label="${escapeHtml(registry.chrome.browseReports.cs)}">${topics.map(cluster => `<a href="#topic-${cluster.id}" data-deep-copy="cluster${cap(cluster.id)}Title">${escapeHtml(cluster.title.cs)}</a>`).join('')}</nav></div>`;
 };
 const indexBlock = catalogueIntro() + `<div id="reports-results">` + listedShelves
@@ -162,7 +189,8 @@ const menuGroups = listedShelves.flatMap(shelf => shelf.clusters.map(cluster => 
     .map(report => ({ slug: report.slug, path: report.navPath, title: report.title })),
 })));
 const storyPaths = registry.reports.filter(report => report.listing === "stories").map(report => "/" + report.navPath.split("?")[0]);
-const menuBlock = `  const reportMenuGroups = ${JSON.stringify(menuGroups)};\n  const storyReportPaths = ${JSON.stringify(storyPaths)};`;
+const reportTypes=Object.entries(registry.types).map(([id,title])=>({id,title,count:listedReports.filter(r=>r.type===id).length}));
+const menuBlock = `  const reportTypes = ${JSON.stringify(reportTypes)};\n  const reportIconsPath = "${iconsPath}";\n  const reportIconOverrides = ${JSON.stringify(iconOverrides)};\n  const reportMenuGroups = ${JSON.stringify(menuGroups)};\n  const storyReportPaths = ${JSON.stringify(storyPaths)};`;
 const targets = [
   { file: "global-nav.js", begin: "/* BEGIN GENERATED REPORT MENU */", end: "/* END GENERATED REPORT MENU */", body: menuBlock },
   { file: "deep-dives/index.html", begin: "<!-- BEGIN GENERATED REPORTS -->", end: "<!-- END GENERATED REPORTS -->", body: indexBlock },

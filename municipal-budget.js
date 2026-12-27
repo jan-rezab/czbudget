@@ -263,7 +263,7 @@
       },
       plan: {revenue: row.revenue_approved, expenditure: row.expense_approved},
     };
-    import('/lib/municipal-peer-panel.mjs?v=2569aeef22a673114347dc95911752bab06755e3700f46dccad0edcbf4e9f121')
+    import('/lib/municipal-peer-panel.mjs?v=04b4216b83588ac367650248a7111f8e7b2d8fc61fae89c088f9d56a7a4d6fc3')
       .then(module => module.mount(peerHost, options))
       .catch(() => { peerHost.textContent = T('Comparison unavailable.', 'Srovnání není dostupné.'); });
     const rate = fxData?.rates?.CZE?.years?.[state.year]?.local_per_usd;

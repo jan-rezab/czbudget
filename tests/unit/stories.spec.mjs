@@ -131,3 +131,16 @@ test('story and hidden reports leave the report catalogue while Rosling remains'
   assert.ok(links.includes('rosling'));
   assert.ok(!index.includes('href="#topic-us"'));
 });
+
+test("every listed report has its own icon and bilingual report type",async()=>{
+  const registry=JSON.parse(await read("deep-dives/reports.json"));
+  const sprite=await read("assets/psd-icons.svg");
+  const icons=[...sprite.matchAll(/<view id="([a-z-]+)" viewBox="([^"]+)"/g)];
+  const ids=new Set(icons.map(m=>m[1]));
+  assert.equal(ids.size,icons.length);
+  assert.equal(new Set(icons.map(m=>m[2])).size,icons.length);
+  for(const r of registry.reports.filter(r=>!r.listing || r.listing==="reports")) {
+    if (!ids.has(r.slug)) assert.match(await read(`assets/psd-${r.slug}.svg`), /<svg [^>]*viewBox="0 0 24 24"/);
+    assert.ok(registry.types[r.type].en && registry.types[r.type].cs);
+  }
+});

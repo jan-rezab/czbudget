@@ -4,7 +4,7 @@
     sharedComponents.navigation.refresh();
     return;
   }
-  const scriptUrl = document.currentScript?.src || new URL("global-nav.js", location.href).href;
+  const scriptUrl = document.currentScript?.src || location.href;
   const assetRoot = new URL(".", scriptUrl).href;
   function ensureSharedFooter() {
     const existing = document.querySelector("body > footer[data-global-footer]");
@@ -23,8 +23,10 @@
   }
   const globalFooter = ensureSharedFooter();
   globalFooter.dataset.sharedComponent = "footer";
-  const compactFooterStyles = `${assetRoot}global-footer.css?v=20260825-shared-lifecycle`;
-  const existingFooterStyles = document.querySelector('link[href*="global-footer.css"]');
+  const compactFooterStyles = `${assetRoot}global-footer.css?v=0edd058e6247880034518544ef958021831600db0e20d4128f9244ea853d1f0a`;
+  const stylesheet = url => [...document.querySelectorAll("link[rel=stylesheet][href]")].find(
+    link => new URL(link.href).pathname === new URL(url).pathname);
+  const existingFooterStyles = stylesheet(compactFooterStyles);
   if (existingFooterStyles) existingFooterStyles.href = compactFooterStyles;
   else {
     const footerStyles = document.createElement("link");
@@ -37,9 +39,10 @@
       sharedComponents.footer.render();
       return;
     }
-    if (document.querySelector('script[src*="global-footer.js"]')) return;
+    const url = `${assetRoot}global-footer.js?v=ada90f042646672992c4a6c542b5886934caef9bcec3618224a2890782d5e3a1`;
+    if ([...document.scripts].some(s=>s.src && new URL(s.src).pathname===new URL(url).pathname)) return;
     const footerScript = document.createElement("script");
-    footerScript.src = `${assetRoot}global-footer.js?v=20260825-shared-lifecycle`;
+    footerScript.src = url;
     footerScript.dataset.sharedComponentLoader = "footer";
     document.head.append(footerScript);
   };
@@ -110,6 +113,9 @@
   Object.assign(copy.cs,{search:"Hledat",reportsCount:(n,g)=>`${n} reportů · ${g} témat`,followMoney:"Sledujte tok peněz"});
   Object.assign(copy.en,{search:"Search",reportsCount:(n,g)=>`${n} reports · ${g} topics`,followMoney:"Follow the money"});
   /* BEGIN GENERATED REPORT MENU */
+  const reportTypes = [{"id":"comparison","title":{"cs":"Srovnání","en":"Comparisons"},"count":7},{"id":"flows","title":{"cs":"Finanční toky","en":"Money flows"},"count":4},{"id":"trends","title":{"cs":"Časové řady","en":"Time series"},"count":5},{"id":"explorer","title":{"cs":"Datové průzkumníky","en":"Data explorers"},"count":8},{"id":"analysis","title":{"cs":"Analýzy","en":"Analysis"},"count":3},{"id":"model","title":{"cs":"Interaktivní modely","en":"Interactive models"},"count":2}];
+  const reportIconsPath = "assets/psd-icons.svg?v=dab93be52a8bc73cac9eb364f2b79921312e2039470d61dbe9e8573a3915fdca";
+  const reportIconOverrides = {};
   const reportMenuGroups = [{"id":"spend","title":{"cs":"Kam peníze jdou","en":"Where the money goes"},"reports":[{"slug":"education","path":"deep-dives/education/","title":{"cs":"Školství","en":"Education"}},{"slug":"health","path":"deep-dives/health/?code=CZE","title":{"cs":"Zdraví","en":"Health"}},{"slug":"transportation","path":"deep-dives/transportation/?code=CZE","title":{"cs":"Doprava","en":"Transportation"}},{"slug":"defense","path":"deep-dives/defense/?code=USA","title":{"cs":"Výdaje na obranu","en":"Defense spending"}},{"slug":"redistribution","path":"deep-dives/redistribution/?code=CZE","title":{"cs":"Daně, transfery a příjmová nerovnost","en":"Taxes, transfers and income inequality"}}]},{"id":"raise","title":{"cs":"Odkud peníze jsou","en":"Where the money comes from"},"reports":[{"slug":"funding","path":"deep-dives/funding/","title":{"cs":"Jak peníze dorazí ke službám","en":"How money reaches services"}},{"slug":"revenue","path":"deep-dives/revenue/?code=CZE","title":{"cs":"Odkud stát bere peníze","en":"Where the state gets its money"}},{"slug":"tax-burden","path":"deep-dives/tax-burden/?code=CZE","title":{"cs":"Daňové zatížení","en":"Tax burden"}},{"slug":"eu-budget","path":"deep-dives/eu-budget/?code=CZE","title":{"cs":"Peníze mezi zeměmi a EU","en":"Money between countries and the EU"}},{"slug":"deficits","path":"deep-dives/deficits/","title":{"cs":"Schodky vlád od roku 1950","en":"Government deficits since 1950"}}]},{"id":"economy","title":{"cs":"Ekonomika, průmysl a obchod","en":"Economy, industry and trade"},"reports":[{"slug":"job-market","path":"deep-dives/job-market/?country=USA","title":{"cs":"Kde lidé pracují a kdo je zaměstnává","en":"Where people work and who employs them"}},{"slug":"economy","path":"deep-dives/economy/?code=CZE","title":{"cs":"Ekonomika v kontextu","en":"Economy in context"}},{"slug":"industry","path":"deep-dives/industry/?code=CZE&channel=eurostat","title":{"cs":"Průmysl měsíc po měsíci","en":"Industry month by month"}},{"slug":"industrial-diagnostics","path":"deep-dives/industry/diagnostics/","title":{"cs":"Uvnitř průmyslu","en":"Inside industry"}},{"slug":"trade","path":"deep-dives/trade/?code=DEU","title":{"cs":"Zahraniční obchod","en":"Foreign trade"}},{"slug":"energy-trade","path":"deep-dives/energy-trade/","title":{"cs":"Světový obchod s ropou a plynem","en":"World oil and gas trade"}},{"slug":"russia-trade","path":"deep-dives/russia-trade/","title":{"cs":"Obchod kolem Ruska","en":"Trade around Russia"}},{"slug":"automotive","path":"deep-dives/automotive/","title":{"cs":"Automobilový průmysl","en":"Automotive"}},{"slug":"product-markets","path":"deep-dives/product-markets/","title":{"cs":"Globální produktové trhy","en":"Global product markets"}}]},{"id":"society","title":{"cs":"Společnost a stát","en":"Society and the state"},"reports":[{"slug":"ageing","path":"deep-dives/ageing/?code=CZE","title":{"cs":"Stárnutí populace","en":"Population ageing"}},{"slug":"migration","path":"deep-dives/migration/","title":{"cs":"Evropská migrace","en":"European migration"}},{"slug":"european-politics","path":"deep-dives/european-politics/?code=CZE","title":{"cs":"Evropská politika","en":"European politics"}},{"slug":"state-owned-enterprises","path":"deep-dives/state-owned-enterprises/","title":{"cs":"Státní podniky","en":"State-owned enterprises"}},{"slug":"capital-cities","path":"deep-dives/capital-cities/?city=prague-cz","title":{"cs":"Hlavní města","en":"Capital cities"}},{"slug":"rosling","path":"deep-dives/rosling/","title":{"cs":"Pocta Hansi Roslingovi","en":"A tribute to Hans Rosling"}}]},{"id":"cz","title":{"cs":"Česko","en":"Czechia"},"reports":[{"slug":"water-resilience","path":"deep-dives/water-resilience/","title":{"cs":"Voda v krajině","en":"Water in the landscape"}},{"slug":"budget-planner","path":"deep-dives/budget-planner/","title":{"cs":"Plánovač rozpočtu 2027","en":"2027 budget planner"}},{"slug":"public-employment","path":"deep-dives/public-employment/","title":{"cs":"Veřejná zaměstnanost","en":"Public employment"}},{"slug":"economic-flows","path":"deep-dives/economic-flows/","title":{"en":"Czech annual money flows","cs":"Roční peněžní toky Česka"}}]}];
   const storyReportPaths = ["/deep-dives/digital-spillover/","/deep-dives/money/cze/","/deep-dives/money/usa/"];
 /* END GENERATED REPORT MENU */
@@ -227,8 +233,10 @@
       if (!nav) return;
       const municipalityLegend = `<div class="municipal-depth-key"><strong>${t.coverageDepth}</strong>${depthIcon(1,t,true)}${depthIcon(2,t,true)}${depthIcon(3,t,true)}</div>`;
       const escapeText = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      const reportGroups = reportMenuGroups.map(group => `<details class="report-menu-group" data-report-topic="${group.id}" open><summary><span>${escapeText(group.title[lang])}</span><span class="report-topic-count">${group.reports.length}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><ul>${group.reports.map(report => `<li><a data-report-slug="${report.slug}" href="${href(report.path, lang)}">${escapeText(report.title[lang])}</a></li>`).join("")}</ul></details>`).join("");
-      const reportsMenu = `<details class="reports-menu" data-global-nav="deep-dives"><summary><span class="menu-label">${t.deepDives}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><div class="reports-menu-panel menu-sheet"><div class="reports-menu-head menu-side"><div class="menu-side-inner"><span class="menu-side-title">${t.deepDives}</span><span class="menu-side-meta">${t.reportsCount(reportMenuGroups.reduce((sum, group) => sum + group.reports.length, 0), reportMenuGroups.length)}</span><a class="reports-menu-all" href="${href("deep-dives/", lang)}">${t.allDeepDives}<span aria-hidden="true">→</span></a></div></div><div class="reports-menu-groups">${reportGroups}</div></div></details>`;
+      const reportGroups = reportMenuGroups.map(group => `<details class="report-menu-group" data-report-topic="${group.id}" open><summary><span>${escapeText(group.title[lang])}</span><span class="report-topic-count">${group.reports.length}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><ul>${group.reports.map(report => `<li><a data-report-slug="${report.slug}" href="${href(report.path, lang)}"><img alt="" width="21" height="21" aria-hidden="true" focusable="false" src="${assetRoot}${reportIconOverrides[report.slug] || reportIconsPath+"#"+report.slug}">${escapeText(report.title[lang])}</a></li>`).join("")}</ul></details>`).join("");
+      const byType = `<div class="report-type-links"><strong>${lang==="cs"?"Podle typu":"By type"}</strong>
+        ${reportTypes.map(type=>`<a href="${href("deep-dives/?type="+type.id,lang)}#report-library" data-report-kind="${type.id}">${escapeText(type.title[lang])}<b>${type.count}</b></a>`).join("")}</div>`;
+      const reportsMenu = `<details class="reports-menu" data-global-nav="deep-dives"><summary><span class="menu-label">${t.deepDives}</span><span class="menu-chevron" aria-hidden="true">⌄</span></summary><div class="reports-menu-panel menu-sheet"><div class="reports-menu-head menu-side"><div class="menu-side-inner"><span class="menu-side-title">${t.deepDives}</span><span class="menu-side-meta">${t.reportsCount(reportMenuGroups.reduce((sum, group) => sum + group.reports.length, 0), reportMenuGroups.length)}</span><a class="reports-menu-all" href="${href("deep-dives/", lang)}">${t.allDeepDives}<span aria-hidden="true">→</span></a>${byType}</div></div><div class="reports-menu-groups">${reportGroups}</div></div></details>`;
       const contextCountry = String(document.body.dataset.countryCode || "").toUpperCase();
       const methodologyHref = contextCountry
         ? `${href("methodology.html", lang)}&country=${encodeURIComponent(contextCountry)}#sources`
@@ -331,7 +339,9 @@
       this.reportMedia.addEventListener("change", this.syncReportTopics);
       const currentPath = location.pathname.replace(/index\.html$/, "");
       nav.querySelectorAll(".reports-menu-panel a").forEach(link => {
-        if (new URL(link.href).pathname.replace(/index\.html$/, "") === currentPath) link.setAttribute("aria-current", "page");
+        if (new URL(link.href).pathname.replace(/index\.html$/, "") !== currentPath) return;
+        if ((link.dataset.reportKind || "") === (new URLSearchParams(location.search).get("type") || ""))
+          link.setAttribute("aria-current", "page");
       });
       this.querySelector(".lang-switch")?.setAttribute("aria-label", t.language);
       const searchLink = this.querySelector(".header-search");
@@ -360,14 +370,11 @@
     }
   }
 
-  const headerStylesHref = `${assetRoot}site-header.css?v=20261227-continent-menus`;
-  const existingHeaderStyles = document.querySelector("link[data-psd-site-header]") || document.querySelector('link[rel="stylesheet"][href*="site-header.css"]');
+  const headerStylesHref = `${assetRoot}site-header.css?v=7e8747553e56e1618ea066f22515c13ecab29cc1a1f2d82b2f78969a0d8d8acb`;
+  const existingHeaderStyles = document.querySelector("link[data-psd-site-header]") || stylesheet(headerStylesHref);
   if (existingHeaderStyles) {
-    // Older open pages can still reference the old header CSS. Upgrade its cache key
-    // when the new navigation loads; preserve staging's content-addressed URLs.
     existingHeaderStyles.dataset.psdSiteHeader = "true";
-    const version = new URL(existingHeaderStyles.href).searchParams.get("v") || "";
-    if (!/^[a-f0-9]{16,}$/.test(version) && version !== "20261227-continent-menus") existingHeaderStyles.href = headerStylesHref;
+    if (existingHeaderStyles.href !== headerStylesHref) existingHeaderStyles.href = headerStylesHref;
   } else {
     const styles = document.createElement("link");
     styles.rel = "stylesheet";

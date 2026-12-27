@@ -1049,8 +1049,8 @@
     const auditExpense=auditRows.find(row=>row.measure==='expense_actual');
     const auditNote=auditExpense?`<p class="detail-source-exception">${lang==='en'?`The official 2025 detailed and summary exports differ by CZK ${new Intl.NumberFormat('en-GB').format(Math.abs(Number(auditExpense.difference)))} in expenditure. The published detail is preserved; see the reconciliation.`:`Oficiální podrobný a souhrnný export za rok 2025 se ve výdajích liší o ${new Intl.NumberFormat('cs-CZ').format(Math.abs(Number(auditExpense.difference)))} Kč. Podrobná data zachováváme; viz kontrola součtů.`} <a href="${assetRoot}data/czech-municipal-reconciliation.v1.json">${lang==='en'?'Source check':'Kontrola zdroje'}</a></p>`:'';
     const cityvizorLink=cityvizorIntegration?.matched && cityvizorProfiles.length?`<a href="${assetRoot}cityvizor/?lang=${lang}&ico=${encodeURIComponent(profile.code)}">${lang==='en'?'Explore CityVizor records':'Procházet záznamy CityVizor'}</a>`:'';
-    const comparisonLink = ["CHE", "UKR"].includes(profile.country) ? "" :
-      `<a href="/municipal-compare.html?lang=${lang}&amp;country=${encodeURIComponent(profile.country)}&amp;a=${encodeURIComponent(profile.code || requestedProfileCode)}">${lang === "cs" ? "Porovnat obce" : "Compare municipalities"}</a>`;
+    const comparisonLink = profile.country === "CHE" ? "" :
+      `<a href="/municipal-compare.html?lang=${lang}&amp;country=${encodeURIComponent(profile.country)}${["DNK","POL"].includes(profile.country)?"&amp;source=directory":""}&amp;a=${encodeURIComponent(profile.code || requestedProfileCode)}">${lang === "cs" ? "Porovnat obce" : "Compare municipalities"}</a>`;
     const pragueBoroughs = profile.country === "CZE" && profile.code === "00064581"
       ? `<a href="/praha-budget.html?lang=${lang}#boroughs">${lang === "en" ? "Prague boroughs" : "Městské části Prahy"}</a>`
       : "";
@@ -1105,7 +1105,7 @@
           expenditure: headline(yearRows, "enacted", "expenditure", year),
         } : null,
       };
-      import(new URL("lib/municipal-peer-panel.mjs?v=2569aeef22a673114347dc95911752bab06755e3700f46dccad0edcbf4e9f121", assetRoot).href)
+      import(new URL("lib/municipal-peer-panel.mjs?v=04b4216b83588ac367650248a7111f8e7b2d8fc61fae89c088f9d56a7a4d6fc3", assetRoot).href)
         .then(module => module.mount(peerHost, options))
         .catch(() => { peerHost.textContent = lang === "cs" ? "Srovnání není dostupné." : "Comparison unavailable."; });
     }

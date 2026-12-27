@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../global-footer.css?v=20260825-shared-lifecycle">
 
   <script src="../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
-  <script src="../municipalities.js?v=43f84f534d1f67c62774e242aee010174b00b6e4cb8c6dd5d426aaf9c74b80a3" defer></script>
+  <script src="../municipalities.js?v=b86116b32ed601cf340b04e2b02bf74e0a8401e99072a6168a59c26577a27737" defer></script>
   <script src="../global-footer.js?v=20260825-shared-lifecycle" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -26,6 +26,13 @@
   <meta property="og:image:alt" content="Public Spending Data">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://publicspendingdata.org/assets/og.png">
+  <style>
+    #country-grid .municipal-country-card { min-width: 0; overflow-wrap: anywhere }
+    #country-grid header { flex-wrap: wrap }
+    #country-grid header div { flex: 1 1 8rem; min-width: 0 }
+    #country-grid .coverage-status { margin-left: 0; max-width: 100% }
+    #country-grid footer { flex-wrap: wrap; row-gap: 4px }
+  </style>
 </head>
 <body class="municipalities-page">
   <psd-site-header></psd-site-header>

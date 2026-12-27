@@ -414,6 +414,38 @@ function sqlFor(scopes) {
   `;
 }
 
+// Read only the published FY facts. The directory supplies the municipality
+// allowlist and names. Never reconstruct a country from per-profile requests.
+const comparisons = {
+  POL:["PL","PLN","standalone_municipality","pl-mf-rb28s-2025q4","pl-mf-rb27s-2025q4"],
+  DNK:["DK","DKK","municipal_general_budget","dk-statbank-regk100","dk-statbank-regk100"],
+  SWE:["SE","SEK","standalone_municipality","se-scb-municipal-costs"],
+  UKR:["UA","UAH","standalone_municipality","ua-openbudget-expenses-2025"],
+};
+
+function comparisonSQL(iso) {
+  const [prefix,currency,scope,cost,income] = comparisons[iso];
+  // SCB VerksKostn 887 is the published operating cost total. VerksInt
+  // excludes municipal tax. Ukraine is a single civilian cell, total fund
+  // only. Repeated cells are ambiguous, and are not added together.
+  const cell = iso === "SWE" ? "AND economic_item_code='887'" :
+    iso === "UKR" ? `AND economic_item_code='2230' AND functional_paragraph_code='0910'
+      AND source_budget_item_type_code='T' AND NOT is_summary_row AND NOT is_imputed
+      AND 'year_end_cumulative_quarter' IN UNNEST(quality_flags)` : "";
+  return `SELECT SUBSTR(public_entity_id,4) AS code,
+    CAST(SUM(IF(budget_side='expenditure',amount_local,NULL)) AS STRING) AS expenditure,
+    CAST(SUM(IF(budget_side='revenue',amount_local,NULL)) AS STRING) AS revenue
+  FROM \`${DEFAULT_PROJECT}.budget_detail.municipal_budget_line_facts\`
+  WHERE public_entity_id BETWEEN '${prefix}:0' AND '${prefix}:${"9".repeat(10)}' AND fiscal_year=2025
+    AND fiscal_period='FY' AND budget_stage='actual' AND reporting_scope='${scope}'
+    AND currency_code='${currency}' AND NOT is_consolidation_item AND NOT is_financing
+    AND ((source_id='${cost}' AND budget_side='expenditure')
+      ${income ? `OR (source_id='${income}' AND budget_side='revenue')` : ""})
+    ${cell}
+  GROUP BY 1 HAVING ${income ? "COUNTIF(budget_side='expenditure')>0 AND COUNTIF(budget_side='revenue')>0" : "COUNT(*)=1"}
+  ORDER BY 1`;
+}
+
 export class MunicipalLinesStore {
   constructor({
     fetchImpl = globalThis.fetch,
@@ -429,6 +461,32 @@ export class MunicipalLinesStore {
     this.now = now;
     this.cache = new Map();
     this.pending = new Map();
+  }
+
+  async accounts(iso) {
+    if (!Object.hasOwn(comparisons,iso)) throw new FranceLinesError(400,"invalid_country","Unknown comparison series.");
+    const key = "accounts:"+iso;
+    const cached = this.cache.get(key);
+    if (cached?.expiresAt > this.now()) return cached.value;
+    return shareInFlight(this.pending,key,async()=>{
+      const rows = await this.runQuery(comparisonSQL(iso),[],true);
+      const [,currency,scope,cost,income] = comparisons[iso];
+      const seen = new Set();
+      const entities = rows.map(r=>{
+        const revenue = income && r.revenue != null ? Number(r.revenue) : null;
+        const expenditure = r.expenditure != null ? Number(r.expenditure) : null;
+        if (!/^\d{3,10}$/.test(r.code) || seen.has(r.code) || !Number.isFinite(expenditure) ||
+            income && !Number.isFinite(revenue)) throw new FranceLinesError(502,"invalid_accounts","Invalid annual observation.");
+        seen.add(r.code);
+        return {code:r.code,expenditure,revenue:iso==="DNK"?Math.abs(revenue):revenue};
+      });
+      if (!entities.length) throw new FranceLinesError(503,"absent_accounts","Annual accounts unavailable.");
+      const value = {country:iso,currency,scope,year:2025,period:"FY",stage:"actual",
+        sources:[...new Set([cost,income].filter(Boolean))],entities};
+      this.cache.set(key,{value,expiresAt:this.now()+CACHE_TTL_MS});
+      while (this.cache.size>CACHE_SIZE) this.cache.delete(this.cache.keys().next().value);
+      return value;
+    });
   }
 
   async profile(countryCode, code) {
@@ -524,21 +582,20 @@ export class MunicipalLinesStore {
   }
 
   async query(country, entityID) {
-    const token = await this.tokenProvider();
-    const body = {
-      query: country.sql || sqlFor(country.scopes),
-      useLegacySql: false,
-      location: this.location,
-      timeoutMs: 8_000,
-      maxResults: "20000",
-      maximumBytesBilled: MUNICIPAL_LINES_MAXIMUM_BYTES_BILLED,
-      labels: {plane:'web',dataset:'municipal',purpose:'municipal-lines'},
-      parameterMode: "NAMED",
-      queryParameters: [
+    return this.runQuery(country.sql || sqlFor(country.scopes),[
         parameter("entity_id", "STRING", entityID),
         parameter("min_year", "INT64", String(country.years[0])),
         parameter("max_year", "INT64", String(country.years[country.years.length - 1])),
-      ],
+      ]);
+  }
+
+  async runQuery(query,queryParameters,accounts=false) {
+    const token = await this.tokenProvider();
+    const body = {
+      query, useLegacySql: false, location:this.location, timeoutMs:8_000, maxResults:"20000",
+      maximumBytesBilled: MUNICIPAL_LINES_MAXIMUM_BYTES_BILLED,
+      labels: {plane:"web", dataset:"municipal", purpose:accounts?"municipal-accounts":"municipal-lines"},
+      ...(queryParameters.length ? {parameterMode:"NAMED",queryParameters} : {}),
     };
     const endpoint = `https://bigquery.googleapis.com/bigquery/v2/projects/${encodeURIComponent(this.project)}/queries`;
     let payload = await requestJSON(this.fetchImpl, endpoint, {
@@ -560,6 +617,8 @@ export class MunicipalLinesStore {
     if (!payload.jobComplete) {
       throw new FranceLinesError(504, "municipal_lines_timeout", "The detailed municipal query did not complete in time.");
     }
+    if (accounts && (payload.pageToken || Number(payload.totalRows) !== payload.rows?.length))
+      throw new FranceLinesError(502,"partial_accounts","Incomplete annual accounts.");
     return decodeRows(payload);
   }
 }

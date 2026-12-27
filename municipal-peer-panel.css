@@ -75,3 +75,7 @@
   #municipal-peers .mp-track {grid-row:2;grid-column:1/-1;margin:0 3px;height:18px}
   #municipal-peers .mp-track b {inset-block:6px}
 }
+
+#municipal-peers .mp-row>strong{display:flex;align-items:center;gap:9px}
+#municipal-peers .mp-row>strong img{flex:none}
+@container (max-width:480px){#municipal-peers .mp-row>strong img{width:18px;height:18px}}

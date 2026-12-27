@@ -305,3 +305,53 @@ test('Czech joint facts stay outside marginal lines and preserve original decima
   assert.equal(result.joint_lines[0].functional_code, '3113'); assert.equal(result.joint_lines[0].economic_code, '5011');
   assert.equal(result.joint_lines[0].amount_exact, '1250.500000000');
 });
+
+test("annual accounts use a bounded, single-flight national query and keep narrow measures separate",async()=>{
+  for (const [iso,source] of [["DNK","dk-statbank-regk100"],["POL","pl-mf-rb28s-2025q4"],
+    ["SWE","887"],["UKR","2230"]]) {
+    const store = new MunicipalLinesStore();
+    let calls=0;
+    store.runQuery=async(query,params,accounts)=>{
+      calls++;
+      assert.ok(accounts && !params.length && query.includes(source));
+      assert.ok(query.includes("fiscal_year=2025") && query.includes("fiscal_period='FY'"));
+      assert.ok(query.includes("NOT is_financing"));
+      if(iso==="UKR")assert.ok(query.includes("0910") && query.includes("COUNT(*)=1"));
+      return [{code:"001",expenditure:"234",revenue:iso==="DNK"?"-300":"300"}];
+    };
+    const [a,b]=await Promise.all([store.accounts(iso),store.accounts(iso)]);
+    assert.equal(a,b);
+    assert.equal((await store.accounts(iso)).entities[0].revenue,["POL","DNK"].includes(iso)?300:null);
+    assert.equal(calls,1);
+    await assert.rejects(store.accounts("XYZ"),e=>e.status===400);
+  }
+});
+test("reject truncated and ambiguous annual accounts",async()=>{
+  const store=new MunicipalLinesStore({tokenProvider:async()=>"fixture",fetchImpl:async()=>Response.json({
+    jobComplete:true,totalRows:"2",rows:[],pageToken:"more"})});
+  await assert.rejects(store.accounts("DNK"),e=>e.code==="partial_accounts");
+  const item={code:"123",revenue:"23",expenditure:"32"};
+  store.runQuery=async()=>[item,item];
+  await assert.rejects(store.accounts("DNK"),e=>e.code==="invalid_accounts");
+});
+
+import {publishedReference} from "../../server/municipal-reference.mjs";
+test("population references require the exact reviewed edition, dimensions, and geography",async()=>{
+  const get=async(url,options)=>{
+    assert.equal(options.redirect,"error");
+    const id=url.split(",").at(-1);
+    return Response.json({"ukazatel":{"kod":"9379W"},"ciselnaHodnota":999,"dimenze":[
+      ["CasR","2025"],["POHL2","0"],["UZ25",id,"OBEC"]
+    ].map(([kod,v,kodUrovne])=>({variantaDimenze:{kod},polozkaDimenze:{kod:v,kodUrovne}}))});
+  };
+  const ref=await publishedReference("CZE",get);
+  assert.equal(ref.people["04498691"],999);
+  assert.equal(ref.date,"2025-07-01");
+  await assert.rejects(publishedReference("CZE",(_,opt)=>get("000000",opt)),/geographic scope/);
+  await assert.rejects(publishedReference("CZE",get,2026),e=>e.status===400);
+  await assert.rejects(publishedReference("SWE",async()=>Response.json({updated:"other"})),/edition/);
+  const cbs=async url=>Response.json({value:url.endsWith("TableInfos")?[{Modified:"2026-06-23T02:00:00"}]:
+    Array.from({length:342},(_,i)=>({RegioS:"GM"+String(i).padStart(4,"0"),Perioden:"2024JJ00",BevolkingOp1Januari_1:100+i}))});
+  assert.equal((await publishedReference("NLD",cbs,2024)).people["0001"],101);
+  await assert.rejects(publishedReference("NLD",cbs,2025),/scope/);
+});

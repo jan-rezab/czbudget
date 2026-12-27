@@ -1,6 +1,32 @@
 {
   "contract": "deep-dive-reports.v1",
   "note": "Single source of truth for the report catalogue. Run `npm run build:reports-index` after any edit; it regenerates deep-dives/index.html, the report copy in deep-dives.js and the reports menu in global-nav.js. Never edit those generated blocks by hand. Optional listing values: reports (default), stories, hidden. Unlisted pages retain their registered routes and translations.",
+  "types": {
+    "comparison": {
+      "cs": "Srovnání",
+      "en": "Comparisons"
+    },
+    "flows": {
+      "cs": "Finanční toky",
+      "en": "Money flows"
+    },
+    "trends": {
+      "cs": "Časové řady",
+      "en": "Time series"
+    },
+    "explorer": {
+      "cs": "Datové průzkumníky",
+      "en": "Data explorers"
+    },
+    "analysis": {
+      "cs": "Analýzy",
+      "en": "Analysis"
+    },
+    "model": {
+      "cs": "Interaktivní modely",
+      "en": "Interactive models"
+    }
+  },
   "shelves": [
     {
       "id": "compare",
@@ -114,6 +140,7 @@
   "reports": [
     {
       "slug": "funding",
+      "type": "flows",
       "key": "funding",
       "shelf": "compare",
       "cluster": "raise",
@@ -155,6 +182,7 @@
     },
     {
       "slug": "water-resilience",
+      "type": "analysis",
       "key": "waterResilience",
       "shelf": "regional",
       "cluster": "cz",
@@ -184,6 +212,7 @@
     },
     {
       "slug": "education",
+      "type": "comparison",
       "key": "education",
       "shelf": "compare",
       "cluster": "spend",
@@ -225,6 +254,7 @@
     },
     {
       "slug": "health",
+      "type": "comparison",
       "key": "health",
       "shelf": "compare",
       "cluster": "spend",
@@ -266,6 +296,7 @@
     },
     {
       "slug": "transportation",
+      "type": "comparison",
       "key": "transport",
       "shelf": "compare",
       "cluster": "spend",
@@ -307,6 +338,7 @@
     },
     {
       "slug": "defense",
+      "type": "comparison",
       "key": "defense",
       "shelf": "compare",
       "cluster": "spend",
@@ -348,6 +380,7 @@
     },
     {
       "slug": "redistribution",
+      "type": "comparison",
       "key": "redistribution",
       "shelf": "compare",
       "cluster": "spend",
@@ -389,6 +422,7 @@
     },
     {
       "slug": "revenue",
+      "type": "flows",
       "key": "revenue",
       "shelf": "compare",
       "cluster": "raise",
@@ -430,6 +464,7 @@
     },
     {
       "slug": "tax-burden",
+      "type": "comparison",
       "key": "taxBurden",
       "shelf": "compare",
       "cluster": "raise",
@@ -471,6 +506,7 @@
     },
     {
       "slug": "eu-budget",
+      "type": "flows",
       "key": "euBudget",
       "shelf": "compare",
       "cluster": "raise",
@@ -512,6 +548,7 @@
     },
     {
       "slug": "deficits",
+      "type": "trends",
       "key": "deficits",
       "shelf": "compare",
       "cluster": "raise",
@@ -556,6 +593,7 @@
     },
     {
       "slug": "job-market",
+      "type": "explorer",
       "key": "jobMarket",
       "shelf": "compare",
       "cluster": "economy",
@@ -597,6 +635,7 @@
     },
     {
       "slug": "economy",
+      "type": "analysis",
       "key": "economy",
       "shelf": "compare",
       "cluster": "economy",
@@ -638,6 +677,7 @@
     },
     {
       "slug": "industry",
+      "type": "trends",
       "key": "industry",
       "shelf": "compare",
       "cluster": "economy",
@@ -679,6 +719,7 @@
     },
     {
       "slug": "industrial-diagnostics",
+      "type": "analysis",
       "key": "industrialDiagnostics",
       "shelf": "compare",
       "cluster": "economy",
@@ -720,6 +761,7 @@
     },
     {
       "slug": "trade",
+      "type": "explorer",
       "key": "trade",
       "shelf": "compare",
       "cluster": "economy",
@@ -761,6 +803,7 @@
     },
     {
       "slug": "energy-trade",
+      "type": "explorer",
       "key": "energyTrade",
       "shelf": "compare",
       "cluster": "economy",
@@ -790,6 +833,7 @@
     },
     {
       "slug": "russia-trade",
+      "type": "explorer",
       "key": "russiaTrade",
       "shelf": "compare",
       "cluster": "economy",
@@ -831,6 +875,7 @@
     },
     {
       "slug": "automotive",
+      "type": "explorer",
       "key": "automotive",
       "shelf": "compare",
       "cluster": "economy",
@@ -872,6 +917,7 @@
     },
     {
       "slug": "product-markets",
+      "type": "explorer",
       "key": "productMarkets",
       "shelf": "compare",
       "cluster": "economy",
@@ -955,6 +1001,7 @@
     },
     {
       "slug": "ageing",
+      "type": "trends",
       "key": "ageing",
       "shelf": "compare",
       "cluster": "society",
@@ -996,6 +1043,7 @@
     },
     {
       "slug": "migration",
+      "type": "trends",
       "key": "migration",
       "shelf": "compare",
       "cluster": "society",
@@ -1037,6 +1085,7 @@
     },
     {
       "slug": "european-politics",
+      "type": "explorer",
       "key": "politics",
       "shelf": "compare",
       "cluster": "society",
@@ -1078,6 +1127,7 @@
     },
     {
       "slug": "state-owned-enterprises",
+      "type": "explorer",
       "key": "stateCompanies",
       "shelf": "compare",
       "cluster": "society",
@@ -1119,6 +1169,7 @@
     },
     {
       "slug": "capital-cities",
+      "type": "comparison",
       "key": "capitalCities",
       "shelf": "compare",
       "cluster": "society",
@@ -1160,6 +1211,7 @@
     },
     {
       "slug": "budget-planner",
+      "type": "model",
       "key": "budgetPlanner",
       "shelf": "regional",
       "cluster": "cz",
@@ -1201,6 +1253,7 @@
     },
     {
       "slug": "public-employment",
+      "type": "trends",
       "key": "publicEmployment",
       "shelf": "regional",
       "cluster": "cz",
@@ -1372,6 +1425,7 @@
     },
     {
       "slug": "rosling",
+      "type": "model",
       "key": "rosling",
       "shelf": "compare",
       "cluster": "society",
@@ -1414,6 +1468,7 @@
     },
     {
       "slug": "economic-flows",
+      "type": "flows",
       "key": "economicFlows",
       "shelf": "regional",
       "cluster": "cz",

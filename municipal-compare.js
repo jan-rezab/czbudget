@@ -1,6 +1,7 @@
-import {allocate, resident, comparable, stats, directory, benchmark, czech, lines} from "./lib/municipal-comparison.mjs?v=c1a581dc64aa3e9b7d203e67eb84060dcf25c5d5489b431da2032c3f758091a1";
+import {populationReference,withPopulation,accountCountries, annualDirectory, accountLabel, accountPath} from "./lib/municipal-peers.mjs?v=c59bfddf3ca5eb5e9ff7286f071cee92dcacbabb52a6ab67116e8184091fe643";
+import {allocate, resident, comparable, stats, directory, benchmark, czech, lines} from "./lib/municipal-comparison.mjs?v=5b39ce3d195fd4b26bf95dda800e78913c5ba77d2b6633b6015d00bc73f16c19";
 import {cases, paragraphs, sources} from "./lib/municipal-example.mjs?v=6b5ea2f20ccc99c4fe8a2092a2ba7aeae2ad0b6e4a1342712324c55b8a194692";
-import {munifi, native, indexURL, files, readRelease} from "./lib/municipal-releases.mjs?v=64f8ccad9793c45b7fd3513babe9e68fe1fb56c29c0fd87bd637d0949a550711";
+import {munifi, native, indexURL, files, readRelease} from "./lib/municipal-releases.mjs?v=a4d880cb6cfba95f1db6468ff8f184e30c83b8d39d56e64b3cc26cee73e2ecd1";
 
 const $ = s => document.querySelector(s);
 const lang = document.documentElement.lang === "cs" ? "cs" : "en";
@@ -14,7 +15,7 @@ const select = (id,title,pairs,selected) => `<label>${title}<select data-custom-
 const table = (title,heads,rows) => `<div class="scroll" tabindex="0" role="region" aria-label="${esc(title)}"><table>
   <caption>${esc(title)}</caption><thead><tr>${heads.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(([name,...values])=>`<tr><th scope="row">${esc(name)}</th>${values.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const cards = entries => `<dl class="cards">${entries.map(([name,value,note])=>`<div><dt>${esc(name)}</dt><dd>${fmt(value,0)}</dd><small>${esc(note)}</small></div>`).join("")}</dl>`;
+const cards = entries => `<div class="cards">${entries.map(([name,value,note])=>`<div><dl><dt>${esc(name)}</dt><dd>${fmt(value,0)}</dd></dl><small>${esc(note)}</small></div>`).join("")}</div>`;
 const link = (url,name) => `<a href="${esc(url)}" target="_blank" data-keep-href="true" rel="noopener noreferrer">${esc(name)} ↗</a>`;
 const stages = {q3Plan:t("Roční plán vykázaný ve 3. čtvrtletí","Annual plan reported in Q3"),
   janSep:t("Skutečnost leden–září","Actual January–September"),actual:t("Skutečnost","Actual"), enacted:t("Schválený rozpočet","Approved budget"),
@@ -104,13 +105,13 @@ function worked() {
 // The compact directory, native returns and MUNIFI each define a separate comparison population.
 const iso2 = {CZE:"CZ",DNK:"DK",NOR:"NO",NLD:"NL",FRA:"FR",POL:"PL",GBR:"GB",SWE:"SE",ESP:"ES",BRA:"BR",ITA:"IT",GEO:"GE",PER:"PE",IRL:"IE",SVN:"SI",
   AUT:"AT",BEL:"BE",BGR:"BG",EST:"EE",HRV:"HR",HUN:"HU",ISL:"IS",LTU:"LT",LVA:"LV",MLT:"MT",PRT:"PT",ROU:"RO",SVK:"SK",DEU:"DE",FIN:"FI",
-  BOL:"BO",CHL:"CL",COL:"CO",CRI:"CR",SLV:"SV",GTM:"GT",JPN:"JP",MEX:"MX",KOR:"KR",USA:"US"};
+  BOL:"BO",CHL:"CL",COL:"CO",CRI:"CR",SLV:"SV",GTM:"GT",JPN:"JP",MEX:"MX",KOR:"KR",USA:"US",UKR:"UA"};
 const names = new Intl.DisplayNames([locale],{type:"region"});
 const nameOf = code => code==="GBR"?t("Anglie","England"):names.of(iso2[code]);
 const countries = Object.keys(iso2).map(c=>[c,nameOf(c)]).sort((a,b)=>a[1].localeCompare(b[1],locale));
 const special = {POL:"Rb-NDS · 2026",DNK:"BUDK32 · 2026",IRL:"DHLGH · 2026",GBR:"MHCLG · 2025/26",SVN:"OPSI · 2025"};
 const benchmarkNames={NOR:"KOSTRA",NLD:"Iv3",FIN:"2015–2020"};
-const directoryCountries="CZE FRA ESP BRA ITA GEO PER BOL CHL COL CRI SLV GTM JPN MEX KOR USA DEU".split(" ");
+const directoryCountries="CZE FRA ESP BRA ITA GEO PER BOL CHL COL CRI SLV GTM JPN MEX KOR USA DEU DNK POL SWE UKR".split(" ");
 const reference = {NOR:"https://www.ssb.no/en/statbank1/table/07459",NLD:"https://www.cbs.nl/en-gb/figures/detail/37259eng",DNK:"https://m.statbank.dk/TableInfo/FOLK1A"};
 const scopes = {
   POL:t("Pouze souhrny Rb-NDS. Výdaje podle služeb jsou v samostatném zdroji OECD.","Rb-NDS headlines only. Select the OECD source for service spending."),
@@ -138,6 +139,8 @@ const nl={"7.3":["Odpady","Waste"],"5.7":["Veřejná zeleň","Green spaces"],"4.
 const eng={totsx:["Čisté výdaje na služby","Net service expenditure"],edu:["Školství","Education"],trans:["Doprava","Transport"],csc:["Péče o děti","Children’s social care"],
   asc:["Péče o dospělé","Adult social care"],phs:["Veřejné zdraví","Public health"],hous:["Bydlení","Housing"],cul:["Kultura","Culture"],env:["Životní prostředí","Environment"],plan:["Plánování","Planning"],cen:["Centrální služby","Central services"]};
 function label(key,cell) {
+  if (key==="expenditure" && ["SWE","UKR"].includes(iso) && id==="directory") return accountLabel(iso,lang);
+  if (key==="balance" && iso==="JPN") return t("Příjmy minus výdaje","Revenue minus expenditure");
   if (Object.hasOwn(headings,key)) return headings[key];
   const pair=serviceLabels[key] || (iso==="NLD" && nl[key]) || (iso==="GBR" && eng[key.split("_")[1]]);
   const group=/^GF[0-9]{4,}$/.test(key) && serviceLabels[key.slice(0,4)];
@@ -148,9 +151,10 @@ function label(key,cell) {
 // The compact directory and OECD identifiers/periods are independent. Population
 // coverage in one source is never inherited by another source for the same country.
 function coverage() {
-  const populationSources=new Set(["CZE","FRA","ESP","ITA","BRA","USA"]);
+  const populationSources=new Set(["CZE","FRA","ESP","ITA","BRA","USA","SWE","NLD","NOR"]);
   const noFunctions=new Set(["CZE","DEU","FRA","HUN","BGR","PRT"]);
   const items={
+    SWE:accountLabel("SWE",lang), UKR:accountLabel("UKR",lang),
     CZE:t("FIN · účty 2025, příklad 2026","FIN · 2025 accounts, 2026 example"),
     DNK:t("BUDK32 · plán 2026","BUDK32 · 2026 budget"),
     POL:t("Rb-NDS · plán a čerpání do září 2026","Rb-NDS · plan and outturn to Sep 2026"),
@@ -184,7 +188,7 @@ function coverage() {
     ${link("/data/international-municipalities/index.v1.json",t("Adresář","Directory"))} · ${Object.keys(munifi).map(k=>link(indexURL(k),k)).join(" · ")}</p></details>`;
 }
 
-let iso,id,url,rows=[], pair=[], request, sourceNote, membership, entered;
+let iso,id,url,rows=[], pair=[], request, sourceNote, referenceData, membership, entered;
 const picker=$("#selection");
 const q = (name,value) => value ? params.set(name,value) : params.delete(name);
 function sync() {
@@ -214,7 +218,7 @@ function chooseCountry(initial=false) {
     list.push([native.POL,special.POL+" · "+stages.q3Plan],["poland-ytd",special.POL+" · "+stages.janSep]);
   } else if (special[iso]) list.push([native[iso],special[iso]]);
   if (benchmarkNames[iso]) list.push(["benchmark",benchmarkNames[iso]]);
-  if (directoryCountries.includes(iso)) list.push(["directory",t("Národní přehled PSD","PSD national overview")]);
+  if (directoryCountries.includes(iso)) list.push(["directory",accountCountries.includes(iso) ? "2025 · "+accountLabel(iso,lang) : t("Národní přehled PSD","PSD national overview")]);
   for (const [k,v] of Object.entries(munifi)) if (v.includes(iso))
     list.push([k,"OECD MUNIFI · "+(iso==="ROU"?2023:2024)]);
   $("#dataset").innerHTML=options(list,initial?params.get("source"):null);
@@ -230,17 +234,29 @@ async function chooseSource(initial=false) {
   if (!initial) for (const k of ["a","b","item","part","unit"]) params.delete(k);
   q("country",iso); q("source",source); sync();
   rows=[];
+  referenceData=null;
   const base="/data/international-municipalities/";
   const csv=id!=="directory" && id!=="benchmark";
   url=csv?indexURL(id):id==="directory"?base+iso+".v1.json":"/data/municipal-benchmarks/"+iso.toLowerCase()+".json";
   const retry=()=>{ $("#fetch").innerHTML=`<button id="retry">${t("Načíst znovu","Retry")}</button>`; $("#retry").onclick=()=>chooseSource(true); };
   try {
     feedback(t("Ověřuji zdroj…","Checking source…"));
-    const data=await json(url,signal);
+    let data=await json(url,signal);
     if (signal.aborted) return;
     sourceNote=munifi[id] ? t("OECD v běžných cenách. E1 jsou výdaje, R1 příjmy. Funkce COFOG a součty se překrývají.","OECD at current prices. E1 is expenditure, R1 revenue. COFOG functions and totals overlap.") :
       id==="directory"?data.country["coverage_"+lang]:scopes[iso];
     if (!csv) {
+      if (id==="directory" && accountCountries.includes(iso)) {
+        url=accountPath(iso);
+        const accounts=await json(url,signal);
+        if (signal.aborted) return;
+        data=annualDirectory(data,accounts);
+        sourceNote=accountLabel(iso,lang)+" · FY 2025";
+      }
+      const refs=await Promise.all((iso==="NLD"?[2025,2024]:[2025]).map(y=>populationReference(iso,y)));
+      if (signal.aborted) return;
+      referenceData=refs.filter(Boolean);
+      data=referenceData.reduce(withPopulation,data);
       rows=id==="directory"?directory(data,iso):benchmark(data,iso);
       return pickRows();
     }
@@ -264,10 +280,16 @@ async function chooseSource(initial=false) {
         pickRows();
       } catch { if (!active.aborted) { error(active); retry(); } }
     };
+    if (iso==="GBR" && params.get("detail")==="1" && id===native.GBR && params.has("a") &&
+        contract.list.reduce((sum,f)=>sum+f.bytes,0)<3000000) $("#download").click();
   } catch { if (!signal.aborted) { error(signal); retry(); } }
 }
 
 const fold=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+function scopeLabel(row) {
+  return row.scope==="standalone_municipality · FY" ? t("Samostatná obec","Standalone municipality") :
+    row.scope==="municipal_general_budget · FY" ? t("Obecní rozpočet","Municipal budget") : row.scope;
+}
 function pickRows() {
   if (!rows.length) throw Error("No records");
   feedback("");
@@ -299,15 +321,16 @@ function pickRows() {
     let second=initial && membership.find(v=>v.code===params.get("b"));
     if (!second && r.people) {
       let delta=Infinity;
-      for (const v of membership) if (v.people && Math.abs(v.people-r.people)<delta) {
+      for (const v of membership) if (v.metrics.size && v.people && Math.abs(v.people-r.people)<delta) {
         second=v; delta=Math.abs(v.people-r.people);
       }
     }
-    second ||= membership[0];
+    second ||= membership.find(v=>v.metrics.size);
+    if (!r.metrics.size || initial && params.get("detail")==="1" && !params.has("b")) second=null;
     $("#find-b").value="";
     show("b",membership,second);
     $("#scope").textContent=[nameOf(iso),iso==="GBR"?"2025/26":r.year,stages[r.stage] || r.stage,
-      r.scope,fmt(membership.length+1)+" "+t("samospráv ve skupině","units in scope"),t("V nabídce je prvních 100 shod. Hledejte v celém souboru.","First 100 matches shown. Search covers all records.")].filter(Boolean).join(" · ");
+      scopeLabel(r),fmt(membership.length+1)+" "+t("samospráv ve skupině","units in scope"),t("V nabídce je prvních 100 shod. Hledejte v celém souboru.","First 100 matches shown. Search covers all records.")].filter(Boolean).join(" · ");
     return selectPair();
   };
   show("a",rows,a);
@@ -385,8 +408,8 @@ function configure(detailed=false) {
   const all=new Map();
   for (const row of pair) for (const [k,v] of row.metrics) if (!all.has(k)) all.set(k,v);
   const keys=[...all].map(([key,v])=>[key,label(key,v)]);
-  if (!keys.length) {feedback(t("Pro tuto obec nejsou ve zdroji částky.","This return has no amounts for the selected municipality."));return;}
-  const defaultKey=["202:AGD10","7.3","32201","expenditure","RS_totsx_net_exp"].find(k=>all.has(k)) || keys[0][0];
+  if (!keys.length) {feedback(pair[0].name+" · "+sourceNote+" · "+t("Pro tuto obec nejsou ve zdroji částky.","This return has no amounts for the selected municipality."));return;}
+  const defaultKey=["expenditure","RS_totsx_net_exp","202:AGD10","7.3","32201"].find(k=>all.has(k)) || keys[0][0];
   const drill=!detailed && id==="directory" && ["FRA","PER","CZE","GEO","BRA","ITA"].includes(iso);
   $("#metrics").innerHTML=`<div class="fields">${select("metric",t("Služba nebo ukazatel","Service or metric"),keys,all.has(params.get("item"))?params.get("item"):defaultKey)}
     ${select("part",t("Členění","Component"),[],null)}</div>
@@ -503,12 +526,19 @@ function calculate(adjustment=entered) {
   const title=$("#metric").selectedOptions[0].textContent+" · "+parts[part];
   const national=stats(rows,a,key,part,per);
   const similar=stats(rows,a,key,part,per,true);
-  const peerName=t("Podobně velké obce","Similar size");
+  const peerName={
+    population:t("Obyvatelé ±20 %","Population ±20%"),
+    nearest:t("Až 10 nejbližších počtem obyvatel","Up to 10 closest by population"),
+    expenditure:t("Výdaje ±20 %","Expenditure ±20%"),
+    nearestSpend:t("Až 10 nejbližších výdaji","Up to 10 closest by expenditure"),
+  }[similar.rule];
+  const groupName=id==="directory" && iso==="UKR" ?
+    (similar.rule==="nearestSpend"?t("Nejbližší podle částky","Closest by amount"):t("Částka ±20 %","Amount ±20%")) : peerName;
   const countryName=t("Celá skupina","All in scope");
   const cohortLabel=iso==="GBR"?"2025/26":String(a.year);
   const summary=pair.map((r,i)=>[r.name,displayed[i],unit]);
   if (allocation) summary.push([pair[allocation.target].name+" + "+t("odhad","estimate"),allocation.combined,unit]);
-  const benchmarks=[[peerName,similar],[countryName,national]];
+  const benchmarks=[[groupName,similar],[countryName,national]];
   const amountRows=pair.map((r,i)=>{
     const cell=r.metrics.get(key);
     return [r.name,fmt(people[i]),fmt(cell?.total),fmt(cell?.current),fmt(cell?.capital),fmt(resident(values[i],people[i]))];
@@ -521,7 +551,8 @@ function calculate(adjustment=entered) {
   const note=t("Medián","Median");
   clear();
   output.innerHTML=`<h2>${esc(title)}</h2>
-    <p>${esc([nameOf(iso),cohortLabel,stages[a.stage] || a.stage,a.scope,unit].filter(Boolean).join(" · "))}</p>
+    ${pair.length===1 && !adjustment ? `<section id="municipal-peers"></section>` : ""}
+    <p>${esc([nameOf(iso),cohortLabel,stages[a.stage] || a.stage,scopeLabel(a),unit].filter(Boolean).join(" · "))}</p>
     ${cards(summary)}
     ${adjustment?`<p>${t("Vlastní vstupy","User inputs")} · ${esc(adjustment.citation)}.
       ${allocation?`${fmt(allocation.local)} + (${fmt(allocation.cost)} − ${fmt(allocation.out)}) ÷ ${fmt(allocation.n)} = ${fmt(allocation.combined)} ${esc(unit)}. ${t("Přidělený podíl","Allocated share")} ${fmt(allocation.assigned)} ${esc(a.currency)}.`:""}</p>`:""}
@@ -533,7 +564,7 @@ function calculate(adjustment=entered) {
     <small>${t("Pomlčka značí chybějící údaj. Nula je vykázaná hodnota.","A dash means unavailable. Zero is a reported amount.")}</small>
     ${national.n ? `${table(t("Mediány","Medians")+" · "+unit,[t("Skupina","Group"),t("S údajem / ve skupině","Reported / eligible"),low,note,high],
       benchmarks.map(([name,r])=>[name,fmt(r.n)+" / "+fmt(r.eligible),fmt(r.bottom),fmt(r.median),fmt(r.top)]))}
-      <p>${t("Velikostní skupina zahrnuje obce s počtem obyvatel v rozmezí ±20 % kolem první obce. Medián vyžaduje tři hodnoty. U deseti a více hodnot uvádíme i mediány dolní a horní desetiny včetně shod na hranici. Každá obec má stejnou váhu.","The size band spans ±20% of the first population. Medians require three values. From ten values we also show medians of the bottom and top tenths, including ties. Each municipality has equal weight.")}</p>
+      <p>${t("První obec vynecháváme. Při méně než třech obcích v pásmu volíme nejbližší podle poměru velikostí. Bez počtu obyvatel používáme výdaje. Medián vyžaduje tři hodnoty. U deseti a více hodnot uvádíme i mediány dolní a horní desetiny včetně shod na hranici. Každá obec má stejnou váhu.","Both groups exclude the first municipality. With fewer than three peers in the band we use the closest by absolute log ratio. Where population is unavailable we use expenditure. Medians require three values. From ten values we also show medians of the bottom and top tenths, including ties. Each municipality has equal weight.")}</p>
       ${national.low.length?`<details><summary>${t("Obce v krajních desetinách","Municipalities in the outer tenths")}</summary><div id="tails"></div></details>`:""}` :
       `<p>${t("Zdroj neposkytuje tuto položku pro celou skupinu. Medián ani desetiny z vybrané dvojice nepočítáme.","The source does not cover this indicator across the group. No median or deciles are calculated from a pair.")}</p>`}
     ${series.length?`<details><summary>${t("Celkové výdaje v čase","Total spending over time")}</summary>
@@ -541,7 +572,19 @@ function calculate(adjustment=entered) {
       <p>${t("Historické částky používají jen populaci vykázanou pro příslušný rok. Fáze rozpočtu se v jednotlivých letech mohou lišit.","Historical amounts use only population reported for the corresponding year. Budget stages can vary by year.")}</p></details>`:""}
     <h3>${t("Zdroj a rozsah","Source and scope")}</h3>
     <p>${esc(sourceNote)} ${t("Údaje s různou působností nejsou plně srovnatelné. Výdaje neměří kvalitu služeb.","Responsibilities may differ. Spending does not measure service quality.")}</p>
-    <div class="sources">${link(url,$("#dataset").selectedOptions[0].textContent)}${sourceUrls.join("")}</div>`;
+    <div class="sources">${link(url,$("#dataset").selectedOptions[0].textContent)}${sourceUrls.join("")}${(referenceData||[]).filter(ref=>ref.year===a.year).map(ref=>link(ref.url,t("Obyvatelé","Population")+" · "+ref.date)).join("")}</div>`;
+  const host=output.querySelector("#municipal-peers");
+  if (host) {
+    const model=r=>({name:r.name,code:r.code,year:r.year,population:r.people,populationSource:r.populationSource,scope:r.scope,stage:r.stage,
+      expenditure:r.metrics.get("expenditure")?.total ?? r.metrics.get("RS_totsx_net_exp")?.total,
+      revenue:r.metrics.get("revenue")?.total,balance:r.metrics.get("balance")?.total});
+    const options={lang,source:url,derived:true,conversion:{factor:1,currency:a.currency},unit:per?"resident":"total",
+      periodLabel:cohortLabel,expenditureLabel:iso==="GBR"?t(...eng.totsx):label("expenditure"),
+      profile:{...model(a),country:iso,currency:a.currency,basis:a.stage},
+      directory:{country:{code:iso,stages:[a.stage]},defaults:{currency:a.currency},entities:rows.filter(r=>comparable(a,r)).map(model)}};
+    import("./lib/municipal-peer-panel.mjs?v=04b4216b83588ac367650248a7111f8e7b2d8fc61fae89c088f9d56a7a4d6fc3").then(m=>host.isConnected && m.mount(host,options))
+      .catch(()=>{host.textContent=t("Srovnání není dostupné.","Comparison unavailable.");});
+  }
   bindForm(values);
   const tail=$("#tails");
   if (tail) tail.parentElement.ontoggle=()=>{

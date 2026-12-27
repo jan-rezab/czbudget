@@ -1,3 +1,4 @@
+import {reference as municipalReference} from "./municipal-reference.mjs";
 import {isMetadataPath} from './metadata-paths.mjs';
 import {publishedMetadataStore} from './published-metadata.mjs';
 import { readJSON as readEntityJSON } from './data-store.mjs';
@@ -522,12 +523,19 @@ export async function handler(request, response) {
     // The same job as the France route above, for every other warehoused country. France
     // keeps its own because it carries a nomenclature dimension and label tables no other
     // country reports; adding a country here is a config entry, not a new endpoint.
-    if (url.pathname === "/public-data/municipality-lines") {
+    if (url.pathname === "/public-data/municipality-lines" || url.pathname === "/public-data/municipal-accounts" || url.pathname === "/public-data/municipal-reference") {
       if (!["GET", "HEAD"].includes(request.method)) throw new DataError(405, "method_not_allowed", "This endpoint only supports GET and HEAD.");
       if (!enforceRateLimit(response, id, { key: "global", limit: 60, windowMs: 60 * 1000, group: "municipal-lines-global" })) return;
       if (!enforceRateLimit(response, id, { key: clientIP(request), limit: 30, windowMs: 60 * 1000, group: "municipal-lines-ip" })) return;
       if (!acquireAPISlot(response, id)) return;
       try {
+        if (url.pathname === "/public-data/municipal-reference") {
+          const ref=await municipalReference(url.searchParams.get("country"),Number(url.searchParams.get("year") || 2025));
+          return sendPublicJSON(request,response,200,ref,ref.unavailable?{"cache-control":"no-store"}:{});
+        }
+        if (url.pathname === "/public-data/municipal-accounts") {
+          return sendPublicJSON(request,response,200,await municipalLines.accounts(url.searchParams.get("country")));
+        }
         const payload = await municipalLines.profile(url.searchParams.get("country"), url.searchParams.get("code"));
         return sendPublicJSON(request, response, 200, payload, {
           ETag: `W/"${payload.country}-${payload.entity_code}-${payload.years.join("-")}"`,
