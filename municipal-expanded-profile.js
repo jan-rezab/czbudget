@@ -1105,7 +1105,7 @@
           expenditure: headline(yearRows, "enacted", "expenditure", year),
         } : null,
       };
-      import(new URL("lib/municipal-peer-panel.mjs?v=04b4216b83588ac367650248a7111f8e7b2d8fc61fae89c088f9d56a7a4d6fc3", assetRoot).href)
+      import(new URL("lib/municipal-peer-panel.mjs?v=7a142da4a7922b9118adc01f6a6d73d35225f8fa99340212a7519a889dc2d542", assetRoot).href)
         .then(module => module.mount(peerHost, options))
         .catch(() => { peerHost.textContent = lang === "cs" ? "Srovnání není dostupné." : "Comparison unavailable."; });
     }

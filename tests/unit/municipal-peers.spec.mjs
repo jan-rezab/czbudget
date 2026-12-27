@@ -161,3 +161,19 @@ test("annual returns retain missing cells, avoid fictional balances and reject o
       assert.throws(()=>annualDirectory(data,{...source,...bad}));
   }
 });
+
+test("budget viewers show the population edition without exposing raw downloads",async t=>{
+  const original = {window:globalThis.window,document:globalThis.document,fetch:globalThis.fetch};
+  t.after(()=>{for (const [k,v] of Object.entries(original)) if (v === undefined) delete globalThis[k]; else globalThis[k]=v;});
+  globalThis.window = {MunicipalBudgetViews:views,PrahaBudgetMath:math};
+  globalThis.document = {querySelector:()=>true};
+  globalThis.fetch = async url=>({ok:true,json:async()=>url.includes("municipal-reference")
+    ? {country:"CZE",year:2025,date:"2025-01-01",people:{"00000001":100}}
+    : directory(peer("00000002",100),peer("00000003",100),peer("00000004",100))});
+  const host={isConnected:true,contains:()=>false,querySelector:()=>null};
+  for (const lang of ["cs","en"]) for (const rawDownloads of [false,true]) {
+    await mount(host,{profile:own,conversion:{factor:1,currency:"CZK"},lang,rawDownloads});
+    assert.match(host.innerHTML,/2025-01-01/);
+    assert.equal(host.innerHTML.includes('href="/public-data/municipal-reference'),rawDownloads);
+  }
+});

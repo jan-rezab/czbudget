@@ -582,7 +582,7 @@ function calculate(adjustment=entered) {
       periodLabel:cohortLabel,expenditureLabel:iso==="GBR"?t(...eng.totsx):label("expenditure"),
       profile:{...model(a),country:iso,currency:a.currency,basis:a.stage},
       directory:{country:{code:iso,stages:[a.stage]},defaults:{currency:a.currency},entities:rows.filter(r=>comparable(a,r)).map(model)}};
-    import("./lib/municipal-peer-panel.mjs?v=04b4216b83588ac367650248a7111f8e7b2d8fc61fae89c088f9d56a7a4d6fc3").then(m=>host.isConnected && m.mount(host,options))
+    import("./lib/municipal-peer-panel.mjs?v=7a142da4a7922b9118adc01f6a6d73d35225f8fa99340212a7519a889dc2d542").then(m=>host.isConnected && m.mount(host,options))
       .catch(()=>{host.textContent=t("Srovnání není dostupné.","Comparison unavailable.");});
   }
   bindForm(values);

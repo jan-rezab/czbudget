@@ -69,7 +69,7 @@ export function municipalityPage({ route, release_id, profile: payload, history 
     <link rel="stylesheet" href="/municipal-expanded-profile.css?v=20260912-history-chart" />
     <link rel="stylesheet" href="/global-footer.css" />
     <script src="/global-nav.js?v=20260827-country-methodology" defer></script>
-    <script src="/municipal-expanded-profile.js?v=8d49f999da631058528988e5f68809656414cff07d662a2cfe51d23a667cfa3d" defer></script>
+    <script src="/municipal-expanded-profile.js?v=67bf4b6c039076dde30de65579a61478cf2dea7d773793173e3f0f35331cb8ae" defer></script>
     <script src="/global-footer.js?v=20260825-footer-align" defer></script>
   </head>
   <body class="municipalities-page benchmark-profile expanded-profile cz-budget-page detail-page international-municipality-profile" data-profile-url="${profileEndpoint}"${historyAttribute} data-snapshot-release="${escapeHTML(release_id)}"${warehouse}>
