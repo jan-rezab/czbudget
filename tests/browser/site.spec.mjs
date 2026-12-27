@@ -95,9 +95,13 @@ for (const [name, path] of routes) {
     const failures = [];
     page.on("pageerror", (error) => failures.push(error.message));
     page.on("console", (message) => {
-      if (message.type() === "error") failures.push(message.text());
+      if (message.type() === "error") failures.push([message.text(), message.location().url.split(/[?#]/)[0]]);
     });
     const profile = name === "municipality";
+    let style;
+    if (profile) page.on("response", response => {
+      if (response.request().resourceType() === "stylesheet" && new URL(response.url()).pathname === "/cz-budget.css") style = response;
+    });
     const response = await page.goto(path, { waitUntil: profile ? "load" : "networkidle" });
     expect(response?.ok()).toBeTruthy();
     await expect(page.locator("body")).toBeVisible();
@@ -106,6 +110,14 @@ for (const [name, path] of routes) {
       await expect(page.locator("#profile-history-chart svg")).toBeVisible({ timeout: 45_000 });
       await expect(page.locator("#municipal-peers .mp-row").first()).toBeVisible({ timeout: 45_000 });
       await expect(page.locator("#municipal-grants .mg-wrap h2")).toBeVisible({ timeout: 45_000 });
+      expect(style?.ok(), "The browser loaded the imported budget stylesheet").toBe(true);
+      // axe 4.13 re-fetches @import "./cz-budget.css" relative to the document
+      // instead of municipal-expanded-profile.css. Only its extra XHR needs
+      // the URL that the browser already resolved and loaded successfully.
+      await page.route(new URL("./cz-budget.css", page.url()).href, route =>
+        route.request().resourceType() === "xhr" && route.request().method() === "GET"
+          ? route.continue({ url: style.url() })
+          : route.fallback());
     }
     expect(failures).toEqual([]);
     const results = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
