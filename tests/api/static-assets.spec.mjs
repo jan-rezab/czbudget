@@ -349,3 +349,21 @@ test('a hydrated pack root reads absent packs from the bucket at their pinned ge
     await assert.rejects(unpinned.readJSON('/data/countries/cze/a.v1.json'), {code: 'asset_pack_missing'});
   } finally { await rm(root, {recursive: true, force: true}); }
 });
+
+test('municipal grant rankings are optional only until the first independent publication', async () => {
+  const url = '/data/monitor-grants/czech-investment-2022-2025.v1.json';
+  const request = {method:'GET', headers:{}};
+  const service = store(async () => response());
+  const pending = outgoing();
+  await service.serve(request, pending, url);
+  assert.equal(pending.status, 204);
+  assert.equal(pending.headers['cache-control'], 'no-store');
+  assert.equal(pending.body, undefined);
+  await assert.rejects(service.serve(request, outgoing(), '/data/monitor-grants/missing.json'), {status:404});
+  const lock = await service.lock();
+  service.manifest.files[url] = lock.files[asset];
+  const published = outgoing();
+  await service.serve(request, published, url);
+  assert.equal(published.status, 200);
+  assert.deepEqual(published.body, raw);
+});

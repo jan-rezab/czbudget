@@ -248,7 +248,7 @@
   function renderOverview() {
     const row = yearRow(), previous = state.overview.history.find(item => item.year === state.year - 1);
     const grants = $('#municipal-grants');
-    import('/lib/municipal-grants.mjs?v=d7dd3b90e8cc7d67582f181a9b193e4f3791f5c7837c8b39f226dc72cd7ff727')
+    import('/lib/municipal-grants.mjs?v=f1e5bc18b381ff186260979d287daf571974575e6bcaed7f24247015db572c3a')
       .then(module => module.mount(grants, {id: ico, lang, entity: state.overview.entity, rawDownloads: false}))
       .catch(() => { grants.textContent = T('Grants unavailable.', 'Přehled dotací není dostupný.'); });
     const peerHost = $('#municipal-peers');

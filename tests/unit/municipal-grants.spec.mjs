@@ -51,6 +51,13 @@ test("missing independent pack only shows published annual payers", async t => {
   t.mock.method(globalThis,"fetch", async () => ({ok:false}));
   await mount(host,{id,lang:"cs",entity});
   assert.match(host.innerHTML,/24,00 Kč/);
+  let parsed = false;
+  globalThis.fetch.mock.mockImplementation(async () => ({ok:true,status:204,json(){ parsed = true; }}));
+  delete host.dataset.grantId;
+  host.innerHTML = "";
+  await mount(host,{id,lang:"cs",entity});
+  assert.equal(parsed,false);
+  assert.match(host.innerHTML,/24,00 Kč/);
   assert.doesNotMatch(host.innerHTML,/4251|4116|Pořadí|Doložené/);
 });
 test("version pins match emitted module and style", () => {

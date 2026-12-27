@@ -1073,7 +1073,7 @@
     contextRail();
     if (profile.country === "CZE") {
       const grants = document.querySelector("#municipal-grants");
-      import(new URL("lib/municipal-grants.mjs?v=d7dd3b90e8cc7d67582f181a9b193e4f3791f5c7837c8b39f226dc72cd7ff727", assetRoot).href)
+      import(new URL("lib/municipal-grants.mjs?v=f1e5bc18b381ff186260979d287daf571974575e6bcaed7f24247015db572c3a", assetRoot).href)
         .then(module => module.mount(grants, {id: profile.code, lang, entity: czechEntity}))
         .catch(() => { grants.textContent = lang === "cs" ? "Přehled dotací není dostupný." : "Grants unavailable."; });
     }

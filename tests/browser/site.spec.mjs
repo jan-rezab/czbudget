@@ -91,7 +91,7 @@ const routes = [
 for (const [name, path] of routes) {
   test(`${name} renders without serious accessibility or runtime failures`, async ({ page }) => {
     // Full-page axe analysis of large coverage/budget tables needs a larger cloud budget.
-    if (["methodology", "state budget", "state-owned enterprises deep dive"].includes(name)) test.setTimeout(300_000);
+    if (["methodology", "state budget", "municipality", "state-owned enterprises deep dive"].includes(name)) test.setTimeout(300_000);
     const failures = [];
     page.on("pageerror", (error) => failures.push(error.message));
     page.on("console", (message) => {

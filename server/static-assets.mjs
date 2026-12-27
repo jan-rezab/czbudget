@@ -285,6 +285,12 @@ export class StaticAssets {
     let url;
     try { url = decodeURIComponent(pathname); } catch { throw new AssetError(400, 'invalid_asset_path'); }
     const file = Object.hasOwn(lock.files, url) && lock.files[url];
+    // The municipal viewer can ship before its independently published rankings.
+    if (!file && url === '/data/monitor-grants/czech-investment-2022-2025.v1.json') {
+      response.writeHead(204, {'Cache-Control': 'no-store'});
+      response.end();
+      return;
+    }
     if (!file) throw new AssetError(404, 'asset_not_found');
     const etag = `${file.encoding ? 'W/' : ''}"${file.sha256}"`;
     response.setHeader('ETag', etag);
