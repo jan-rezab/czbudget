@@ -15,13 +15,15 @@
     return match ? { country: match[1].toUpperCase(), code: decodeURIComponent(match[2]) } : null;
   })();
   const czechBudgetLabels = warehouseTarget?.country === "CZE"
-    ? await import(new URL("lib/cz-budget-labels.js", assetRoot).href).then(() => window.CzBudgetLabels).catch(() => null)
+    ? await import(new URL("lib/cz-budget-labels.js?v=c8c51cf951413abad3eddbbfef42b9ddf521b713a78174091eba288bdf9470bb", assetRoot).href).then(() => window.CzBudgetLabels).catch(() => null)
     : null;
   const profileUrl = document.body.dataset.profileRoot
     ? `${document.body.dataset.profileRoot}${franceDepartment(requestedProfileCode)}.v1.json`
     : document.body.dataset.profileUrl;
   let lang = requested === "cs" || requested === "en" ? requested : (document.documentElement.lang === "en" ? "en" : "cs");
   let profile;
+  let czechEntity;
+  let germanDirectory;
   let detailQuery = "";
   let detailStage = "all";
   let detailSide = "expenditure";
@@ -982,7 +984,7 @@
     const t = copy[lang];
     const country = countries[profile.country] || { cs: profile.country, en: profile.country, slug: String(profile.country || "").toLocaleLowerCase() };
     const history = [...(profile.history || [])].sort((a, b) => Number(a.year) - Number(b.year));
-    const latest = [...history].reverse().find((row) => numeric(row.revenue) !== null || numeric(row.expenditure) !== null) || history.at(-1) || {};
+    const latest = [...history].reverse().find((row) => numeric(row.revenue) !== null || numeric(row.expenditure) !== null) || profile.latest || history.at(-1) || {};
     const latestYear = latest.year || Math.max(...(profile.years || []).map(Number));
     // The Czech endpoint publishes two complete views over the same facts. Headline cards and
     // mixes continue to use the reconciled snapshot rows; the two itemised dimensions belong in
@@ -1058,6 +1060,7 @@
       ${auditNote}
       <section class="detail-kpis">${[[t.revenue, latest.revenue, basisNote], [t.expenditure, latest.expenditure, basisNote], [t.balance, latest.balance, basisNote], fourthMetric].map(([label, value, note], index) => `<article><span>${label}</span><strong class="${index === 2 && numeric(value) !== null ? (Number(value) >= 0 ? "positive" : "negative") : ""}">${index === 3 && label === t.executionRate ? percentage(value) : money(value)}</strong><small>${numeric(value) !== null ? note : t.noValue}</small></article>`).join("")}</section>
       ${currencyControlMarkup(latestYear)}
+      <section id="municipal-peers"></section>
       ${historyMarkup(history, financialDetail)}
       <section class="detail-analysis" id="rozpocet"><div class="detail-section-title"><div><span class="kicker">${t.budgetKicker} ${latestYear}</span><h2>${t.budgetTitle}</h2></div><p>${currencyContextCopy()}</p></div><article class="detail-panel plan-panel">${stageTableMarkup(financialDetail, latestYear)}</article><div class="detail-grid">${mixMarkup(t.revenueMix, revenueMix, ["#a8b63f", "#86b6ff", "#ffb36b"])}${mixMarkup(t.expenditureMix, expenditureMix, ["#171a19", "#47735c", "#d2674d"])}</div>
         <section class="native-detail-explorer" id="native-detail"><div class="breakdown-heading"><div><span class="kicker">${nativeKicker}</span><h2>${nativeTitle}</h2></div><p>${nativeCopy}</p></div>${presentation.controls}<div class="detail-side-tabs" role="group" aria-label="${escapeHtml(t.side)}"><button type="button" data-detail-side="expenditure" class="${detailSide === "expenditure" ? "active" : ""}" aria-pressed="${detailSide === "expenditure"}">${t.spendingTab}</button><button type="button" data-detail-side="revenue" class="${detailSide === "revenue" ? "active" : ""}" aria-pressed="${detailSide === "revenue"}">${t.incomeTab}</button>${profile.normalizedDetail.some((row) => row.side === "other") ? `<button type="button" data-detail-side="other" style="grid-column:1/-1" class="${detailSide === "other" ? "active" : ""}" aria-pressed="${detailSide === "other"}">${t.otherTab}</button>` : ""}</div><div class="expanded-detail-controls"><label><span>${t.search}</span><input id="profile-detail-search" type="search" placeholder="${t.searchPlaceholder}" value="${escapeHtml(detailQuery)}"></label><label><span>${t.year}</span><select id="profile-detail-year"><option value="all">${t.allYears}</option>${detailYears.map((year) => `<option value="${year}"${String(year) === detailYear ? " selected" : ""}>${year}</option>`).join("")}</select></label><label><span>${t.stage}</span><select id="profile-detail-stage"><option value="all">${t.allStages}</option>${stages.map((stage) => `<option value="${escapeHtml(stage)}"${stage === detailStage ? " selected" : ""}>${escapeHtml(t[stage] || stage)}</option>`).join("")}</select></label></div><div id="profile-detail-visual-wrap">${visualDetailMarkup()}</div><details class="raw-detail-audit"><summary><span>${t.rawRows}</span><strong>${t.rawRowsOpen} · <b id="profile-detail-count"></b></strong></summary><div class="profile-table-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t.nativeTableLabel)}"><table id="profile-detail"></table></div><button id="profile-detail-more" class="load-more" type="button"></button></details></section>
@@ -1065,6 +1068,38 @@
       ${cityvizorSectionMarkup()}
       <section class="data-contract" id="metodika"><div><span class="kicker">${t.sourceKicker}</span><h2>${t.sourceTitle}</h2><p>${t.sourceCopy}</p></div><div class="source-list"><a href="${escapeHtml(profile.source_url || document.body.dataset.source)}" target="_blank" rel="noopener"><span>${t.officialSource}</span><strong>${t.open}</strong></a>${detailSourceLinks(t)}${profile.approved_budget_url ? `<a href="${escapeHtml(profile.approved_budget_url)}" target="_blank" rel="noopener"><span>${t.approvedBudget} ${escapeHtml(profile.approved_budget_year)}</span><strong>${t.open}</strong></a>` : ""}${profile.region_source_url ? `<a href="${escapeHtml(profile.region_source_url)}" target="_blank" rel="noopener"><span>${t.regionalAccounts}</span><strong>${t.open}</strong></a>` : ""}<a href="${escapeHtml(profileUrl)}"><span>${t.profileData}</span><strong>${t.json}</strong></a>${document.body.dataset.historyUrl ? `<a href="${escapeHtml(document.body.dataset.historyUrl)}"><span>${t.historyData}</span><strong>${t.json}</strong></a>` : ""}</div></section>`;
     contextRail();
+    const peerHost = document.querySelector("#municipal-peers");
+    if (peerHost) {
+      const year = Number(latestYear);
+      const population = czechEntity?.population?.value ?? profile.population?.value ?? profile.population;
+      // Keep native classifications local. The international directory only
+      // supplies headline totals, so never invent service medians from those.
+      const native = profile.normalizedDetail.filter(row => Number(row.year) === year &&
+        row.side === "expenditure" && row.stage === basis && finiteAmount(row));
+      const functional = native.filter(row => row.dimension === "functional");
+      const lines = functional.length ? functional : native.filter(row => !row.dimension || row.dimension === "economic");
+      const singleScope = new Set(lines.map(row => JSON.stringify([row.dimension,row.period,row.table]))).size === 1;
+      const parts = !czechEntity && singleScope && !profile.detailTruncated
+        ? lineFrontier(profile.country, lines, 0).filter(node => !node.total) : [];
+      const breakdown = parts.length > 1 && latest.expenditure > 0 &&
+          Math.abs(parts.reduce((sum,node) => sum + node.amount, 0) - latest.expenditure) <= 0.01
+        ? parts.map(node => ({code:node.key, name:node.rows[0].name, amount:node.amount})) : [];
+      const options = {
+        breakdown, lang, entity: czechEntity, source: profileUrl, conversion: conversion(year), directory: germanDirectory,
+        profile: {
+          country: profile.country, code: profile.code || requestedProfileCode, name: profile.name,
+          year, currency: profile.currency, basis, population: numeric(population),
+          revenue: numeric(latest.revenue), expenditure: numeric(latest.expenditure), balance: numeric(latest.balance),
+        },
+        plan: basis === "actual" ? {
+          revenue: headline(yearRows, "enacted", "revenue", year),
+          expenditure: headline(yearRows, "enacted", "expenditure", year),
+        } : null,
+      };
+      import(new URL("lib/municipal-peer-panel.mjs?v=b079308b0d92bd286523ab301ae8c27f95b55f6cb5f50cbebc886c06c6bd1c50", assetRoot).href)
+        .then(module => module.mount(peerHost, options))
+        .catch(() => { peerHost.textContent = lang === "cs" ? "Srovnání není dostupné." : "Comparison unavailable."; });
+    }
     if (history.length > 1) {
       const hasCash = history.some((row) => numeric(row.cash) !== null);
       const fourthValue = hasCash ? (row) => row.cash : (row) => row.debt;
@@ -1095,6 +1130,8 @@
   ])
     .then(async ([data, historyData, rates, frenchLines, warehouseLines, itemLabels]) => {
       fxData = rates;
+      czechEntity = data.entity;
+      germanDirectory = data.country?.code === "DEU" && data.entities ? data : null;
       profile = adaptProfile(data, historyData, frenchLines, warehouseLines, itemLabels);
       if(profile.country==='CZE'){
         const embedded=data.related_sources?.cityvizor;

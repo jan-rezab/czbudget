@@ -56,7 +56,7 @@ async function renderProfile({ profile, lines = null, labels = null, lang = "en"
   };
   const runnable = source
     .replace('await import(new URL("chart-runtime.js", assetRoot).href);', "")
-    .replace('await import(new URL("lib/cz-budget-labels.js", assetRoot).href)', "Promise.resolve()");
+    .replace(/await import\(new URL\("lib\/cz-budget-labels\.js(?:\?v=[a-f0-9]{64})?", assetRoot\)\.href\)/, "Promise.resolve()");
   await vm.runInNewContext(runnable.replace("(async () => {", "globalThis.finished = (async () => {"), sandbox);
   for (let turn = 0; turn < 50 && !element("main").innerHTML; turn += 1) await new Promise((resolve) => setImmediate(resolve));
   const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();

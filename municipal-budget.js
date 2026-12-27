@@ -106,6 +106,7 @@
       ${section('overview', T('Overview', 'Přehled'), esc(scopeNote), `
         <p class="pb-note" id="budget-currency-note"></p>
         <div class="pb-metrics" id="headline-metrics"></div>
+        <div id="municipal-peers"></div>
         <details class="pb-disclosure" id="exact-figures"><summary>${T('Exact figures and definitions', 'Přesné částky a definice')}</summary><div id="exact-figures-body"></div></details>
         <div class="pb-card">
           <div class="pb-card-head"><h3 id="trajectory-title"></h3><div class="pb-segmented" role="group" aria-label="${T('Chart series', 'Řady grafu')}"><button type="button" data-trend="balance">${T('Revenue and spending', 'Příjmy a výdaje')}</button><button type="button" data-trend="split">${T('Operating and capital', 'Běžné a kapitálové')}</button></div></div>
@@ -245,6 +246,21 @@
   // ---------------------------------------------------------------- overview
   function renderOverview() {
     const row = yearRow(), previous = state.overview.history.find(item => item.year === state.year - 1);
+    const peerHost = $('#municipal-peers');
+    const options = {
+      lang, unit: state.unit, entity: state.overview.entity, fetchEntity,
+      conversion: {currency: state.currency, factor: fxFactor(row.year)},
+      source: `/data/municipal-history/${ico}.json`,
+      profile: {
+        country: 'CZE', code: ico, name: city().name, currency: 'CZK', year: row.year, basis: 'actual',
+        population: row.population_mid_year, revenue: row.revenue_actual, expenditure: row.expense_actual,
+        balance: row.budget_balance,
+      },
+      plan: {revenue: row.revenue_approved, expenditure: row.expense_approved},
+    };
+    import('/lib/municipal-peer-panel.mjs?v=b079308b0d92bd286523ab301ae8c27f95b55f6cb5f50cbebc886c06c6bd1c50')
+      .then(module => module.mount(peerHost, options))
+      .catch(() => { peerHost.textContent = T('Comparison unavailable.', 'Srovnání není dostupné.'); });
     const rate = fxData?.rates?.CZE?.years?.[state.year]?.local_per_usd;
     const sourceUrl = fxData?.sources?.find(source => source.provider === 'ECB')?.url;
     $('#budget-currency-note').innerHTML = !fxData
@@ -790,7 +806,15 @@
   // Peers: Praha and statutory cities with the 26 statutory cities, other places with the
   // 25 nearest by population. Loaded once, when a comparison section nears the viewport.
   const peerState = { status: 'idle', subject: null, peers: [], rule: null, failed: 0, requested: 0, capitals: null, capitalsStatus: 'idle' };
-  async function fetchEntity(peerIco) {
+  const entityRequests = new Map();
+  function fetchEntity(peerIco) {
+    if (!entityRequests.has(peerIco)) entityRequests.set(peerIco, readEntity(peerIco).catch(error => {
+      entityRequests.delete(peerIco);
+      throw error;
+    }));
+    return entityRequests.get(peerIco);
+  }
+  async function readEntity(peerIco) {
     const response = await fetch(`/data/entities/${peerIco}.json`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
