@@ -49,6 +49,7 @@ class CloudVerificationTest(unittest.TestCase):
         self.assertFalse(gate.valid_candidate_config_build({**build, 'source': {'connectedRepository': {'repository': 'other', 'revision': commit}}}, commit, base, config_sha))
         self.assertFalse(gate.valid_candidate_config_build({**build, 'steps': build['steps'][:-1]}, commit, base, config_sha))
 
+    @patch.dict(gate.os.environ, {'PSD_GCLOUD_ACCOUNT':'operator@example.org'})
     def test_verifier_config_change_needs_both_cloud_receipts(self):
         commit, base = 'a'*40, 'b'*40
         config_sha = hashlib.sha256(Path('cloudbuild.verify.yaml').read_bytes()).hexdigest()

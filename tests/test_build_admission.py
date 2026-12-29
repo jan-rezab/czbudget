@@ -14,6 +14,19 @@ def previous(status='FAILURE',build='old',cost=4):
     return {'commit':'c'*40,'build_id':build,'status':status,'reserved_czk':60,'charged_czk':cost,'rate_czk_per_minute':2}
 
 class AdmissionTests(unittest.TestCase):
+    def test_local_operator_is_explicit_and_never_used_in_cloud(self):
+        for env, flags in [
+            ({'CLOUDSDK_CORE_ACCOUNT':'operator@example.org'}, ['--account=operator@example.org']),
+            ({'PSD_GCLOUD_ACCOUNT':'operator@example.org','CLOUDSDK_CORE_ACCOUNT':'other@example.org'},
+             ['--account=operator@example.org']),
+            ({'BUILD_ID':'test','PSD_GCLOUD_ACCOUNT':'operator@example.org'}, []),
+        ]:
+            with patch.dict(a.os.environ, env, clear=True), patch.object(a.subprocess, 'check_output') as call:
+                a.API()
+                call.assert_called_once_with(['gcloud','auth','print-access-token'] + flags, text=True, timeout=30)
+        with patch.dict(a.os.environ, {}, clear=True), self.assertRaisesRegex(ValueError,'PSD_GCLOUD_ACCOUNT'):
+            a.API()
+
     def test_reserves_full_timeout_before_work(self):
         result=a.decide(a.POLICY,[],REQUEST,'new',COMMIT,TREE)
         self.assertEqual(result['reserved_czk'],60)

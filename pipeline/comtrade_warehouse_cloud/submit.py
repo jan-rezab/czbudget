@@ -2,8 +2,8 @@
 """Submit the cloud-only UN Comtrade BigQuery transformer/loader."""
 from __future__ import annotations
 
-import os
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess

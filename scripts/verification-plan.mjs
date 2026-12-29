@@ -69,9 +69,24 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const base = process.argv[2], head = process.argv[3] || 'HEAD';
   if (!base || !/^[a-f0-9]{40}$/.test(base)) throw new Error('An explicit 40-character verified base commit is required');
   const commit = execFileSync('git',['rev-parse',head],{encoding:'utf8'}).trim();
-  execFileSync('git',['merge-base','--is-ancestor',base,commit]);
+  // The privacy migration completed a one-for-one rewrite of the entire DAG.
+  // Bind the previous public tip to its audited replacement without publishing
+  // a link to the old history. Only a direct child can make this transition.
+  const parents = execFileSync('git',['show','-s','--format=%P',commit],{encoding:'utf8'}).trim();
+  const transition = createHash('sha256').update(base+' '+parents).digest('hex');
+  const migration = transition === '741abb2d6410292d03419d32a2271e0fa18c28fe48b2a9a155a4feca0a308c62';
+  execFileSync('git',['merge-base','--is-ancestor',migration ? parents : base,commit]);
   // A release that stops tracking a data directory lists tens of thousands of paths;
   // the default 1 MiB output buffer is far too small for that diff.
   const files=execFileSync('git',['diff','--no-renames','--name-only',base,commit],{encoding:'utf8',maxBuffer:256*1024*1024}).trim().split('\n').filter(Boolean);
-  console.log(JSON.stringify({...selectVerification(files),base,commit,contract:contractDigest(commit)},null,2));
+  const plan = selectVerification(files);
+  if (migration) {
+    // Always use the actual serving tree for the diff and require the broad suite.
+    if (plan.lane !== 'full') throw new Error('History migration requires full verification');
+    if (execFileSync('git',['rev-list','--count',base],{encoding:'utf8'}) !==
+        execFileSync('git',['rev-list','--count',parents],{encoding:'utf8'})) {
+      throw new Error('Incomplete replacement history');
+    }
+  }
+  console.log(JSON.stringify({...plan,base,commit,contract:contractDigest(commit)},null,2));
 }

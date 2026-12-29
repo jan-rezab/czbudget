@@ -38,7 +38,13 @@ def valid(value, pattern, label):
 
 class API:
     def __init__(self):
-        self.token = subprocess.check_output(['gcloud','auth','print-access-token'] + ([] if os.environ.get('BUILD_ID') else ['--account=' + (os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ['CLOUDSDK_CORE_ACCOUNT'])]), text=True, timeout=30).strip()
+        command = ['gcloud', 'auth', 'print-access-token']
+        if not os.environ.get('BUILD_ID'):
+            account = os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT')
+            if not account:
+                raise ValueError('Set PSD_GCLOUD_ACCOUNT for local release checks')
+            command.append('--account=' + account)
+        self.token = subprocess.check_output(command, text=True, timeout=30).strip()
     def request(self, url, body=None):
         headers={'Authorization':'Bearer '+self.token,'Content-Type':'application/json'}
         req=urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),headers=headers)

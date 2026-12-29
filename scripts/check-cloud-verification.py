@@ -80,7 +80,10 @@ def main():
         command = ['gcloud', 'builds', 'list', '--project='+PROJECT, '--region='+REGION,
                    '--filter=status=SUCCESS AND substitutions.'+key+'='+commit, '--limit=20', '--format=json']
         if not os.environ.get('BUILD_ID') and not os.environ.get('K_SERVICE') and not os.path.isdir('/workspace'):
-            command.append('--account='+(os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ['CLOUDSDK_CORE_ACCOUNT']))
+            account = os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT')
+            if not account:
+                raise ValueError('Set PSD_GCLOUD_ACCOUNT for local commands')
+            command.append('--account='+account)
         builds.extend(json.loads(subprocess.check_output(command, text=True)))
     verified = next((build for build in builds if valid_build(build, commit, base, lane)), None)
     if not verified:

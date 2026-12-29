@@ -67,10 +67,13 @@ def verify(pin, dest, listed=None):
 
 
 def from_git(pin, dest, repo):
-    tree = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{pin["source_git_sha"]}:{pin["directory"]}'], text=True).strip()
+    # The immutable cloud manifest records the original SHA. After a history
+    # rewrite Git uses the new commit, still verified against the same tree.
+    commit = pin.get('checkout_git_sha', pin['source_git_sha'])
+    tree = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{commit}:{pin["directory"]}'], text=True).strip()
     if tree != pin['source_git_tree']:
-        raise ValueError(f'{pin["directory"]} at {pin["source_git_sha"]} is tree {tree}, pinned {pin["source_git_tree"]}')
-    archive = subprocess.Popen(['git', '-C', str(repo), 'archive', '--format=tar', pin['source_git_sha'], pin['directory']], stdout=subprocess.PIPE)
+        raise ValueError(f'{pin["directory"]} at {commit} is tree {tree}, pinned {pin["source_git_tree"]}')
+    archive = subprocess.Popen(['git', '-C', str(repo), 'archive', '--format=tar', commit, pin['directory']], stdout=subprocess.PIPE)
     subprocess.run(['tar', '-x', '-C', str(dest)], stdin=archive.stdout, check=True)
     if archive.wait() != 0:
         raise ValueError(f'git archive failed for {pin["directory"]}')

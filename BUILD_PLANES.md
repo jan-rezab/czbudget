@@ -1,5 +1,11 @@
 # Public Spending Data build planes
 
+For local commands, set `PSD_GCLOUD_ACCOUNT` to an authenticated project operator.
+The release tools also accept `CLOUDSDK_CORE_ACCOUNT`. Keep both values outside
+Git. On Cloud Build and Cloud Run use the worker identity. Submission scripts
+that accept `--account` give that flag priority.
+
+
 The public interface and data processing are separate release systems. A data
 job may never deploy Cloud Run, and a web deployment may never ingest, query,
 merge, or publish data.

@@ -16,7 +16,10 @@ class Rest:
             req=urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token',headers={'Metadata-Flavor':'Google'})
             with urllib.request.urlopen(req,timeout=10) as response:self.token=json.load(response)['access_token']
         else:
-            self.token=subprocess.check_output(['gcloud','auth','print-access-token','--account=' + (os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ['CLOUDSDK_CORE_ACCOUNT'])],text=True,timeout=30).strip()
+            account = os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT')
+            if not account:
+                raise ValueError('Set PSD_GCLOUD_ACCOUNT for local commands')
+            self.token=subprocess.check_output(['gcloud','auth','print-access-token','--account=' + account],text=True,timeout=30).strip()
     def request(self,url,body=None,method=None,raw=False,content_type='application/json'):
         if body is not None and not isinstance(body,bytes): body=json.dumps(body).encode()
         req=urllib.request.Request(url,data=body,method=method,headers={'Authorization':'Bearer '+self.token,'Content-Type':content_type})
