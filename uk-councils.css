@@ -1,38 +1,160 @@
-#payments{scroll-margin-top:96px;color:#15201d;min-width:0}
-#payments .uk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
-#payments h2,#payments h3{margin:0;font:500 clamp(26px,3vw,44px)/1.08 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere}
-#payments h4{font:700 14px/1.35 Arial,sans-serif;margin:22px 0 6px}
-#payments p{margin:5px 0;font:14px/1.55 Arial,sans-serif;color:#414c48}
-#payments a,.municipality-card .uk-open{color:#1b614e;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-#payments .uk-fields{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
-#payments label{font:700 13px/1.4 Arial,sans-serif;flex:1 1 160px;min-width:0}
-#payments [hidden]{display:none}
-#payments label:has(#uk-council){flex:3 1 310px}
-#payments input[type=search],#payments select,#payments button{appearance:auto;display:block;width:100%;min-width:0;height:44px;margin:5px 0 0;padding:0 10px;font:15px Arial,sans-serif;color:#15201d;background:#fffdf7;border:1px solid #68746d;border-radius:3px;box-sizing:border-box}
-#payments .uk-check{display:flex;gap:8px;align-items:center;min-height:44px;flex:0 1 auto}
-#payments input[type=checkbox]{width:18px;height:18px;accent-color:#1b614e}
-#payments button{width:auto;display:inline-block;cursor:pointer;background:#15201d;color:white;padding:0 16px}
-#payments button:disabled{opacity:.55;cursor:default}
-#payments :focus-visible{outline:3px solid #ad3233;outline-offset:3px}
-#payments .uk-sheet{border:1px solid #15201d;padding:clamp(12px,2.4vw,32px);background:#fffdf7}
-#payments dl{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}
-#payments dl div{flex:1 1 200px;border-left:4px solid #93a431;padding:4px 12px}
-#payments dt,#payments small{font:13px/1.45 Arial,sans-serif;color:#47534e;display:block}
-#payments dd{margin:5px 0 0;font:600 clamp(17px,1.8vw,23px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
-#payments details{border-top:1px solid #ccc9bd;font:15px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
-#payments summary{cursor:pointer;display:grid;grid-template-columns:16px minmax(110px,1fr) 3fr auto;gap:12px;padding:13px 8px;align-items:start;list-style:none}
-#payments summary::-webkit-details-marker{display:none}
-#payments summary:before{content:"+";font:700 18px/1 Arial}
-#payments [open] summary:before{content:"−"}
-#payments summary:hover,#payments details[open]{background:#f2f1e4}
-#payments summary strong{font-variant-numeric:tabular-nums;text-align:right}
-#payments details div{padding:0 10px 14px 36px;font-size:13px}
-#payments details a{display:inline-block;margin-left:10px}
-.municipality-card footer:has(.uk-open){flex-wrap:wrap}
+/* England uses the council list as its starting point. */
+[data-country-slug="england"] .municipal-hero {
+  display:block;
+  min-height:0;
+  padding:30px 0 20px;
+}
+[data-country-slug="england"] .municipal-hero :is(.eyebrow,.municipal-hero-stat),
+[data-country-slug="england"] .section-heading .kicker { display:none }
+[data-country-slug="england"] #country-title {
+  font-size:clamp(29px,4vw,54px) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.04em !important;
+  margin:0;
+}
+[data-country-slug="england"] #country-intro { display:none }
+[data-country-slug="england"] .municipal-rail {
+  position:static;
+  gap:8px 26px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding:10px 0;
+}
+[data-country-slug="england"] .municipal-rail a {
+  text-transform:none;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0;
+  padding:4px 0;
+}
+[data-country-slug="england"] .municipal-rail a:hover { text-decoration:underline }
+[data-country-slug="england"] .municipal-section { padding:32px 0; scroll-margin-top:78px }
+[data-country-slug="england"] .section-heading { align-items:center; gap:8px; margin-bottom:12px }
+[data-country-slug="england"] .section-heading h2, #payments h2 {
+  margin:0;
+  font-size:clamp(24px,2.2vw,32px) !important;
+  letter-spacing:-.03em;
+  line-height:1.15;
+}
+[data-country-slug="england"] .section-heading p { margin:0 }
+[data-country-slug="england"] #country-insight-grid { display:block; font-weight:650 }
+[data-country-slug="england"] #country-municipality-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) }
+[data-country-slug="england"] .municipality-card { min-height:0 !important; padding:16px }
+[data-country-slug="england"] .municipality-card h3 { margin:0 0 8px; font-size:18px }
+[data-country-slug="england"] .municipality-card header { order:1; margin-bottom:12px }
+[data-country-slug="england"] .municipality-card header small { margin:0; color:#47534e }
+[data-country-slug="england"] .municipality-card :is(header img, header span, p) { display:none }
+[data-country-slug="england"] .municipality-card footer { order:2; width:100%; margin:0; flex-wrap:wrap; gap:6px }
+[data-country-slug="england"] .municipality-card footer a { margin:0; font-size:13px }
+[data-country-slug="england"] .municipality-card footer .card-source { padding:3px 4px; font-weight:500 }
+[data-country-slug="england"] .municipality-card footer .uk-open { color:#1b614e; font-weight:700; order:1; margin-left:auto }
+
+#payments { color:#15201d; min-width:0; padding-top:24px }
+#payments [hidden] { display:none }
+#payments .uk-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin:20px 0 6px }
+#payments h3 { font-size:20px; letter-spacing:-.02em; margin:24px 0 8px }
+#payments p { margin:5px 0; font-size:15px; line-height:1.5; color:#414c48 }
+#payments a { color:#1b614e; font-weight:650; text-underline-offset:3px }
+#payments .uk-fields { display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin:18px 0 }
+#payments .uk-filters { background:#e6e9df; padding:16px 20px; margin:0 0 28px }
+#payments label { font-size:14px; font-weight:650; flex:1 1 160px; min-width:0 }
+#payments label:has(#uk-find) { flex:3 1 310px }
+#payments input[type=search], #payments select, #payments button {
+  appearance:auto;
+  display:block;
+  width:100%;
+  min-width:0;
+  height:44px;
+  margin:6px 0 0;
+  padding:0 12px;
+  font:inherit;
+  font-size:16px;
+  font-weight:450;
+  color:#15201d;
+  background:#fffdf7;
+  border:1px solid #68746d;
+  border-radius:3px;
+  box-sizing:border-box;
+}
+#payments .uk-check { display:flex; gap:8px; align-items:center; min-height:44px; flex:0 1 auto; cursor:pointer }
+#payments input[type=checkbox] { width:18px; height:18px; accent-color:#1b614e }
+#payments button { width:auto; display:inline-block; cursor:pointer; background:#15201d; color:white; padding:0 16px }
+#payments button:disabled { opacity:.55; cursor:default }
+#payments :focus-visible { outline:3px solid #ad3233; outline-offset:3px }
+#payments #uk-more:not([hidden]) { margin:20px auto 0; display:block }
+#payments #uk-return { background:none; color:#1b614e; border:0; padding:0; margin:0 0 10px; font-weight:650 }
+#payments #uk-return:hover { text-decoration:underline }
+#uk-results { margin-top:16px }
+#payments .uk-row {
+  display:grid;
+  grid-template-columns:minmax(0,2fr) 1fr 1fr .85fr 16px;
+  align-items:center;
+  gap:18px;
+  text-align:right;
+  padding:14px 18px;
+  background:#fffdf7;
+  border-bottom:1px solid #c5cabe;
+  color:inherit;
+  font-size:16px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  text-decoration:none;
+}
+#payments .uk-columns { background:#18241f; color:white; font-size:14px; font-weight:650 }
+#payments .uk-row span:first-child { text-align:left; overflow-wrap:anywhere }
+#payments .uk-row b, #payments a.uk-row::after { color:#175b49 }
+#payments .uk-row span:not(:first-child) small { display:none }
+#payments a.uk-row::after { content:"→"; font-size:20px }
+#payments a.uk-row:hover, #payments a.uk-row:focus-visible { background:#eff2e4 }
+#payments a.uk-row:hover b { text-decoration:underline }
+#payments dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1px; margin:12px 0; background:#c5cabe }
+#payments dl div { background:#fffdf7; border-top:3px solid #93a431; padding:16px; overflow-wrap:anywhere }
+#payments dt, #payments small { font-size:14px; line-height:1.45; color:#47534e; display:block; font-weight:450 }
+#payments dd { margin:5px 0 0; font-size:clamp(18px,1.8vw,24px); font-weight:650; font-variant-numeric:tabular-nums }
+#payments details { border-top:1px solid #ccc9bd; font-size:15px; line-height:1.4; overflow-wrap:anywhere }
+#payments summary { cursor:pointer; display:grid; grid-template-columns:16px minmax(110px,1fr) 3fr auto; gap:12px; padding:13px 8px; align-items:start; list-style:none }
+#payments summary::-webkit-details-marker { display:none }
+#payments summary:before { content:"+"; font-weight:700 }
+#payments [open] summary:before { content:"−" }
+#payments summary:hover, #payments details[open] { background:#eeeee3 }
+#payments summary strong { font-variant-numeric:tabular-nums; text-align:right }
+#payments details div { padding:0 10px 14px 36px; font-size:14px }
+#payments .uk-sources summary { grid-template-columns:16px 1fr; font-weight:650 }
+#uk-source { display:grid; gap:10px }
+@media(max-width:1165px){
+  [data-country-slug="england"] .municipal-section { scroll-margin-top:148px }
+}
+@media(max-width:900px){
+  #payments .uk-columns { display:none }
+  #payments .uk-row span { min-width:0 }
+  #payments a.uk-row { grid-template-columns:1fr 1fr; gap:10px; text-align:left; padding:14px }
+  #payments a.uk-row::after { grid-area:1/2; text-align:right; align-self:start }
+  #payments .uk-row span:first-child { grid-area:1/1/2/-1; padding-right:28px }
+  #payments .uk-row span:not(:first-child) small { display:block; font-size:13px }
+  #payments .uk-row span:last-child { grid-column:1/-1; display:flex; align-items:center; gap:10px; font-size:14px }
+}
 @media(max-width:680px){
-  #payments summary{grid-template-columns:12px 1fr auto;gap:8px;padding:12px 0;font-size:14px}
-  #payments summary span:nth-child(2){grid-column:2/-1;grid-row:2}
-  #payments summary strong{max-width:38vw}
-  #payments details div{padding-left:20px}
-  #payments .uk-fields label{flex-basis:100%}
+  [data-country-slug="england"] .municipal-hero { padding:18px 0 14px }
+  [data-country-slug="england"] .municipal-rail { gap:2px 14px; padding:6px 0 }
+  #payments { padding-top:16px }
+  #payments .uk-head { margin:14px 0 6px }
+  #payments p { font-size:14px }
+  [data-country-slug="england"] .municipal-rail a { font-size:13px }
+  #payments .uk-filters { padding:14px; margin-bottom:20px }
+  #payments .uk-fields { gap:10px }
+  #payments summary { grid-template-columns:12px 1fr auto; gap:8px; padding:12px 0; font-size:14px }
+  #payments summary span:nth-child(2) { grid-column:2/-1; grid-row:2 }
+  #payments summary strong { max-width:38vw }
+  #payments details div { padding-left:20px }
+  #payments .uk-fields label { flex-basis:100% }
+  #payments .uk-filters { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:end }
+  #payments label:has(#uk-find) { grid-column:1/-1 }
+  #payments .uk-filters .uk-check { font-size:13px }
+  #payments input[type=checkbox] { flex-shrink:0 }
+  #payments .uk-filters select { padding:0 4px; font-size:14px }
+  #payments a.uk-row { font-size:clamp(14px,4vw,16px); overflow-wrap:anywhere }
+}
+@media(max-width:370px){
+  #payments a.uk-row { grid-template-columns:minmax(0,1fr) 16px }
+  #payments .uk-row span:not(:first-child) { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between }
 }

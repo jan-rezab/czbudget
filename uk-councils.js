@@ -8,8 +8,15 @@
   const en = () => document.documentElement.lang === "en";
   const t = (english, czech) => en() ? english : czech;
   const fmt = n => Number(n).toLocaleString(t("en-GB","cs-CZ"));
-  const money = n => Number(n).toLocaleString(t("en-GB","cs-CZ"),
-    {style:"currency",currency:"GBP",minimumFractionDigits:2});
+  const currency = new Map();
+  function money(n) {
+    if (n == null || n === "" || !Number.isFinite(Number(n))) return "—";
+    const locale = t("en-GB","cs-CZ");
+    if (!currency.has(locale)) currency.set(locale, new Intl.NumberFormat(locale, {
+      style:"currency", currency:"GBP", trailingZeroDisplay:"stripIfInteger"
+    }));
+    return currency.get(locale).format(n);
+  }
   const option = (k,v) => '<option value="'+esc(k)+'">'+esc(v)+'</option>';
   const safeLink = (url, label) => /^https:\/\/[a-z0-9.-]+\//i.test(url || "")
     ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>' : "";
@@ -25,7 +32,8 @@
   const stamp = month => new Date(month+"-01T12:00Z").toLocaleDateString(t("en-GB","cs-CZ"),
     {month:"long",year:"numeric",timeZone:"UTC"});
   const key = () => $("month").value;
-  const name = c => c.name+" · "+c.code+(count(c) ? " · "+fmt(count(c)) : "");
+  let shown = 12;
+  const href = c => "?lang="+t("en","cs")+"&council="+encodeURIComponent(c.code)+"#payments";
   function sync() {
     const url = new URL(location.href);
     url.searchParams.set("council", council.code);
@@ -35,13 +43,52 @@
   }
   function choices() {
     const q = $("find").value.toLowerCase().trim();
-    const matches = index.councils.filter(c => (c.name+" "+c.code+" "+(c.previous||"")).toLowerCase().includes(q)
-      && (!$("only").checked || count(c)));
-    $("council").innerHTML=option("",matches.length ? t("Choose a council","Vyberte samosprávu") : t("No matches","Nenalezeno"))
-      + matches.map(c=>option(c.code,name(c))).join("");
-    if (matches.includes(council)) $("council").value=council.code;
-    $("matches").textContent=fmt(matches.length)+" / "+fmt(index.councils.length);
+    const matches = index.councils.filter(c =>
+      ($("scope").value === "UK" || c.nation === "ENG") &&
+      (!$("only").checked || count(c)) &&
+      [c.name,c.code,c.previous].some(v=>String(v||"").toLowerCase().includes(q)));
+    const revenue=t("Revenue expenditure","Běžné výdaje");
+    const capital=t("Capital forecast","Plán investic");
+    const payments=t("Payment records","Počet položek");
+    const records=matches.reduce((sum,c)=>sum+count(c),0);
+    $("matches").textContent=matches.length
+      ? t(fmt(matches.length)+(matches.length===1?" council":" councils"),"Počet samospráv: "+fmt(matches.length))+
+        (records?" · "+t(fmt(records)+" records","Počet položek: "+fmt(records)):"")
+      : t("No matches. Try another name or change the filters.","Nic nenalezeno. Zkuste jiný název nebo změňte filtry.");
+    $("more").hidden=matches.length<=shown;
+    $("results").innerHTML=matches.length ? `
+      <div class="uk-row uk-columns"><span>${t("Council","Samospráva")}</span><span>${revenue}</span><span>${capital}</span><span>${payments}</span></div>
+      ${matches.slice(0,shown).map(c=>`
+        <a class="uk-row" data-code="${esc(c.code)}" href="${esc(href(c))}">
+          <span><b>${esc(c.name)}</b><small>${esc(c.code)}</small></span>
+          <span><small>${revenue}</small>${money(c.budget.revenue)}</span>
+          <span><small>${capital}</small>${money(c.budget.capital)}</span>
+          <span><small>${payments}</small>${count(c)?fmt(count(c)):"—"}</span>
+        </a>`).join("")}` : "";
     return matches;
+  }
+  function showDirectory() {
+    controller?.abort();
+    const previous=council?.code;
+    selected=council=current=null;
+    $("sheet").hidden=true;
+    $("directory").hidden=false;
+    const url=new URL(location.href);
+    url.searchParams.delete("month");
+    url.searchParams.delete("council");
+    history.replaceState(null,"",url);
+    const row=Array.from($("results").querySelectorAll("a")).find(a=>a.dataset.code===previous);
+    (row||$("find")).focus({preventScroll:true});
+    (row||panel).scrollIntoView({block:row?"center":"start"});
+  }
+  function openLink(e) {
+    const link=e.target.closest("a[data-code]");
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    const c=find(link.dataset.code);
+    if(!c) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setCouncil(c,null,true);
   }
   function otherBudgets(c) {
     if(c.nation!=="ENG" || c.budget.revenue!=null || !Array.isArray(c.observations)) return "";
@@ -68,8 +115,8 @@
         (note?'<small>'+esc(note)+'</small>':'')+'<small>'+link+
         (o.locator?' · <wbr>'+esc(o.locator):'')+'</small></dd></div>';
     }).join("");
-    return rows ? '<h4>'+t("Other 2026/27 figures","Další údaje pro rok 2026/27")+
-      '</h4><p>'+t("These figures use different definitions. Keep them separate from the missing revenue return.",
+    return rows ? '<h3>'+t("Other 2026/27 figures","Další údaje pro rok 2026/27")+
+      '</h3><p>'+t("These figures use different definitions. Keep them separate from the missing revenue return.",
         "Tyto údaje mají odlišné definice a nenahrazují chybějící výkaz běžných výdajů.")+
       '</p><dl>'+rows+'</dl>' : "";
   }
@@ -84,21 +131,28 @@
     $("title").textContent=council.name;
     $("budget").innerHTML=items.filter(([id])=>b[id]!=null).map(([id,label])=>
       '<div><dt>'+label+'</dt><dd>'+money(b[id])+'</dd></div>').join("");
-    $("source").innerHTML=[
+    $("note").textContent=[
       council.nation==="ENG" && b.revenue==null ? t("Revenue return missing.","Chybí výkaz běžných výdajů.") : "",
-      council.nation==="NIR" ? t("Net services only.","Pouze čisté výdaje na služby.") : "",
-      ...(index.sources[council.nation]||[]).map(([title,url])=>safeLink(url,title))
+      council.nation==="NIR" ? t("Net services only.","Pouze čisté výdaje na služby.") : ""
     ].filter(Boolean).join(" · ");
+    $("source").innerHTML=(index.sources[council.nation]||[]).map(([title,url])=>safeLink(url,title)).join("");
+    $("source").parentElement.hidden=!$("source").children.length;
+    $("source").parentElement.open=false;
     $("additional").innerHTML=otherBudgets(council);
-    $("coverage").textContent=count(council) ? fmt(count(council))+" "+t("dated lines","položek s datem")+" · "+
+    $("coverage").textContent=count(council) ? fmt(count(council))+" "+t("payment records","položek s datem")+" · "+
       stamp(Object.keys(council.months).sort()[0])+" – "+stamp(Object.keys(council.months).sort().at(-1)) :
-      t("No dated disclosures verified for this council. Spending is unknown.","Pro tuto samosprávu chybí ověřené položky s datem. Výdaje nejsou známé.");
+      t("No dated payment records are available for this council.","Pro tuto samosprávu nejsou k dispozici platby s datem.");
   }
   function setCouncil(c, requestedMonth, update) {
     council=c;
     selected=c.code;
-    choices();
+    $("directory").hidden=true;
+    $("sheet").hidden=false;
     renderBudget();
+    if(update){
+      $("title").focus({preventScroll:true});
+      panel.scrollIntoView();
+    }
     const months=Object.keys(c.months).sort().reverse();
     $("month").innerHTML=months.map(k=>option(k,stamp(k)+" · "+fmt(c.months[k]))).join("");
     if (months.includes(requestedMonth)) $("month").value=requestedMonth;
@@ -163,16 +217,27 @@
   }
   function render() {
     const month=$("month")?.value||params.get("month");
-    const has=index.councils.filter(count);
-    const total=has.reduce((sum,c)=>sum+count(c),0);
-    panel.innerHTML=`<div class="uk-head"><h2 id="uk-heading" tabindex="-1">${t("Council budgets and payments","Rozpočty a platby samospráv")}</h2>
-      <p>${t("UK","Spojené království")} · ${fmt(total)} ${t("dated spending lines from","položek s datem od")} ${fmt(has.length)} / ${fmt(index.councils.length)} ${t("principal councils","samospráv")}</p></div>
-      <div class="uk-fields"><label>${t("Find a council","Hledat samosprávu")} <span id="uk-matches"></span><input type="search" id="uk-find" placeholder="${t("Name or code","Název nebo kód")}"></label>
-      <label>${t("Council","Samospráva")}<select data-custom-select="true" id="uk-council"></select></label>
-      <label class="uk-check"><input type="checkbox" id="uk-only">${t("With disclosures only","Jen s platbami")}</label></div>
-      <div class="uk-sheet"><h3 id="uk-title"></h3><h4>${t("Budget","Rozpočet")} 2026/27 · GBP</h4>
-      <dl id="uk-budget"></dl><p id="uk-source"></p><div id="uk-additional" style="overflow-wrap:anywhere"></div>
-      <h4>${t("Individual spending records","Jednotlivé výdaje")}</h4>
+    const active=find(selected);
+    const scope=$("scope")?.value || (active && active.nation!=="ENG" ? "UK" : "ENG");
+    const query=$("find")?.value||"";
+    const only=$("only")?.checked||false;
+    panel.innerHTML=`<div id="uk-directory">
+      <div class="uk-fields uk-filters">
+        <label>${t("Find a council","Hledat samosprávu")}<input type="search" id="uk-find" placeholder="${t("Council name or code","Název nebo kód")}"></label>
+        <label>${t("Area","Území")}<select data-custom-select="true" id="uk-scope">${option("ENG",t("England","Anglie"))}${option("UK",t("All UK","Celé UK"))}</select></label>
+        <label class="uk-check"><input type="checkbox" id="uk-only">${t("With payments","Jen s platbami")}</label>
+      </div>
+      <div class="uk-head"><h2>${t("Budgets","Rozpočty")} 2026/27</h2><p id="uk-matches" role="status"></p></div>
+      <p>${t("Amounts in GBP. Payment counts cover all years. A dash means no data.","Částky v GBP. Počty položek za všechny roky. Pomlčka značí chybějící údaj.")}</p>
+      <div id="uk-results"></div>
+      <button id="uk-more" type="button">${t("Show more councils","Zobrazit další samosprávy")}</button>
+      </div>
+      <div id="uk-sheet" hidden>
+      <button id="uk-return" type="button">← ${t("Back to councils","Zpět na seznam")}</button>
+      <h2 id="uk-title" tabindex="-1"></h2><h3>${t("Budget","Rozpočet")} 2026/27 · GBP</h3>
+      <dl id="uk-budget"></dl><p id="uk-note"></p><div id="uk-additional"></div>
+      <details class="uk-sources"><summary>${t("Sources and licences","Zdroje a licence")}</summary><div id="uk-source"></div></details>
+      <h3>${t("Individual spending records","Jednotlivé výdaje")}</h3>
       <p id="uk-coverage"></p>
       <div id="uk-records"><p>${t("Partial disclosures. Dates can refer to invoices or postings. Rows may split one payment. Do not add these figures to budgets. Open a row for its source and VAT basis.","Částečná data. Datum může označovat fakturu nebo zaúčtování. Jedna platba může mít více položek. Částky nepřičítejte k rozpočtům. Rozbalením zobrazíte zdroj a režim DPH.")}</p>
       <div class="uk-fields"><label>${t("Month","Měsíc")}<select data-custom-select="true" id="uk-month"></select></label>
@@ -182,19 +247,32 @@
       <label class="uk-check"><input type="checkbox" id="uk-credit">${t("Credits only","Jen dobropisy")}</label></div>
       <div class="uk-head"><p role="status" id="uk-status"></p><div id="uk-pages" hidden><button type="button" id="uk-back">${t("Previous","Předchozí")}</button> <button type="button" id="uk-next">${t("Next","Další")}</button></div></div>
       <div id="uk-list"></div></div></div>`;
-    $("find").oninput=()=>{
-      const list=choices();
-      if(list.length===1 && list[0]!==council) setCouncil(list[0],null,true);
+    panel.setAttribute("aria-label",t("Council budgets and payments","Rozpočty a platby samospráv"));
+    $("scope").value=scope;
+    $("find").value=query;
+    $("only").checked=only;
+    $("find").oninput=$("only").onchange=$("scope").onchange=()=>{shown=12;choices();};
+    $("find").onkeydown=e=>{
+      if(e.key!=="Enter") return;
+      const results=choices();
+      if(results.length===1) setCouncil(results[0],null,true);
+      else $("results").querySelector("a")?.focus();
     };
-    $("find").onkeydown=e=>{if(e.key==="Enter"&&choices().length) setCouncil(choices()[0],null,true);};
-    $("only").onchange=()=>{const list=choices();if (!list.includes(council)&&list.length) setCouncil(list[0],null,true);};
-    $("council").onchange=()=>{const c=find($("council").value); if(c) { $("find").value=""; setCouncil(c,null,true); }};
+    $("results").onclick=openLink;
+    $("more").onclick=()=>{
+      const next=shown;
+      shown+=24;
+      choices();
+      $("results").querySelectorAll("a")[next]?.focus();
+    };
+    $("return").onclick=showDirectory;
     $("month").onchange=()=>setMonth();
     $("part").onchange=load;
     for(const id of ["kind","search","credit"]) $(id).oninput=()=>renderRows();
     $("back").onclick=()=>renderRows(page-1);
     $("next").onclick=()=>renderRows(page+1);
-    setCouncil(find(selected)||has.sort((a,b)=>count(b)-count(a))[0]||index.councils[0],month,false);
+    choices();
+    if(active) setCouncil(active,month,false);
   }
   function linkCards(){
     for(const card of document.querySelectorAll("#country-municipality-grid article")) {
@@ -203,15 +281,10 @@
       if(!c||!footer||footer.querySelector(".uk-open")) continue;
       const link=document.createElement("a");
       link.className="uk-open";
-      link.href="?lang="+t("en","cs")+"&council="+c.code+"#payments";
-      link.textContent=count(c)?t("Payments","Platby"):t("Budget","Rozpočet");
-      link.onclick=e=>{
-        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
-        e.preventDefault();e.stopPropagation();
-        $("only").checked=false;$("find").value="";
-        setCouncil(c,null,true);
-        $("heading").focus({preventScroll:true});panel.scrollIntoView();
-      };
+      link.href=href(c);
+      link.dataset.code=c.code;
+      link.textContent=t("Budget","Rozpočet");
+      link.onclick=openLink;
       footer.prepend(link);
     }
   }
@@ -225,7 +298,7 @@
       const doc=await response.json();
       if(!doc.councils?.length) throw Error();
       index=doc;
-      nav.textContent=t("Payments","Platby");
+      nav.textContent=t("Councils","Samosprávy");
       document.querySelector(".municipal-rail").prepend(nav);
       render();linkCards();
       if(location.hash==="#payments") panel.scrollIntoView();
@@ -235,7 +308,12 @@
     }
   }
   new MutationObserver(()=>{if(index)linkCards();}).observe(grid,{childList:true});
-  new MutationObserver(()=>{if(index){nav.textContent=t("Payments","Platby");render();}})
+  new MutationObserver(()=>{
+    if(!index) return;
+    nav.textContent=t("Councils","Samosprávy");
+    render();
+    if(council) sync();
+  })
     .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   start();
 })();

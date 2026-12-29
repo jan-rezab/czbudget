@@ -106,6 +106,8 @@ createServer(async (request, response) => {
             {period:"2026-27",metric:"local_budget_requirement",stage:"local_budget",amount_gbp:"1234.50",
               qualifier_en:"Includes local precepts",qualifier_cs:"Zahrnuje místní přirážky",
               url:"https://example.org/local",source:"Sample council"}]}]};
+      index.councils.push({code:"W06000001",name:"Welsh council (test)",nation:"WLS",
+        budget:{revenue:"52000.00",capital:"3000.80"},months:{}});
       const chosen=url.searchParams.get("month");
       response.writeHead(200,{"content-type":"application/json"});
       response.end(JSON.stringify(chosen ? {release,code,month:chosen,part:0,rows:chosen===month?rows:rows.slice(0,1),

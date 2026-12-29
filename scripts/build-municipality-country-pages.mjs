@@ -7,7 +7,7 @@ const pages={
   denmark:{code:"DNK",title:"Danish municipalities",description:"Budgets, final accounts and a searchable directory of all 98 Danish municipalities."},
   france:{code:"FRA",title:"French municipalities",description:"2025 revenue, expenditure, surplus and deficit rankings with a budget-sized directory of all 34,875 French communes."},
   sweden:{code:"SWE",title:"Swedish municipalities",description:"Costs, income, balance sheets and a searchable directory of all 290 Swedish municipalities."},
-  england:{code:"GBR",title:"English local authorities",description:"Revenue outturn coverage and a searchable directory of English councils and the GLA."},
+  england:{code:"GBR",title:"Council budgets and payments",description:"Search council budgets and published payments across the UK and explore annual returns for England."},
   ukraine:{code:"UKR",title:"Ukrainian municipalities",description:"Complete 2024–2025 coverage and a searchable directory of 1,467 Ukrainian territorial communities."},
   norway:{code:"NOR",title:"Norwegian municipalities",description:"Official municipal accounts and a searchable directory of Norwegian municipalities."},
   netherlands:{code:"NLD",title:"Dutch municipalities",description:"Official budget data and a searchable directory of Dutch municipalities."},
@@ -56,9 +56,9 @@ for(const [slug,page] of selectedPages){
   <link rel="stylesheet" href="../../municipalities-navigator.css?v=20260909-country-spending-splits">
   <link rel="stylesheet" href="../../oecd-charts.css?v=20261226-more-countries">
   <script src="../../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
-  <script src="../../municipalities-country.js?v=843a4104db538314782f1457918e5d514e5ff7126269bc3a578c82ef6e7b1824" defer></script>
-${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=df3812f048dee5025dff7029b67b2a88b9a39284aaca3a82310e62b903035c70">
-  <script src="../../uk-councils.js?v=d7bd5c4a4c0cec6ad4f6cd33d4e9e8ddc477568e912d765df3825fa799040420" defer></script>
+  <script src="../../municipalities-country.js?v=437e03c1d0d67b50b7f0b49c286e9940a28dbf85ee1b43dfa5d77bc835659f07" defer></script>
+${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=fb5ea43ca2b64dd13d008773216ca3f11476a0a076c5cc4d070b4b976a5d1de7">
+  <script src="../../uk-councils.js?v=3b0a8d4bdabc1bff9b44627967961692e1cfc041a5c41d27a86004cbe36fb283" defer></script>
 `:''}  <script src="../../oecd-charts.js?v=20261226-more-countries" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
