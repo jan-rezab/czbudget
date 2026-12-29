@@ -1,0 +1,38 @@
+#payments{scroll-margin-top:96px;color:#15201d;min-width:0}
+#payments .uk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+#payments h2,#payments h3{margin:0;font:500 clamp(26px,3vw,44px)/1.08 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+#payments h4{font:700 14px/1.35 Arial,sans-serif;margin:22px 0 6px}
+#payments p{margin:5px 0;font:14px/1.55 Arial,sans-serif;color:#414c48}
+#payments a,.municipality-card .uk-open{color:#1b614e;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#payments .uk-fields{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+#payments label{font:700 13px/1.4 Arial,sans-serif;flex:1 1 160px;min-width:0}
+#payments [hidden]{display:none}
+#payments label:has(#uk-council){flex:3 1 310px}
+#payments input[type=search],#payments select,#payments button{appearance:auto;display:block;width:100%;min-width:0;height:44px;margin:5px 0 0;padding:0 10px;font:15px Arial,sans-serif;color:#15201d;background:#fffdf7;border:1px solid #68746d;border-radius:3px;box-sizing:border-box}
+#payments .uk-check{display:flex;gap:8px;align-items:center;min-height:44px;flex:0 1 auto}
+#payments input[type=checkbox]{width:18px;height:18px;accent-color:#1b614e}
+#payments button{width:auto;display:inline-block;cursor:pointer;background:#15201d;color:white;padding:0 16px}
+#payments button:disabled{opacity:.55;cursor:default}
+#payments :focus-visible{outline:3px solid #ad3233;outline-offset:3px}
+#payments .uk-sheet{border:1px solid #15201d;padding:clamp(12px,2.4vw,32px);background:#fffdf7}
+#payments dl{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}
+#payments dl div{flex:1 1 200px;border-left:4px solid #93a431;padding:4px 12px}
+#payments dt,#payments small{font:13px/1.45 Arial,sans-serif;color:#47534e;display:block}
+#payments dd{margin:5px 0 0;font:600 clamp(17px,1.8vw,23px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+#payments details{border-top:1px solid #ccc9bd;font:15px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+#payments summary{cursor:pointer;display:grid;grid-template-columns:16px minmax(110px,1fr) 3fr auto;gap:12px;padding:13px 8px;align-items:start;list-style:none}
+#payments summary::-webkit-details-marker{display:none}
+#payments summary:before{content:"+";font:700 18px/1 Arial}
+#payments [open] summary:before{content:"−"}
+#payments summary:hover,#payments details[open]{background:#f2f1e4}
+#payments summary strong{font-variant-numeric:tabular-nums;text-align:right}
+#payments details div{padding:0 10px 14px 36px;font-size:13px}
+#payments details a{display:inline-block;margin-left:10px}
+.municipality-card footer:has(.uk-open){flex-wrap:wrap}
+@media(max-width:680px){
+  #payments summary{grid-template-columns:12px 1fr auto;gap:8px;padding:12px 0;font-size:14px}
+  #payments summary span:nth-child(2){grid-column:2/-1;grid-row:2}
+  #payments summary strong{max-width:38vw}
+  #payments details div{padding-left:20px}
+  #payments .uk-fields label{flex-basis:100%}
+}

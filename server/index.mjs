@@ -1,3 +1,4 @@
+import { ukCouncils } from "./uk-councils.mjs";
 import {reference as municipalReference} from "./municipal-reference.mjs";
 import {isMetadataPath} from './metadata-paths.mjs';
 import {publishedMetadataStore} from './published-metadata.mjs';
@@ -487,6 +488,19 @@ export async function handler(request, response) {
       public_snapshots: await publicSnapshotStore.status(),
       cityvizor: await cityVizorStore.status(),
     });
+
+    if (url.pathname === "/public-data/uk-councils") {
+      if (!["GET", "HEAD"].includes(request.method)) throw new DataError(405, "method_not_allowed", "Use GET or HEAD.");
+      if (!enforceRateLimit(response, id, {key:"global",limit:600,windowMs:60000,group:"uk-councils-global"})) return;
+      if (!enforceRateLimit(response, id, {key:clientIP(request),limit:90,windowMs:60000,group:"uk-councils-ip"})) return;
+      if (!acquireAPISlot(response, id)) return;
+      try {
+        const payload = await ukCouncils(url.searchParams);
+        return sendPublicJSON(request, response, 200, payload, {
+          "cache-control": payload.available === false ? "no-store" : "public, max-age=60, must-revalidate"
+        });
+      } finally { apiRequestsInFlight -= 1; }
+    }
 
     if (url.pathname === "/public-data/cityvizor/index" || url.pathname === "/public-data/cityvizor/codelists" || url.pathname === "/public-data/cityvizor/profile" || url.pathname === "/public-data/cityvizor/shard" || url.pathname === "/public-data/municipality-cityvizor") {
       if (!["GET", "HEAD"].includes(request.method)) throw new DataError(405, "method_not_allowed", "This endpoint only supports GET and HEAD.");

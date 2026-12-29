@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="../../oecd-charts.css?v=20261226-more-countries">
   <script src="../../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
   <script src="../../municipalities-country.js?v=843a4104db538314782f1457918e5d514e5ff7126269bc3a578c82ef6e7b1824" defer></script>
+  <link rel="stylesheet" href="../../uk-councils.css?v=df3812f048dee5025dff7029b67b2a88b9a39284aaca3a82310e62b903035c70">
+  <script src="../../uk-councils.js?v=4cbe53a74dc5ef821e1253572b05e004885e1d613a8915fb2b8012e3ee4d6fb0" defer></script>
   <script src="../../oecd-charts.js?v=20261226-more-countries" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -33,6 +35,7 @@
     <nav class="municipality-switch" aria-label="Municipality views"><a href="../?lang=cs" data-view-link="europe" data-copy="viewEurope">Evropa</a><label class="active"><span data-copy="countryHomepage">Stránka země</span><select id="municipality-country-switch" aria-label="Stránka obcí podle země"></select></label></nav>
     <section class="municipal-hero"><div><span class="eyebrow"><i class="live-dot"></i><span id="country-eyebrow">—</span></span><h1 id="country-title">—</h1><p id="country-intro">—</p></div><div class="municipal-hero-stat"><span data-copy="covered">Pokryté místní jednotky</span><strong id="country-total">—</strong><small id="country-coverage">—</small></div></section>
     <nav class="municipal-rail"><a href="#insights" data-copy="navInsights">Co data říkají</a><a id="spending-mix-nav" href="#spending-mix" data-copy="navSpendingMix" hidden>Provoz vs. investice</a><a id="budget-structure-nav" href="#budget-structure" data-copy="navStructure" hidden>Struktura rozpočtu</a><a id="tax-autonomy-nav" href="#tax-autonomy" data-copy="taxAutonomy">OECD · daňová pravomoc</a><a href="#directory" data-copy="navDirectory">Adresář</a><a href="#context" data-copy="navContext">Kontext a zdroj</a></nav>
+    <section class="municipal-section" id="payments" aria-label="UK"></section>
     <section id="insights" class="municipal-section"><div class="section-heading"><div><span class="kicker" data-copy="insightsKicker">Datový profil</span><h2 id="insights-title">—</h2></div><p id="insights-copy">—</p></div><div id="country-insight-grid" class="insight-grid"></div></section>
 
     <section id="spending-mix" class="municipal-section municipal-spending-mix" aria-labelledby="spending-mix-title" hidden><div class="section-heading"><div><span id="spending-mix-kicker" class="kicker" data-copy="spendingMixKicker">Struktura výdajů</span><h2 id="spending-mix-title" data-copy="spendingMixTitle">Provozní versus investiční výdaje</h2></div><p id="spending-mix-copy" data-copy="spendingMixCopy">Národní účetní členění zachováváme podle definice zdroje.</p></div><div id="country-spending-mix" aria-live="polite"><p class="benchmark-loading" data-copy="loadingSpendingMix">Načítám strukturu výdajů…</p></div></section>

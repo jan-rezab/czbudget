@@ -331,6 +331,12 @@ function pickRows() {
     show("b",membership,second);
     $("#scope").textContent=[nameOf(iso),iso==="GBR"?"2025/26":r.year,stages[r.stage] || r.stage,
       scopeLabel(r),fmt(membership.length+1)+" "+t("samospráv ve skupině","units in scope"),t("V nabídce je prvních 100 shod. Hledejte v celém souboru.","First 100 matches shown. Search covers all records.")].filter(Boolean).join(" · ");
+    if (iso==="GBR" && /^E(?:06|07|08|09|10)[0-9]{6}$/.test(r.code)) {
+      const payments=document.createElement("a");
+      payments.href="/municipalities/england/?lang="+lang+"&council="+r.code+"#payments";
+      payments.textContent=t("Rozpočet a jednotlivé platby","Budget and individual payments");
+      $("#scope").append(" · ",payments);
+    }
     return selectPair();
   };
   show("a",rows,a);

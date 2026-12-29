@@ -93,6 +93,20 @@ createServer(async (request, response) => {
       response.end(gunzipSync(await readFile(join(root, "tests/fixtures/municipal-lines", fixture.file))));
       return;
     }
+    if (pathname === "/public-data/uk-councils") {
+      const release="eeeeeeee-abcd-abcd-abcd-eeeeeeeeeeee";
+      const code="E07000223", month="2026-04";
+      const rows=Array.from({length:24},(_,i)=>["2026-04-04",i?"invoice":"payment",i?"-14.56":"1512.40",
+        i?"Example Limited":"Sample PLC","Transport","net",false,0,String(i+1)]);
+      const index={release,sources:{ENG:[["Sample","https://example.org/budget"]]},councils:[
+        {code,name:"Adur (test)",nation:"ENG",budget:{revenue:"52000",capital:"3000"},months:{[month]:24,"2026-03":1}},
+        {code:"E07000032",name:"Amber Valley (test)",nation:"ENG",budget:{capital:"5000"},months:{}}]};
+      const chosen=url.searchParams.get("month");
+      response.writeHead(200,{"content-type":"application/json"});
+      response.end(JSON.stringify(chosen ? {release,code,month:chosen,part:0,rows:chosen===month?rows:rows.slice(0,1),
+        sources:["https://example.org/disclosure.csv"]} : index));
+      return;
+    }
     const queryProfile = /^\/municipalities\/(?:france|germany)\/profile\/$/.test(pathname);
     if ((!queryProfile && /^\/(?:municipalities\/[^/]+\/[^/]+|cz\/municipalities\/[^/]+)\/?$/.test(pathname))
       // Like nginx in production: a file in the checkout wins; published packs serve the rest.
