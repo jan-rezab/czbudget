@@ -100,7 +100,12 @@ createServer(async (request, response) => {
         i?"Example Limited":"Sample PLC","Transport","net",false,0,String(i+1)]);
       const index={release,sources:{ENG:[["Sample","https://example.org/budget"]]},councils:[
         {code,name:"Adur (test)",nation:"ENG",budget:{revenue:"52000",capital:"3000"},months:{[month]:24,"2026-03":1}},
-        {code:"E07000032",name:"Amber Valley (test)",nation:"ENG",budget:{capital:"5000"},months:{}}]};
+        {code:"E07000032",name:"Amber Valley (test)",nation:"ENG",budget:{capital:"5000"},months:{},
+          observations:[{period:"2026-27",metric:"service_expenditure_forecast",stage:"q2_forecast",
+            amount_gbp:"6321",url:"https://example.org/forecast",source:"Sample Q2",locator:"Annual_forecast_and_service_expenditure!H2"},
+            {period:"2026-27",metric:"local_budget_requirement",stage:"local_budget",amount_gbp:"1234.50",
+              qualifier_en:"Includes local precepts",qualifier_cs:"Zahrnuje místní přirážky",
+              url:"https://example.org/local",source:"Sample council"}]}]};
       const chosen=url.searchParams.get("month");
       response.writeHead(200,{"content-type":"application/json"});
       response.end(JSON.stringify(chosen ? {release,code,month:chosen,part:0,rows:chosen===month?rows:rows.slice(0,1),

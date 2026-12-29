@@ -58,7 +58,7 @@ for(const [slug,page] of selectedPages){
   <script src="../../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
   <script src="../../municipalities-country.js?v=843a4104db538314782f1457918e5d514e5ff7126269bc3a578c82ef6e7b1824" defer></script>
 ${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=df3812f048dee5025dff7029b67b2a88b9a39284aaca3a82310e62b903035c70">
-  <script src="../../uk-councils.js?v=4cbe53a74dc5ef821e1253572b05e004885e1d613a8915fb2b8012e3ee4d6fb0" defer></script>
+  <script src="../../uk-councils.js?v=d7bd5c4a4c0cec6ad4f6cd33d4e9e8ddc477568e912d765df3825fa799040420" defer></script>
 `:''}  <script src="../../oecd-charts.js?v=20261226-more-countries" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">

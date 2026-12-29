@@ -43,6 +43,36 @@
     $("matches").textContent=fmt(matches.length)+" / "+fmt(index.councils.length);
     return matches;
   }
+  function otherBudgets(c) {
+    if(c.nation!=="ENG" || c.budget.revenue!=null || !Array.isArray(c.observations)) return "";
+    const stages={
+      q1_forecast:t("Full-year forecast at Q1","Celoroční odhad po 1. čtvrtletí"),
+      q2_forecast:t("Full-year forecast at Q2","Celoroční odhad po 2. čtvrtletí"),
+      local_budget:t("Council budget","Rozpočet samosprávy")
+    };
+    const labels={
+      service_expenditure_forecast:t("Total service expenditure","Celkové výdaje na služby"),
+      revenue_expenditure_forecast:t("Revenue expenditure","Běžné výdaje"),
+      local_net_service_expenditure:t("Net service expenditure","Čisté výdaje na služby"),
+      local_budget_requirement:t("Budget requirement","Rozpočtová potřeba"),
+      local_gross_service_expenditure:t("Gross service expenditure","Hrubé výdaje na služby")
+    };
+    const rows=c.observations.map(o=>{
+      if(!o || o.period!=="2026-27" || !Object.hasOwn(stages,o.stage) ||
+        !/^-?\d{1,14}(?:\.\d{1,2})?$/.test(o.amount_gbp) || !o.source) return "";
+      const metric=t(o.metric_en,o.metric_cs) || (Object.hasOwn(labels,o.metric) && labels[o.metric]);
+      const link=safeLink(o.url,o.source);
+      if(!link || !metric) return "";
+      const note=t(o.qualifier_en,o.qualifier_cs);
+      return '<div><dt>'+stages[o.stage]+' · '+esc(metric)+'</dt><dd>'+money(o.amount_gbp)+
+        (note?'<small>'+esc(note)+'</small>':'')+'<small>'+link+
+        (o.locator?' · <wbr>'+esc(o.locator):'')+'</small></dd></div>';
+    }).join("");
+    return rows ? '<h4>'+t("Other 2026/27 figures","Další údaje pro rok 2026/27")+
+      '</h4><p>'+t("These figures use different definitions. Keep them separate from the missing revenue return.",
+        "Tyto údaje mají odlišné definice a nenahrazují chybějící výkaz běžných výdajů.")+
+      '</p><dl>'+rows+'</dl>' : "";
+  }
   function renderBudget() {
     const b=council.budget;
     const items=[
@@ -59,6 +89,7 @@
       council.nation==="NIR" ? t("Net services only.","Pouze čisté výdaje na služby.") : "",
       ...(index.sources[council.nation]||[]).map(([title,url])=>safeLink(url,title))
     ].filter(Boolean).join(" · ");
+    $("additional").innerHTML=otherBudgets(council);
     $("coverage").textContent=count(council) ? fmt(count(council))+" "+t("dated lines","položek s datem")+" · "+
       stamp(Object.keys(council.months).sort()[0])+" – "+stamp(Object.keys(council.months).sort().at(-1)) :
       t("No dated disclosures verified for this council. Spending is unknown.","Pro tuto samosprávu chybí ověřené položky s datem. Výdaje nejsou známé.");
@@ -140,7 +171,7 @@
       <label>${t("Council","Samospráva")}<select data-custom-select="true" id="uk-council"></select></label>
       <label class="uk-check"><input type="checkbox" id="uk-only">${t("With disclosures only","Jen s platbami")}</label></div>
       <div class="uk-sheet"><h3 id="uk-title"></h3><h4>${t("Budget","Rozpočet")} 2026/27 · GBP</h4>
-      <dl id="uk-budget"></dl><p id="uk-source"></p>
+      <dl id="uk-budget"></dl><p id="uk-source"></p><div id="uk-additional" style="overflow-wrap:anywhere"></div>
       <h4>${t("Individual spending records","Jednotlivé výdaje")}</h4>
       <p id="uk-coverage"></p>
       <div id="uk-records"><p>${t("Partial disclosures. Dates can refer to invoices or postings. Rows may split one payment. Do not add these figures to budgets. Open a row for its source and VAT basis.","Částečná data. Datum může označovat fakturu nebo zaúčtování. Jedna platba může mít více položek. Částky nepřičítejte k rozpočtům. Rozbalením zobrazíte zdroj a režim DPH.")}</p>
