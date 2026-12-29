@@ -41,7 +41,7 @@ def fingerprint():
            or k in ('SITE_ROOT', 'BUILD_ID', 'NODE_OPTIONS', 'NODE_PATH', 'PYTHONPATH')
            for k in os.environ):
         return None
-    keys = ('CLOUDSDK_CORE_ACCOUNT', 'LANG', 'TZ', 'NODE_ENV', 'CI', 'VIRTUAL_ENV')
+    keys = ('PSD_GCLOUD_ACCOUNT', 'CLOUDSDK_CORE_ACCOUNT', 'LANG', 'TZ', 'NODE_ENV', 'CI', 'VIRTUAL_ENV')
     # Git prepends its private exec directory to PATH inside a hook. Bind
     # actual resolved tools instead of treating that prefix as a runtime change.
     binaries = [os.path.realpath(shutil.which(name) or name) for name in ('node','npm','python3','gcloud')]

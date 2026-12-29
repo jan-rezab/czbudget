@@ -40,7 +40,7 @@ class API:
     def __init__(self):
         command = ['gcloud', 'auth', 'print-access-token']
         if not os.environ.get('BUILD_ID'):
-            account = os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT')
+            account = (os.environ.get('PSD_GCLOUD_ACCOUNT') or os.environ.get('CLOUDSDK_CORE_ACCOUNT') or '').strip()
             if not account:
                 raise ValueError('Set PSD_GCLOUD_ACCOUNT for local release checks')
             command.append('--account=' + account)

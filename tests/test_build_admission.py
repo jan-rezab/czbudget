@@ -27,6 +27,13 @@ class AdmissionTests(unittest.TestCase):
         with patch.dict(a.os.environ, {}, clear=True), self.assertRaisesRegex(ValueError,'PSD_GCLOUD_ACCOUNT'):
             a.API()
 
+    def test_blank_operator_stops_before_requesting_a_token(self):
+        for name in ('PSD_GCLOUD_ACCOUNT', 'CLOUDSDK_CORE_ACCOUNT'):
+            with patch.dict(a.os.environ, {name:'  '}, clear=True), patch.object(a.subprocess, 'check_output') as call:
+                with self.assertRaisesRegex(ValueError, 'PSD_GCLOUD_ACCOUNT'):
+                    a.API()
+                call.assert_not_called()
+
     def test_reserves_full_timeout_before_work(self):
         result=a.decide(a.POLICY,[],REQUEST,'new',COMMIT,TREE)
         self.assertEqual(result['reserved_czk'],60)
