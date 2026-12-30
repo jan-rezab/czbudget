@@ -93,3 +93,26 @@ test("Czech council details keep the comparison and service chart accessible",as
   await expect(page.locator("#municipal-peers .mp-row").first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("annual accounts distinguish absent returns, funding signs and same-code changes",async({page})=>{
+  const {accountFixture}=await import("../fixtures/english-accounts.mjs");
+  const fixture=accountFixture();
+  await page.route("**/england-outturn/**",route=>{
+    const path=new URL(route.request().url()).pathname;
+    return route.fulfill({body:fixture[path],contentType:path.endsWith(".csv")?"text/csv":"application/json"});
+  });
+  await page.goto("/municipalities/england/?lang=en&view=authorities");
+  await expect(page.locator("#uk-trend-chart [data-chart-component=line]")).toBeVisible();
+  await expect(page.locator(".uk-trend")).toContainText("£1,000");
+  await expect(page.locator("#uk-year option")).toHaveCount(9);
+  await page.locator("#uk-measure").selectOption("retainnndr");
+  await expect(page.locator(".uk-facts strong").first()).toHaveText("£21,000");
+  await page.locator("#uk-views a").nth(1).click();
+  await page.locator("#uk-year").selectOption("2025");
+  await page.locator("#uk-league a").filter({hasText:"North Example"}).click();
+  await expect(page.locator(".uk-account-head")).toContainText("No submitted return");
+  await page.locator("#uk-entity").selectOption("E07000991");
+  await page.locator("#uk-measure").selectOption("edu");
+  await expect(page.locator(".uk-facts strong").first()).toHaveText("£0");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

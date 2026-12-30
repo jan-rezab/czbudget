@@ -332,6 +332,7 @@ function englishPicker(a,missing) {
     $("#scope").innerHTML=`<span>${esc(scopeLabel(row))} · ${t("Skutečné čisté výdaje","Actual net spending")} · 2025/26</span>`+
       (/^E(?:06|07|08|09|10)[0-9]{6}$/.test(row.code)?
         `<a href="/municipalities/england/?lang=${lang}&amp;council=${row.code}#payments">${t("Rozpočet a platby","Budget and payments")} →</a>`:"");
+    $("#scope").insertAdjacentHTML("beforeend",`<a href="/municipalities/england/?lang=${lang}&amp;view=councils&amp;profile=${encodeURIComponent(row.code)}">${t("Roční výkazy a financování","Annual accounts and funding")} →</a>`);
     selectPair();
   }
   $("#a").onchange=()=>choose();
