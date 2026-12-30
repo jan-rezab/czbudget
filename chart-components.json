@@ -658,6 +658,26 @@
         "deep-dives/transportation/index.html",
         "tests/browser/transport-report.spec.mjs"
       ]
+    },
+    {
+      "id": "european-politics",
+      "adapter": "european-politics.js",
+      "families": [
+        "bar"
+      ],
+      "tests": [
+        "tests/browser/european-politics.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/european-politics/"
+      ],
+      "change_paths": [
+        "european-politics.js",
+        "european-politics.css",
+        "lib/government-debt.js",
+        "deep-dives/european-politics/index.html",
+        "tests/browser/european-politics.spec.mjs"
+      ]
     }
   ],
   "legacy": {
@@ -675,7 +695,7 @@
       "defense-deep-dive.js": "specialized-editorial",
       "digital-spillover.js": "specialized-network",
       "eu-capitals.js": "specialized-map",
-      "european-politics.js": "specialized-editorial",
+      "european-politics.js": "specialized-editorial-plus-shared-bar",
       "funding-deep-dive.js": "specialized-flow",
       "funding-ledgers.js": "specialized-ledger",
       "funding-systems.js": "specialized-network",
