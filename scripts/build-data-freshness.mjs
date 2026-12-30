@@ -504,8 +504,8 @@ for (const [code, rows] of enterprisesByCountry) {
     latest_year: maxOrNull(years),
     // Reported enterprise results for the stated period.
     vintage_type: "actual",
-    coverage_cs: `${rows.length} největších celostátně ovládaných podniků`,
-    coverage_en: `${rows.length} largest nationally controlled enterprises`,
+    coverage_cs: `Počet uvedených státních podniků: ${rows.length}`,
+    coverage_en: `State-owned enterprises listed: ${rows.length}`,
     entity_count: rows.length,
     artifact: "data/state-owned-enterprises.v1.json",
     artifact_generated_at: enterprises.as_of,

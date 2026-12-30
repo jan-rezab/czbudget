@@ -6,8 +6,8 @@
   <meta name="description" content="Zdrojovaný katalog největších státem ovládaných podniků v deseti zemích s výnosy za rok 2024 v eurech.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../state-owned-enterprises.css?v=beedef2313f8054941ee8ade4d4db9d382a7b6824ce34a8f341ba095edd1d825">
-  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script><script src="../../lib/state-enterprise-model.js?v=92c944538110e7d25e0e70b57aa4239394941edb5067d3f6968445d32183d9a4" defer></script><script src="../../state-owned-enterprises.js?v=244f7e82b9e4082c05c808dbbd8c3f842eb7ed0ae19debf57c978c778b2e2c35" defer></script><script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../state-owned-enterprises.css?v=0eb14b22fd8367a329bb8afe94ed4e4637b57cc44483639f9f015186ea75e12d">
+  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script><script src="../../lib/state-enterprise-model.js?v=92c944538110e7d25e0e70b57aa4239394941edb5067d3f6968445d32183d9a4" defer></script><script src="../../state-owned-enterprises.js?v=6b1ad181824efd527f4d41a45589dca550b1f2a45793cd9f972ffbbd0f680d1f" defer></script><script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og-cesko.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
         <details class="soe-fold"><summary data-copy="leadFold">Co jednotlivá čísla zahrnují</summary><ul id="soe-lead-facts"></ul></details>
       </div>
     </section>
-    <nav class="deep-topic-rail" aria-label="Section navigation" data-sticky-filter="#soe-map-country" data-sticky-filter-kind="country"><a data-copy="countries" href="#countries">Podle zemí</a><a data-copy="map" href="#portfolio-map">Podle odvětví</a><a data-copy="catalogue" href="#catalogue">Všechny podniky</a><a data-copy="method" href="#method">Jak srovnáváme</a><a data-copy="sources" href="#sources">Zdroje</a></nav>
+    <nav class="deep-topic-rail" aria-label="Section navigation" data-sticky-filter="#soe-map-country" data-sticky-filter-kind="country"><a data-copy="countries" href="#countries">Podle zemí</a><a data-copy="map" href="#portfolio-map">Podle odvětví</a><a data-copy="results" href="#czech-results">Česko: zisk a ztráta</a><a data-copy="catalogue" href="#catalogue">Všechny podniky</a><a data-copy="method" href="#method">Jak srovnáváme</a><a data-copy="sources" href="#sources">Zdroje</a></nav>
 
     <section class="soe-section" id="countries">
       <h2 data-copy="countryTitle">Tři největší v každé zemi</h2>
@@ -64,9 +64,20 @@
       <p class="soe-note" id="soe-map-method">—</p>
     </section>
 
+    <section class="soe-section" id="czech-results">
+      <h2 data-copy="resultsTitle">Zisk a ztráta českých státních podniků</h2>
+      <p class="soe-message" id="soe-results-message"></p>
+      <p data-copy="resultsIntro" class="soe-intro">Rok 2024 v milionech Kč. Jde o 38 podniků, které ministerstvo financí označuje za strategické, ne o všechny státní podniky.</p>
+      <label class="soe-results-sort"><span data-copy="resultsSort">Seřadit podle</span><select id="soe-results-sort"><option data-copy="resultsBest" value="best">Nejvyšší zisk</option><option data-copy="resultsWorst" value="worst">Nejvyšší ztráta</option><option data-copy="resultsAssets" value="assets">Největší majetek</option><option data-copy="resultsStaff" value="staff">Nejvíc zaměstnanců</option></select></label>
+      <table class="soe-results"><thead><tr><th scope="col" data-copy="company">Podnik</th><th scope="col" data-copy="resultsNet">Zisk nebo ztráta</th><th scope="col" data-copy="resultsTurnover">Obrat</th><th scope="col" data-copy="resultsHoldings">Majetek</th><th scope="col" data-copy="resultsCash">Peníze na účtech</th><th scope="col" data-copy="resultsEmployees">Zaměstnanci</th></tr></thead><tbody id="soe-results-body"></tbody></table>
+      <button id="soe-results-more" class="soe-results-more" type="button" aria-expanded="false" data-copy="resultsAll">Zobrazit všech 38</button>
+      <p data-copy="resultsNote" class="soe-note">Každý podnik je tu sám za sebe, bez dceřiných firem. U ČEZ, OTE a ČEPRO se proto obrat liší od žebříčku výše. Zisk není příjem státního rozpočtu; do něj jde jen to, co podnik státu skutečně odvede. Peníze na účtech mohou patřit klientům nebo krýt závazky.</p>
+      <p class="soe-note"><a data-copy="resultsSource" href="https://mf.gov.cz/assets/attachments/2024-12-31_Zprava-o-cinnosti-strategickych-subjektu-za-rok-2024.pdf" target="_blank" rel="noopener">Ministerstvo financí: zpráva o strategických podnicích za rok 2024</a></p>
+    </section>
+
     <section class="soe-section" id="catalogue">
       <h2 data-copy="catalogueTitle">Všechny podniky v tabulce</h2>
-      <p data-copy="catalogueIntro" class="soe-intro">Z devíti zemí jsou v seznamu tři největší podniky, z Česka všechny veřejné podniky, které máme v registru, včetně městských a krajských. Počty podniků proto mezi zeměmi nesrovnávejte.</p>
+      <p data-copy="catalogueIntro" class="soe-intro">Z Česka jsou v seznamu všechny veřejné podniky, které máme v registru, včetně městských a krajských. Ze Švédska a Švýcarska všechny podniky s většinou státu z vládního přehledu. Z ostatních sedmi zemí jen ty největší. Počty podniků proto mezi zeměmi nesrovnávejte.</p>
       <div class="soe-controls" role="group" aria-label="Všechny podniky v tabulce">
         <label><span data-copy="search">Hledat</span><input id="soe-search" type="search" autocomplete="off" placeholder="Podnik nebo odvětví"></label>
         <label><span data-copy="scopeFilter">Zobrazit</span><select id="soe-scope"><option data-copy="scopeCompared" value="compared">Tři největší z každé země</option><option data-copy="scopeRevenue" value="revenue">Všechny s výnosy za rok 2024</option><option data-copy="scopeAll" value="all">Všechny, i bez údaje o výnosech</option></select></label>
@@ -80,7 +91,7 @@
 
     <section class="soe-section" id="method"><h2 data-copy="methodTitle">Jak srovnáváme</h2><p data-copy="methodIntro" class="soe-intro">Výnosy jsou nejdostupnější společné měřítko velikosti. Mezi energetikou, železnicí a poštou ale neznamenají úplně totéž.</p><div class="soe-method-grid" id="soe-method-grid"></div></section>
 
-    <section class="soe-section" id="sources"><h2 data-copy="sourceTitle">Zdroje a kurzy</h2><p data-copy="sourceIntro" class="soe-intro">Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní české podniky mají odkaz na zdroj přímo v tabulce.</p><div class="soe-source-list" id="soe-source-list"></div>
+    <section class="soe-section" id="sources"><h2 data-copy="sourceTitle">Zdroje a kurzy</h2><p data-copy="sourceIntro" class="soe-intro">Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní podniky mají odkaz na zdroj přímo v tabulce.</p><div class="soe-source-list" id="soe-source-list"></div>
       <div class="soe-fx"><h3 data-copy="fxTitle">Kurzy</h3><p data-copy="fxNote" class="soe-note">Kolik místní měny stálo 1 euro, průměr roku 2024.</p><div class="soe-rates" id="soe-rates"></div><div class="soe-rate-sources" id="soe-rate-sources"></div></div>
     </section>
   </main>

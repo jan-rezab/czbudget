@@ -10,7 +10,7 @@
       leadTitle:"Deset největších podle výnosů, 2024, mld. €",
       leadMeaning:"Výnosy jsou vše, co podnik za rok utržil, ještě před odečtením nákladů. Nejsou to zisk ani peníze pro stát.",
       leadScope:"Vybíráme z deseti zemí, nejde o světový žebříček.", leadAll:"Všechny podniky a zdroje", leadFold:"Co jednotlivá čísla zahrnují",
-      countries:"Podle zemí", map:"Podle odvětví", catalogue:"Všechny podniky", method:"Jak srovnáváme", sources:"Zdroje",
+      countries:"Podle zemí", map:"Podle odvětví", results:"Česko: zisk a ztráta", catalogue:"Všechny podniky", method:"Jak srovnáváme", sources:"Zdroje",
       countryTitle:"Tři největší v každé zemi", countryIntro:"Délka pruhu je součet výnosů tří největších podniků za rok 2024 v mld. €.",
       countryCaveat:"Větší země mívají větší podniky a některé, například Vattenfall, působí i v zahraničí. Graf proto ukazuje velikost podniků, ne to, kolik toho stát celkem vlastní.",
       companyOnly:"Účetnictví samotné společnosti, bez dceřiných firem. Údaj je proto užší než u ostatních.",
@@ -19,21 +19,24 @@
       mapSizeBy:"Velikost dlaždice", mapRevenue:"Celé výnosy", mapWeighted:"Část podle podílu státu", mapGroupBy:"Seskupit podle", mapGroupCountry:"Země", mapGroupSector:"Odvětví",
       mapRevenueLabel:"Výnosy", mapOwnershipLabel:"Podíl státu", mapWeightedLabel:"Výnosy × podíl státu", mapTotalRevenue:"Třicet podniků dohromady", mapTotalWeighted:"Dohromady podle podílu státu",
       mapMethodRevenue:"Přepočteno průměrným kurzem roku 2024. Obchody mezi podniky nejsou odečteny.", mapMethodWeighted:"Výnosy vynásobené podílem státu. Pomocné měřítko, ne příjem státu ani hodnota podniku.",
-      catalogueTitle:"Všechny podniky v tabulce", catalogueIntro:"Z devíti zemí jsou v seznamu tři největší podniky, z Česka všechny veřejné podniky, které máme v registru, včetně městských a krajských. Počty podniků proto mezi zeměmi nesrovnávejte.",
+      resultsTitle:"Zisk a ztráta českých státních podniků", resultsIntro:"Rok 2024 v milionech Kč. Jde o 38 podniků, které ministerstvo financí označuje za strategické, ne o všechny státní podniky.",
+      resultsSort:"Seřadit podle", resultsBest:"Nejvyšší zisk", resultsWorst:"Nejvyšší ztráta", resultsAssets:"Největší majetek", resultsStaff:"Nejvíc zaměstnanců", resultsNet:"Zisk nebo ztráta", resultsTurnover:"Obrat", resultsHoldings:"Majetek", resultsCash:"Peníze na účtech", resultsEmployees:"Zaměstnanci", resultsAll:"Zobrazit všech 38", resultsLess:"Zobrazit jen deset",
+      resultsNote:"Každý podnik je tu sám za sebe, bez dceřiných firem. U ČEZ, OTE a ČEPRO se proto obrat liší od žebříčku výše. Zisk není příjem státního rozpočtu; do něj jde jen to, co podnik státu skutečně odvede. Peníze na účtech mohou patřit klientům nebo krýt závazky.", resultsSource:"Ministerstvo financí: zpráva o strategických podnicích za rok 2024", ownAccounts:"Samotná společnost za rok 2024, mil. Kč", equity:"Vlastní kapitál", cashSource:"Zdroj údaje o penězích",
+      catalogueTitle:"Všechny podniky v tabulce", catalogueIntro:"Z Česka jsou v seznamu všechny veřejné podniky, které máme v registru, včetně městských a krajských. Ze Švédska a Švýcarska všechny podniky s většinou státu z vládního přehledu. Z ostatních sedmi zemí jen ty největší. Počty podniků proto mezi zeměmi nesrovnávejte.",
       search:"Hledat", searchPlaceholder:"Podnik nebo odvětví", sectorFilter:"Odvětví", sort:"Řazení", sortRevenue:"Výnosy: nejvyšší", sortCountry:"Země A–Z", scopeFilter:"Zobrazit", scopeCompared:"Tři největší z každé země", scopeRevenue:"Všechny s výnosy za rok 2024", scopeAll:"Všechny, i bez údaje o výnosech",
       reset:"Zrušit filtry", download:"Stáhnout tabulku (CSV)", rank:"#", company:"Podnik", ownership:"Co vlastní stát", reported:"Vykázané výnosy", eur:"Výnosy v €", source:"Zdroj", empty:"Tomuto filtru neodpovídá žádný podnik.", allCountries:"Všechny země", allSectors:"Všechna odvětví", openSource:"Otevřít zdroj", detail:"Co číslo zahrnuje",
       methodTitle:"Jak srovnáváme", methodIntro:"Výnosy jsou nejdostupnější společné měřítko velikosti. Mezi energetikou, železnicí a poštou ale neznamenají úplně totéž.",
-      sourceTitle:"Zdroje a kurzy", sourceIntro:"Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní české podniky mají odkaz na zdroj přímo v tabulce.",
+      sourceTitle:"Zdroje a kurzy", sourceIntro:"Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní podniky mají odkaz na zdroj přímo v tabulce.",
       fxTitle:"Kurzy", fxNote:"Kolik místní měny stálo 1 euro, průměr roku 2024.", footer:"Státní podniky · oficiální firemní a vládní zdroje",
       unavailable:"Nedostupné", noShare:"podíl neuveden", viaGroup:"Prostřednictvím Skupiny ČEZ, v níž má stát 69,78 %", mixedOwner:"Stát nebo jiný veřejný vlastník; přesný podíl zdroj neuvádí", includedIn:"Součást Skupiny ČEZ; do součtů se nepřičítá",
-      sectors:{energy:"Energetika",transport:"Doprava",postal:"Pošta a logistika",retail:"Maloobchod",mining:"Těžba",telecom:"Telekomunikace",media:"Média",finance:"Finance",real_estate_tourism:"Nemovitosti a cestovní ruch",public_services:"Veřejné služby",defence:"Obrana",natural_resources:"Přírodní zdroje",agriculture_food:"Zemědělství a potraviny",water:"Vodní hospodářství",other:"Odvětví neurčeno"},
+      sectors:{energy:"Energetika",transport:"Doprava",postal:"Pošta a logistika",retail:"Maloobchod",mining:"Těžba",telecom:"Telekomunikace",media:"Média",finance:"Finance",real_estate_tourism:"Nemovitosti a cestovní ruch",public_services:"Veřejné služby",defence:"Obrana",natural_resources:"Přírodní zdroje",agriculture_food:"Zemědělství a potraviny",water:"Vodní hospodářství",health:"Lékárny a léčiva",culture:"Kultura",research:"Výzkum a vesmír",betting:"Loterie a sázky",manufacturing:"Výroba",other:"Odvětví neurčeno"},
       measures:{net_turnover:"čistý obrat",reported_turnover:"vykázaný obrat",net_turnover_prior_definition:"čistý obrat podle definice platné do roku 2023",reported_sales:"vykázané tržby",reported_operating_revenue:"vykázané provozní výnosy",total_income:"výnosy celkem včetně ostatních",total_revenue:"výnosy celkem",revenue_IFRS_standalone:"výnosy podle IFRS, samostatná společnost",net_turnover_as_reported_sum_of_revenue_accounts:"čistý obrat jako součet výnosových účtů",net_turnover_sales_of_products_services_and_goods:"tržby za výrobky, služby a zboží",ifrs_revenue:"výnosy podle IFRS",net_turnover_including_transport_operating_subsidies:"čistý obrat včetně provozních dotací na dopravu"},
       methods:[
-        ["Které podniky","Z každé z deseti zemí tři podniky s nejvyššími dostupnými výnosy: Česko, Dánsko, Francie, Německo, Polsko, Spojené království, Spojené státy, Švédsko, Švýcarsko a Ukrajina. U devíti zahraničních výběrů vynecháváme obce, regiony, centrální banky a finanční instituce. Český seznam v tabulce je širší a zahrnuje i městské, krajské a finanční podniky."],
-        ["Kdy je podnik státní","Stát drží víc než polovinu kapitálu nebo hlasů, ovládá podnik ze zákona, nebo jde o federální korporaci. ORLEN je výjimka: stát má 49,9 %, ale je kontrolujícím akcionářem. La Poste vlastní z 34 % stát a z 66 % veřejná Caisse des Dépôts, proto ji počítáme jako veřejnou ze 100 %."],
-        ["Skupina, nebo jedna firma","U zahraničních podniků používáme přednostně výnosy celé skupiny. Naftogaz a Ukrzaliznytsia jsou jen za mateřskou společnost. Údaje ČEZ, OTE a ČEPRO pocházejí z konsolidace státu, ostatní české podniky mají samostatnou závěrku. Deutsche Bahn zahrnuje DB Schenker, vykázaný jako ukončovaná činnost."],
+        ["Které podniky","Z každé z deseti zemí tři podniky s nejvyššími dostupnými výnosy: Česko, Dánsko, Francie, Německo, Polsko, Spojené království, Spojené státy, Švédsko, Švýcarsko a Ukrajina. U devíti zahraničních výběrů vynecháváme obce, regiony, centrální banky a finanční instituce. Vynecháváme i vysílatele placené z poplatků (BBC) a firmy, které plní program jednoho státního úřadu a ten je také platí (britské AWE a Sellafield). Seznam v tabulce je u Česka, Švédska a Švýcarska širší a zahrnuje i finanční podniky."],
+        ["Kdy je podnik státní","Stát drží víc než polovinu kapitálu nebo hlasů, ovládá podnik ze zákona, nebo jde o federální korporaci. ORLEN je výjimka: stát má 49,9 %, ale je kontrolujícím akcionářem. Podniky s menším podílem státu, například Telia (41,1 %), KGHM (31,8 %) nebo Tauron (30,1 %), v seznamu nejsou. La Poste vlastní z 34 % stát a z 66 % veřejná Caisse des Dépôts, proto ji počítáme jako veřejnou ze 100 %."],
+        ["Skupina, nebo jedna firma","U zahraničních podniků používáme přednostně výnosy celé skupiny. Naftogaz a Ukrzaliznytsia jsou jen za mateřskou společnost. Výnosy ukrajinské zbrojní skupiny sestavil institut SIPRI. Údaje ČEZ, OTE a ČEPRO pocházejí z konsolidace státu, ostatní české podniky mají samostatnou závěrku. Deutsche Bahn zahrnuje DB Schenker, vykázaný jako ukončovaná činnost."],
         ["Jak počítáme ČEZ","Údaj ČEZ platí za celou skupinu. Třináct jejích dceřiných firem s vlastní závěrkou zůstává v tabulce s poznámkou, ale nemají pořadí a do žádného součtu ani grafu nevstupují. GasNet je součástí skupiny od 1. září 2024; jeho dřívější měsíce započteny nejsou. Pořadí používá 259,2 mld. Kč z konsolidované účetní závěrky státu. Výroční zpráva samotného ČEZ uvádí za rok 2024 provozní výnosy 344,7 mld. Kč (po úpravě). S tímto číslem by byl ČEZ desátý místo patnáctého.","https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2025/vyrocni-financni-zprava-skupina-cez-2025.pdf#page=166","Výroční finanční zpráva Skupiny ČEZ 2025, strana 166 PDF"],
-        ["Rok a kurz","Údaje jsou za kalendářní rok 2024, v běžných cenách. Network Rail a DfT OLR mají finanční rok 2023/24, americké podniky rok končící 30. září 2024. Na eura převádíme průměrným kurzem roku 2024, i u podniků s jiným finančním rokem."],
+        ["Rok a kurz","Údaje jsou za kalendářní rok 2024, v běžných cenách. Network Rail, DfT OLR a The Royal Mint mají finanční rok 2023/24, americké podniky rok končící 30. září 2024. Na eura převádíme průměrným kurzem roku 2024, i u podniků s jiným finančním rokem."],
         ["Co výnosy neříkají","Výnosy nejsou zisk, hodnota podniku, dotace ani příjem státního rozpočtu. Někdy zahrnují i dotaci na provoz. Chybějící údaj není nula: takový podnik je v tabulce, ale nemá pořadí."]
       ]
     },
@@ -43,7 +46,7 @@
       leadTitle:"Ten largest by revenue, 2024, € bn",
       leadMeaning:"Revenue is everything an enterprise took in during the year, before its costs. It is not profit, and it is not money for the state.",
       leadScope:"Chosen from ten countries; this is not a world ranking.", leadAll:"All enterprises and sources", leadFold:"What each figure includes",
-      countries:"By country", map:"By sector", catalogue:"All enterprises", method:"How we compare", sources:"Sources",
+      countries:"By country", map:"By sector", results:"Czechia: profit and loss", catalogue:"All enterprises", method:"How we compare", sources:"Sources",
       countryTitle:"Three largest in each country", countryIntro:"The length of a bar is the 2024 revenue of the three largest enterprises added together, in € bn.",
       countryCaveat:"Larger countries tend to have larger enterprises, and some, such as Vattenfall, also operate abroad. The chart shows the size of enterprises, not how much each state owns in total.",
       companyOnly:"Accounts of the company alone, without its subsidiaries, so the figure is narrower than the others.",
@@ -52,21 +55,24 @@
       mapSizeBy:"Size of a tile", mapRevenue:"All revenue", mapWeighted:"Part matching the state's share", mapGroupBy:"Group by", mapGroupCountry:"Country", mapGroupSector:"Sector",
       mapRevenueLabel:"Revenue", mapOwnershipLabel:"State share", mapWeightedLabel:"Revenue × state share", mapTotalRevenue:"The thirty together", mapTotalWeighted:"Together, by state share",
       mapMethodRevenue:"Converted at the 2024 average exchange rate. Trade between the enterprises is not deducted.", mapMethodWeighted:"Revenue multiplied by the state's share. A scale for comparison, not income of the state or the value of the enterprise.",
-      catalogueTitle:"Every enterprise in one table", catalogueIntro:"The list has the three largest enterprises from nine countries, and for Czechia every public enterprise in our register, city and regional ones included. So do not compare the number of enterprises between countries.",
+      resultsTitle:"Profit and loss of Czech state enterprises", resultsIntro:"The year 2024 in CZK million. These are the 38 enterprises the Ministry of Finance calls strategic, not all state-owned enterprises.",
+      resultsSort:"Sort by", resultsBest:"Highest profit", resultsWorst:"Largest loss", resultsAssets:"Most assets", resultsStaff:"Most employees", resultsNet:"Profit or loss", resultsTurnover:"Turnover", resultsHoldings:"Assets", resultsCash:"Cash", resultsEmployees:"Employees", resultsAll:"Show all 38", resultsLess:"Show only ten",
+      resultsNote:"Each enterprise stands on its own here, without its subsidiaries. For ČEZ, OTE and ČEPRO the turnover therefore differs from the ranking above. Profit is not income of the state budget; the budget gets only what an enterprise actually pays to the state. Cash may belong to clients or cover liabilities.", resultsSource:"Czech Ministry of Finance: report on strategic enterprises for 2024 (in Czech)", ownAccounts:"The company alone in 2024, CZK million", equity:"Equity", cashSource:"Source for the cash figure",
+      catalogueTitle:"Every enterprise in one table", catalogueIntro:"For Czechia the list has every public enterprise in our register, city and regional ones included. For Sweden and Switzerland it has every majority state-owned enterprise in the government's own list. For the other seven countries it has only the largest. So do not compare the number of enterprises between countries.",
       search:"Search", searchPlaceholder:"Company or sector", sectorFilter:"Sector", sort:"Sort", sortRevenue:"Revenue: highest", sortCountry:"Country A–Z", scopeFilter:"Show", scopeCompared:"Three largest per country", scopeRevenue:"All with 2024 revenue", scopeAll:"All, including those without revenue",
       reset:"Reset filters", download:"Download table (CSV)", rank:"#", company:"Enterprise", ownership:"What the state owns", reported:"Reported revenue", eur:"Revenue in €", source:"Source", empty:"No enterprise matches these filters.", allCountries:"All countries", allSectors:"All sectors", openSource:"Open source", detail:"What the figure includes",
       methodTitle:"How we compare", methodIntro:"Revenue is the most available common measure of size. It still does not mean exactly the same in energy, rail and post.",
-      sourceTitle:"Sources and exchange rates", sourceIntro:"Annual reports, financial statements and owner documents for the thirty compared enterprises. The other Czech enterprises have their source link in the table.",
+      sourceTitle:"Sources and exchange rates", sourceIntro:"Annual reports, financial statements and owner documents for the thirty compared enterprises. The other enterprises have their source link in the table.",
       fxTitle:"Exchange rates", fxNote:"How much local currency bought 1 euro, 2024 average.", footer:"State-owned enterprises · official company and government sources",
       unavailable:"Not available", noShare:"share not given", viaGroup:"Through ČEZ Group, in which the state holds 69.78%", mixedOwner:"State or another public owner; the source gives no exact share", includedIn:"Part of ČEZ Group; not added to totals",
-      sectors:{energy:"Energy",transport:"Transport",postal:"Postal & logistics",retail:"Retail",mining:"Mining",telecom:"Telecommunications",media:"Media",finance:"Finance",real_estate_tourism:"Real estate & tourism",public_services:"Public services",defence:"Defence",natural_resources:"Natural resources",agriculture_food:"Agriculture & food",water:"Water",other:"Sector not recorded"},
+      sectors:{energy:"Energy",transport:"Transport",postal:"Postal & logistics",retail:"Retail",mining:"Mining",telecom:"Telecommunications",media:"Media",finance:"Finance",real_estate_tourism:"Real estate & tourism",public_services:"Public services",defence:"Defence",natural_resources:"Natural resources",agriculture_food:"Agriculture & food",water:"Water",health:"Pharmacies & medicines",culture:"Culture",research:"Research & space",betting:"Lotteries & betting",manufacturing:"Manufacturing",other:"Sector not recorded"},
       measures:{net_turnover:"net turnover",reported_turnover:"turnover as reported",net_turnover_prior_definition:"net turnover, definition used until 2023",reported_sales:"sales as reported",reported_operating_revenue:"operating revenue as reported",total_income:"total income including other income",total_revenue:"total revenue",revenue_IFRS_standalone:"revenue under IFRS, single company",net_turnover_as_reported_sum_of_revenue_accounts:"net turnover, sum of revenue accounts",net_turnover_sales_of_products_services_and_goods:"sales of products, services and goods",ifrs_revenue:"revenue under IFRS",net_turnover_including_transport_operating_subsidies:"net turnover including transport operating subsidies"},
       methods:[
-        ["Which enterprises","The three enterprises with the highest available revenue in each of ten countries: Czechia, Denmark, France, Germany, Poland, Sweden, Switzerland, Ukraine, the United Kingdom and the United States. For the nine countries other than Czechia we leave out municipalities, regions, central banks and financial institutions. The Czech list in the table is wider and includes city, regional and financial enterprises."],
-        ["When an enterprise counts as state-owned","The state holds more than half of the capital or votes, controls it by law, or it is a federal corporation. ORLEN is an exception: the state holds 49.9% but is the controlling shareholder. La Poste is owned 34% by the state and 66% by the public Caisse des Dépôts, so we count it as 100% public."],
-        ["Whole group or single company","For enterprises abroad we prefer the revenue of the whole group. Naftogaz and Ukrzaliznytsia are the parent company only. The figures for ČEZ, OTE and ČEPRO come from the state's consolidated accounts; other Czech enterprises use their own single-company accounts. Deutsche Bahn includes DB Schenker, reported as a discontinued operation."],
+        ["Which enterprises","The three enterprises with the highest available revenue in each of ten countries: Czechia, Denmark, France, Germany, Poland, Sweden, Switzerland, Ukraine, the United Kingdom and the United States. For the nine countries other than Czechia we leave out municipalities, regions, central banks and financial institutions. We also leave out broadcasters paid from a licence fee (the BBC) and companies that run the programme of a single government body, which also pays them (AWE and Sellafield in the UK). For Czechia, Sweden and Switzerland the list in the table is wider and includes financial enterprises."],
+        ["When an enterprise counts as state-owned","The state holds more than half of the capital or votes, controls it by law, or it is a federal corporation. ORLEN is an exception: the state holds 49.9% but is the controlling shareholder. Enterprises with a smaller state share, such as Telia (41.1%), KGHM (31.8%) or Tauron (30.1%), are not in the list. La Poste is owned 34% by the state and 66% by the public Caisse des Dépôts, so we count it as 100% public."],
+        ["Whole group or single company","For enterprises abroad we prefer the revenue of the whole group. Naftogaz and Ukrzaliznytsia are the parent company only. The revenue of the Ukrainian defence group was compiled by the SIPRI institute. The figures for ČEZ, OTE and ČEPRO come from the state's consolidated accounts; other Czech enterprises use their own single-company accounts. Deutsche Bahn includes DB Schenker, reported as a discontinued operation."],
         ["How ČEZ is counted","The ČEZ figure covers the whole group. Thirteen of its subsidiaries with their own accounts stay in the table with a note, but they have no rank and enter no total or chart. GasNet joined the group on 1 September 2024; its earlier months are not counted. The ranking uses CZK 259.2 bn from the state's consolidated accounts. ČEZ's own annual report gives operating revenue of CZK 344.7 bn for 2024 (restated). With that figure ČEZ would be tenth instead of fifteenth.","https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2025/vyrocni-financni-zprava-skupina-cez-2025.pdf#page=166","ČEZ Group annual financial report 2025 (in Czech), PDF page 166"],
-        ["Year and exchange rate","Figures are for calendar 2024, in current prices. Network Rail and DfT OLR use the 2023/24 financial year, the US enterprises the year ending 30 September 2024. We convert to euros at the 2024 average rate, also where the financial year differs."],
+        ["Year and exchange rate","Figures are for calendar 2024, in current prices. Network Rail, DfT OLR and The Royal Mint use the 2023/24 financial year, the US enterprises the year ending 30 September 2024. We convert to euros at the 2024 average rate, also where the financial year differs."],
         ["What revenue does not say","Revenue is not profit, the value of the enterprise, a subsidy or income of the state budget. It sometimes includes an operating subsidy. A missing figure is not zero: the enterprise is in the table but has no rank."]
       ]
     }
@@ -113,7 +119,7 @@
   let ranked = [];    // every enterprise with 2024 revenue, ČEZ counted once
   let compared = [];  // the three largest per country: the only set used to compare countries
   const additive = rows => window.StateEnterpriseModel.additive(rows);
-  const state = {country:"all", sector:"all", query:"", sort:"revenue", scope:"compared", mapValue:"revenue", mapGroup:"sector", selectedId:null};
+  const state = {country:"all", sector:"all", query:"", sort:"revenue", scope:"compared", mapValue:"revenue", mapGroup:"sector", selectedId:null, results:"best", resultsAll:false};
   // With no country chosen, Czechia is the reference row, as in the other reports.
   const ownCode = () => state.country === "all" ? "CZE" : state.country;
   let mapWidth = 0;
@@ -344,6 +350,27 @@
       : `Energetické podniky mají ${part}\u00a0% výnosů celé třicítky: ${formatEur(sum(energy))} z\u00a0celkových ${formatEur(sum(compared))}.`;
   }
 
+  // Czech results: the ministry's cards for single companies, never mixed with the ranking ----------------------------
+  const whole = new Intl.NumberFormat(locale, {maximumFractionDigits:0});
+  const RESULTS_SHORT = 10;
+  const withoutLegalForm = name => name.replace(/,?\s+(?:a\.\s?s\.|s\.\s?p\.|státní podnik|státní organizace|národní podnik)$/u,"");
+  const resultOrders = {best:(a,b)=>b.net_result_m-a.net_result_m, worst:(a,b)=>a.net_result_m-b.net_result_m, assets:(a,b)=>b.assets_m-a.assets_m, staff:(a,b)=>b.employees-a.employees};
+  function renderResults() {
+    const rows = records.filter(record=>record.accounts_2024).map(record=>record.accounts_2024);
+    const best = rows.slice().sort(resultOrders.best), first = best[0], last = best[best.length-1];
+    const profit = rows.filter(row=>row.net_result_m > 0).length, loss = rows.filter(row=>row.net_result_m < 0).length;
+    const billion = value => en ? `CZK ${amount.format(Math.abs(value)/1000)} bn` : `${amount.format(Math.abs(value)/1000)} mld. Kč`;
+    document.querySelector("#soe-results-message").textContent = en
+      ? `${profit} of the ${rows.length} enterprises made a profit and ${loss} made a loss. ${withoutLegalForm(first.name)} earned the most, ${billion(first.net_result_m)}. ${withoutLegalForm(last.name)} lost the most, ${billion(last.net_result_m)}.`
+      : `V zisku skončilo ${profit} z\u00a0${rows.length} podniků, ve ztrátě ${loss}. Nejvyšší zisk má ${withoutLegalForm(first.name)}: ${billion(first.net_result_m)}. Nejvyšší ztrátu má ${withoutLegalForm(last.name)}: ${billion(last.net_result_m)}.`;
+    const ordered = rows.slice().sort(resultOrders[state.results]);
+    const cell = (label,value,kind="") => `<td data-label="${escape(label)}"${kind}>${whole.format(value)}</td>`;
+    document.querySelector("#soe-results-body").innerHTML = (state.resultsAll ? ordered : ordered.slice(0,RESULTS_SHORT)).map(row=>`<tr><th scope="row"><a href="${escape(row.source_url)}" target="_blank" rel="noopener">${escape(withoutLegalForm(row.name))}</a></th>${cell(t.resultsNet,row.net_result_m,row.net_result_m < 0 ? ' class="is-loss"' : "")}${cell(t.resultsTurnover,row.turnover_m)}${cell(t.resultsHoldings,row.assets_m)}${cell(t.resultsCash,row.cash_m)}${cell(t.resultsEmployees,row.employees)}</tr>`).join("");
+    const more = document.querySelector("#soe-results-more");
+    more.textContent = state.resultsAll ? t.resultsLess : t.resultsAll;
+    more.setAttribute("aria-expanded",String(state.resultsAll));
+  }
+
   // Table ---------------------------------------------------------------------------------------------------------
   function filteredRecords() {
     const query = fold(state.query.trim());
@@ -372,6 +399,13 @@
     return `<h4>${title}</h4><p>${warning}</p>${rows.slice().sort((a,b)=>b.year-a.year).map(row=>`<section><h5>${escape(row.year)} · ${escape(scopeName(row.scope))}</h5><dl>${Object.entries(row.observations || {}).filter(([key])=>names[key]).map(([key,item])=>`<div><dt>${escape(names[key])}</dt><dd>${Number.isFinite(Number(item.normalized_value))?number.format(Number(item.normalized_value)):escape(item.normalized_value)}${key==="revenue"?` <small>${escape(measure(item.definition))}</small>`:""}${/^https:\/\//.test(item.source_url)?` <a href="${escape(item.source_url)}" target="_blank" rel="noopener">PDF, ${en?"p.":"s."}\u00a0${escape(item.page)}</a>`:""}</dd></div>`).join("")}</dl></section>`).join("")}`;
   }
 
+  function accountsDetails(record) {
+    const line = (label,value) => `<div><dt>${escape(label)}</dt><dd>${whole.format(value)}</dd></div>`;
+    const own = record.accounts_2024;
+    if (own) return `<h4>${escape(t.ownAccounts)}</h4><dl>${line(t.resultsNet,own.net_result_m)}${line(t.resultsHoldings,own.assets_m)}${line(t.equity,own.equity_m)}${line(t.resultsCash,own.cash_m)}${line(t.resultsEmployees,own.employees)}</dl><p><a href="${escape(own.source_url)}" target="_blank" rel="noopener">${t.openSource}</a> · <a href="${escape(own.cash_source_url)}" target="_blank" rel="noopener">${escape(t.cashSource)}</a></p>`;
+    return Number.isFinite(record.employees) ? `<dl>${line(t.resultsEmployees,record.employees)}</dl>` : "";
+  }
+
   function renderTable() {
     const shown = filteredRecords();
     const everyone = records.filter(record=>state.country === "all" || record.country_code === state.country);
@@ -384,7 +418,7 @@
     document.querySelector("#soe-body").innerHTML = shown.map(record => {
       const snapshot = record.ownership_snapshot;
       const accounts = accountsText(record);
-      return `<tr data-country="${record.country_code}"><td class="soe-rank">${rank.get(record.id) || "–"}</td><td class="soe-company"><div><img src="../../assets/flags/${flag[record.country_code]}.svg" alt=""><span><strong>${escape(enterpriseName(record))}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(period(record))}</small>${record.included_in ? `<small class="soe-included">${escape(t.includedIn)}</small>` : ""}</span></div><details><summary>${t.detail}</summary><p>${escape(noteText(record))}</p>${snapshot?`<p>${en?"Ownership as published for":"Vlastnictví podle údaje za"} ${escape(snapshot.period)} · <a href="${escape(snapshot.source_url)}" target="_blank" rel="noopener">${t.openSource}</a></p>`:""}<div data-history-slot></div></details></td><td data-label="${t.ownership}"><strong>${record.ownership_pct === null ? t.noShare : formatOwnership(record.ownership_pct)}</strong><small>${escape(ownershipText(record))}</small></td><td data-label="${t.reported}"><strong>${escape(localRevenue(record))}</strong><small>${escape([record.source_revenue_m === null ? "" : metricText(record),accounts].filter(Boolean).join(" · "))}</small></td><td class="soe-eur" data-label="${t.eur}"><strong>${formatEur(eurBn(record))}</strong><small>${record.source_revenue_m === null || record.currency === "EUR" ? "" : `1 € = ${rate.format(record.fx_rate)} ${record.currency}`}</small></td><td data-label="${t.source}"><a class="soe-source-link" href="${escape(record.source_url)}" target="_blank" rel="noopener" aria-label="${escape(`${t.openSource}: ${record.company}`)}">${t.openSource}</a></td></tr>`;
+      return `<tr data-country="${record.country_code}"><td class="soe-rank">${rank.get(record.id) || "–"}</td><td class="soe-company"><div><img src="../../assets/flags/${flag[record.country_code]}.svg" alt=""><span><strong>${escape(enterpriseName(record))}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(period(record))}</small>${record.included_in ? `<small class="soe-included">${escape(t.includedIn)}</small>` : ""}</span></div><details><summary>${t.detail}</summary><p>${escape(noteText(record))}</p>${snapshot?`<p>${en?"Ownership as published for":"Vlastnictví podle údaje za"} ${escape(snapshot.period)} · <a href="${escape(snapshot.source_url)}" target="_blank" rel="noopener">${t.openSource}</a></p>`:""}${accountsDetails(record)}<div data-history-slot></div></details></td><td data-label="${t.ownership}"><strong>${record.ownership_pct === null ? t.noShare : formatOwnership(record.ownership_pct)}</strong><small>${escape(ownershipText(record))}</small></td><td data-label="${t.reported}"><strong>${escape(localRevenue(record))}</strong><small>${escape([record.source_revenue_m === null ? "" : metricText(record),accounts].filter(Boolean).join(" · "))}</small></td><td class="soe-eur" data-label="${t.eur}"><strong>${formatEur(eurBn(record))}</strong><small>${record.source_revenue_m === null || record.currency === "EUR" ? "" : `1 € = ${rate.format(record.fx_rate)} ${record.currency}`}</small></td><td data-label="${t.source}"><a class="soe-source-link" href="${escape(record.source_url)}" target="_blank" rel="noopener" aria-label="${escape(`${t.openSource}: ${record.company}`)}">${t.openSource}</a></td></tr>`;
     }).join("");
     document.querySelectorAll("#soe-body details").forEach((details,index) => details.addEventListener("toggle",()=>{
       if (!details.open || details.dataset.historyLoaded) return;
@@ -395,8 +429,8 @@
 
   function downloadTable() {
     const rank = new Map(ranked.map((record,index)=>[record.id,index+1]));
-    const columns = ["rank","country","enterprise","company_id","sector","period","state_share_pct","ownership","revenue_million_local","currency","local_currency_per_eur_2024","revenue_eur_million","measure","part_of_group","source_url"];
-    const rows = filteredRecords().map(record=>[rank.get(record.id),countryName(record),enterpriseName(record),record.ico,t.sectors[record.sector],period(record),record.ownership_pct,ownershipText(record),record.source_revenue_m,record.currency,record.fx_rate,record.source_revenue_m===null?null:(eurBn(record)*1000).toFixed(3),record.source_revenue_m===null?"":metricText(record),record.included_in?"ČEZ":"",record.source_url]);
+    const columns = ["rank","country","enterprise","company_id","sector","period","state_share_pct","ownership","revenue_million_local","currency","local_currency_per_eur_2024","revenue_eur_million","measure","part_of_group","employees","single_company_net_result_million_local","single_company_assets_million_local","single_company_equity_million_local","single_company_cash_million_local","source_url"];
+    const rows = filteredRecords().map(record=>[rank.get(record.id),countryName(record),enterpriseName(record),record.ico,t.sectors[record.sector],period(record),record.ownership_pct,ownershipText(record),record.source_revenue_m,record.currency,record.fx_rate,record.source_revenue_m===null?null:(eurBn(record)*1000).toFixed(3),record.source_revenue_m===null?"":metricText(record),record.included_in?"ČEZ":"",record.accounts_2024?.employees ?? record.employees,record.accounts_2024?.net_result_m,record.accounts_2024?.assets_m,record.accounts_2024?.equity_m,record.accounts_2024?.cash_m,record.source_url]);
     const quote = value => { const text = String(value ?? ""); return `"${(/^[=+@-]/.test(text) && !Number.isFinite(Number(text)) ? "'" : "") + text.replace(/"/g,'""')}"`; };
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob(["\ufeff"+[columns,...rows].map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
@@ -435,6 +469,8 @@
     on("#soe-sector","change",event=>{state.sector=event.target.value;renderTable();});
     on("#soe-scope","change",event=>{state.scope=event.target.value;renderTable();});
     on("#soe-sort","change",event=>{state.sort=event.target.value;renderTable();});
+    on("#soe-results-sort","change",event=>{state.results=event.target.value;renderResults();});
+    on("#soe-results-more","click",()=>{state.resultsAll=!state.resultsAll;renderResults();});
     on("#soe-download","click",downloadTable);
     on("#soe-reset","click",()=>{
       Object.assign(state,{sector:"all",query:"",sort:"revenue",scope:"compared"});
@@ -455,7 +491,7 @@
 
   async function init() {
     translate();
-    const response = await fetch("../../data/state-owned-enterprises.v1.json?v=20260908-czech-inventory");
+    const response = await fetch("../../data/state-owned-enterprises.v1.json?v=20261230-four-countries");
     if (!response.ok) throw new Error(`State-enterprise dataset failed: ${response.status}`);
     dataset = await response.json();
     records = dataset.records.map(record=>({...record,owner_level:"national",fx_rate:dataset.fx.rates[record.currency]}));
@@ -472,7 +508,7 @@
     if (!records.length || records.some(record=>!Number.isFinite(record.fx_rate)||!record.source_url)) throw new Error("State-enterprise catalogue is incomplete");
     ranked = additive(records.filter(record=>record.source_revenue_m !== null)).sort(revenueOrder);
     compared = ranked.filter(record=>ranked.filter(item=>item.country_code===record.country_code).indexOf(record)<COMPARED);
-    setupFilters(); renderLead(); renderCountries(); renderMapMessage(); renderPortfolioMap(); renderTable(); renderMethods(); renderSources(); wireControls();
+    setupFilters(); renderLead(); renderCountries(); renderMapMessage(); renderPortfolioMap(); renderResults(); renderTable(); renderMethods(); renderSources(); wireControls();
     new ResizeObserver(entries=>{const width=Math.round(entries[0].contentRect.width);if(Math.abs(width-mapWidth)>2)renderPortfolioMap();}).observe(document.querySelector(".soe-map-stage"));
   }
   addEventListener("DOMContentLoaded",()=>init().catch(error=>{console.error(error);document.querySelector("#soe-empty").hidden=false;document.querySelector("#soe-lead-own").textContent=en?"The ranking could not be loaded. Please reload the page.":"Pořadí se nepodařilo načíst. Obnovte prosím stránku.";}));

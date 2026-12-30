@@ -1142,6 +1142,7 @@ test("state-owned enterprise catalogue includes the Czech inventory and handles 
   await expect(page.locator("#soe-country-list > li.is-own")).toContainText("Sweden");
   await expect(page.locator("#soe-body tr")).toHaveCount(3);
   await expect(page.locator("#soe-body")).toContainText("Vattenfall");
+  await expect(page.locator("#soe-body")).toContainText("PostNord");
   await page.locator("#soe-map-country").selectOption("all");
   await expect(page.locator("#soe-body tr")).toHaveCount(compared.length);
   await expect(page.locator("#soe-body tr").first()).toContainText("EDF Group");
@@ -1167,6 +1168,13 @@ test("state-owned enterprise catalogue includes the Czech inventory and handles 
   await expect(missing.locator(".soe-rank")).toHaveText("–");
   await page.locator("#soe-reset").click();
   await expect(page.locator("#soe-body tr")).toHaveCount(compared.length);
+  // Czech results stand apart from the ranking: ten rows first, then all, in the chosen order.
+  await expect(page.locator("#soe-results-body tr")).toHaveCount(10);
+  await expect(page.locator("#soe-results-body tr").first()).toContainText("19,685");
+  await page.locator("#soe-results-sort").selectOption("worst");
+  await expect(page.locator("#soe-results-body tr").first()).toContainText("Správa železnic");
+  await page.locator("#soe-results-more").click();
+  await expect(page.locator("#soe-results-body tr")).toHaveCount(38);
   // Search looks through every enterprise, whatever the "Show" filter says, and ignores accents.
   await page.locator("#soe-search").fill("ceske drahy");
   await expect(page.locator("#soe-body")).toContainText("České dráhy");
