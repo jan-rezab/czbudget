@@ -100,18 +100,26 @@ test('years glide slowly with their labels and preserve position when interrupte
     return {below:timeline.top>=chart.bottom,width:timeline.width/chart.width,sliderShare:slider.width/timeline.width};
   });
   expect(layout.below).toBe(true);expect(layout.width).toBeGreaterThan(.98);expect(layout.sliderShare).toBeGreaterThan(.65);
-  const position=()=>bubble.evaluate(el=>{
-    const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);
-    return {x:Number(el.getAttribute('cx'))+m.m41,y:Number(el.getAttribute('cy'))+m.m42};
+  // Start, wait and measure inside the page: separate browser calls add their own
+  // delay to the running animation, so a busy machine measured itself, not the glide.
+  const glide=await page.evaluate(async()=>{
+    const circle=()=>document.querySelector('#rosling-health-wealth circle[data-bubble-id="CZE"]');
+    const running=()=>circle().getAnimations().filter(a=>a.playState==='running');
+    const position=()=>{const el=circle(),m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return {x:Number(el.getAttribute('cx'))+m.m41,y:Number(el.getAttribute('cy'))+m.m42};};
+    const frame=()=>new Promise(requestAnimationFrame);
+    document.querySelector('[data-play]').click();
+    const limit=performance.now()+5000;
+    while((document.querySelector('#rosling-year-value').textContent!=='2019'||!running().length)&&performance.now()<limit)await frame();
+    const year=document.querySelector('#rosling-year-value').textContent,count=running().length,start=position();
+    await new Promise(resolve=>setTimeout(resolve,350));
+    const middle=position(),progress=circle().getAnimations()[0]?.effect.getComputedTiming().progress;
+    const transforms=[...document.querySelectorAll('#rosling-health-wealth [data-bubble-id="CZE"], #rosling-health-wealth [data-bubble-follow="CZE"]')].map(el=>getComputedStyle(el).transform);
+    return {year,count,start,middle,progress,transforms};
   });
-  await page.locator('[data-play]').click();
-  await expect(page.locator('#rosling-year-value')).toHaveText('2019');
-  await expect.poll(()=>bubble.evaluate(el=>el.getAnimations().filter(a=>a.playState==='running').length)).toBe(1);
-  const start=await position();await page.waitForTimeout(350);const middle=await position();
-  expect(Math.hypot(middle.x-start.x,middle.y-start.y)).toBeGreaterThan(.01);
-  expect(await bubble.evaluate(el=>el.getAnimations()[0].effect.getComputedTiming().progress)).toBeLessThan(.75);
-  const transforms=await page.locator('#rosling-health-wealth [data-bubble-id="CZE"], #rosling-health-wealth [data-bubble-follow="CZE"]').evaluateAll(els=>els.map(el=>getComputedStyle(el).transform));
-  expect(transforms).toHaveLength(3);expect(new Set(transforms).size).toBe(1);
+  expect(glide.year).toBe('2019');expect(glide.count).toBe(1);
+  expect(Math.hypot(glide.middle.x-glide.start.x,glide.middle.y-glide.start.y)).toBeGreaterThan(.01);
+  expect(glide.progress).toBeLessThan(.75);
+  expect(glide.transforms).toHaveLength(3);expect(new Set(glide.transforms).size).toBe(1);
   await page.locator('[data-play]').click();
   // Sample the interruption synchronously: separate browser calls let the
   // running animation advance, which measures elapsed travel rather than a jump.
