@@ -10,31 +10,63 @@
   <link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/job-market/?lang=en">
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/site-header.css?v=20260824-header-lockup" data-psd-site-header>
-  <link rel="stylesheet" href="/job-market.css?v=671947a2874fc15deb1bfbd405b6eb11a53da917b25620baa58a25af54194550">
+  <link rel="stylesheet" href="/styles.css?v=20260822-section-rail">
+  <link rel="stylesheet" href="/styles-v2.css?v=20260822-brand">
+  <link rel="stylesheet" href="/deep-dives.css?v=20260919-reports-regional">
+  <link rel="stylesheet" href="/job-market.css?v=3b55b61390155d90561ea28bc6e1011ebf50611101bfa94ff76e7636fbb0af98">
   <script src="/global-nav.js?v=20260919-reports-regional" defer></script>
-  <script src="/job-market.js?v=6d59d3e720b5ad80d967f63e3a52180d5483cbacda147cc5b1b47996b61771be" defer></script>
+  <script src="/block-squares.js?v=699c2534ddd8026033db60591ea789eb43dc0ce509a91f36773e97a41c0173a3" defer></script>
+  <script src="/job-market.js?v=1bde23cbeb4d19bb6f2378f9e5aba01e43e80375217c236b638a1f009d546661" defer></script>
 </head>
-<body class="job-market-page">
+<body class="deep-dives-page job-market-page">
   <psd-site-header></psd-site-header>
   <main id="top">
-    <header class="jm-hero">
-      <h1 data-copy="title">Kde lidé pracují a kdo je zaměstnává</h1>
+    <header class="jm-hero" id="overview"><h1 data-copy="title">Kde lidé pracují: v Polsku má veřejného zaměstnavatele každý čtvrtý, ve Spojených státech každý sedmý</h1></header>
+    <nav class="deep-topic-rail has-sticky-filter" aria-label="Report sections"><div class="deep-topic-links"><a href="#employers" data-copy="navEmployers">Kdo zaměstnává</a><a href="#ownership" data-copy="navIndustries">13 odvětví</a><a href="#comparison" data-copy="navCountries">Šest zemí</a><a href="#services" data-copy="navServices">Služby</a><a href="#status" data-copy="navStatus">Práce a nezaměstnanost</a><a href="#method" data-copy="navMethod">Metodika</a></div><label class="deep-sticky-filter"><span data-copy="country">Země</span><select id="jm-country" aria-label="Country"></select></label></nav>
+    <div class="jm-status" id="jm-status" role="status" aria-live="polite"></div>
+    <section class="jm-section jm-answer" id="employers">
       <figure class="jm-share" id="jm-share" aria-labelledby="jm-share-title">
         <div class="jm-share-tabs" id="jm-share-tabs" role="group"></div>
         <h2 id="jm-share-title" aria-live="polite" aria-atomic="true"></h2>
+        <p class="jm-key" id="jm-share-key"></p>
         <div class="jm-share-grid" id="jm-share-grid"></div>
         <figcaption id="jm-share-note"></figcaption>
       </figure>
-      <nav class="jm-jumps"><a href="#ownership" data-copy="allIndustries">Všech 13 odvětví služeb ↓</a><a href="#comparison" data-copy="sixCountries">Šest zemí vedle sebe ↓</a><a href="#method" data-copy="how">Jak číst čísla ↓</a></nav>
-    </header>
-    <div class="jm-status" id="jm-status" role="status" aria-live="polite"></div>
-    <section class="jm-section" id="ownership"><div class="jm-heading"><span>01</span><div><h2 data-copy="ownershipTitle">Veřejní zaměstnavatelé ve 13 odvětvích služeb</h2><p class="jm-lead" id="jm-ownership-lead"></p><p data-copy="ownershipNote">Podíl lidí s veřejným zaměstnavatelem ze všech zaměstnaných v odvětví, 2024. Odvětví jsou seřazená podle průměru čtyř zemí.</p></div></div><div class="jm-body"><div id="jm-ownership"></div><p class="jm-footnote" id="jm-ownership-source"></p><details class="jm-fold"><summary data-copy="countsTitle">Počty lidí, ze kterých podíly vycházejí</summary><div id="jm-counts"></div></details><div class="jm-national" id="jm-national"><h3 data-copy="nationalTitle">Česko a Německo: jen celkové národní údaje</h3><p data-copy="nationalNote">ILOSTAT za ně nezveřejňuje rozpad podle odvětví a zaměstnavatele za rok 2024. Tyto údaje používají jinou metodiku, proto je se sloupci v tabulce neporovnávejte přímo.</p><div id="jm-national-cards"></div></div></div></section>
-    <section class="jm-section" id="comparison"><div class="jm-heading"><span>02</span><div><h2 data-copy="comparisonTitle">Šest zemí vedle sebe</h2><p class="jm-lead" id="jm-comparison-lead"></p><p data-copy="comparisonNote">Odvětví: podíl ze všech zaměstnaných lidí, modelované odhady ILO, 2024.</p></div></div><div class="jm-body"><div id="jm-broad"></div><p class="jm-footnote"><span data-copy="comparisonFoot">Přerušovaný rámeček: národní údaj podle jiné metodiky. Česko počítá úvazky přepočtené na plné, ne lidi. Německo dělí počet k 30. červnu ročním průměrem.</span> <span id="jm-comparison-source"></span></p></div></section>
-    <div class="jm-controls"><label><span data-copy="picker">Vyberte zemi</span><select id="jm-country" aria-label="Country"></select></label><p data-copy="pickerNote">Části 03 a 04 ukazují vybranou zemi.</p></div>
-    <section class="jm-section" id="services"><div class="jm-heading"><span>03</span><div><h2 data-copy="servicesTitle">Ve kterých službách lidé pracují</h2><p class="jm-lead" id="jm-services-lead"></p><p data-copy="servicesNote">Podíl z lidí zaměstnaných ve službách podle šetření pracovních sil, 2024. Nejdelší pruh má největší odvětví. Po rozbalení odvětví uvidíte jeho podrobné obory.</p></div></div><div class="jm-body"><div class="jm-industries" id="jm-service-sections"></div><button type="button" class="jm-button" id="jm-open-all" data-copy="openAll">Zobrazit všech 45 oborů</button><p class="jm-footnote"><span data-copy="serviceCaveat">Součet oborů se mírně liší od podílu služeb v části 02. Zde jde o výsledky šetření, tam o modelované odhady ILO.</span> <span id="jm-services-source"></span></p></div></section>
-    <section class="jm-section" id="status"><div class="jm-heading"><span>04</span><div><h2 data-copy="statusTitle">Kdo pracuje, kdo práci hledá a kdo ne</h2><p class="jm-lead" id="jm-status-lead"></p></div></div><div class="jm-body"><div id="jm-labour"></div></div></section>
-    <section class="jm-section" id="method"><div class="jm-heading"><span>05</span><div><h2 data-copy="methodTitle">Jak číst čísla</h2></div></div><div class="jm-body"><dl class="jm-notes" id="jm-notes"></dl><h3 data-copy="sourcesTitle">Zdroje</h3><ul class="jm-sources" id="jm-sources"></ul><button type="button" class="jm-button" id="jm-download" data-copy="download">Stáhnout všechna čísla (CSV)</button><details class="jm-fold"><summary data-copy="release">Kódy datového vydání</summary><ul class="jm-release" id="jm-release"></ul></details></div></section>
+      <article class="jm-card jm-hundred" id="jm-hundred" aria-labelledby="jm-hundred-title">
+        <h2 id="jm-hundred-title"></h2>
+        <div class="jm-hundred-layout"><figure id="jm-hundred-square"></figure><div class="jm-hundred-key" id="jm-hundred-key"></div></div>
+        <p class="jm-footnote" id="jm-hundred-note"></p>
+      </article>
+    </section>
+    <section class="jm-section" id="ownership">
+      <h2 data-copy="ownershipTitle">Veřejní zaměstnavatelé ve 13 odvětvích služeb</h2><p class="jm-lead" id="jm-ownership-lead"></p>
+      <div id="jm-ownership"></div>
+      <p class="jm-footnote"><span data-copy="ownershipNote">1 čtverec = 1 % lidí zaměstnaných v odvětví, 2024. Zeleně lidé s veřejným zaměstnavatelem. Odvětví jsou seřazená podle průměru čtyř zemí.</span> <span id="jm-ownership-source"></span></p>
+      <details class="jm-fold"><summary data-copy="countsTitle">Počty lidí, ze kterých podíly vycházejí</summary><div id="jm-counts"></div></details>
+    </section>
+    <section class="jm-section" id="comparison">
+      <h2 data-copy="comparisonTitle">Šest zemí vedle sebe</h2><p class="jm-lead" id="jm-comparison-lead"></p>
+      <div id="jm-broad"></div>
+      <p class="jm-footnote"><span data-copy="comparisonNote">1 čtverec = 1 %, rok 2024. Odvětví jsou modelované odhady ILO.</span> <span data-copy="comparisonFoot">Šrafované čtverce jsou národní údaje podle jiné metodiky. Česko počítá zaměstnanecké úvazky, ne lidi. Německo dělí počet k 30. červnu ročním průměrem.</span> <span id="jm-comparison-source"></span></p>
+    </section>
+    <section class="jm-section" id="services">
+      <h2 id="jm-services-title">Ve kterých službách lidé pracují</h2><p class="jm-lead" id="jm-services-lead"></p>
+      <div class="jm-industries" id="jm-service-sections"></div>
+      <button type="button" class="jm-button" id="jm-open-all" data-copy="openAll">Zobrazit všech 45 oborů</button>
+      <p class="jm-footnote"><span data-copy="servicesNote">1 čtverec = 1 % lidí zaměstnaných ve službách, šetření pracovních sil, 2024. Po rozbalení odvětví uvidíte jeho podrobné obory.</span> <span data-copy="serviceCaveat">Součet oborů se mírně liší od podílu služeb ve srovnání šesti zemí. Zde jde o výsledky šetření, tam o modelované odhady ILO.</span> <span id="jm-services-source"></span></p>
+    </section>
+    <section class="jm-section" id="status">
+      <h2 data-copy="statusTitle">Kdo pracuje, kdo práci hledá a kdo ne</h2><p class="jm-lead" id="jm-status-lead"></p>
+      <div id="jm-labour"></div>
+    </section>
+    <section class="jm-section jm-method" id="method">
+      <h2 data-copy="methodTitle">Jak číst čísla</h2>
+      <dl class="jm-notes" id="jm-notes"></dl>
+      <h3 data-copy="sourcesTitle">Zdroje</h3><ul class="jm-sources" id="jm-sources"></ul>
+      <button type="button" class="jm-button" id="jm-download" data-copy="download">Stáhnout všechna čísla (CSV)</button>
+      <details class="jm-fold"><summary data-copy="release">Kódy datového vydání</summary><ul class="jm-release" id="jm-release"></ul></details>
+    </section>
   </main>
-  <div class="jm-footer"><a href="/deep-dives/" data-copy="allReports">Všechny reporty</a><a href="#top">↑</a></div>
+  <footer><div><span>Public Spending Data</span><small data-copy="footer">Trh práce 2024 · ILOSTAT, Světová banka, ČSÚ, Destatis</small></div><a href="#top">↑</a></footer>
 </body>
 </html>

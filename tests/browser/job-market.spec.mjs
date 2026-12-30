@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {drawn} from '../fixtures/block-squares.mjs';
 
 const divisions='G45 G46 G47 H49 H50 H51 H52 H53 I55 I56 J58 J59 J60 J61 J62 J63 K64 K65 K66 L68 M69 M70 M71 M72 M73 M74 M75 N77 N78 N79 N80 N81 N82 O84 P85 Q86 Q87 Q88 R90 R91 R92 R93 S94 S95 S96'.split(' ');
 const url='https://example.org/source-table';
@@ -55,17 +56,25 @@ test('first screen compares public employers across countries for each group', a
   const ownership=Object.entries(share).flatMap(([country_code,groups])=>['TOTAL','O','P','Q',...('G H I J K L M N R S'.split(' '))].flatMap(isic_section=>['public','total'].map(employer_sector=>({country_code,isic_section,employer_sector,source_value:employer_sector==='public'?groups[isic_section]||'50':'100',source_url:url}))));
   await page.route('**/api/v1/job-market/2024', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...payload,series:{...series,ownership}})}));
   await page.goto('/deep-dives/job-market/?lang=en&country=USA');
-  await expect(page.locator('#jm-share-title')).toHaveText('In Poland, 63 % of health and social care workers have a public employer. In the United States, 7 %.');
-  await expect(page.locator('[data-country-share]')).toHaveCount(2);
-  await expect(page.locator('[data-country-share="POL"] .jm-dots .on')).toHaveCount(63);
-  await expect(page.locator('[data-country-share="USA"] .jm-dots .on')).toHaveCount(7);
-  await expect(page.locator('#jm-share-note')).toContainText('Czechia');
-  await page.locator('[data-share="TOTAL"]').click();
   await expect(page.locator('[data-share="TOTAL"]')).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('#jm-share-title')).toContainText('all workers');
-  await expect(page.locator('#jm-share-note')).toContainText('Czechia 25.0 % of full-time-equivalent jobs');
+  await expect(page.locator('[data-country-share]')).toHaveCount(6);
+  await expect(page.locator('[data-country-share="CZE"]')).toContainText('of full-time-equivalent jobs');
+  expect(await drawn(page.locator('[data-country-share="CZE"]'),'national')).toBeCloseTo(25,1);
+  expect(await drawn(page.locator('[data-country-share="POL"]'),'public')).toBeCloseTo(24.6,1);
+  await page.locator('[data-share="Q"]').click();
+  await expect(page.locator('#jm-share-title')).toHaveText('In Poland, 62.6 % of health and social care workers have a public employer. In the United States, 7.4 %.');
+  expect(await drawn(page.locator('[data-country-share="POL"]'),'public')).toBeCloseTo(62.6,1);
+  expect(await drawn(page.locator('[data-country-share="USA"]'),'public')).toBeCloseTo(7.4,1);
+  await expect(page.locator('[data-country-share="CZE"]')).toContainText('not published');
+  await expect(page.locator('#jm-share-note')).toContainText('Czechia');
+  await page.locator('[data-country-share="CZE"]').click();
+  await expect(page.locator('#jm-country')).toHaveValue('CZE');
+  await expect(page.locator('[data-country-share="CZE"]')).toHaveAttribute('aria-pressed','true');
+  await expect(page).toHaveURL(/country=CZE/);
   await page.locator('[data-lang="cs"]').click();
-  await expect(page.locator('#jm-share-title')).toContainText('V Polsku má veřejného zaměstnavatele 63 % lidí ve zdravotnictví a sociální péči');
+  await expect(page.locator('html')).toHaveAttribute('lang','cs');
+  await page.locator('[data-share="Q"]').click();
+  await expect(page.locator('#jm-share-title')).toContainText('V Polsku má veřejného zaměstnavatele 62,6 % lidí ve zdravotnictví a sociální péči');
 });
 
 test('six-country table keeps national figures with another method apart', async ({ page }) => {
@@ -80,9 +89,32 @@ test('six-country table keeps national figures with another method apart', async
   await expect(row('CZE').locator('.other-method')).toContainText('of full-time-equivalent jobs');
   await expect(row('DEU').locator('.other-method')).toContainText('15.0 %');
   await expect(row('DEU').locator('.other-method')).toContainText('indicative');
-  await expect(page.locator('#jm-national-cards article')).toHaveCount(2);
-  await expect(page.locator('#jm-national-cards')).toContainText('80 and public corporations for 20');
+  await page.locator('[data-country-share="DEU"]').click();
+  await expect(page.locator('#jm-hundred-title')).toHaveText('Germany: about 15.0 of every 100 workers have a public employer');
+  await page.locator('[data-country-share="CZE"]').click();
+  await expect(page.locator('#jm-hundred')).toContainText('80 and public corporations for 20');
   const download=page.waitForEvent('download');
   await page.locator('#jm-download').click();
   expect((await download).suggestedFilename()).toBe('psd-job-market-2024.csv');
+});
+
+test('squares show the drawn colour in every filled square and the ground in every gap', async ({ page }) => {
+  await page.route('**/api/v1/job-market/2024', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(payload)}));
+  await page.goto('/deep-dives/job-market/?lang=en&country=USA');
+  const figure=page.locator('[data-country-share="USA"] .block-squares, body>.block-squares');
+  await expect(figure).toBeVisible();
+  // Drawn at three pixels per unit, above everything else, so that no sample falls on a blended edge.
+  await figure.evaluate(node => {node.style.width=node.style.minWidth='354px';node.style.position='fixed';node.style.inset='auto auto 0 0';node.style.zIndex='2147483647';document.body.append(node);const ground=document.body.appendChild(document.createElement('div'));ground.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000';document.body.style.setProperty('--square-empty','#33362f');});
+  const image=(await figure.screenshot()).toString('base64');
+  // 25 % public: rows 0 and 1 and half of row 2, counted from the bottom.
+  const colours=await figure.evaluate(async (node,png) => {
+    const picture=await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob()), canvas=document.createElement('canvas');
+    canvas.width=picture.width;canvas.height=picture.height;
+    const context=canvas.getContext('2d');context.drawImage(picture,0,0);
+    const at=(x,y) => [...context.getImageData(Math.round(x/118*picture.width),Math.round((118-y)/118*picture.height),1,1).data.slice(0,3)].join();
+    const seen=new Set, gaps=new Set, empty=new Set;
+    for(let index=0;index<100;index++){const x=index%10*12,y=Math.floor(index/10)*12;for(const offset of [2,8])(index<25?seen:empty).add(at(x+5,y+offset));if(y<108)gaps.add(at(x+5,y+11));}
+    return {seen:[...seen],empty:[...empty],gaps:[...gaps]};
+  },image);
+  expect(colours).toEqual({seen:['168,182,63'],empty:['51,54,47'],gaps:['0,0,0']});
 });

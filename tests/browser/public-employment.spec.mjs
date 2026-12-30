@@ -40,9 +40,9 @@ test("public-employment report shows the published totals and source layers", as
   await expect(page.locator("#employment-hero-total")).toHaveText(number(latest.public_sector_fte));
   await expect(page.locator("#employment-hero-share")).toHaveText(/24\.2\s%/);
   await expect(page.locator("#employment-hero-change")).toContainText("+121,744 since 2015");
-  await expect(page.locator("#employment-dots i")).toHaveCount(100);
-  await expect(page.locator('#employment-dots i[style="--fill:100%"]')).toHaveCount(24);
-  await expect(page.locator("#employment-dots")).toHaveAttribute("aria-label", /24\.2 of 100 dots/);
+  await expect(page.locator("#employment-squares i")).toHaveCount(100);
+  await expect(page.locator('#employment-squares i[style="--fill:100%"]')).toHaveCount(24);
+  await expect(page.locator("#employment-squares")).toHaveAttribute("aria-label", /24\.2 of 100 squares/);
 
   await expect(page.locator("#employment-growth-split")).toContainText(number(dataset.growth.general_government_change_fte));
   await expect(page.locator("#employment-growth-split")).toContainText(number(dataset.growth.public_corporations_change_fte));

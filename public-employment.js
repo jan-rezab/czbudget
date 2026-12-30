@@ -6,9 +6,9 @@
     cs: {
       pageTitle: "Veřejná zaměstnanost",
       title: "Téměř čtvrtina zaměstnanců v Česku pracuje pro veřejný sektor",
-      dotsTitle: "100 teček jsou všichni zaměstnanci v Česku",
-      dotsLegend: "ve veřejném sektoru, 2024",
-      dotsAria: "Ze 100 teček je {share} vyplněných: podíl veřejného sektoru na všech zaměstnancích v roce {year}",
+      squaresTitle: "100 čtverců jsou všichni zaměstnanci v Česku",
+      squaresLegend: "ve veřejném sektoru, 2024",
+      squaresAria: "Ze 100 čtverců je {share} vyplněných: podíl veřejného sektoru na všech zaměstnancích v roce {year}",
       heroUnit: "plných úvazků: učitelé, zdravotní sestry, policisté, vojáci, úředníci i lidé ve státních a obecních firmách",
       heroChange: "{change} od roku {from} ({pct} %)",
       heroBarsTitle: "Nejvíc míst přibylo ve školství a zdravotnictví",
@@ -107,9 +107,9 @@
     en: {
       pageTitle: "Public employment",
       title: "Nearly one in four Czech employees works for the public sector",
-      dotsTitle: "100 dots are all employees in Czechia",
-      dotsLegend: "in the public sector, 2024",
-      dotsAria: "{share} of 100 dots are filled: the public sector's share of all employees in {year}",
+      squaresTitle: "100 squares are all employees in Czechia",
+      squaresLegend: "in the public sector, 2024",
+      squaresAria: "{share} of 100 squares are filled: the public sector's share of all employees in {year}",
       heroUnit: "full-time jobs: teachers, nurses, police officers, soldiers, office staff and people in state and town companies",
       heroChange: "{change} since {from} ({pct} %)",
       heroBarsTitle: "Most added jobs were in schools and health care",
@@ -295,10 +295,10 @@
     $("#employment-hero-total").textContent = fmt(headline.public_sector_fte);
     $("#employment-hero-share").textContent = `${dec(share)} %`;
     $("#employment-hero-change").textContent = fill(copy.heroChange, { change: signed(headline.change_since_first_fte), from: data.period.from, pct: signed(headline.change_since_first_pct, dec) });
-    const dots = $("#employment-dots");
-    dots.setAttribute("role", "img");
-    dots.setAttribute("aria-label", fill(copy.dotsAria, { share: dec(share), year: headline.year }));
-    dots.innerHTML = Array.from({ length: 100 }, (_, index) => `<i style="--fill:${(Math.min(Math.max(share - index, 0), 1) * 100).toFixed(0)}%"></i>`).join("");
+    const squares = $("#employment-squares");
+    squares.setAttribute("role", "img");
+    squares.setAttribute("aria-label", fill(copy.squaresAria, { share: dec(share), year: headline.year }));
+    squares.innerHTML = Array.from({ length: 100 }, (_, index) => `<i style="--fill:${(Math.min(Math.max(share - index, 0), 1) * 100).toFixed(0)}%"></i>`).join("");
 
     const rows = [...services].sort((a, b) => b.change - a.change);
     const low = Math.min(0, ...rows.map((row) => row.change));

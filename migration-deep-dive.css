@@ -1,4 +1,4 @@
-:root{--migration-ink:#171918;--migration-ink2:#242724;--migration-paper:#f1ede3;--migration-white:#faf7ef;--migration-green:#a8b63f;--migration-red:#c93237;--migration-blue:#5b708b;--migration-neutral:#8b8d83;--migration-grid:#d2ccc1;--migration-side:clamp(20px,6vw,92px);--migration-header:72px}
+:root{--migration-ink:#171918;--migration-ink2:#242724;--migration-paper:#f1ede3;--migration-white:#faf7ef;--migration-green:#a8b63f;--migration-red:#c93237;--migration-neutral:#8b8d83;--migration-grid:#d2ccc1;--migration-side:clamp(20px,6vw,92px);--migration-header:72px}
 /* The bar sticks right under the site header; these match its heights in site-header.css. */
 @media(max-width:1000px){:root{--migration-header:142px}}
 @media(max-width:600px){:root{--migration-header:138px}}
@@ -71,7 +71,10 @@
 .migration-strip-grid strong{display:block;margin-top:5px;font:700 21px/1.15 Arial,sans-serif;letter-spacing:-.02em}
 .migration-strip-grid .text strong{font-size:14px;line-height:1.35;letter-spacing:0}
 .migration-strip-grid small{display:block;margin-top:4px;color:#5f615b;font:400 13px/1.3 Arial,sans-serif}
-.migration-strip-grid i{display:block;height:9px;margin-top:8px;background:var(--migration-green)}
+.migration-strip h2 small{margin-left:14px;font:400 13px/1.3 Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.migration-strip h2 i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--migration-green);vertical-align:-1px}
+.migration-strip-grid .migration-strip-blocks{display:flex;gap:2px;margin-top:9px}
+.migration-strip-blocks i{flex:none;width:12px;height:12px;background:linear-gradient(90deg,var(--migration-green) var(--fill),#ded8ca var(--fill))}
 
 .migration-section{padding:58px var(--migration-side);border-bottom:1px solid var(--migration-grid)}
 .migration-section>h2{max-width:900px;margin:0 0 24px;font:800 clamp(27px,2.8vw,40px)/1.08 Arial,sans-serif;letter-spacing:-.035em}
@@ -157,17 +160,29 @@
 .migration-counts-section a{color:inherit;white-space:nowrap}
 .migration-protection-figure{margin:0;padding:22px 20px;background:var(--migration-white);border:1px solid var(--migration-grid)}
 .migration-protection-figure h3{margin:0 0 12px;font:800 20px/1.15 Arial,sans-serif;letter-spacing:-.02em}
-.migration-protection-types{margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 28px;font:400 13px/1.35 Arial,sans-serif}
-.migration-protection-types article{max-width:290px;position:relative;padding-left:17px}
-.migration-protection-types b{display:block;margin:3px 0 0}
-.migration-protection-types i{position:absolute;left:0;top:2px;width:12px;height:12px}
-.migration-protection-types .refugee i{background:var(--migration-green)}
-.migration-protection-types .subsidiary i{background:var(--migration-blue)}
-.migration-protection-types .humanitarian i{background:#c7bfae}
+.migration-square-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 40px;align-items:center}
+.migration-square{margin:0}
+.migration-square figcaption,.migration-square-key small{color:#5f615b;font:400 13px/1.4 Arial,sans-serif}
+.migration-square figcaption{margin-top:9px}
+.migration-page{--square-empty:#ded8ca;--square-non_eu:#4c4f49;--square-eu:#9a9b90;--square-own:#a8b63f;--square-unknown:#ded8ca;--square-refugee:#a8b63f;--square-subsidiary:#4c4f49;--square-humanitarian:#c7bfae}
+.migration-who-section{background:var(--migration-white)}
+.migration-square-key .non_eu{background:var(--square-non_eu)}.migration-square-key .eu{background:var(--square-eu)}.migration-square-key .own{background:var(--square-own)}.migration-square-key .unknown{background:var(--square-unknown)}
+.migration-square-key{margin:0;padding:0;list-style:none;border-top:1px solid var(--migration-ink)}
+.migration-square-key li{display:grid;grid-template-columns:14px minmax(0,1fr) auto 78px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--migration-grid);font:400 16px/1.3 Arial,sans-serif}
+.migration-square-key i{width:14px;height:14px}
+.migration-square-key b{font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
+.migration-protection-figure .migration-square-layout{grid-template-columns:200px minmax(0,1fr);margin-bottom:22px}
+.migration-protection-types{display:grid;gap:14px;font:400 15px/1.35 Arial,sans-serif}
+.migration-protection-types article{position:relative;padding-left:24px}
+.migration-protection-types b{display:block;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.migration-protection-types i{position:absolute;left:0;top:3px;width:14px;height:14px}
+.migration-protection-types .refugee i{background:var(--square-refugee)}
+.migration-protection-types .subsidiary i{background:var(--square-subsidiary)}
+.migration-protection-types .humanitarian i{background:var(--square-humanitarian)}
 #migration-protection-chart{min-height:340px}
-.migration-protection-bar.refugee{fill:var(--migration-green)}
-.migration-protection-bar.subsidiary{fill:var(--migration-blue)}
-.migration-protection-bar.humanitarian{fill:#c7bfae}
+.migration-protection-bar.refugee{fill:var(--square-refugee)}
+.migration-protection-bar.subsidiary{fill:var(--square-subsidiary)}
+.migration-protection-bar.humanitarian{fill:var(--square-humanitarian)}
 .migration-bar-total{fill:var(--migration-ink);font:700 13px/1 Arial,sans-serif}
 
 .migration-method-section{background:var(--migration-ink);color:var(--migration-white)}
@@ -196,6 +211,10 @@
 .migration-bar button[data-unit="rate"]{width:78px}
 .migration-section{padding-top:44px;padding-bottom:44px}
 .migration-strip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.migration-strip h2 small{display:block;margin:7px 0 0}
+.migration-square-layout,.migration-protection-figure .migration-square-layout{grid-template-columns:minmax(0,1fr)}
+.migration-square{max-width:260px}
+.migration-square-key li{grid-template-columns:14px minmax(0,1fr) 70px;font-size:15px}.migration-square-key small{grid-column:2;grid-row:2}.migration-square-key b{grid-column:3;grid-row:1}
 .migration-map-figure,.migration-line-figure,.migration-protection-figure{padding:14px 10px}
 .migration-map-figure figcaption{grid-template-columns:auto 1fr auto}
 .migration-map-figure figcaption small{grid-column:1/-1}

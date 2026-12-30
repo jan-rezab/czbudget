@@ -12,7 +12,7 @@
   };
   const copy = {
     cs: {
-      title:"Evropská migrace: v EU bylo v roce 2024 o 2,5 milionu více příchodů než odchodů",
+      title:"Evropská migrace: v EU bylo v roce 2024 o 2,6 milionu více příchodů než odchodů",
       titleNet:(place,year,amount,more,rate)=>`Evropská migrace: ${place} bylo v roce ${year} o ${amount} ${more ? "více" : "méně"} příchodů než odchodů${rate ? " na 1 000 obyvatel" : ""}`,
       titleNone:(name)=>`Evropská migrace: ${name} nemá údaj o odchodech, saldo proto nelze spočítat`,
       million:"milionu",country:"Země",year:"Rok",unit:"Jednotka",people:"Osoby",perThousand:"Na 1 000 obyvatel",
@@ -32,7 +32,7 @@
       trendTitle:"Příchody a odchody od roku 2013",trendSince:(year)=>`Příchody a odchody od roku ${year}`,
       trendSource:"Mezery znamenají chybějící data, ne nulu. Zdroj: Eurostat migr_imm8, migr_emi2.",
       protectionTitle:"Kolik lidí získalo azyl nebo jinou ochranu",protectionGranted:"lidí získalo rozhodnutím azyl nebo jinou ochranu během roku",protectionFlow:"Úspěšné žádosti za celý rok. Počet žadatelů to není a dočasná ochrana lidí z Ukrajiny v tom není.",
-      temporaryEu:"4,37 milionu",temporaryLabel:"lidí, kteří uprchli z Ukrajiny, mělo 30. září 2026 dočasnou ochranu",temporaryStock:"Uděluje se celé skupině bez posuzování jednotlivých žádostí o azyl.",temporaryMissing:(name)=>`${name}: údaj zde není.`,
+      temporaryLabel:(date)=>`lidí, kteří uprchli z Ukrajiny, mělo ${date} dočasnou ochranu`,temporaryMost:(list)=>`Nejvíc jich je v zemích ${list}.`,temporaryDiffers:"Tato země počítá podle vlastní definice.",temporaryStock:"Uděluje se celé skupině bez posuzování jednotlivých žádostí o azyl.",temporaryMissing:(name)=>`${name}: údaj zde není.`,
       protectionTrend:"Lidé, jejichž žádost uspěla, podle druhu ochrany",refugeeStatus:"Status uprchlíka",subsidiaryStatus:"Doplňková ochrana",humanitarianStatus:"Humanitární status",
       protectionSource:"Kladná rozhodnutí v prvním stupni a po odvolání, bez dočasné ochrany. Zdroj: Eurostat migr_asydcfsta a migr_asydcfina.",openProtection:"Otevřít data ↗",openProtectionFinal:"Konečná rozhodnutí o ochraně ↗",
       methodTitle:"Co přesně čísla měří",methodFlowTitle:"Příchody a odchody",methodFlow:"Příchod znamená, že si člověk v zemi zřídí obvyklé bydliště nejméně na 12 měsíců, skutečně nebo podle záměru. Odchod je opak. Norsko počítá od 6 měsíců, Finsko a Švédsko používají jinou hranici u části odchodů. Jeden člověk se může za roky započítat vícekrát.",
@@ -42,14 +42,13 @@
       methodProtectionTitle:"Uprchlíci v číslech o příchodech",methodProtection:"Lidi z Ukrajiny s dočasnou ochranou započítávají mezi příchody všechny země EU kromě Polska a Slovenska, Finsko jen zčásti. Slovensko vynechává i ostatní uprchlíky. Žadatele o azyl nezapočítává 12 zemí EU, mimo jiné Česko, Polsko, Maďarsko a Švédsko.",
       methodQualityTitle:"Revize",methodQuality:"Eurostat označuje zlomy v řadě, odhady, předběžná čísla a hodnoty s metodickou poznámkou. Údaje může zpětně upravit.",
       openImmigration:"Otevřít přistěhování v Eurostatu ↗",openEmigration:"Otevřít vystěhování v Eurostatu ↗",openMetadata:"Metodika Eurostatu ↗",footer:"Evropská migrace · Eurostat",
-      navCounts:"Co se počítá",
+      navCounts:"Co se počítá",navWho:"Kdo přichází",whoTitle:(name,year)=>`Občanství lidí, kteří se přistěhovali v roce ${year}: ${name}`,whoKey:"1 čtverec = 1 % příchozích",whoOwn:"Občané země, do které se stěhovali",whoEu:(member)=>`Občané ${member ? "jiných zemí" : "zemí"} EU`,whoNonEu:"Občané zemí mimo EU",whoUnknown:"Občanství není známé",whoSource:"Zdroj: Eurostat migr_imm1ctz.",
+      grantedKey:(year)=>`1 čtverec = 1 % lidí, kteří ochranu získali v roce ${year}`,
       plainEu:(year,arrivals,departures,net,rate)=>`V roce ${year} se do některé země EU přistěhovalo ${arrivals} lidí a z některé se jich vystěhovalo ${departures}. Rozdíl ${net} odpovídá ${rate} na 1 000 obyvatel.`,
       plainCountry:(year,arrivals,departures,net,rate)=>`V roce ${year} se přistěhovalo ${arrivals} lidí a vystěhovalo ${departures}. Rozdíl ${net} odpovídá ${rate} na 1 000 obyvatel.`,
       whoCounts:"Počítají se přesuny nejméně na rok, včetně návratů vlastních občanů a stěhování mezi zeměmi EU.",
       edition:(date)=>`Vydání dat z ${date}.`,
-      revisedEu:"Eurostat od té doby zpřesnil Portugalsko, a tím i součet EU: saldo EU za rok 2024 je ve vydání z 28. 11. 2026 +2 569 117.",
-      revisedPrt:"Eurostat od té doby Portugalsko výrazně zpřesnil: ve vydání z 28. 11. 2026 je saldo +297 664 za rok 2023 a +206 033 za rok 2024.",
-      revisedRank:"Portugalsko zde chybí. Jeho údaj za rok 2024 (+206 033) Eurostat zveřejnil až po tomto vydání dat.",
+      revisedPrt:"Eurostat 28. 11. 2026 zvýšil údaje Portugalska za roky 2021 až 2023 a doplnil rok 2024. Starší roky nezměnil, proto srovnání roku 2020 s rokem 2021 berte opatrně.",
       ukraineGap:"* Polsko a Slovensko nezapočítávají lidi z Ukrajiny s dočasnou ochranou, ostatní země EU ano (Finsko zčásti). Čísla od roku 2022 proto nejsou plně srovnatelná.",
       mapLead:"Barva ukazuje počet na 1 000 obyvatel, aby šly porovnat malé i velké země. Kliknutím na zemi otevřete její čísla na celé stránce.",
       trendLead:"Černá čára jsou lidé, kteří se přistěhovali, šedá ti, kteří se vystěhovali. Sloupce ukazují rozdíl. Přesná čísla se objeví po najetí nebo klepnutí na rok.",
@@ -58,17 +57,16 @@
       refugeeNote:"hrozí jim pronásledování",subsidiaryNote:"hrozí jim vážná újma, například ve válce",humanitarianNote:"podle zákonů dané země",
       countsTitle:"Čtyři počty, které se snadno pletou",countsYear:"Za celý rok",countsDay:"K jednomu dni",
       arrivedLabel:"lidí se přistěhovalo v roce",arrivedNote:"Z kterékoli země a s jakýmkoli občanstvím, včetně vlastních občanů, kteří se vracejí.",
-      arrivedSplit:"Z toho 4,15 milionu přišlo ze zemí mimo EU a 1,47 milionu z jiné země EU, u zbytku se to neví. Zhruba 1,1 milionu příchozích mělo občanství země, do které se stěhovali.",
-      residentLabel:"lidí s cizím občanstvím tu žilo 1. ledna 2025",residentNote:(outside,inside,share,total)=>`${outside} občanů zemí mimo EU a ${inside} občanů jiných zemí EU, celkem ${share} % z ${total} obyvatel. Patří sem i lidé, kteří přišli v minulých letech.`,residentPol:"Odhad. Lidé z Ukrajiny s dočasnou ochranou v něm nejsou.",
+      residentLabel:(date)=>`lidí s cizím občanstvím tu žilo ${date}`,residentNote:(outside,inside,share,total,member)=>`${outside} občanů zemí mimo EU a ${inside} občanů ${member ? "jiných zemí" : "zemí"} EU, celkem ${share} % z ${total} obyvatel. Patří sem i lidé, kteří přišli v minulých letech.`,isEstimate:"Odhad.",isProvisional:"Předběžný údaj.",residentPol:"Lidé z Ukrajiny s dočasnou ochranou v něm nejsou.",
       perResidents:(rate)=>`${rate} na 1 000 obyvatel`,
       countsOverlap:"Počty se překrývají, proto je nelze sčítat. Kdo získal ochranu, může být zároveň mezi příchozími i mezi obyvateli.",
-      methodSplitTitle:"Odkud lidé přicházejí",methodSplit:"Rozdělení příchodů do EU za rok 2024 podle předchozího bydliště je z tabulky migr_imm5prv (vydání z 28. 11. 2026) a součtem odpovídá 5,68 milionu na této stránce. Údaj o občanech vlastní země (1 079 995) je z migr_imm1ctz, kde je celkový součet po zpřesnění 5,89 milionu. Počty obyvatel s cizím občanstvím jsou z migr_pop1ctz.",
+      methodSplitTitle:"Občanství příchozích",methodSplit:"Občanství neříká, odkud člověk přijel ani kde se narodil. Skupina bez zjištěného občanství je rozdíl mezi celkem a třemi známými skupinami. Příchozí jsou z tabulky migr_imm1ctz, obyvatelé s cizím občanstvím z migr_pop1ctz.",
       methodPer:"U ochrany dělíme počet lidí průměrným počtem obyvatel ve stejném roce, u novějších let posledním dostupným rokem. Je to náš výpočet.",
       csv:"Stáhnout všechny země a roky (CSV)",tableLabel:"Tabulka evropské migrace",navLabel:"Části stránky",
-      eu27:"Evropská unie",noData:"Pro tento rok není srovnatelná hodnota.",ofPopulation:"na 1 000 obyvatel",flag_b:"zlom řady",flag_e:"odhad",flag_i:"viz metodika",flag_p:"předběžné",loadError:"Migrační data se nepodařilo načíst."
+      eu27:"Evropská unie",noData:"Pro tento rok není srovnatelná hodnota.",ofPopulation:"na 1 000 obyvatel",flag_b:"zlom řady",flag_d:"jiná definice",flag_e:"odhad",flag_i:"viz metodika",flag_p:"předběžné",loadError:"Migrační data se nepodařilo načíst."
     },
     en: {
-      title:"European migration: 2.5 million more arrivals than departures in the EU in 2024",
+      title:"European migration: 2.6 million more arrivals than departures in the EU in 2024",
       titleNet:(place,year,amount,more,rate)=>`European migration: ${amount} ${more ? "more" : "fewer"} arrivals than departures ${rate ? "per 1,000 residents " : ""}in ${place} in ${year}`,
       titleNone:(name)=>`European migration: no departures reported for ${name}, so no balance can be shown`,
       million:"million",country:"Country",year:"Year",unit:"Unit",people:"People",perThousand:"Per 1,000 residents",
@@ -88,7 +86,7 @@
       trendTitle:"Arrivals and departures since 2013",trendSince:(year)=>`Arrivals and departures since ${year}`,
       trendSource:"Gaps mean missing data, not zero. Source: Eurostat migr_imm8, migr_emi2.",
       protectionTitle:"How many people were granted asylum or other protection",protectionGranted:"people were granted asylum or other protection by a decision during",protectionFlow:"Successful applications over a full year. This is not the number of applicants, and it leaves out temporary protection for people from Ukraine.",
-      temporaryEu:"4.37 million",temporaryLabel:"people who fled Ukraine had temporary protection on 30 September 2026",temporaryStock:"It is given to the whole group, without examining individual asylum applications.",temporaryMissing:(name)=>`${name}: no figure here.`,
+      temporaryLabel:(date)=>`people who fled Ukraine had temporary protection on ${date}`,temporaryMost:(list)=>`Most of them are in ${list}.`,temporaryDiffers:"This country counts by its own definition.",temporaryStock:"It is given to the whole group, without examining individual asylum applications.",temporaryMissing:(name)=>`${name}: no figure here.`,
       protectionTrend:"People whose application succeeded, by type of protection",refugeeStatus:"Refugee status",subsidiaryStatus:"Subsidiary protection",humanitarianStatus:"Humanitarian status",
       protectionSource:"Positive first-instance decisions and decisions after appeal, without temporary protection. Source: Eurostat migr_asydcfsta and migr_asydcfina.",openProtection:"Open data ↗",openProtectionFinal:"Final protection decisions ↗",
       methodTitle:"What the numbers measure",methodFlowTitle:"Arrivals and departures",methodFlow:"An arrival is a person who sets up their usual home in a country for at least 12 months, actual or intended. A departure is the reverse. Norway counts from 6 months, and Finland and Sweden use another limit for some departures. One person can be counted more than once over the years.",
@@ -98,14 +96,13 @@
       methodProtectionTitle:"Refugees in the arrivals figures",methodProtection:"Every EU country except Poland and Slovakia counts people from Ukraine with temporary protection as arrivals, Finland only in part. Slovakia leaves out other refugees too. Twelve EU countries, including Czechia, Poland, Hungary and Sweden, leave out asylum seekers.",
       methodQualityTitle:"Revisions",methodQuality:"Eurostat flags breaks in series, estimates, provisional figures and values with methodological notes. It can revise figures later.",
       openImmigration:"Open immigration in Eurostat ↗",openEmigration:"Open emigration in Eurostat ↗",openMetadata:"Eurostat methodology ↗",footer:"European migration · Eurostat",
-      navCounts:"What is counted",
+      navCounts:"What is counted",navWho:"Who arrives",whoTitle:(name,year)=>`Citizenship of people who moved in during ${year}: ${name}`,whoKey:"1 block = 1% of arrivals",whoOwn:"Citizens of the country they moved to",whoEu:(member)=>`Citizens of ${member ? "other EU" : "EU"} countries`,whoNonEu:"Citizens of non-EU countries",whoUnknown:"Citizenship not known",whoSource:"Source: Eurostat migr_imm1ctz.",
+      grantedKey:(year)=>`1 block = 1% of people granted protection in ${year}`,
       plainEu:(year,arrivals,departures,net,rate)=>`In ${year}, ${arrivals} people moved to an EU country and ${departures} moved away from one. The difference, ${net}, equals ${rate} per 1,000 residents.`,
       plainCountry:(year,arrivals,departures,net,rate)=>`In ${year}, ${arrivals} people moved in and ${departures} moved out. The difference, ${net}, equals ${rate} per 1,000 residents.`,
       whoCounts:"Moves of at least a year count, including people returning to their own country and moves between EU countries.",
       edition:(date)=>`Data edition: ${date}.`,
-      revisedEu:"Eurostat has since revised Portugal, and with it the EU total: in the edition of 28 November 2026 the EU balance for 2024 is +2,569,117.",
-      revisedPrt:"Eurostat has since revised Portugal sharply: in the edition of 28 November 2026 the balance is +297,664 for 2023 and +206,033 for 2024.",
-      revisedRank:"Portugal is missing here. Eurostat published its 2024 figure (+206,033) after this data edition.",
+      revisedPrt:"On 28 November 2026 Eurostat raised Portugal's figures for 2021 to 2023 and added 2024. It left earlier years unchanged, so compare 2020 with 2021 with care.",
       ukraineGap:"* Poland and Slovakia leave out people from Ukraine with temporary protection. The other EU countries count them (Finland in part), so figures from 2022 on are not fully comparable.",
       mapLead:"The colour shows the number per 1,000 residents, so small and large countries can be compared. Click a country to see its figures across the page.",
       trendLead:"The black line is people who moved in, the grey line people who moved out. The columns show the difference. Hover over or tap a year for exact numbers.",
@@ -114,29 +111,24 @@
       refugeeNote:"they face persecution",subsidiaryNote:"they face serious harm, for example in a war",humanitarianNote:"under the country's own law",
       countsTitle:"Four counts that are easy to mix up",countsYear:"Over a whole year",countsDay:"On one day",
       arrivedLabel:"people moved in during",arrivedNote:"From any country and with any citizenship, including the country's own citizens coming back.",
-      arrivedSplit:"Of these, 4.15 million came from outside the EU and 1.47 million from another EU country; for the rest it is unknown. About 1.1 million arrivals were citizens of the country they moved to.",
-      residentLabel:"people with foreign citizenship lived there on 1 January 2025",residentNote:(outside,inside,share,total)=>`${outside} citizens of non-EU countries and ${inside} citizens of other EU countries, together ${share}% of ${total} residents. This includes people who arrived in earlier years.`,residentPol:"An estimate. It leaves out people from Ukraine with temporary protection.",
+      residentLabel:(date)=>`people with foreign citizenship lived there on ${date}`,residentNote:(outside,inside,share,total,member)=>`${outside} citizens of non-EU countries and ${inside} citizens of ${member ? "other EU" : "EU"} countries, together ${share}% of ${total} residents. This includes people who arrived in earlier years.`,isEstimate:"An estimate.",isProvisional:"Provisional.",residentPol:"It leaves out people from Ukraine with temporary protection.",
       perResidents:(rate)=>`${rate} per 1,000 residents`,
       countsOverlap:"The counts overlap, so they cannot be added up. Someone granted protection can also be among the arrivals and among the residents.",
-      methodSplitTitle:"Where people come from",methodSplit:"The split of EU arrivals in 2024 by previous residence is from table migr_imm5prv (edition of 28 November 2026) and adds up to the 5.68 million on this page. The number of own citizens (1,079,995) is from migr_imm1ctz, where the revised total is 5.89 million. Residents with foreign citizenship are from migr_pop1ctz.",
+      methodSplitTitle:"Citizenship of arrivals",methodSplit:"Citizenship does not say where a person travelled from or was born. The group with no known citizenship is the total minus the three known groups. Arrivals are from table migr_imm1ctz, residents with foreign citizenship from migr_pop1ctz.",
       methodPer:"For protection we divide the number of people by the average population of the same year, or of the latest year available. This is our own calculation.",
       csv:"Download all countries and years (CSV)",tableLabel:"European migration table",navLabel:"Page sections",
-      eu27:"European Union",noData:"No comparable value is available for this year.",ofPopulation:"per 1,000 residents",flag_b:"break in series",flag_e:"estimated",flag_i:"see metadata",flag_p:"provisional",loadError:"Migration data could not be loaded."
+      eu27:"European Union",noData:"No comparable value is available for this year.",ofPopulation:"per 1,000 residents",flag_b:"break in series",flag_d:"definition differs",flag_e:"estimated",flag_i:"see metadata",flag_p:"provisional",loadError:"Migration data could not be loaded."
     }
   };
   // Czech needs the locative ("v Česku"), English the article ("the Netherlands").
   const tidy = (text) => lang() === "en" ? text : text.replace(/(^|\s)([vszkuoai]) /gi, "$1$2\u00a0").replace(/(\d) (?=\d{3})/g, "$1\u00a0");
   const placeCs = {EU27:"v EU",AUT:"v Rakousku",BEL:"v Belgii",BGR:"v Bulharsku",HRV:"v Chorvatsku",CYP:"na Kypru",CZE:"v Česku",DNK:"v Dánsku",EST:"v Estonsku",FIN:"ve Finsku",FRA:"ve Francii",DEU:"v Německu",GRC:"v Řecku",HUN:"v Maďarsku",IRL:"v Irsku",ITA:"v Itálii",LVA:"v Lotyšsku",LTU:"v Litvě",LUX:"v Lucembursku",MLT:"na Maltě",NLD:"v Nizozemsku",POL:"v Polsku",PRT:"v Portugalsku",ROU:"v Rumunsku",SVK:"na Slovensku",SVN:"ve Slovinsku",ESP:"ve Španělsku",SWE:"ve Švédsku",CHE:"ve Švýcarsku",GBR:"ve Spojeném království",ISL:"na Islandu",LIE:"v Lichtenštejnsku",MNE:"v Černé Hoře",NOR:"v Norsku"};
   const placeEn = {EU27:"the EU",NLD:"the Netherlands",GBR:"the United Kingdom"};
-  // Eurostat migr_asytpsm, 30 September 2026, table updated 23 December 2026.
-  const temporaryProtection = { DEU:1300740, POL:858545, CZE:391720 };
-  const temporaryEu = 4370795;
-  // Eurostat migr_pop1ctz, 1 January 2025, table updated 10 December 2026: [non-EU citizens, citizens of other EU countries, all residents].
-  const residents = { EU27:[31_163_578, 14_060_765, 451_284_558], DEU:[8_024_309, 4_350_923, 83_577_140], POL:[392_169, 32_317, 36_497_495], CZE:[784_772, 197_668, 10_909_500] };
-  // Eurostat revised Portugal and the EU total after this edition. The notes disappear with the next data load.
-  const oldEdition = () => state.data.sources.immigration.updated.startsWith("2026-07-01");
   const withoutUkraine = new Set(["POL", "SVK"]);
-  const editionDate = () => new Intl.DateTimeFormat(locale(), { day:"numeric", month:lang() === "en" ? "long" : "numeric", year:"numeric", timeZone:"Europe/Prague" }).format(new Date(state.data.sources.immigration.updated.slice(0, 10)));
+  const longDate = (value) => new Intl.DateTimeFormat(locale(), { day:"numeric", month:lang() === "en" ? "long" : "numeric", year:"numeric", timeZone:"UTC" }).format(value);
+  const editionDate = () => longDate(new Date(state.data.sources.immigration.updated.slice(0, 10)));
+  // Eurostat counts temporary protection on the last day of the month.
+  const monthEnd = (month) => longDate(new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)));
   const millions = (value, digits) => value >= 1e6 ? `${number(value / 1e6, digits)} ${lang() === "en" ? "million" : "milionu"}` : number(value);
   const percent = (value) => `${number(value, 1)}${lang() === "en" ? "%" : " %"}`;
   // [2013, 2014, 2015, 2019] reads as "2013–2015, 2019".
@@ -158,6 +150,9 @@
   const countryName = (item) => lang() === "en" ? item.name_en : item.name_cs;
   const rows = (code = state.country) => code === "EU27" ? state.data.eu27 : country(code)?.rows || [];
   const protectionRows = (code = state.country) => code === "EU27" ? state.data.eu27_protection || [] : country(code)?.protection_rows || [];
+  // The same shape for the EU total and for a country.
+  const place = (code = state.country) => code === "EU27" ? { citizenship_rows:state.data.eu27_citizenship, residents:state.data.eu27_residents, temporary_protection:state.data.eu27_temporary_protection, latest_population:state.data.eu27_latest_population } : country(code) || {};
+  const isMember = (code = state.country) => code === "EU27" || country(code)?.eu_member;
   const rowAt = (code, year = state.year) => rows(code).find((row) => row.year === year);
   const selectedName = () => state.country === "EU27" ? t("eu27") : countryName(country());
   const inPlace = () => lang() === "en" ? placeEn[state.country] || countryName(country()) : placeCs[state.country];
@@ -185,17 +180,17 @@
   }
 
   function statusLabels(flags) {
-    const codes = [...new Set(Object.values(flags || {}).filter(Boolean).join("").replace(/[^beip]/g, "").split(""))].filter(Boolean);
+    const codes = [...new Set(Object.values(flags || {}).filter(Boolean).join("").replace(/[^bdeip]/g, "").split(""))].filter(Boolean);
     return codes.map((code) => t(`flag_${code}`));
   }
 
   function downloadCsv() {
-    const head = ["country", "iso3", "year", "immigration", "emigration", "balance", "average_population", "immigration_per_1000", "emigration_per_1000", "balance_per_1000", "immigration_flag", "emigration_flag", "refugee_status", "subsidiary_protection", "humanitarian_status", "protection_total"];
+    const head = ["country", "iso3", "year", "immigration", "emigration", "balance", "average_population", "immigration_per_1000", "emigration_per_1000", "balance_per_1000", "immigration_flag", "emigration_flag", "refugee_status", "subsidiary_protection", "humanitarian_status", "protection_total", "arrivals_own_citizens", "arrivals_eu_citizens", "arrivals_non_eu_citizens", "arrivals_unknown_citizenship"];
     const lines = [["EU27", "European Union"], ...state.data.countries.map((item) => [item.iso3, item.name_en])].flatMap(([code, name]) => {
       const years = [...new Set([...rows(code), ...protectionRows(code)].map((row) => row.year))].sort();
       return years.map((year) => {
-        const row = rowAt(code, year) || {}, granted = protectionRows(code).find((entry) => entry.year === year) || {};
-        return [name, code, year, row.immigration, row.emigration, row.net, row.population, row.immigration_per_1000, row.emigration_per_1000, row.net_per_1000, row.flags?.immigration, row.flags?.emigration, granted.refugee, granted.subsidiary, granted.humanitarian, granted.total].map((value) => value ?? "").join(",");
+        const row = rowAt(code, year) || {}, granted = protectionRows(code).find((entry) => entry.year === year) || {}, split = (place(code).citizenship_rows || []).find((entry) => entry.year === year) || {};
+        return [name, code, year, row.immigration, row.emigration, row.net, row.population, row.immigration_per_1000, row.emigration_per_1000, row.net_per_1000, row.flags?.immigration, row.flags?.emigration, granted.refugee, granted.subsidiary, granted.humanitarian, granted.total, split.own, split.eu, split.non_eu, split.unknown].map((value) => value ?? "").join(",");
       });
     });
     const link = document.createElement("a");
@@ -241,7 +236,7 @@
     $("#migration-hero-source").textContent = tidy([
       withoutUkraine.has(state.country) && state.year >= 2022 && t("ukraineGap").slice(2),
       t(eu ? "heroSource" : "countrySource"), t("edition")(editionDate()),
-      oldEdition() && (eu ? t("revisedEu") : state.country === "PRT" && t("revisedPrt")),
+      state.country === "PRT" && t("revisedPrt"),
     ].filter(Boolean).join(" "));
   }
 
@@ -249,9 +244,13 @@
     const start = state.unit === "rate" ? 0.1 : 1;
     for (let power = 1; ; power *= 10) for (const step of [1, 2, 5]) {
       const unit = Number((start * step * power).toPrecision(1));
-      if (Math.ceil(up / unit / 3) + Math.ceil(down / unit / 3) <= 15) return unit;
+      if (Math.ceil(up / unit / 3) + Math.ceil(down / unit / 3) <= 16) return unit;
     }
   }
+
+  const blockLabel = (unit) => state.unit === "rate" ? t("blockRate")(number(unit, unit % 1 ? 1 : 0)) : t("blockPeople")(number(unit));
+  // The round unit that keeps the longest row of a list at ten blocks or fewer.
+  const stripUnit = (max) => { const power = 10 ** Math.floor(Math.log10(max / 10)); return Number(([1, 2, 5, 10].find((step) => max / (step * power) <= 10) * power).toPrecision(1)); };
 
   function renderTowers() {
     const host = $("#migration-towers");
@@ -291,7 +290,7 @@
       const tower = `<b>${esc(towerLabel(value))}</b><span class="blocks">${blocks}</span>`;
       return `<button type="button" class="migration-tower ${marks}" style="--lift:${lift}px" data-year="${row.year}" aria-pressed="${row.year === state.year}" aria-label="${row.year}: ${esc(show("net", value))} ${esc(state.unit === "rate" ? t("ofPopulation") : "")}"><span class="up">${value >= 0 ? tower : ""}</span><span class="down">${value < 0 ? tower : ""}</span><span class="year">${row.year}</span></button>`;
     }).join("");
-    $("#migration-block-scale").innerHTML = `<i></i>${esc(state.unit === "rate" ? t("blockRate")(number(unit, unit % 1 ? 1 : 0)) : t("blockPeople")(number(unit)))}${down ? `<i class="negative"></i>${esc(t("blockNegative"))}` : ""}`;
+    $("#migration-block-scale").innerHTML = `<i></i>${esc(blockLabel(unit))}${down ? `<i class="negative"></i>${esc(t("blockNegative"))}` : ""}`;
   }
 
   function renderStrip() {
@@ -301,8 +300,9 @@
       const entries = state.data.countries.map((item) => ({ item, row:rowAt(item.iso3) }))
         .filter(({ row }) => finite(row?.[key]) && (state.unit === "absolute" || row.population >= 1e6))
         .sort((a, b) => b.row[key] - a.row[key]).slice(0, 5);
-      const max = entries[0]?.row[key] || 1;
-      host.innerHTML = `<h2>${esc(t(state.unit === "rate" ? "largestRate" : "largest")(state.year))}</h2><div class="migration-strip-grid">${entries.map(({ item, row }) => `<button type="button" data-country="${item.iso3}"><span>${esc(countryName(item))}</span><strong>${esc(show("net", row[key]))}</strong><small>${esc(state.unit === "rate" ? `${signed(row.net)} ${t("people").toLowerCase()}` : `${signed(row.net_per_1000, 1)} ${t("ofPopulation")}`)}</small><i style="width:${Math.max(0, row[key]) / max * 100}%"></i></button>`).join("")}</div>${oldEdition() && state.year === 2024 ? `<p class="migration-source">${esc(t("revisedRank"))}</p>` : ""}`;
+      const unit = stripUnit(entries[0]?.row[key] || 1);
+      const strip = (value) => Array.from({ length:Math.ceil(Math.max(0, value) / unit) }, (_, index) => `<i style="--fill:${Math.round(Math.min(1, value / unit - index) * 100)}%"></i>`).join("");
+      host.innerHTML = `<h2>${esc(t(state.unit === "rate" ? "largestRate" : "largest")(state.year))}<small><i></i>${esc(blockLabel(unit))}</small></h2><div class="migration-strip-grid">${entries.map(({ item, row }) => `<button type="button" data-country="${item.iso3}"><span>${esc(countryName(item))}</span><strong>${esc(show("net", row[key]))}</strong><small>${esc(state.unit === "rate" ? `${signed(row.net)} ${t("people").toLowerCase()}` : `${signed(row.net_per_1000, 1)} ${t("ofPopulation")}`)}</small><span class="migration-strip-blocks" aria-hidden="true">${strip(row[key])}</span></button>`).join("")}</div>`;
     } else {
       const row = rowAt(state.country);
       const ranked = state.data.countries.map((item) => ({ code:item.iso3, value:rowAt(item.iso3)?.net_per_1000 })).filter((entry) => finite(entry.value)).sort((a, b) => b.value - a.value);
@@ -363,7 +363,7 @@
     const entries = state.data.countries.map((item) => ({ item, row:rowAt(item.iso3), value:rowAt(item.iso3)?.[key] }));
     const missing = entries.filter((entry) => !finite(entry.value)).map((entry) => countryName(entry.item));
     $("#ranking-coverage").textContent = missing.length ? t("missing")(state.year, missing.join(", ")) : t("complete")(state.year);
-    $("#ranking-note").textContent = [state.year >= 2022 && t("ukraineGap"), t("mapSource"), t("edition")(editionDate()), oldEdition() && state.year === 2024 && t("revisedRank")].filter(Boolean).join(" ");
+    $("#ranking-note").textContent = [state.year >= 2022 && t("ukraineGap"), t("mapSource"), t("edition")(editionDate())].filter(Boolean).join(" ");
     const known = entries.filter((entry) => finite(entry.value)).sort((a, b) => b.value - a.value);
     if (!known.length) { $("#migration-ranking").innerHTML = `<p class="migration-empty">${esc(t("noData"))}</p>`; return; }
     const top = Math.max(0, ...known.map((entry) => entry.value)), bottom = Math.min(0, ...known.map((entry) => entry.value));
@@ -453,7 +453,8 @@
 
   // Protection counts are newer than the population series, so the closest earlier year is used.
   const perResident = (value, year, code = state.country) => {
-    const population = rows(code).filter((row) => row.year <= year && row.year >= year - 2 && finite(row.population)).at(-1)?.population;
+    const latest = place(code).latest_population;
+    const population = latest && year >= latest.year ? latest.value : rows(code).filter((row) => row.year <= year && row.year >= year - 2 && finite(row.population)).at(-1)?.population;
     return population && finite(value) ? t("perResidents")(number(value / population * 1000, value / population < 1e-4 ? 2 : 1)) : "";
   };
 
@@ -463,23 +464,34 @@
     $("#arrived-year").textContent = state.year;
     $("#arrived-rate").textContent = finite(row?.immigration_per_1000) ? t("perResidents")(number(row.immigration_per_1000, 1)) : "";
     $("#arrived-country-name").textContent = selectedName();
-    $("#arrived-split-source").hidden = !(eu && state.year === 2024 && oldEdition());
-    $("#arrived-note").textContent = `${t("arrivedNote")}${eu && state.year === 2024 && oldEdition() ? ` ${t("arrivedSplit")}` : ""}`;
+    $("#arrived-note").textContent = t("arrivedNote");
 
-    const home = residents[state.country] ? state.country : "EU27", [outside, inside, all] = residents[home];
+    const scope = state.data.scope, home = place().residents ? state.country : "EU27", { non_eu:outside, eu:inside, total:all, flag } = place(home).residents;
     const size = (value) => home === "EU27" ? millions(value, 1) : number(value);
     $("#resident-country-name").textContent = home === "EU27" ? t("eu27") : selectedName();
     $("#resident-total").textContent = size(outside + inside);
+    $("#resident-label").textContent = t("residentLabel")(longDate(new Date(scope.residents_date)));
     $("#resident-rate").textContent = t("perResidents")(number((outside + inside) / all * 1000, 1));
-    $("#resident-note").textContent = [t("residentNote")(size(outside), size(inside), number((outside + inside) / all * 100, 1), size(all)), home === "POL" && t("residentPol"), home !== state.country && t("temporaryMissing")(selectedName())].filter(Boolean).join(" ");
+    $("#resident-note").textContent = [t("residentNote")(size(outside), size(inside), number((outside + inside) / all * 100, 1), size(all), isMember(home)), /e/.test(flag) ? t("isEstimate") : /p/.test(flag) && t("isProvisional"), home === "POL" && t("residentPol"), home !== state.country && t("temporaryMissing")(selectedName())].filter(Boolean).join(" ");
 
-    const own = temporaryProtection[state.country], where = own ? state.country : "EU27";
-    $("#temporary-total").textContent = own ? number(own) : t("temporaryEu");
-    $("#temporary-rate").textContent = perResident(own || temporaryEu, 2026, where);
-    $("#temporary-country-name").textContent = own ? selectedName() : t("eu27");
-    const others = Object.entries(temporaryProtection).filter(([code]) => code !== state.country).map(([code, value]) => `${countryName(country(code))} ${number(value)}`);
-    const list = `${own ? `${t("eu27")} ${t("temporaryEu")}, ` : ""}${others.join(", ")}`;
-    $("#temporary-others").textContent = `${list}${list.endsWith(".") ? "" : "."}${own || eu ? "" : ` ${t("temporaryMissing")(selectedName())}`}`;
+    const own = place().temporary_protection, where = own ? state.country : "EU27", stock = place(where).temporary_protection;
+    $("#temporary-total").textContent = where === "EU27" ? millions(stock.value, 2) : number(stock.value);
+    $("#temporary-label").textContent = t("temporaryLabel")(monthEnd(scope.temporary_protection_month));
+    $("#temporary-rate").textContent = perResident(stock.value, Number(scope.temporary_protection_month.slice(0, 4)), where);
+    $("#temporary-country-name").textContent = where === "EU27" ? t("eu27") : selectedName();
+    const most = state.data.countries.filter((item) => item.temporary_protection).sort((a, b) => b.temporary_protection.value - a.temporary_protection.value).slice(0, 3).map((item) => `${countryName(item)} (${number(item.temporary_protection.value)})`).join(", ");
+    $("#temporary-others").textContent = [/d/.test(stock.flag) && t("temporaryDiffers"), where === "EU27" ? t("temporaryMost")(most) : `${t("eu27")}: ${millions(state.data.eu27_temporary_protection.value, 2)}.`, !own && t("temporaryMissing")(selectedName())].filter(Boolean).join(" ");
+  }
+
+  // Citizenship of the arrivals as one hundred squares, for the chosen year or the closest earlier one with a split.
+  function renderWho() {
+    const split = (place().citizenship_rows || []).filter((row) => row.year <= state.year).at(-1);
+    $("#who").hidden = !split;
+    if (!split) return;
+    const parts = [["non_eu", t("whoNonEu")], ["eu", t("whoEu")(isMember())], ["own", t("whoOwn")], ["unknown", t("whoUnknown")]].filter(([key]) => split[key] > 0).map(([key, label]) => ({ key, label, value:split[key], share:split[key] / split.total * 100 }));
+    $("#who-title").textContent = t("whoTitle")(selectedName(), split.year);
+    $("#who-square").innerHTML = `${PSDSquares.draw(parts.map(({ key, share }) => [share, key]))}<figcaption>${esc(t("whoKey"))}</figcaption>`;
+    $("#who-key").innerHTML = parts.map(({ key, label, value, share }) => `<li><i class="${key}"></i><span>${esc(label)}</span><small>${number(value)}</small><b>${percent(share)}</b></li>`).join("");
   }
 
   function renderProtection() {
@@ -492,6 +504,7 @@
       $("#protection-total").textContent = "—";
       $("#protection-year").textContent = "";
       $("#protection-rate").textContent = "";
+      $("#protection-square").innerHTML = "";
       $("#protection-types").innerHTML = `<p class="migration-empty">${esc(t("noData"))}</p>`;
       host.innerHTML = "";
       return;
@@ -500,8 +513,9 @@
     $("#protection-year").textContent = latest.year;
     $("#protection-rate").textContent = perResident(latest.total, latest.year);
     const types = ["refugee", "subsidiary", "humanitarian"].map((key) => ({ key, label:t(`${key}Status`) }));
-    // The legend doubles as the readout: it shows the year under the pointer or the last tapped one.
+    // The square and its legend double as the readout: they show the year under the pointer or the last tapped one.
     const legend = (row) => {
+      $("#protection-square").innerHTML = `${PSDSquares.draw(types.map(({ key }) => [row.total ? (row[key] || 0) / row.total * 100 : 0, key]))}<figcaption>${esc(t("grantedKey")(row.year))}</figcaption>`;
       $("#protection-types").innerHTML = types.map(({ key, label }) => {
         const value = row[key];
         const share = finite(value) && row.total ? ` · ${percent(value / row.total * 100)}` : "";
@@ -541,7 +555,7 @@
   }
 
   function render() {
-    resolveYear(); renderTitle(); renderTowers(); renderStrip(); renderRanking(); renderMap(); renderTable(); renderTrend(); renderProtection();
+    resolveYear(); renderTitle(); renderTowers(); renderStrip(); renderRanking(); renderMap(); renderTable(); renderTrend(); renderProtection(); renderWho();
   }
 
   function selectCountry(code) {
@@ -610,7 +624,7 @@
     }
   }
 
-  Promise.all([fetch(`${assetRoot}data/eu-migration.v1.json?v=20260902-protection-33`).then((response)=>{if(!response.ok)throw new Error(response.status);return response.json()}),fetch(`${assetRoot}data/world-map.v1.json`).then((response)=>{if(!response.ok)throw new Error(response.status);return response.json()})]).then(([data,geometry])=>{
+  Promise.all([fetch(`${assetRoot}data/countries/profiles/eu-migration-2026-11.v1.json`).then((response)=>{if(!response.ok)throw new Error(response.status);return response.json()}),fetch(`${assetRoot}data/world-map.v1.json`).then((response)=>{if(!response.ok)throw new Error(response.status);return response.json()})]).then(([data,geometry])=>{
     state.data=data;state.geometry=geometry;
     if(state.country!=="EU27"&&!country(state.country))state.country="EU27";
     translate();fillCountries();render();bindControls();
