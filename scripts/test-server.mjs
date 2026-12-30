@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
+import { reference as municipalReference } from "../server/municipal-reference.mjs";
 import { ASSET_PATH, staticAssets } from '../server/static-assets.mjs';
 import { localAssetOptions, serverAccessToken } from './lib/static-asset-source.mjs';
 import { countryAliases, countrySlugs as countryCodes } from './build-country-aliases.mjs';
@@ -80,6 +81,16 @@ createServer(async (request, response) => {
       return;
     }
     if (pathname === "/demo") pathname = "/studio/data-in-one-place/index.html";
+    // Parallel browser workers share one loopback IP. Reuse the real
+    // reference reader and its in-flight cache for this fixed public lookup,
+    // without charging every independent page to one production IP bucket.
+    if (request.method === "GET" && pathname === "/public-data/municipal-reference"
+        && url.search === "?country=CZE&year=2025") {
+      const ref = await municipalReference("CZE", 2025);
+      response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      response.end(JSON.stringify(ref));
+      return;
+    }
     // BigQuery has its own API contract tests. Browser tests replay recorded
     // public responses so they neither need cloud credentials nor spend quota.
     if (pathname === "/public-data/municipality-lines") {

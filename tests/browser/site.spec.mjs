@@ -98,8 +98,9 @@ for (const [name, path] of routes) {
       if (message.type() === "error") failures.push([message.text(), message.location().url.split(/[?#]/)[0]]);
     });
     const profile = name === "municipality";
-    let style;
+    let style, populationReference;
     if (profile) page.on("response", response => {
+      if (new URL(response.url()).pathname === "/public-data/municipal-reference") populationReference = response;
       if (response.request().resourceType() === "stylesheet" && new URL(response.url()).pathname === "/cz-budget.css") style = response;
     });
     const response = await page.goto(path, { waitUntil: profile ? "load" : "networkidle" });
@@ -115,6 +116,8 @@ for (const [name, path] of routes) {
       await expect(page.locator("#profile-history-chart svg")).toBeVisible({ timeout: 45_000 });
       await expect(page.locator("#municipal-peers .mp-row").first()).toBeVisible({ timeout: 45_000 });
       await expect(page.locator("#municipal-grants .mg-wrap h2")).toBeVisible({ timeout: 45_000 });
+      expect(populationReference?.ok(), "The municipal population lookup succeeded").toBe(true);
+      expect(await populationReference.json()).toMatchObject({country:"CZE"});
       expect(style?.ok(), "The browser loaded the imported budget stylesheet").toBe(true);
       // axe 4.13 re-fetches @import "./cz-budget.css" relative to the document
       // instead of municipal-expanded-profile.css. Only its extra XHR needs
