@@ -349,10 +349,9 @@
         `<article><span>${s.label}</span><strong title="${money(s.amount)}">${compact(s.amount)}</strong>
           <small>${t(s.count===1?"1 authority":fmt(s.count)+" authorities","Počet samospráv: "+fmt(s.count))}</small></article>`).join("");
       plot?.destroy?.();
-      const host=document.createElement("div");
-      host.className="municipal-history-chart";
-      host.innerHTML="<div></div>";
-      overview.querySelector("#uk-spending").replaceChildren(host);
+      const container=overview.querySelector("#uk-spending");
+      container.innerHTML='<div class="municipal-history-chart" data-psd-chart="english-council-spending"><div></div></div>';
+      const host=container.firstElementChild;
       const title=t("Net spending by service","Čisté výdaje podle služeb")+" · "+scope+" · 2025/26";
       const services=series.slice(1).filter(s=>s.count).sort((a,b)=>b.amount-a.amount);
       plot=window.PSDPlot.render(host.firstElementChild,{
