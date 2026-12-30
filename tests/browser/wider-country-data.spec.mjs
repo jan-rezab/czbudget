@@ -50,11 +50,13 @@ test("the transportation page serves new countries and says what is missing", as
   const detail = await published(page, "transport-budget-detail");
   await page.goto("/deep-dives/transportation/?code=HUN&lang=en", { waitUntil: "networkidle" });
   await expect(page.locator("#deep-dive-country")).toHaveValue("HUN");
-  await expect(page.locator(".transport-coverage-audit > header strong")).toHaveText(new RegExp(` / ${count}$`));
+  await expect(page.locator("#tr-title")).toContainText("Hungary spends");
+  await expect(page.locator("#compare-spending summary")).toContainText(`${count} countries`);
   expect(await visibleText(page, "main")).not.toMatch(BROKEN);
   expect(detail.HUN.records.length).toBeGreaterThan(0);
   await page.goto("/deep-dives/transportation/?code=BRA&lang=cs", { waitUntil: "networkidle" });
-  await expect(page.locator("#analysis")).toBeVisible();
+  await expect(page.locator("#tr-title")).toContainText("srovnatelné výdaje na dopravu zatím chybí");
+  await expect(page.locator("#tr-facts")).toBeHidden();
   expect(await visibleText(page, "main")).not.toMatch(BROKEN);
 });
 
@@ -75,10 +77,11 @@ test("OECD rankings keep the true rank, add the rest on request and never overfl
   const total = Object.values(countries).filter((country) => Number.isFinite(country.tax?.autonomy?.local?.autonomous_share_pct)).length;
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/deep-dives/tax-burden/?code=ITA&lang=en", { waitUntil: "networkidle" });
-  const list = page.locator(".oecd-rank-list").last();
+  const list = page.locator("#tb-local .tb-rank");
+  await expect(list).toBeVisible();
   await expect(list.locator("li")).not.toHaveCount(total);
-  await expect(page.locator('[data-oecd-chart="carbon_autonomy"] [data-oecd-all]').last()).toHaveText("Show all countries");
-  await page.locator('[data-oecd-chart="carbon_autonomy"] [data-oecd-all]').last().click();
+  await expect(page.locator('[data-tb-all="tb-local"]')).toHaveText(`Show all ${total} countries`);
+  await page.locator('[data-tb-all="tb-local"]').click();
   await expect(list.locator("li")).toHaveCount(total);
   await expect(list).toContainText("Italy");
   expect(await visibleText(page, "main")).not.toMatch(BROKEN);

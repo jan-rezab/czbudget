@@ -36,3 +36,16 @@ test('treemap keeps small revenue tiles at mobile widths', async()=>{
     assert.ok(tiles.every(t=>Number.isFinite(t.width)&&t.width>0&&Number.isFinite(t.height)&&t.height>0));
   }
 });
+
+test('the first-screen headline still matches the data: the ten largest are energy, rail or post',()=>{
+  const ranked = catalogue.records.filter(r=>r.source_revenue_m>0)
+    .map(r=>({...r,eur:r.source_revenue_m/catalogue.fx.rates[r.currency]})).sort((a,b)=>b.eur-a.eur);
+  const top = ranked.slice(0,10);
+  assert.ok(top.every(r=>['energy','transport','postal'].includes(r.sector)),top.map(r=>`${r.company}: ${r.sector}`).join(', '));
+  // The legend calls the transport sector "Rail", which holds only while these are railways.
+  assert.deepEqual(top.filter(r=>r.sector==='transport').map(r=>r.id).sort(),['DEU-DB', 'FRA-SNCF', 'GBR-NR']);
+  // Every pinned country leader must also have a colour in the three-item legend.
+  for(const code of new Set(ranked.map(r=>r.country_code))) {
+    assert.ok(['energy','transport','postal'].includes(ranked.find(r=>r.country_code===code).sector),code);
+  }
+});

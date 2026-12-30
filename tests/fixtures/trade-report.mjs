@@ -49,7 +49,7 @@ const services = { data: {
     {year:2024,flow:"export",value_usd:125.125,source_value_usd:"125.125"},
     {year:2024,flow:"import",value_usd:110.75,source_value_usd:"110.75"},
   ],
-  categories: [{year:2024,flow:"export",code:"S2",name:"Transport services and other very long classification descriptions",value_usd:40}],
+  categories: [{year:2024,flow:"export",code:"SC",name:"Transport",value_usd:40}],
   partners: [{year:2024,flow:"export",code:"DEU",name:"Germany",value_usd:32}],
 } };
 

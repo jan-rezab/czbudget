@@ -1,5 +1,5 @@
-import {renderLedgers} from './funding-ledgers.js';
-import {countries,sources,socialRoutes,benchmarks,vat,deltaFromCzech,countryCode,tr,reviewed} from './lib/funding-deep-dive.mjs';
+import {renderLedgers} from './funding-ledgers.js?v=e66bdb8a25162668eec4344c3f0e4e5da579c116476d6d32240db576abcc5071';
+import {countries,sources,socialRoutes,benchmarks,chapters,vat,deltaFromCzech,countryCode,tr,reviewed} from './lib/funding-deep-dive.mjs?v=a83c3d35d441f0074cb1c5de905282324b586245b3a64dc75a353b0b448bbe9e';
 
 const root=document.querySelector('.funding-report-page');
 const $=s=>root.querySelector(s);
@@ -8,34 +8,42 @@ let lang=document.documentElement.lang==='en'?'en':'cs',code=countryCode(locatio
 const t=v=>v[lang],say=(en,cs)=>lang==='en'?en:cs;
 const fmt=(v,d=1)=>new Intl.NumberFormat(lang==='en'?'en-GB':'cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
 const copy={
-  exampleTitle:tr('Worked example: watch state and local money join in one school budget','Výukový příklad: jak se spojí státní a místní peníze v rozpočtu školy'),
-  eyebrow:tr('FOLLOW THE MONEY / FIVE COUNTRIES','SLEDUJTE PENÍZE / PĚT ZEMÍ'),
-  title:tr('How public money reaches everyday life','Jak veřejné peníze dorazí ke službám'),
+  exampleTitle:tr('Made-up example: how state and town money meet in one French school','Smyšlený příklad: jak se v jedné francouzské škole potkají peníze státu a obce'),
+  title:tr('How money reaches services','Jak peníze dorazí ke službám'),
+  finding:tr('In 2025 the state paid for most of Czech education. Regions and towns spent most of it.','V roce 2025 zaplatil většinu českého vzdělávání stát. Většinu peněz utratily kraje a obce.'),
   intro:tr('Who collects it. Who passes it on. Who finally pays. Follow the institutions between a tax payment and a classroom, treatment or a household benefit.','Kdo vybírá. Kdo přerozděluje. Kdo nakonec platí. Sledujte instituce mezi zaplacením daně a třídou, léčbou nebo dávkou pro domácnost.'),
   revenueRoutes:tr('Explore the routes for taxes, insurance and borrowing','Prozkoumat cesty daní, pojistného a půjček'),
-  choose:tr('Choose a country','Vyberte zemi'),coverage:tr('5 countries · 4 service paths · sourced amounts','5 zemí · 4 cesty ke službám · doložené částky'),
-  budgets:tr('Budgets','Rozpočty'),schools:tr('Schools','Školy'),health:tr('Healthcare','Zdravotnictví'),pensions:tr('Pensions','Důchody'),social:tr('Social support','Sociální podpora'),compare:tr('Compare','Srovnání'),method:tr('Sources & boundaries','Zdroje a hranice'),
-  stepOne:tr('01 / FROM REVENUE TO BUDGETS','01 / OD PŘÍJMŮ K ROZPOČTŮM'),
-  budgetTitle:tr('One economy. Several public purses.','Jedna ekonomika, více veřejných peněženek.'),
+  choose:tr('Choose a country','Vyberte zemi'),
+  budgets:tr('Budgets','Rozpočty'),schools:tr('Schools','Školy'),health:tr('Healthcare','Zdravotnictví'),pensions:tr('Pensions','Důchody'),social:tr('Social support','Sociální podpora'),compare:tr('Compare','Srovnání'),method:tr('Sources & method','Zdroje a metodika'),
+  stepOne:tr('05 / FROM REVENUE TO BUDGETS','05 / OD PŘÍJMŮ K ROZPOČTŮM'),
+  budgetTitle:tr('Taxes and grants move between several public budgets','Daně a dotace proudí mezi několika veřejnými rozpočty'),
   budgetIntro:tr('National, regional and local budgets connect through shared taxes and grants. Social and health insurance can use separate accounts. Borrowing finances a deficit; it is not tax revenue.','Státní, krajské a obecní rozpočty propojují sdílené daně a dotace. Sociální a zdravotní pojištění může mít samostatné účty. Půjčky financují schodek; nejsou daňovým příjmem.'),
   vatTitle:tr('A concrete example: 100 Kč of Czech VAT','Konkrétní příklad: 100 Kč české DPH'),
   vatIntro:tr('2026 statutory allocation, before grants. The tax is collected nationally, but part belongs directly to regions and municipalities. This Czech example stays fixed when you switch countries. It does not describe all taxes or total public spending.','Zákonné rozdělení pro rok 2026, před dotacemi. Daň se vybírá celostátně, ale část patří přímo krajům a obcím. Tento český příklad se při přepnutí země nemění. Nejde o rozdělení všech daní ani celkových veřejných výdajů.'),
-  transferTitle:tr('A transfer moves the same money.','Transfer přesouvá stejné peníze.'),
+  transferTitle:tr('A grant is the same money, not extra money.','Dotace jsou tytéž peníze, ne peníze navíc.'),
   transferNote:tr('A national grant can enter a local budget and then pay a school. Counting the grant and the school payment as two final services doubles the amount. The place that spends the money need not be the place that raised it.','Státní dotace může vstoupit do místního rozpočtu a poté zaplatit školu. Započítat dotaci i platbu školy jako dvě konečné služby by částku zdvojnásobilo. Úroveň, která peníze vydává, je nemusela vybrat.'),
-  stepSchool:tr('02 / MONEY FOR A SCHOOL','02 / PENÍZE PRO ŠKOLU'),schoolTitle:tr('One school can have several payers.','Jednu školu může platit více úrovní.'),
+  stepSchool:tr('01 / MONEY FOR A SCHOOL','01 / PENÍZE PRO ŠKOLU'),schoolTitle:tr('Education: the ministry pays 81 of every 100 Kč. Regions and towns spend 80.','Vzdělávání: ministerstvo platí 81 z každých 100 Kč. Kraje a obce utratí 80.'),
   follow:tr('Follow the money →','Sledovat tok →'),
-  schoolScope:tr('The institutional routes describe ordinary public primary and secondary schools. The numbered examples have their own boundaries: the Czech total also includes universities. Teachers paid by a ministry or district bring resources into classrooms even when schools never receive the cash.','Institucionální cesty popisují běžné veřejné základní a střední školy. Číselné příklady mají vlastní hranice: český součet zahrnuje i vysoké školy. Učitelé placení ministerstvem nebo školským obvodem přinášejí do tříd zdroje, i když školy peníze na účet nedostanou.'),
+  schoolScope:tr('The step-by-step view covers ordinary public primary and secondary schools. The Czech amounts also include universities. Teachers paid directly by a ministry or district count as school money, even though the school never receives the cash.','Zobrazení jednotlivých kroků popisuje běžné veřejné základní a střední školy. České částky zahrnují i vysoké školy. Učitelé placení přímo ministerstvem nebo školským obvodem se počítají jako peníze pro školu, i když je škola nikdy nedostane na účet.'),
   educationLink:tr('Continue to education budgets, school types and capacity →','Pokračovat k rozpočtům školství, typům škol a kapacitám →'),
-  stepHealth:tr('03 / PAYING FOR CARE','03 / PLATBY ZA PÉČI'),healthTitle:tr('Owning a hospital and paying for treatment are different jobs.','Vlastnit nemocnici a platit léčbu jsou různé role.'),
-  healthIntro:tr('Follow the insurer or public purchaser to the provider. Buildings and equipment have a separate investment route; households may also pay directly.','Sledujte pojišťovnu nebo veřejného plátce až k poskytovateli. Budovy a vybavení mají samostatnou investiční cestu; přímo mohou platit i domácnosti.'),
+  stepHealth:tr('02 / PAYING FOR CARE','02 / PLATBY ZA PÉČI'),healthTitle:tr('Healthcare: seven health insurers pay hospitals and doctors.','Zdravotnictví: nemocnicím a lékařům platí sedm zdravotních pojišťoven.'),
+  healthIntro:tr('Whoever owns the hospital does not have to be the one who pays for treatment. New buildings and equipment are paid for separately, and patients pay part of the cost themselves.','Kdo nemocnici vlastní, nemusí být ten, kdo platí léčbu. Nové budovy a vybavení se platí zvlášť a část nákladů hradí pacienti sami.'),
   healthLink:tr('Continue to health spending, hospitals and outcomes →','Pokračovat k výdajům na zdraví, nemocnicím a výsledkům →'),
-  stepPension:tr('04 / PENSIONS','04 / DŮCHODY'),pensionTitle:tr('A local office can pay a national pension.','Místní pobočka může vyplácet celostátní důchod.'),
-  stepSocial:tr('05 / OTHER SOCIAL SUPPORT','05 / DALŠÍ SOCIÁLNÍ PODPORA'),socialTitle:tr('Benefits and services use different intermediaries.','Dávky a služby mají různé mezičlánky.'),
+  stepPension:tr('03 / PENSIONS','03 / DŮCHODY'),pensionTitle:tr('Pensions: contributions cover 93 of every 100 Kč paid out.','Důchody: pojistné pokryje 93 z každých 100 vyplacených korun.'),
+  stepSocial:tr('04 / OTHER SOCIAL SUPPORT','04 / DALŠÍ SOCIÁLNÍ PODPORA'),socialTitle:tr('Sickness benefits: one national office pays out 47.6 billion Kč a year.','Nemocenské dávky: jeden státní úřad vyplatí 47,6 miliardy Kč ročně.'),
   socialLink:tr('Continue to taxes, transfers and inequality →','Pokračovat k daním, dávkám a nerovnosti →'),
-  stepCompare:tr('06 / WHAT CHANGES BETWEEN COUNTRIES','06 / ROZDÍLY MEZI ZEMĚMI'),compareTitle:tr('How much spending happens below national government?','Kolik výdajů probíhá pod celostátní úrovní?'),
-  compareIntro:tr('These historical snapshots compare regional and local spending with all-government spending in each category. Δ is the percentage-point difference from Czechia in the same year. A large local share does not establish local tax autonomy.','Tyto historické přehledy porovnávají krajské a místní výdaje s výdaji celého vládního sektoru v dané oblasti. Δ je rozdíl v procentních bodech proti Česku ve stejném roce. Vysoký místní podíl nedokládá samostatnost při výběru daní.'),
-  methodTitle:tr('Read the flows with the right boundaries.','Čtěte toky se správnými hranicemi.'),
+  stepCompare:tr('06 / WHAT CHANGES BETWEEN COUNTRIES','06 / ROZDÍLY MEZI ZEMĚMI'),compareTitle:tr('Regions and towns spend 28 of every 100 Kč of public money in Czechia','Kraje a obce utratí 28 z každých 100 Kč veřejných peněz'),
+  compareIntro:tr('In the United States it is 46 of 100, counting states and local governments together, and in France 20. This is money they pay out, including grants they receive from the state. It does not show how much tax they collect themselves.','V USA je to 46 ze 100, počítáme-li státy a místní samosprávy dohromady, a ve Francii 20. Jde o peníze, které vydají, včetně dotací od státu. Neukazuje to, kolik daní samy vyberou.'),
+  methodTitle:tr('How to read these figures','Jak čísla číst'),
   moneyLink:tr('Original Czech money-flow view →','Původní pohled na české peněžní toky →'),referenceLink:tr('Institutional reference and fiscal scale →','Institucionální přehled a rozsah veřejných financí →'),
+};
+// One sentence per country, read off the overview directly below it. Czech is the first-response copy.
+const findings={
+  CZE:copy.finding,
+  USA:tr('US states and local districts raise 88 of every 100 dollars for public schools. Washington adds 12.','Americké státy a místní obvody dávají na veřejné školy 88 z každých 100 dolarů. Washington přidává 12.'),
+  FRA:tr('In France the state pays primary-school teachers itself. Towns pay for the buildings.','Ve Francii platí učitele primárních škol přímo stát. Budovy platí obce.'),
+  RUS:tr('For Russia we can show who passes the money on, but not how much.','U Ruska umíme ukázat, kdo peníze posílá dál, ale ne kolik.'),
+  UKR:tr('In Ukraine’s 2025 plan the state funds teachers and care. Local budgets and a national purchaser pass the money on.','V plánu na rok 2025 platí ukrajinský stát učitele i péči. Peníze posílají dál místní rozpočty a celostátní plátce.'),
 };
 function sourceLinks(ids){return [...new Set(ids)].map(id=>`<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title)} ↗</a>`).join('');}
 // Original SVG drawings keep institutional actors legible at every screen size.
@@ -92,17 +100,33 @@ function renderMap(host,routes,{school=false}={}){
   maps.push(draw);draw();
   const benchmarkId={school:'education',health:'health',social:'social',pension:'pensions'}[topic];
   const benchmark=benchmarks.find(b=>b.id===benchmarkId);
-  if(benchmark)document.getElementById(`fund-${topic}-comparison`).innerHTML=benchmarkStrip(benchmark,topic);
+  if(benchmark)benchmarkStrip(document.getElementById(`fund-${topic}-comparison`),benchmark,topic);
 }
 
-function benchmarkStrip(benchmark,topic){
-  const title=topic==='school'?say('Who spends the education money?','Kdo vydává peníze na vzdělávání?'):topic==='health'?say('Who spends the health money?','Kdo vydává peníze na zdravotnictví?'):topic==='social'?say('Who spends the social-protection money?','Kdo vydává peníze na sociální ochranu?'):say('How large is public pension spending?','Jak velké jsou veřejné výdaje na důchody?');
-  return `<aside class="fund-benchmark-strip"><div class="fund-benchmark-heading"><h3>${title}</h3><a href="#fund-chart-${benchmark.id}">${say('Definitions & full comparison ↗','Definice a celé srovnání ↗')}</a></div><p>${topic==='pension'?say('Public old-age and survivor cash benefits, % of GDP · 2020.','Veřejné peněžní dávky ve stáří a pozůstalým, % HDP · 2020.'):say('Regional + local share of government spending in this category. Historical snapshots.','Krajský + místní podíl vládních výdajů v dané oblasti. Historické údaje.')+(topic==='school'?say(' Education includes universities.',' Vzdělávání zahrnuje vysoké školy.'):'')}</p><div class="fund-country-comparison">${benchmark.rows.map(r=>{const delta=deltaFromCzech(r,benchmark.rows[0]);return `<div class="fund-country-stat ${r.code===code?'is-selected':''}"><span>${esc(t(countries.find(c=>c.code===r.code).name))}</span><strong>${r.value===null?'—':fmt(r.value)+'<small>%</small>'}</strong><span class="fund-stat-line" aria-hidden="true"></span><small>${r.value===null?say('Unverified','Neověřeno'):r.year+' · '+(r.code==='CZE'?say('Baseline','Základ'):delta===null?say('Different year','Jiný rok'):(delta>=0?'+':'−')+fmt(Math.abs(delta))+say(' pp',' p. b.'))}</small></div>`;}).join('')}</div></aside>`;
+// Shares compare one year and one definition. "Points" are percentage points; the table keeps the full term.
+function compared(row,baseline){
+  if(row.value===null)return say('No figure in this source','V tomto zdroji údaj chybí');
+  const delta=deltaFromCzech(row,baseline),year=row.year+(row.provisional?say(', provisional',', předběžně'):'');
+  if(row.code==='CZE'||delta===null)return String(year);
+  return `${year} · ${lang==='en'?`${fmt(Math.abs(delta))} points ${delta<0?'below':'above'} Czechia`:`o ${fmt(Math.abs(delta))} bodu ${delta<0?'méně':'více'} než Česko`}`;
+}
+function benchmarkRecord(b){
+  const pension=b.denominator==='gdp',source=pension?sources.pensionSize:sources.levels;
+  const unit=pension?say('Share of GDP, %','Podíl na HDP, %'):b.id==='all'?say('Share of all government spending, %','Podíl na všech vládních výdajích, %'):say('Share of all government spending in this area, %','Podíl na všech vládních výdajích v této oblasti, %');
+  const note=pension?say('Old-age and survivor pensions paid in cash. Pensions are already part of social spending, so do not add the two.','Starobní a pozůstalostní důchody vyplácené v penězích. Důchody jsou součástí sociálních výdajů, proto je nesčítejte.'):say('Grants between levels of government are counted once. For the United States, states and local governments are counted together.','Dotace mezi úrovněmi vlády jsou započteny jednou. U USA jsou státy a místní samosprávy sečteny dohromady.');
+  const rows=b.rows.map(r=>({country:t(countries.find(c=>c.code===r.code).name),year:r.year,value:r.value,delta:deltaFromCzech(r,b.rows[0]),local:r.local??null,total:r.total??null,source:r.source?sources[r.source].url:say('No figure','Údaj chybí')}));
+  return {pension,source,unit,note,rows,register(host,exports){registerChart(host,`funding-guide-${b.id}-comparison`,t(b.title),unit,rows,{name:source.title,url:source.url,definition:`${t(b.title)}. ${unit}`,excludes:pension?say('Private pensions and non-cash benefits.','Soukromé důchody a nepeněžní dávky.'):say('Private spending. It does not measure tax powers or service quality. Education includes universities.','Soukromé výdaje. Neměří daňové pravomoci ani kvalitu služeb. Vzdělávání zahrnuje vysoké školy.'),caveat:note,table:pension?'Table 8.2 · 2020 column':'Table 11 · total expenditure by function · local plus state government over general government, consolidated',edition:pension?'Pensions at a Glance 2025':'1.1',extracted:pension?'2026-09-19':'2026-12-30',vintage:'outturn'},exports,!pension);}};
+}
+function benchmarkStrip(host,benchmark,topic){
+  const record=benchmarkRecord(benchmark);
+  const extra=topic==='school'?say(' Education includes universities.',' Vzdělávání zahrnuje vysoké školy.')+(code==='CZE'?say(' The diagram above shows 80 for 2025 because it uses Czech budget payments; this table uses 2024 national accounts.',' Schéma výše ukazuje 80 za rok 2025, protože vychází z plateb českých rozpočtů; tato tabulka používá národní účty za rok 2024.'):''):'';
+  host.innerHTML=`<aside class="fund-benchmark-strip" id="fund-chart-${benchmark.id}"><div class="fund-benchmark-heading"><h3>${esc(t(benchmark.title))}</h3></div><p>${record.unit}. ${record.note}${extra}</p><div class="fund-country-comparison">${benchmark.rows.map(r=>`<div class="fund-country-stat ${r.code===code?'is-selected':''}"><span>${esc(t(countries.find(c=>c.code===r.code).name))}</span><strong>${r.value===null?'—':fmt(r.value)+'<small>%</small>'}</strong><span class="fund-stat-line" aria-hidden="true"></span><small>${compared(r,benchmark.rows[0])}</small></div>`).join('')}</div></aside>`;
+  record.register(host.firstElementChild,['csv']);
 }
 
-function registerChart(host,slug,title,unit,rows,source){
+function registerChart(host,slug,title,unit,rows,source,exports=['csv','png'],amounts=false){
   if(!window.PSDChart)return;
-  window.PSDChart.register({slug,el:host,title:()=>title,columns:[{key:'country',label:say('Country / recipient','Země / příjemce')},{key:'year',label:say('Year','Rok')},{key:'value',label:unit,numeric:true},{key:'delta',label:say('Δ vs Czechia (pp)','Δ proti Česku (p. b.)'),numeric:true},{key:'source',label:say('Source','Zdroj')}],rows:()=>rows,exports:['csv','png'],embeddable:false,source});
+  window.PSDChart.register({slug,el:host,title:()=>title,columns:[{key:'country',label:say('Country / recipient','Země / příjemce')},{key:'year',label:say('Year','Rok')},{key:'value',label:unit,numeric:true},{key:'delta',label:say('Difference from Czechia (percentage points)','Rozdíl proti Česku (procentní body)'),numeric:true},...(amounts?[{key:'local',label:say('Regions and towns, millions of national currency','Kraje a obce, miliony národní měny'),numeric:true},{key:'total',label:say('All government, millions of national currency','Celá vláda, miliony národní měny'),numeric:true}]:[]),{key:'source',label:say('Source','Zdroj')}],rows:()=>rows,exports,embeddable:false,source});
   host.querySelector('.fund-source')?.addEventListener('click',()=>host.querySelector('[data-action="sources"]')?.click());
 }
 function chartSvg(rows,max,label,selected){
@@ -120,25 +144,22 @@ function renderVat(){
   host.innerHTML=`<div class="fund-chart-unit">${unit}</div>${splitSvg}<button class="fund-source" type="button">${esc(sources.czVat.title)} · ${say('definition & data','definice a data')} ↗</button>`;
   registerChart(host,'funding-guide-czech-vat-allocation',title,unit,rows.map(r=>({country:r.label,year:2026,value:r.value,delta:null,source:sources.czVat.url})),{name:sources.czVat.title,url:sources.czVat.url,definition:t(copy.vatIntro),excludes:say('Other taxes, insurance contributions and later transfers.','Ostatní daně, pojistné a následné transfery.'),caveat:say('Revenue allocation is not final spending.','Rozdělení příjmů není konečným výdajem.'),table:'Schéma rozpočtového určení daní od 1. 1. 2026 · DPH',edition:'2026',extracted:'2026-09-19',vintage:'plan'});
 }
+// Service shares sit in their own chapters; the closing chapter keeps the one total.
 function renderBenchmarks(){
-  const parent=$('#fund-benchmarks');parent.innerHTML=benchmarks.map(b=>`<article class="fund-chart" id="fund-chart-${b.id}"></article>`).join('');
-  for(const b of benchmarks){
-    const host=$(`#fund-chart-${b.id}`),title=t(b.title),pension=b.denominator==='gdp';
-    const unit=pension?say('Public old-age + survivor cash benefits · % GDP · 2020','Veřejné peněžní dávky ve stáří a pozůstalým · % HDP · 2020'):say('Regional + local share of government spending in this category (%)','Krajský + místní podíl vládních výdajů v této oblasti (%)');
-    const rows=b.rows.map(r=>{const delta=deltaFromCzech(r,b.rows[0]);return {...r,label:t(countries.find(c=>c.code===r.code).name),delta,detail:r.value===null?say('Comparable figure unverified','Srovnatelný údaj neověřen'):r.year+' · '+(r.code==='CZE'?say('Czech baseline','Český základ'):delta===null?say('No matched-year Δ','Bez Δ pro shodný rok'):(delta>=0?'+':'−')+fmt(Math.abs(delta))+say(' pp vs Czechia',' p. b. proti Česku'))};});
-    const caveat=pension?say('A different denominator: GDP, not a national/local split. Pensions already belong to social protection.','Jiný jmenovatel: HDP, nikoli poměr státu a samospráv. Důchody jsou již součástí sociální ochrany.'):say('Historical snapshots: overall 2020; functions 2019, except Ukraine 2020 before the full-scale invasion. Ratios as published; no national remainder inferred.','Historické přehledy: celkem 2020; oblasti 2019, Ukrajina 2020 před plnou invazí. Publikované poměry; nedopočítáváme zbytek pro stát.');
-    host.innerHTML=`<h3>${esc(title)}</h3><div class="fund-chart-unit">${unit}</div>${chartSvg(rows,pension?20:100,title,{width:host.clientWidth})}<button class="fund-source" type="button">${pension?'OECD · Pensions at a Glance 2025 · Table 8.2':'OECD/UCLG · SNG-WOFI · 2022 profiles'} · ${say('sources & data','zdroje a data')} ↗</button><p class="fund-chart-unit">${caveat}</p>`;
-    registerChart(host,`funding-guide-${b.id}-comparison`,title,unit,rows.map(r=>({country:r.label,year:r.year,value:r.value,delta:r.delta,source:r.source?sources[r.source].url:say('Unverified','Neověřeno')})),{name:pension?sources.pensionSize.title:'OECD/UCLG · SNG-WOFI',url:pension?sources.pensionSize.url:'https://www.sng-wofi.org/data/',definition:unit,excludes:pension?say('Private pensions and non-cash benefits.','Soukromé důchody a nepeněžní dávky.'):say('Private spending. No measure of local tax autonomy or service quality. Education includes universities.','Soukromé výdaje. Neměří daňovou autonomii ani kvalitu služeb. Vzdělávání zahrnuje vysoké školy.'),caveat,table:pension?'Table 8.2 · 2020 column':`Country profiles · ${b.id==='all'?'expenditure by economic classification · Total expenditure':'expenditure by functional classification · '+b.id} · % general government`,edition:pension?'Pensions at a Glance 2025':'SNG-WOFI 2022',extracted:'2026-09-19',vintage:'outturn'});
-  }
+  const b=benchmarks.find(b=>b.id==='all'),record=benchmarkRecord(b),parent=$('#fund-benchmarks');parent.innerHTML=`<article class="fund-chart" id="fund-chart-${b.id}"></article>`;
+  const host=parent.firstElementChild,rows=b.rows.map(r=>({...r,label:t(countries.find(c=>c.code===r.code).name),detail:compared(r,b.rows[0])}));
+  host.innerHTML=`<h3>${esc(t(b.title))}</h3><div class="fund-chart-unit">${record.unit}</div>${chartSvg(rows,100,t(b.title),{width:host.clientWidth})}<button class="fund-source" type="button">${esc(record.source.title)} · ${say('sources & data','zdroje a data')} ↗</button><p class="fund-chart-unit">${record.note}</p>`;
+  record.register(host,['csv','png']);
 }
 function renderMethod(){
   const blocks=[
-    [tr('Current spending versus capital','Běžné versus kapitálové výdaje'),tr('Pensions, benefits, salaries and routine treatment are mostly current spending. Capital spending builds or buys long-lived assets such as classrooms, hospital buildings and equipment.','Důchody, dávky, mzdy a běžná léčba jsou převážně běžné výdaje. Kapitálové výdaje vytvářejí nebo pořizují dlouhodobý majetek, například učebny, budovy nemocnic a vybavení.')],
-    [tr('Location is not government level','Adresa není úroveň vlády'),tr('A national agency may have a local office. A hospital may be owned by a region and paid by an insurer. In the US, “state” means a subnational government; in Czechia and France, regions are included in the subnational comparison.','Státní úřad může mít místní pobočku. Nemocnici může vlastnit kraj a platit pojišťovna. V USA znamená „state“ úroveň pod federací; české a francouzské regiony jsou zahrnuty do srovnání samospráv.')],
-    [tr('Amounts, allocations and institutional routes','Částky, příděly a institucionální cesty'),tr('Numbered diagrams distinguish outturn, plans, accounting categories and derived differences. They cover named programmes, not always a whole sector. Dashed arrows identify plans, calculations or missing amounts. The additional institutional maps show structure only. Different years and scopes do not form one reconciled account.','Číselná schémata rozlišují skutečnost, plány, účetní kategorie a odvozené rozdíly. Pokrývají uvedené programy, ne vždy celé odvětví. Přerušované šipky značí plány, dopočty nebo chybějící částky. Doplňkové institucionální mapy ukazují pouze strukturu. Různé roky a rozsahy netvoří jeden sladěný účet.')],
-    [tr('Gaps stay visible','Mezery zůstávají viditelné'),tr('Russia’s current execution is only partially verified. Ukraine’s 2020 observations describe a pre-invasion system. Missing amounts are not zero; different years receive no Czech delta. Pension spending is a subset of social protection, not an extra amount to add.','Současné provádění v Rusku je ověřeno jen částečně. Údaje Ukrajiny za rok 2020 popisují systém před plnou invazí. Chybějící částky nejsou nuly; různé roky nemají českou deltu. Důchody jsou součástí sociální ochrany, nikoli další částkou k přičtení.')],
+    [tr('Running costs and investment','Běžný provoz a investice'),tr('Pensions, benefits, salaries and routine treatment are running costs. Investment builds or buys things that last for years, such as classrooms, hospital buildings and equipment.','Důchody, dávky, mzdy a běžná léčba jsou běžné výdaje. Investice staví nebo pořizují věci na mnoho let, například učebny, budovy nemocnic a vybavení.')],
+    [tr('A local office can belong to the state','Místní pobočka může patřit státu'),tr('We sort spending by whose budget it comes from, not by where the office stands. In the comparison, “regions and towns” means states and local governments in the United States, and regions, départements and municipalities in France.','Výdaje třídíme podle toho, z čího rozpočtu jdou, ne podle toho, kde úřad stojí. „Kraje a obce“ znamenají ve srovnání u USA státy a místní samosprávy, u Francie regiony, departementy a obce.')],
+    [tr('How to read the diagrams','Jak číst schémata'),tr('Solid arrows are published amounts. Dashed arrows are plans, calculations or missing amounts. A diagram covers the programme it names, not always the whole service. Years and definitions differ, so do not add the diagrams together.','Plné šipky jsou zveřejněné částky. Přerušované šipky jsou plány, dopočty nebo chybějící částky. Schéma zahrnuje uvedený program, ne vždy celou službu. Roky a definice se liší, proto schémata nesčítejte.')],
+    [tr('Why other tables show lower local shares','Proč jiné tabulky ukazují nižší místní podíl'),tr('Money the state passes to a town can appear twice: once as a state grant, once as the town’s spending. We count it once, as the OECD and Eurostat do. The OECD/UCLG country profiles print lower shares, for example 49.3% instead of 77.6% for Czech education in 2019. Their figures come close to what we get when the grants are counted twice.','Peníze, které stát pošle obci, se mohou objevit dvakrát: jednou jako státní dotace a podruhé jako výdaj obce. Počítáme je jednou, stejně jako OECD a Eurostat. Profily zemí OECD/UCLG uvádějí nižší podíly, například 49,3 % místo 77,6 % u českého vzdělávání v roce 2019. Jejich čísla se blíží výsledku, který vyjde při dvojím započtení dotací.')],
+    [tr('What is missing','Co chybí'),tr('Russia and Ukraine have no figures in the OECD table by level of government, so we leave them blank. For Russia we could not verify any payment amounts. For Ukraine we show the 2025 plan, not actual payments. Missing is not zero.','Rusko a Ukrajina nemají v tabulce OECD podle úrovní vlády údaje, proto je necháváme prázdné. U Ruska jsme neověřili žádné částky plateb. U Ukrajiny ukazujeme plán na rok 2025, ne skutečné platby. Chybějící údaj není nula.')],
   ];
-  $('#fund-method').innerHTML=blocks.map(([a,b])=>`<article><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></article>`).join('')+`<article><h3>${say('Benchmark source profiles','Zdrojové profily srovnání')}</h3><p>${sourceLinks(['wofiCZE','wofiUSA','wofiFRA','wofiUKR','pensionSize'])}</p><p>${say('Editorial review','Redakční kontrola')}: ${reviewed}</p></article>`;
+  $('#fund-method').innerHTML=blocks.map(([a,b])=>`<article><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></article>`).join('')+`<article><h3>${say('Sources of the country comparisons','Zdroje srovnání zemí')}</h3><p>${sourceLinks(['levels','eurostatLevels','pensionSize','healthSchemes','wofiCZE'])}</p><p>${say('Diagrams checked','Schémata ověřena')}: ${reviewed} · ${say('country comparison','srovnání zemí')}: 2026-12-30</p></article>`;
 }
 function stop(){timers.forEach(clearTimeout);timers=[];$('#fund-follow').disabled=false;$('#fund-school-map').classList.remove('fund-following');$('#fund-school-map').querySelectorAll('.fund-packet').forEach(p=>p.setAttribute('opacity','0'));}
 function render(){
@@ -147,16 +168,19 @@ function render(){
   document.title=t(copy.title)+' — Public Spending Data';document.querySelector('meta[name="description"]').content=t(copy.intro);
   const country=countries.find(c=>c.code===code);
   $('#fund-country').innerHTML=countries.map(c=>`<option value="${c.code}" ${c.code===code?'selected':''}>${esc(t(c.name))}</option>`).join('');
-  $('#fund-code').textContent=code;$('#fund-name').textContent=t(country.name);
-  $('#fund-status').textContent=t(country.name)+' · '+(code==='RUS'?say('Partial verification; comparable percentages missing.','Částečné ověření; srovnatelná procenta chybějí.'):code==='UKR'?say('Wartime routes simplified; comparison data are pre-invasion.','Válečné cesty zjednodušeny; srovnání používá předválečná data.'):say('Reported programme amounts; scope and year are shown on every diagram.','Vykázané částky programů; rozsah a rok jsou uvedeny u každého schématu.'));
-  $('#fund-school-caption').textContent=t(country.headline);
+  $('#fund-finding').textContent=t(findings[code]);
+  for(const [topic,key] of [['school','schoolTitle'],['health','healthTitle'],['pension','pensionTitle'],['social','socialTitle']])root.querySelector(`[data-fund-copy="${key}"]`).textContent=t(chapters[code][topic]);
+  $('#fund-school-caption').textContent=t(chapters[code].schoolLead);
   renderMap($('#fund-budget-map'),country.routes.funding);
   renderMap($('#fund-school-map'),country.routes.schools,{school:true});
   renderMap($('#fund-health-map'),country.routes.health);
   renderMap($('#fund-pension-map'),socialRoutes[code].pensions);
   renderMap($('#fund-social-map'),socialRoutes[code].social);
   renderVat();renderBenchmarks();renderMethod();renderLedgers(code,lang);
-  root.querySelectorAll('[data-route-summary]').forEach(el=>el.textContent=say('Explore all institutional routes + intermediaries','Prozkoumat všechny institucionální cesty + mezičlánky'));
+  // The text is in the chosen language now, so the page can be shown; without this it stays hidden for five seconds.
+  window.psdLanguageReady?.();
+  document.querySelectorAll('.lang-switch [data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  root.querySelectorAll('[data-route-summary]').forEach(el=>el.textContent=say('See every step the money takes','Zobrazit každý krok, kterým peníze projdou'));
   root.querySelectorAll('[data-related]').forEach(a=>{const url=new URL(a.dataset.related,location.origin);url.searchParams.set('lang',lang);if(url.pathname.startsWith('/deep-dives/'))url.searchParams.set('code',code);a.href=url.href;});
 }
 function updateUrl(push){const url=new URL(location.href);url.searchParams.set('code',code);url.searchParams.delete('country');url.searchParams.set('lang',lang);history[push?'pushState':'replaceState'](null,'',url);}
@@ -174,7 +198,7 @@ $('#fund-follow').addEventListener('click',()=>{
 });
 addEventListener('psdlanguagechange',()=>{lang=document.documentElement.lang==='en'?'en':'cs';updateUrl(false);render();});
 addEventListener('popstate',()=>{code=countryCode(location.search);const requested=new URLSearchParams(location.search).get('lang');if(['cs','en'].includes(requested)&&requested!==lang&&window.PSDLanguage){window.PSDLanguage.set(requested,{persist:false});}else render();});
-root.querySelectorAll('.fund-more-routes,.fund-route-details').forEach(el=>el.addEventListener('toggle',()=>maps.forEach(draw=>draw())));
+root.querySelectorAll('.fund-more-routes,.fund-route-details').forEach(el=>el.addEventListener('toggle',()=>{maps.forEach(draw=>draw());if(el.open&&el.querySelector('#fund-vat-chart'))renderVat();}));
 let lastWidth=0,resizeFrame;
 new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastWidth)<2)return;lastWidth=width;cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{stop();maps.forEach(draw=>draw());renderVat();renderBenchmarks();});}).observe($('#funding-content'));
 render();

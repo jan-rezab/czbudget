@@ -39,6 +39,11 @@ See `COMPONENT_RELEASES.md` for consumer coverage and migration boundaries.
 2. **Column chart** — composition or annual totals. Use consistent column width, square corners, restrained gaps and the shared baseline.
 3. **Horizontal bar chart** — ranking and comparison. Sort deliberately, align values on the right and highlight only the selected or editorially important row.
 
+   For signed changes, `diverging: true` puts gains and declines on one zero line,
+   with each name on the opposite side of zero (or above its bar when names are long
+   or a row has two measures). Optional `unitStep` splits bars into equal unit blocks;
+   the remainder is a narrower block. Values are never printed over a bar.
+
 4. **Donut chart** — nonnegative parts of one explicitly named denominator. A delta story uses gross positive changes only; declines and net changes are shown separately. Missing or negative inputs withhold the composition. Keep full labels, exact values and keyboard/pointer/touch inspection available alongside the ring.
 
 Adapters may supply `tableColumns` to retain exact source decimal strings and provenance in the canonical table/CSV accessor while numeric copies position marks. `valueLabelFormat` can shorten bar labels without changing inspection values. Never calculate accounting totals from rounded plot coordinates.

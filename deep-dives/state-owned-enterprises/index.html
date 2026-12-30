@@ -6,8 +6,8 @@
   <meta name="description" content="A sourced catalogue of the largest state-controlled companies across ten countries, with 2024 revenue converted to euros.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/state-owned-enterprises/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../state-owned-enterprises.css?v=20260911-map-tooltip">
-  <script src="../../deep-dives.js?v=92bc8030acf7dc4044b04ee31269ebab656dc631cd04ea4bcc9701c01640971c" defer></script><script src="../../lib/state-enterprise-model.js?v=953832095fcd0a4a" defer></script><script src="../../state-owned-enterprises.js?v=0493bf16c2e34695" defer></script><script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../state-owned-enterprises.css?v=beedef2313f8054941ee8ade4d4db9d382a7b6824ce34a8f341ba095edd1d825">
+  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script><script src="../../lib/state-enterprise-model.js?v=92c944538110e7d25e0e70b57aa4239394941edb5067d3f6968445d32183d9a4" defer></script><script src="../../state-owned-enterprises.js?v=244f7e82b9e4082c05c808dbbd8c3f842eb7ed0ae19debf57c978c778b2e2c35" defer></script><script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og-cesko.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,45 +18,71 @@
 <body class="deep-dives-page soe-page">
   <psd-site-header></psd-site-header>
   <main id="top">
-    <section class="deep-hero deep-topic-hero soe-hero"><div><h1 data-copy="title">Největší <em>státní podniky</em></h1><p data-copy="intro">České státem ovládané firmy z našeho inventáře veřejných subjektů a tři vybrané podniky v každé z devíti dalších zemí. Dostupné výnosy za rok 2024 převádíme na eura; firmy bez výnosů zůstávají v katalogu.</p></div><div class="deep-hero-aside soe-hero-aside"><span data-copy="largestLabel">Největší podnik v katalogu</span><div><strong id="largest-value">—</strong><b id="largest-name">—</b></div><small data-copy="heroNote">76 podniků · 10 zemí · výnosy 2024 · EUR podle průměrného ročního kurzu</small></div></section>
-    <nav class="deep-topic-rail" aria-label="Section navigation" data-sticky-filter="#soe-map-country" data-sticky-filter-kind="country"><a href="#portfolio-map" data-copy="map">Mapa portfolia</a><a href="#catalogue" data-copy="catalogue">Katalog</a><a href="#countries" data-copy="countries">Země</a><a href="#method" data-copy="method">Metodika</a><a href="#sources" data-copy="sources">Zdroje</a></nav>
+    <section class="deep-hero deep-topic-hero soe-hero">
+      <div class="soe-lead">
+        <h1 data-copy="title">V deseti zemích jsou největší státní podniky z energetiky, železnice a pošty</h1>
+        <p data-copy="leadMeaning" class="soe-lead-meaning">Výnosy jsou vše, co podnik za rok utržil, ještě před odečtením nákladů. Nejsou to zisk ani peníze pro stát.</p>
+        <div class="soe-lead-bar">
+          <ul class="soe-lead-key"><li><i class="is-energy"></i><span data-copy="leadEnergy">Energetika</span></li><li><i class="is-transport"></i><span data-copy="leadRail">Železnice</span></li><li><i class="is-postal"></i><span data-copy="leadPost">Pošta</span></li></ul>
+          <label class="soe-lead-country"><span data-copy="countryFilter">Země</span><select id="soe-map-country"></select></label>
+        </div>
+        <h2 data-copy="leadTitle" class="soe-lead-title" id="soe-lead-title">Deset největších podle výnosů, 2024, mld. €</h2>
+        <ol class="soe-lead-list" id="soe-lead-list" aria-labelledby="soe-lead-title"></ol>
+        <div class="soe-lead-own" id="soe-lead-own" role="status"></div>
+        <div class="soe-lead-foot"><p data-copy="leadScope" id="soe-lead-note">Vybíráme z deseti zemí, nejde o světový žebříček.</p><a data-copy="leadAll" href="#catalogue">Všechny podniky a zdroje</a></div>
+        <details class="soe-fold"><summary data-copy="leadFold">Co jednotlivá čísla zahrnují</summary><ul id="soe-lead-facts"></ul></details>
+      </div>
+    </section>
+    <nav class="deep-topic-rail" aria-label="Section navigation" data-sticky-filter="#soe-map-country" data-sticky-filter-kind="country"><a data-copy="countries" href="#countries">Podle zemí</a><a data-copy="map" href="#portfolio-map">Podle odvětví</a><a data-copy="catalogue" href="#catalogue">Všechny podniky</a><a data-copy="method" href="#method">Jak srovnáváme</a><a data-copy="sources" href="#sources">Zdroje</a></nav>
+
+    <section class="soe-section" id="countries">
+      <h2 data-copy="countryTitle">Tři největší v každé zemi</h2>
+      <p class="soe-message" id="soe-country-message"></p>
+      <p data-copy="countryIntro" class="soe-intro">Délka pruhu je součet výnosů tří největších podniků za rok 2024 v mld. €.</p>
+      <ul class="soe-lead-key"><li><i class="is-energy"></i><span data-copy="leadEnergy">Energetika</span></li><li><i class="is-transport"></i><span data-copy="leadTransport">Doprava</span></li><li><i class="is-postal"></i><span data-copy="leadPost">Pošta</span></li><li><i class="is-other"></i><span data-copy="leadOther">Ostatní</span></li></ul>
+      <ol class="soe-country-list" id="soe-country-list"></ol>
+      <p class="soe-note" id="soe-country-footnote"></p>
+      <p data-copy="countryCaveat" class="soe-note">Větší země mívají větší podniky a některé, například Vattenfall, působí i v zahraničí. Graf proto ukazuje velikost podniků, ne to, kolik toho stát celkem vlastní.</p>
+    </section>
 
     <section class="soe-section soe-map-section" id="portfolio-map">
-      <div class="deep-section-heading"><div><span class="kicker" data-copy="mapKicker">Podniky s dostupnými výnosy</span><h2 data-copy="mapTitle">Srovnání velikosti podniků</h2></div><p data-copy="mapIntro">Plocha každého obdélníku odpovídá výnosům podniku. Přepněte na vlastnický podíl státu, seskupte podniky podle země či odvětví a vyberte dlaždici pro detail.</p></div>
+      <h2 data-copy="mapTitle">Třicet podniků podle odvětví</h2>
+      <p class="soe-message" id="soe-map-message"></p>
+      <p data-copy="mapIntro" class="soe-intro">Větší dlaždice znamená vyšší výnosy. Vyberte dlaždici a pod grafem uvidíte podíl státu, vysvětlení a zdroj.</p>
       <div class="soe-map-toolbar">
-        <label><span data-copy="countryFilter">Země</span><select id="soe-map-country"></select></label>
-        <fieldset><legend data-copy="mapSizeBy">Velikost dlaždice</legend><div><button type="button" class="active" data-map-value="revenue" aria-pressed="true" data-copy="mapRevenue">Vykázané výnosy</button><button type="button" data-map-value="weighted" aria-pressed="false" data-copy="mapWeighted">Podíl podle vlastnictví</button></div></fieldset>
-        <fieldset><legend data-copy="mapGroupBy">Seskupit podle</legend><div><button type="button" class="active" data-map-group="country" aria-pressed="true" data-copy="mapGroupCountry">Země</button><button type="button" data-map-group="sector" aria-pressed="false" data-copy="mapGroupSector">Odvětví</button></div></fieldset>
+        <fieldset><legend data-copy="mapGroupBy">Seskupit podle</legend><div><button type="button" class="active" data-map-group="sector" aria-pressed="true" data-copy="mapGroupSector">Odvětví</button><button type="button" data-map-group="country" aria-pressed="false" data-copy="mapGroupCountry">Země</button></div></fieldset>
+        <fieldset><legend data-copy="mapSizeBy">Velikost dlaždice</legend><div><button type="button" class="active" data-map-value="revenue" aria-pressed="true" data-copy="mapRevenue">Celé výnosy</button><button type="button" data-map-value="weighted" aria-pressed="false" data-copy="mapWeighted">Část podle podílu státu</button></div></fieldset>
         <div class="soe-map-total"><span id="soe-map-total-label">—</span><strong id="soe-map-total">—</strong></div>
       </div>
-      <div class="soe-map-key"><span><i></i><b data-copy="mapCompanyKey">Podnik</b></span><span><i></i><b data-copy="mapSelectedKey">Vybraný podnik</b></span><span class="soe-map-hover-hint" data-copy="mapHoverHint">Najeďte nebo přejděte klávesnicí na dlaždici pro metriky</span><small id="soe-map-method">—</small></div>
-      <div class="soe-map-stage"><svg id="soe-map" class="soe-map" role="group" aria-labelledby="soe-map-svg-title soe-map-svg-desc"><title id="soe-map-svg-title">State-owned enterprise revenue treemap</title><desc id="soe-map-svg-desc">Each rectangle represents one enterprise and its area is proportional to the selected revenue measure.</desc></svg></div>
+      <div class="soe-map-stage"><svg id="soe-map" class="soe-map" role="group" aria-labelledby="soe-map-svg-title soe-map-svg-desc"><title id="soe-map-svg-title">Třicet podniků podle odvětví</title><desc id="soe-map-svg-desc">Větší dlaždice znamená vyšší výnosy. Vyberte dlaždici a pod grafem uvidíte podíl státu, vysvětlení a zdroj.</desc></svg></div>
       <div id="soe-map-tooltip" class="soe-map-tooltip" role="tooltip" hidden></div>
       <article class="soe-map-detail" id="soe-map-detail" aria-live="polite">
-        <div class="soe-map-detail-copy"><span id="soe-map-detail-context">—</span><h3 id="soe-map-detail-name">—</h3><p id="soe-map-detail-note">—</p></div>
-        <dl><div><dt data-copy="mapRevenueLabel">Výnosy</dt><dd id="soe-map-detail-revenue">—</dd></div><div><dt data-copy="mapOwnershipLabel">Podíl státu</dt><dd id="soe-map-detail-ownership">—</dd></div><div><dt data-copy="mapWeightedLabel">Vlastnický podíl výnosů</dt><dd id="soe-map-detail-weighted">—</dd></div></dl>
-        <a id="soe-map-detail-source" href="#" target="_blank" rel="noopener"><span data-copy="openSource">Otevřít zdroj</span> ↗</a>
+        <div class="soe-map-detail-copy"><h3 id="soe-map-detail-name">—</h3><span id="soe-map-detail-context">—</span><p id="soe-map-detail-note">—</p></div>
+        <dl><div><dt data-copy="mapRevenueLabel">Výnosy</dt><dd id="soe-map-detail-revenue">—</dd></div><div><dt data-copy="mapOwnershipLabel">Podíl státu</dt><dd id="soe-map-detail-ownership">—</dd></div><div><dt data-copy="mapWeightedLabel">Výnosy × podíl státu</dt><dd id="soe-map-detail-weighted">—</dd></div></dl>
+        <a id="soe-map-detail-source" href="#" target="_blank" rel="noopener"><span data-copy="openSource">Otevřít zdroj</span></a>
       </article>
+      <p class="soe-note" id="soe-map-method">—</p>
     </section>
 
     <section class="soe-section" id="catalogue">
-      <div class="deep-section-heading"><div><span class="kicker" data-copy="catalogueKicker">76 podniků / seřazeno podle výnosů</span><h2 data-copy="catalogueTitle">Výnosy 2024 přepočtené na eura</h2></div><p data-copy="catalogueIntro">Pořadí měří velikost provozu, nikoli hodnotu firmy, ziskovost nebo přínos veřejným rozpočtům. U každé položky uvádíme typ veřejné kontroly a případnou odchylku v účetním rozsahu.</p></div>
-      <div class="soe-controls" aria-label="Catalogue filters">
+      <h2 data-copy="catalogueTitle">Všechny podniky v tabulce</h2>
+      <p data-copy="catalogueIntro" class="soe-intro">Z devíti zemí jsou v seznamu tři největší podniky, z Česka všechny veřejné podniky, které máme v registru, včetně městských a krajských. Počty podniků proto mezi zeměmi nesrovnávejte.</p>
+      <div class="soe-controls" role="group" aria-label="Všechny podniky v tabulce">
         <label><span data-copy="search">Hledat</span><input id="soe-search" type="search" autocomplete="off" placeholder="Podnik nebo odvětví"></label>
+        <label><span data-copy="scopeFilter">Zobrazit</span><select id="soe-scope"><option data-copy="scopeCompared" value="compared">Tři největší z každé země</option><option data-copy="scopeRevenue" value="revenue">Všechny s výnosy za rok 2024</option><option data-copy="scopeAll" value="all">Všechny, i bez údaje o výnosech</option></select></label>
         <label><span data-copy="countryFilter">Země</span><select id="soe-country"></select></label>
-        <label><span data-copy="ownerFilter">Veřejný vlastník</span><select id="soe-owner"></select></label>
         <label><span data-copy="sectorFilter">Odvětví</span><select id="soe-sector"></select></label>
-        <label><span data-copy="sort">Řazení</span><select id="soe-sort"><option value="revenue" data-copy="sortRevenue">Výnosy: nejvyšší</option><option value="country" data-copy="sortCountry">Země A–Z</option></select></label>
+        <label><span data-copy="sort">Řazení</span><select id="soe-sort"><option data-copy="sortRevenue" value="revenue">Výnosy: nejvyšší</option><option data-copy="sortCountry" value="country">Země A–Z</option></select></label>
       </div>
-      <div class="soe-readout"><span id="soe-count">—</span><span data-copy="displayed">zobrazených podniků</span><button id="soe-reset" type="button" data-copy="reset">Zrušit filtry</button></div>
-      <div class="soe-table-wrap"><table class="soe-table"><thead><tr><th data-copy="rank">#</th><th data-copy="company">Podnik</th><th data-copy="ownership">Veřejná kontrola</th><th data-copy="reported">Vykázané výnosy</th><th data-copy="eur">Výnosy v EUR</th><th data-copy="source">Zdroj</th></tr></thead><tbody id="soe-body"></tbody></table><div class="soe-empty" id="soe-empty" hidden data-copy="empty">Tomuto filtru neodpovídá žádný podnik.</div></div>
+      <div class="soe-readout"><span id="soe-count" role="status">—</span><button id="soe-reset" type="button" data-copy="reset">Zrušit filtry</button><button id="soe-download" type="button" data-copy="download">Stáhnout tabulku (CSV)</button></div>
+      <div class="soe-table-wrap"><table class="soe-table"><thead><tr><th data-copy="rank">#</th><th data-copy="company">Podnik</th><th data-copy="ownership">Co vlastní stát</th><th data-copy="reported">Vykázané výnosy</th><th data-copy="eur">Výnosy v €</th><th data-copy="source">Zdroj</th></tr></thead><tbody id="soe-body"></tbody></table><div data-copy="empty" class="soe-empty" id="soe-empty" hidden>Tomuto filtru neodpovídá žádný podnik.</div></div>
     </section>
 
-    <section class="soe-section soe-country-section" id="countries"><div class="deep-section-heading"><div><span class="kicker" data-copy="countryKicker">Podle zemí</span><h2 data-copy="countryTitle">Tři největší podniky v každé zemi</h2></div><p data-copy="countryIntro">Součet zahrnuje pouze tři největší položky s dostupnými výnosy za každou zemi. Není to velikost celého státního portfolia a mezi zeměmi se nesmí zaměňovat za fiskální expozici státu.</p></div><div class="soe-country-grid" id="soe-country-grid"></div></section>
+    <section class="soe-section" id="method"><h2 data-copy="methodTitle">Jak srovnáváme</h2><p data-copy="methodIntro" class="soe-intro">Výnosy jsou nejdostupnější společné měřítko velikosti. Mezi energetikou, železnicí a poštou ale neznamenají úplně totéž.</p><div class="soe-method-grid" id="soe-method-grid"></div></section>
 
-    <section class="soe-section soe-method-section" id="method"><div class="deep-section-heading"><div><span class="kicker" data-copy="methodKicker">Jak katalog číst</span><h2 data-copy="methodTitle">Hranice srovnání a výjimky</h2></div><p data-copy="methodIntro">Výnosy jsou nejdostupnější společný ukazatel rozsahu. Ani ten však není ekonomicky totožný mezi energetikou, železnicí, poštou a veřejnoprávní televizí.</p></div><div class="soe-method-grid" id="soe-method-grid"></div></section>
-
-    <section class="soe-section soe-sources-section" id="sources"><div class="deep-section-heading"><div><span class="kicker" data-copy="sourceKicker">Primární dokumenty</span><h2 data-copy="sourceTitle">Odkazy na výroční zprávy a závěrky</h2></div><p data-copy="sourceIntro">Odkazy vedou na výroční zprávy, auditované účetní závěrky, výsledkové zprávy a oficiální dokumenty vlastníka. Přepočet používá průměrné kurzy za rok 2024.</p></div><div class="soe-source-list" id="soe-source-list"></div></section>
+    <section class="soe-section" id="sources"><h2 data-copy="sourceTitle">Zdroje a kurzy</h2><p data-copy="sourceIntro" class="soe-intro">Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní české podniky mají odkaz na zdroj přímo v tabulce.</p><div class="soe-source-list" id="soe-source-list"></div>
+      <div class="soe-fx"><h3 data-copy="fxTitle">Kurzy</h3><p data-copy="fxNote" class="soe-note">Kolik místní měny stálo 1 euro, průměr roku 2024.</p><div class="soe-rates" id="soe-rates"></div><div class="soe-rate-sources" id="soe-rate-sources"></div></div>
+    </section>
   </main>
   <footer><div><span>Public Spending Data</span><small data-copy="footer">State-owned enterprises · official company and government sources</small></div><a href="#top">↑</a></footer>
 </body>

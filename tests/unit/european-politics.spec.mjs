@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {extractCopy} from '../../scripts/localized-shell-copy.mjs';
 const data=JSON.parse(fs.readFileSync(new URL('../../data/european-politics.v1.json',import.meta.url)));
 const fiscal=JSON.parse(fs.readFileSync(new URL('../../lib/data/sovereign-benchmark.v1.json',import.meta.url)));
 test('all original benchmark countries have uninterrupted dated coverage and source-backed programs',()=>{
@@ -64,4 +65,33 @@ test('future, incomparable, qualitative and reversed promises cannot silently be
 });
 test('every individual leader has a self-contained portrait and attribution',()=>{
  for(const c of data.countries.filter(c=>c.code!=='CHE'))for(const g of c.terms){const p=data.portraits[g.leader.replace(/ [IV]+$/,'')];assert(p);assert(p.author&&p.license&&p.source);assert.match(p.data_uri,/^data:image\/jpeg;base64,/);}
+});
+
+test('every checked promise has a short outcome and a verdict in both languages',()=>{
+ const source=fs.readFileSync(new URL('../../european-politics.js',import.meta.url),'utf8');
+ const ids=data.promise_review.promises.map(p=>p.id).sort();
+ for(const lang of ['en','cs']){
+  const copy=extractCopy(source,'copy',lang);
+  assert.deepEqual(Object.keys(copy.outcomes).sort(),ids);
+  assert(Object.values(copy.outcomes).every(text=>text.length>5));
+  assert.deepEqual(Object.keys(copy.verdicts),['kept','missed','reversed','unscored']);
+ }
+ for(const p of data.promise_review.promises)assert.match(source,new RegExp(`${p.status}:'(kept|missed|reversed|unscored)'`));
+});
+
+test('every verdict follows the published rule, whichever party made the promise',()=>{
+ const terms=data.countries.flatMap(c=>c.terms),official=s=>data.crawl.sources[s.source_id].kind==='outcome_evidence';
+ for(const p of data.promise_review.promises){
+  const named=terms.filter(g=>p.government_ids.includes(g.id)),inOffice=named.some(g=>g.start<=p.observed_on&&(!g.end||p.observed_on<g.end));
+  assert(p.observed_on<='2024-12-31');assert(p.evidence.every(official));
+  if(['implemented','not_implemented','breached_reversed'].includes(p.status)){assert(p.evidence.length,p.id);assert(inOffice,p.id);}
+  // The page says these governments were still in office when the report ends.
+  if(p.status==='not_implemented')assert(named.some(g=>g.end===null),p.id);
+ }
+});
+test('debt rose in every country in 2020 and all debt values are actual',()=>{
+ for(const c of data.countries){
+  const debt=y=>c.observations.find(o=>o.year===y).gross_debt_pct_gdp;
+  assert(debt(2020)>debt(2019),c.code);assert(c.observations.every(o=>o.gross_debt_pct_gdp_status==='actual'));
+ }
 });

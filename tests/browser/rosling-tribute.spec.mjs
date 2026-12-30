@@ -50,7 +50,7 @@ test('bubble keyboard, Escape, population table and URL restore use the same val
 test('slow old view cannot overwrite the latest selection and Czech copy remains available',async({page})=>{
   await fixtures(page,{delay:200});await page.goto('/deep-dives/rosling/?lang=cs');
   await page.locator('[data-view=population]').click();await page.locator('[data-view=services]').click();await ready(page);
-  await expect(page.locator('#rosling-stage h2')).toHaveText('Co služby znamenají pro lidi?');await expect(page.locator('#rosling-credits')).toContainText('Pocta Hansi Roslingovi');await expect(page.locator('.rosling-service')).toHaveCount(3);
+  await expect(page.locator('#rosling-stage h2')).toHaveText('Česko: pacienti platí 15 % výdajů na zdraví přímo ze svého');await expect(page.locator('#rosling-credits')).toContainText('Pocta Hansi Roslingovi');await expect(page.locator('.rosling-service')).toHaveCount(3);
 });
 
 test('failed source load keeps selection and retry recovers',async({page})=>{
@@ -129,4 +129,66 @@ test('years glide slowly with their labels and preserve position when interrupte
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#rosling-year').evaluate(el=>{el.value='2021';el.dispatchEvent(new Event('input',{bubbles:true}));});
   expect(await bubble.evaluate(el=>el.getAnimations().length)).toBe(0);
+});
+
+test('the first screen states the finding, compares two countries and leads with the chart',async({page})=>{
+  await fixtures(page);await page.goto('/deep-dives/rosling/?lang=en');await ready(page);
+  await expect(page.locator('h1')).toHaveText('People live longer in all 2 countries than in 2015');
+  await expect(page.locator('#rosling-finding')).toHaveText('From 2015 to 2023, life expectancy rose by 1.6 years in Czechia and 1.6 in the United States. Czechia has been ahead throughout, now by 3.0 years.');
+  // Fixture populations end in 2023, so that is the last year with all three measures.
+  await expect(page.locator('#rosling-year-value')).toHaveText('2023');
+  const labels=page.locator('#rosling-health-wealth .psd-plot-direct');
+  await expect(labels.filter({hasText:'Czechia 79.6'})).toHaveCount(1);await expect(labels.filter({hasText:'United States 76.6'})).toHaveCount(1);
+  await expect(page.locator('#rosling-health-wealth .psd-plot-start')).toHaveCount(2);
+  const order=await page.evaluate(()=>['[data-play]','#rosling-health-wealth','.rosling-credit-line','#rosling-views'].map(s=>document.querySelector(s).getBoundingClientRect().top));
+  expect(order).toEqual([...order].sort((a,b)=>a-b));
+  // The same country is never on both sides of the comparison.
+  await expect(page.locator('#rosling-compare-country option[value=CZE]')).toHaveCount(0);
+  await page.locator('#rosling-country').selectOption('USA');await ready(page);
+  await expect(page.locator('#rosling-compare-country')).toHaveValue('CZE');await expect(page).toHaveURL(/compare=CZE/);
+  await page.locator('[data-view=progress]').click();await ready(page);
+  await expect(page.locator('h1')).toHaveText('Health and wealth: a tribute to Hans Rosling');await expect(page.locator('#rosling-compare')).toBeHidden();await expect(page.locator('#rosling-views')).toBeVisible();
+});
+
+test('Play starts the story over, stops on the last year and can be pressed again',async({page})=>{
+  test.setTimeout(60_000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [view,last] of [['journey','2023'],['spending','2024']]){
+    await fixtures(page);await page.goto(`/deep-dives/rosling/?lang=en&view=${view}&year=${last}`);await ready(page);
+    const play=page.locator('[data-play]'),label=await play.textContent();
+    await play.click();await expect(page.locator('#rosling-year-value')).toHaveText('2015');await expect(play).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('#rosling-year-value')).toHaveText(last,{timeout:20_000});
+    await expect(play).toHaveAttribute('aria-pressed','false');await expect(play).toHaveText(label);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('every other view opens on its finding and chart, with the lesson after them',async({page})=>{
+  await fixtures(page);
+  const findings={spending:'The United States spent the most on health per person in 2024, yet people lived longer in 1 of the 1 other countries',
+    distribution:'The average Czech pension is 21,094 Kč a month',population:'Czechia: how the ages of the population may change',
+    progress:'Czechia: people live 1.8 years longer than in 2015',services:'Czechia: patients pay 15% of health spending out of their own pockets',quiz:'How well do you know Czechia?'};
+  for(const [view,finding] of Object.entries(findings)){
+    await page.goto(`/deep-dives/rosling/?lang=en&view=${view}`);await ready(page);
+    await expect(page.locator('#rosling-stage h2').first()).toHaveText(finding);
+    const order=await page.evaluate(()=>['.rosling-section-heading','#rosling-stage figure, #rosling-quiz','.rosling-lesson','.rosling-reading'].map(s=>document.querySelector(s).getBoundingClientRect().top));
+    expect(order,view).toEqual([...order].sort((a,b)=>a-b));
+  }
+});
+
+test('the axis, prices and estimates are explained in Czech without English units',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await fixtures(page);await page.goto('/deep-dives/rosling/?lang=cs');await ready(page);
+  await expect(page.locator('#rosling-health-wealth .rosling-chart-note')).toContainText('Každé zdvojnásobení HDP je stejný krok doprava');
+  await expect(page.locator('#rosling-method dl')).toBeHidden();await page.locator('[data-method]').click();
+  await expect(page.locator('#rosling-method dl')).toBeVisible();await expect(page.locator('#rosling-method')).toContainText('označena jako odhad');
+  await page.locator('[data-view=progress]').click();await ready(page);
+  await expect(page.locator('.rosling-country-evidence').first()).toHaveText('2015: 78 → 2024: 79,8. Změna: 1,8 roku.');
+  await expect(page.locator('#rosling-stage')).not.toContainText(/live births|people|source series|official estimates/);
+  await expect(page.locator('#rosling-stage .rosling-source').first()).toContainText('8. 9. 2026');
+  await page.locator('[data-view=services]').click();await ready(page);await expect(page.locator('.rosling-range')).toHaveCount(3);
+  // Red marks only the chosen country, and never its grey bar from before taxes.
+  await page.goto('/deep-dives/rosling/?lang=cs&view=distribution&mode=inequality');await ready(page);
+  const fills=await page.locator('#rosling-income-inequality svg rect[fill]').evaluateAll(els=>els.map(el=>el.getAttribute('fill')));
+  expect(fills.filter(f=>f==='#c93237')).toHaveLength(1);expect(fills.filter(f=>f==='#8b8d83')).toHaveLength(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
 });

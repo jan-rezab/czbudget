@@ -5,7 +5,7 @@
 .funding-report-page .deep-topic-rail {margin-left:0;margin-right:0}
 .funding-report-page .deep-filter-panel select {width:100%;min-height:44px;font:inherit;padding:10px;background:var(--fund-paper);color:var(--fund-ink);border:1px solid var(--fund-grid)}
 .fund-section {border-top:1px solid var(--fund-grid);padding:40px 0;scroll-margin-top:110px}
-.fund-section h2 {font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.15;margin:12px 0 16px}
+.fund-section h2 {font-family:Georgia,serif;font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.15;margin:12px 0 16px}
 .fund-section h3 {font-size:21px;font-weight:500;line-height:1.3;margin:0 0 12px}
 .fund-lead {font-size:17px;line-height:1.65;max-width:880px;color:#55594f}
 .fund-selection {font:12px/1.7 monospace;min-height:22px;color:#55594f}
@@ -67,7 +67,7 @@
 .fund-vat p {font-size:14px;line-height:1.7;color:#55594f}
 .fund-related,.fund-related-row a {color:var(--fund-ink);font-size:14px;display:inline-block;margin-top:12px}
 .fund-related-row {display:flex;gap:30px;flex-wrap:wrap}
-.fund-benchmarks {display:grid;grid-template-columns:1fr 1fr;gap:40px 36px;margin-top:32px}
+.fund-benchmarks {display:grid;grid-template-columns:minmax(0,1fr);max-width:880px;gap:40px 36px;margin-top:32px}
 .fund-chart {min-width:0}
 .fund-chart-unit {font-size:12px;line-height:1.6;color:#55594f;min-height:40px}
 .fund-chart svg {display:block;width:100%}
@@ -86,11 +86,11 @@
 .fund-benchmark-strip{margin:26px 0 32px;border-bottom:1px solid var(--fund-grid);padding:0 0 24px;scroll-margin-top:130px}
 .fund-benchmark-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
 .fund-benchmark-heading h3{margin:0;font-size:20px}.fund-benchmark-heading a{color:#55594f;font:11px/1.5 monospace}
-.fund-benchmark-strip>p{font-size:12px;line-height:1.6;color:#55594f;margin:10px 0 20px}
+.fund-benchmark-strip>p{font-size:13px;max-width:880px;line-height:1.6;color:#55594f;margin:10px 0 20px}
 .fund-country-comparison{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
-.fund-country-stat>span{font-size:13px}.fund-country-stat>strong{display:block;font:500 40px/1.3 Georgia,serif;letter-spacing:-.04em;margin:5px 0}.fund-country-stat>strong small{font-size:20px;margin-left:3px}.fund-country-stat>small{font:10px/1.5 monospace;color:#55594f}
+.fund-country-stat>span{font-size:13px}.fund-country-stat>strong{display:block;font:500 40px/1.3 Georgia,serif;letter-spacing:-.04em;margin:5px 0}.fund-country-stat>strong small{font-size:20px;margin-left:3px}.fund-country-stat>small{font:12px/1.5 Arial,Helvetica,sans-serif;color:#55594f}
 .fund-mini-bar{height:5px;background:#e8e4d9;margin:6px 0 12px}.fund-mini-bar i{display:block;height:100%;background:var(--fund-green)}.fund-country-stat.is-selected .fund-mini-bar i{background:#c93237}.fund-country-stat.is-selected>span{font-weight:700}
-@media(max-width:760px){.fund-benchmark-heading{display:block}.fund-benchmark-heading a{display:inline-block;margin-top:12px}.fund-country-comparison{gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.fund-country-stat>strong{font-size:31px}.fund-country-stat>span{font-size:12px}.fund-country-stat>small{font-size:9px}}
+@media(max-width:760px){.fund-benchmark-heading{display:block}.fund-benchmark-heading a{display:inline-block;margin-top:12px}.fund-country-comparison{gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.fund-country-stat>strong{font-size:31px}.fund-country-stat>span{font-size:12px}.fund-country-stat>small{font-size:12px}}
 
 .fund-stat-line{display:block;height:2px;background:var(--fund-grid);margin:6px 0 12px}.fund-country-stat.is-selected .fund-stat-line{background:#c93237}
 /* Numbered budgets: the amount lives on both the incoming arrow and its recipient. */
@@ -98,3 +98,42 @@
 @media(max-width:1000px){.ledger-top{display:block}.ledger-actions{margin-top:20px}.ledger-top h3{font-size:28px}}
 @media(max-width:760px){.ledger-plate{padding:20px 16px 14px}.ledger-chart>.ledger-svg{display:none}.ledger-mobile{display:block}.ledger-legend{margin-bottom:20px}.ledger-legend span:last-child{margin-left:0}.ledger-top h3{font-size:27px}.ledger-actions{flex-wrap:wrap}.ledger-actions select{font-size:16px;max-width:100%;min-height:44px}.ledger-actions button{min-height:44px}.ledger-mobile-node{background:#242724;border:1px solid #41453a;border-top:3px solid #a8b63f;padding:18px;margin:0 0 18px}.ledger-mobile-node h4{font-size:14px;line-height:1.5;margin:0 0 12px;font-weight:500}.ledger-mobile-node strong{font:38px/1.2 Georgia,serif;display:block}.ledger-mobile-node small{display:block;margin-top:5px;font:11px/1.5 monospace;color:#c6c8bd}.ledger-mobile-node p{font-size:12px;line-height:1.5;margin:12px 0 0;color:#c6c8bd}.ledger-mobile-node.is-merge{background:#f1ede3;color:#171918}.ledger-mobile-node.is-merge small,.ledger-mobile-node.is-merge p{color:#55594f}.ledger-mobile-arrow{padding:5px 12px 15px 18px;margin-left:14px;border-left:2px solid #a8b63f;display:grid;gap:4px}.ledger-mobile-arrow span{font-size:11px;line-height:1.4;color:#c6c8bd}.ledger-mobile-arrow b{font:16px/1.5 monospace;color:#a8b63f}.ledger-mobile-arrow small{font-size:10px;color:#c6c8bd}.fund-report-intro{grid-template-columns:1fr;gap:20px}.fund-ledger{margin:20px 0}.ledger-mobile[aria-hidden]{visibility:visible}}
 @media print{.ledger-actions,.ledger-chart .psd-chart-rail,.deep-topic-rail{display:none}.ledger-plate{break-inside:avoid;print-color-adjust:exact}.fund-route-details{display:none}.fund-section{break-before:page}}
+
+/* First screen: finding, then four services read top to bottom (payer, intermediary, service). */
+.funding-report-page .deep-hero{padding:30px 0 22px;align-items:end}
+.funding-report-page .deep-hero h1{font-size:clamp(36px,4vw,52px);margin:0 0 12px;max-width:none}
+.funding-report-page .deep-hero .fund-finding{font:400 23px/1.35 Georgia,serif;color:var(--fund-ink);max-width:720px;margin:0}
+.fund-overview{min-height:520px;margin-bottom:26px}
+.fund-overview-plate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--fund-ink);color:var(--fund-paper);padding:22px 8px}
+.fund-service{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0;padding:0 18px}
+.fund-service+.fund-service{border-left:1px solid #41453a}
+.fund-service h2{font:500 21px/1.25 Georgia,serif;margin:0}
+.fund-service h2 a{color:inherit;text-decoration-color:#8b8d83;text-decoration-thickness:1px}
+.fund-service h2 a:hover{text-decoration-color:var(--fund-green)}
+.fund-service-when{font-size:12px;line-height:1.5;color:#c6c8bd;margin:3px 0 14px}
+.fund-service h3{font:400 12px/1.4 Arial,Helvetica,sans-serif;color:#c6c8bd;margin:0 0 7px}
+.fund-square{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:1fr;gap:1.5px;width:142px;height:142px;transform:scaleY(-1)}
+.fund-square span{display:flex;min-width:0}.fund-square i{display:block;height:100%;transition:opacity .15s}.fund-square i.is-dimmed{opacity:.25}
+.fund-square.is-unknown span{border:1px solid #6d7168}
+@media(prefers-reduced-motion:reduce){.fund-square i{transition:none}}
+@media(forced-colors:active){.fund-square,.fund-payers i{forced-color-adjust:none}}
+.fund-payers ul{list-style:none;margin:10px 0 0;padding:0}
+.fund-payers li button{display:grid;grid-template-columns:10px auto minmax(0,1fr);gap:7px;align-items:baseline;width:100%;min-height:26px;padding:3px 0;border:0;background:none;color:inherit;font:13px/1.35 Arial,Helvetica,sans-serif;text-align:left;cursor:pointer}
+.fund-payers li button i{width:10px;height:10px}
+.fund-payers li button b{font-weight:600;font-variant-numeric:tabular-nums}
+.fund-payers li button.is-active span{text-decoration:underline;text-underline-offset:3px}
+.fund-payers li small{color:#c6c8bd;font-size:11px}
+.fund-payers li.is-missing{font-size:13px;line-height:1.4;padding:5px 0}
+.fund-base{font-size:12px;line-height:1.5;color:#c6c8bd;margin:6px 0 0;min-height:18px}
+.fund-hop{position:relative;margin-top:24px;padding:10px 12px;background:#242724;border-top:3px solid var(--fund-green)}
+.fund-hop:before{content:"";position:absolute;left:18px;top:-21px;width:2px;height:12px;background:var(--fund-green)}
+.fund-hop:after{content:"";position:absolute;left:14px;top:-13px;border:5px solid transparent;border-top:7px solid var(--fund-green);border-bottom:0}
+.fund-hop p{font-size:14px;line-height:1.4;margin:0}
+.fund-arrive{background:var(--fund-paper);color:var(--fund-ink)}.fund-arrive h3{color:#55594f}
+.fund-overview-key{font-size:12px;line-height:1.6;color:#55594f;margin:10px 0 0}
+@media(max-width:1000px){.fund-overview-plate{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.fund-service:nth-child(3){border-left:0}}
+@media(max-width:760px){.funding-report-page .deep-hero{align-items:start;gap:16px;padding:22px 0 18px}.funding-report-page .deep-hero h1{font-size:36px}.funding-report-page .deep-hero .fund-finding{font-size:20px}.funding-report-page .deep-hero-aside{min-height:0}.funding-report-page .deep-filter-panel label{margin-bottom:6px}}
+@media(max-width:600px){.fund-overview-plate{display:block;padding:20px 16px}.fund-service{display:block;padding:0}.fund-service+.fund-service{border-left:0;border-top:1px solid #41453a;margin-top:26px;padding-top:22px}.fund-payers{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px}.fund-payers h3{grid-column:1/-1}.fund-square{width:120px;height:120px}.fund-payers ul{margin-top:0}.fund-payers li button{min-height:32px}}
+.fund-method article a{display:table;margin:0 0 8px}
+.ledger-actions .custom-select-button{background:#242724;color:#faf7ef;border-color:#8b8d83}
+.ledger-actions .custom-select-button::after{color:#faf7ef}

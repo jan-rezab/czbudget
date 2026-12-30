@@ -117,7 +117,7 @@
 ## Report catalogue
 
 - `deep-dives/reports.json` is the single source of truth for every deep-dive
-  report: its shelf, its theme cluster, both languages of the title and blurb,
+  report: its topic, an optional `country` tag, both languages of the title and blurb,
   the source tag and the coverage badge.
 - Run `npm run build:reports-index` after editing it. The generator rewrites the
   marked blocks in `deep-dives/index.html`, `deep-dives.js` and `global-nav.js`.
@@ -125,5 +125,6 @@
 - A new report needs a registry entry, not new cards or menu links. The build
   fails if a published page under `deep-dives/` is missing from the registry, or
   if a translated key has no Czech or English value.
-- Two shelves only: `compare` for cross-country reports that carry the country
-  switch, and `regional` for reports scoped to one country or city.
+- Five topics: `services`, `budgets`, `people`, `economy` and `trade`. A report about
+  one country goes in its topic and carries `"country": "CZE"`, which adds the CZ
+  mark and the Czechia filter. `startHere` names the three reports listed first.

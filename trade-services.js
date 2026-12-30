@@ -5,38 +5,42 @@
   const $ = (id) => document.getElementById(id);
   const en = new URLSearchParams(location.search).get('lang') === 'en' || document.documentElement.lang === 'en';
   const copy = en ? {
-    nav: 'Services', kicker: 'Annual trade in services', title: 'Services have their own trade map',
-    intro: 'Exports, imports, EBOPS categories and trading partners. Annual services are separate from monthly goods.',
-    loading: 'Loading annual services…', select: 'Select a country to inspect its annual services.', absent: 'No verified annual services report is published for this country yet.',
+    nav: 'Services', title: 'Trade in services', surplus: 'Surplus', deficit: 'Deficit', source: 'Services figures (JSON) ↗',
+    loading: 'Loading annual services…', select: 'Select a country to inspect its annual services.', absent: 'No annual services figures are available here for this country. That does not mean it has no trade in services.',
     error: 'The verified services report is temporarily unavailable.', export: 'Exports', import: 'Imports', balance: 'Balance',
     trend: 'Annual services trend', categories: 'Largest service groups', partners: 'Largest partners',
-    coverage: (a, b) => `${a} of ${b} years with a reported World total · unavailable years remain blank`,
-    note: 'Source: UN Comtrade. Balance = reported World exports minus reported World imports (calculated). World totals are not sums of bilateral partners. EBOPS categories are hierarchical; a missing year is not zero.',
+    coverage: (a, b) => `Figures reported for ${a} of the ${b} years since 2000`,
+    note: 'Source: UN Comtrade, reported by the selected country, current US dollars. Services come from the balance of payments and goods from customs records, so the two balances are not added together. The world total is a reported figure, not a sum of partners. A missing year is not zero.',
     none: 'No reported observations', year: 'Year', table: 'Annual values in a table'
   } : {
-    nav: 'Služby', kicker: 'Roční obchod se službami', title: 'Služby mají vlastní mapu obchodu',
-    intro: 'Vývoz, dovoz, kategorie EBOPS a partnerské země. Roční údaje jsou oddělené od měsíčního obchodu se zbožím.',
-    loading: 'Načítání ročních služeb…', select: 'Vyberte zemi pro zobrazení ročního obchodu se službami.', absent: 'Pro tuto zemi zatím není zveřejněna ověřená roční zpráva o službách.',
+    nav: 'Služby', title: 'Obchod se službami', surplus: 'Přebytek', deficit: 'Schodek', source: 'Údaje o službách (JSON) ↗',
+    loading: 'Načítání ročních služeb…', select: 'Vyberte zemi pro zobrazení ročního obchodu se službami.', absent: 'Roční údaje o službách pro tuto zemi tu nejsou. Neznamená to, že se službami neobchoduje.',
     error: 'Ověřená zpráva o službách je dočasně nedostupná.', export: 'Vývoz', import: 'Dovoz', balance: 'Bilance',
     trend: 'Roční vývoj služeb', categories: 'Největší skupiny služeb', partners: 'Největší partneři',
-    coverage: (a, b) => `${a} z ${b} let s hlášeným světovým součtem · chybějící roky zůstávají prázdné`,
-    note: 'Zdroj: UN Comtrade. Bilance = hlášený vývoz do světa minus hlášený dovoz ze světa (výpočet). Světové součty nejsou součtem partnerů. Kategorie EBOPS tvoří hierarchii; chybějící rok není nula.',
+    coverage: (a, b) => `Údaje jsou hlášeny za ${a} z ${b} let od roku 2000`,
+    note: 'Zdroj: UN Comtrade, hlášení vybrané země, běžné USD. Služby vycházejí z platební bilance, zboží z celních záznamů, proto obě bilance nesčítáme. Součet za celý svět je hlášený údaj, ne součet partnerů. Chybějící rok není nula.',
     none: 'Žádná hlášená pozorování', year: 'Rok', table: 'Roční hodnoty v tabulce'
   };
-  const number = new Intl.NumberFormat(en ? 'en-US' : 'cs-CZ', {notation: 'compact', maximumFractionDigits: 1});
+  const number = new Intl.NumberFormat(en ? 'en-US' : 'cs-CZ', {notation: 'compact', minimumSignificantDigits: 3, maximumSignificantDigits: 3, style: 'currency', currency: 'USD', currencyDisplay: en ? 'symbol' : 'code'});
   const exact = new Intl.NumberFormat(en ? 'en-US' : 'cs-CZ', {maximumFractionDigits: 0});
-  const money = value => `${number.format(value)} USD`;
+  const money = value => number.format(value).replace(/^-/, '−');
+  const signed = value => `${value > 0 ? '+' : ''}${money(value)}`;
+  // Short names for the twelve top-level service categories.
+  const categoryNames = {
+    SA: ['Zpracování cizího zboží', 'Processing of goods for others'], SB: ['Údržba a opravy', 'Maintenance and repair'], SC: ['Doprava', 'Transport'],
+    SD: ['Cestovní ruch', 'Travel'], SE: ['Stavebnictví', 'Construction'], SF: ['Pojištění a penze', 'Insurance and pensions'],
+    SG: ['Finanční služby', 'Financial services'], SH: ['Licence a duševní vlastnictví', 'Licences and intellectual property'], SI: ['Telekomunikace a IT', 'Telecoms and IT'],
+    SJ: ['Ostatní služby pro firmy', 'Other business services'], SK: ['Osobní, kulturní a rekreační služby', 'Personal, cultural and recreational services'], SL: ['Vládní služby', 'Government services']
+  };
+  const label = (row, kind) => (kind === 'category' ? categoryNames[row.code]?.[en ? 1 : 0] : window.PSDTradePlaceName?.(row.code, row.name)) || row.name || row.code || '—';
   const state = {data: null, flow: 'export', serial: 0};
   const setText = (id, value) => {$(id).textContent = value;};
   setText('trade-services-nav', copy.nav);
-  setText('trade-services-kicker', copy.kicker);
   setText('trade-services-title', copy.title);
-  setText('trade-services-intro', copy.intro);
+  setText('trade-services-api', copy.source);
   setText('trade-services-trend-title', copy.trend);
   setText('trade-services-categories-title', copy.categories);
   setText('trade-services-partners-title', copy.partners);
-  setText('trade-services-export-label', copy.export);
-  setText('trade-services-import-label', copy.import);
   setText('trade-services-note-copy', copy.note);
   setText('trade-services-table-title', copy.table);
   setText('trade-services-table-year', copy.year);
@@ -54,7 +58,7 @@
     });
   });
 
-  function renderRank(target, rows) {
+  function renderRank(target, rows, kind) {
     target.replaceChildren();
     const ranked = rows.filter(row => row.flow === state.flow && row.value_usd > 0)
       .sort((a, b) => b.value_usd - a.value_usd).slice(0, 7);
@@ -63,7 +67,7 @@
     ranked.forEach(row => {
       const item = document.createElement('div'); item.className = 'trade-services-rank';
       const head = document.createElement('div'); head.className = 'trade-services-rank-head';
-      const name = document.createElement('span'); name.textContent = row.name || row.code || '—';
+      const name = document.createElement('span'); name.textContent = label(row, kind);
       const amount = document.createElement('strong'); amount.textContent = money(row.value_usd);
       amount.title = `${exact.format(row.value_usd)} USD`;
       const bar = document.createElement('div'); bar.className = 'trade-services-rank-bar';
@@ -72,8 +76,10 @@
     });
   }
   function renderRanks(data) {
-    renderRank($('trade-services-categories'), data.categories || []);
-    renderRank($('trade-services-partners'), data.partners || []);
+    renderRank($('trade-services-categories'), data.categories || [], 'category');
+    // The export/import switch sits in the neighbouring card, so this heading names the direction.
+    setText('trade-services-partners-title', `${copy.partners}: ${copy[state.flow].toLowerCase()}`);
+    renderRank($('trade-services-partners'), data.partners || [], 'partner');
   }
   function drawTrend(data) {
     const target = $('trade-services-chart');
@@ -103,8 +109,8 @@
       plot.render(target, {type:'line',rows,unit:'USD',locale:en?'en-GB':'cs-CZ',compact:true,height:250,
         title:copy.trend,showPoints:true,
         fields:[
-          {key:'export',label:copy.export,color:'#17635b',format:(_value,row)=>`${row.source_export} USD`},
-          {key:'import',label:copy.import,color:'#b16b44',format:(_value,row)=>`${row.source_import} USD`},
+          {key:'export',label:copy.export,color:'#a8b63f',format:(_value,row)=>`${row.source_export} USD`},
+          {key:'import',label:copy.import,color:'#6d7068',format:(_value,row)=>`${row.source_import} USD`},
         ],
       });
     }).catch(() => {if (state.data === data) target.textContent = copy.error;});
@@ -130,10 +136,13 @@
     if (exports && imports) {
       const difference = exports.value_usd - imports.value_usd;
       const card = document.createElement('div'); card.className = 'trade-services-kpi';
-      const label = document.createElement('span'); label.textContent = `${copy.balance} · ${latest}`;
-      const value = document.createElement('strong'); value.textContent = `${difference > 0 ? '+' : ''}${money(difference)}`;
+      const label = document.createElement('span'); label.textContent = `${difference >= 0 ? copy.surplus : copy.deficit} · ${latest}`;
+      const value = document.createElement('strong'); value.textContent = signed(difference);
       value.title = `${exact.format(difference)} USD`;
       card.append(label, value); kpis.append(card);
+      const headline = $('trade-services-headline');
+      headline.dataset.year = String(latest); headline.dataset.balance = String(difference);
+      window.PSDTradeServicesLine?.();
     }
     drawTrend(data); renderRanks(data);
   }
@@ -142,6 +151,8 @@
     if (!/^[A-Z]{3}$/.test(code)) return;
     const serial = ++state.serial;
     $('trade-services-content').hidden = true;
+    const line = $('trade-services-headline'); line.hidden = true; delete line.dataset.year; delete line.dataset.balance;
+    $('trade-services-api').href = `/api/v1/trade/services?country=${encodeURIComponent(code)}`;
     const status = $('trade-services-status'); status.hidden = false; status.textContent = copy.loading;
     try {
       const response = await fetch(`/api/v1/trade/services?country=${encodeURIComponent(code)}`, {headers:{Accept:'application/json'}});

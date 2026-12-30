@@ -16,6 +16,10 @@ await assertEmpty(destination);
 await mkdir(destination, { recursive: true });
 
 const files = [
+  "deep-dives/tax-burden/index.html",
+  "tax-burden.js",
+  "tax-burden.css",
+  "tests/browser/tax-burden.spec.mjs",
   "deep-dives/deficits/index.html",
   "deficits-report.js",
   "deficits-report.css",

@@ -19,7 +19,10 @@ test('map keyboard, touch, Escape and chart table use the same values',async({pa
 });
 test('playback advances annual frames and pauses',async({page})=>{await page.clock.install();await page.goto('/deep-dives/russia-trade/?lang=en&period=2019');await expect(page.locator('#rt-play')).toBeEnabled();await page.locator('#rt-play').click();await page.clock.runFor(1600);await expect(page.locator('#rt-month')).toHaveText('2021');await page.locator('#rt-play').click();await page.clock.runFor(3000);await expect(page.locator('#rt-month')).toHaveText('2021');});
 test('failed replacement clears stale evidence and offers retry',async({page})=>{await page.goto('/deep-dives/russia-trade/?lang=en');await expect(page.locator('.rt-leg')).toHaveCount(2);await page.route('**/api/v1/trade/russia-report?**',r=>r.fulfill({status:503,json:{error:'offline'}}));await page.locator('#rt-product').selectOption('84');await expect(page.locator('#rt-status')).toContainText('could not be loaded');await expect(page.locator('#rt-legs')).toBeEmpty();await expect(page.locator('#rt-retry')).toBeVisible();await expect(page.locator('#rt-play')).toBeDisabled();});
-test('Czech view and narrow layout remain usable',async({page})=>{await page.goto('/deep-dives/russia-trade/?lang=cs');await expect(page.locator('h1')).toContainText('Obchod si hledá');await expect(page.locator('#rt-month')).toHaveText('2025');expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);});
+test('Czech view and narrow layout remain usable',async({page})=>{await page.goto('/deep-dives/russia-trade/?lang=cs');await expect(page.locator('h1')).toContainText('Obchod kolem Ruska');await expect(page.locator('#rt-month')).toHaveText('2025');expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+ // Nothing is cut off inside a clipping box either, and no English leaks into the Czech controls.
+ expect(await page.evaluate(()=>[...document.querySelectorAll('.rt-leg strong,#rt-story-hubs td,.rt-story-balance strong')].filter(n=>{const box=(n.closest('.rt-leg')||n.closest('section')||n.parentElement).getBoundingClientRect(),r=n.getBoundingClientRect();return r.right>box.right+1||n.scrollWidth>n.clientWidth+1&&getComputedStyle(n).display!=='inline';}).map(n=>n.textContent))).toEqual([]);
+ await expect(page.locator('#rt-search')).toHaveAttribute('placeholder','Název země');await expect(page.locator('main')).not.toContainText(/HUBS|panel|Retry/);});
 
 test('category stacks show annual dollar values, fixed groups and separate onward exports',async({page})=>{
  await page.goto('/deep-dives/russia-trade/?lang=en');
@@ -49,14 +52,14 @@ test('research supplier chart preserves annual reporting side and country shortc
  await page.goto('/deep-dives/russia-trade/?lang=en');
  await expect(page.locator('#rt-lead-chart')).toHaveAttribute('data-chart-slug','russia-research-suppliers');
  await expect(page.locator('#rt-lead-values')).toContainText('South Korea');
- await expect(page.locator('#rt-lead-status')).toContainText('Annual exporter declarations');
+ await expect(page.locator('#rt-lead-status')).toContainText('annual exporter declarations');
  await page.locator('#rt-lead-chart [data-action="table"]').click();
  await expect(page.locator('#rt-lead-chart .psd-chart-panel')).toContainText('2019');
- await page.getByRole('button',{name:'Find Georgia',exact:true}).click();
+ await page.getByRole('button',{name:'Georgia',exact:true}).click();
  await expect(page.locator('#rt-search')).toHaveValue('GEO');
  await expect(page.locator('#rt-suppliers tbody tr')).toHaveCount(1);
  await page.locator('[data-frequency=M]').click();
- await expect(page.locator('#rt-lead-status')).toContainText('Annual exporter declarations');
+ await expect(page.locator('#rt-lead-status')).toContainText('annual exporter declarations');
  await expect(page.locator('#rt-lead-chart')).toHaveAttribute('data-chart-slug','russia-research-suppliers');
 });
 
@@ -127,8 +130,8 @@ test('delta story separates gross positive composition, declines and the net usi
  await page.goto('/deep-dives/russia-trade/?lang=en&story_year=2024');
  await expect(page.locator('#rt-story-status')).toContainText('2019 → 2024');
  await expect(page.locator('#rt-story-X-donut [data-chart-component="donut"]')).toBeVisible();
- await expect(page.locator('#rt-story-X-copy')).toContainText('Donut share = category increase');
- await expect(page.locator('#rt-story-X-balance')).toContainText('Net change in observed basket');
+ await expect(page.locator('#rt-story-X-copy')).toContainText('types of goods (HS chapters) can be compared');
+ await expect(page.locator('#rt-story-X-balance')).toContainText('Total change');
  await page.locator('#rt-story-X-donut [data-point="0"]').focus();await expect(page.locator('#rt-story-X-donut .psd-plot-tooltip')).toContainText('100%');
  await page.keyboard.press('Escape');await expect(page.locator('#rt-story-X-donut .psd-plot-tooltip')).toBeHidden();
  await page.locator('#rt-story-X-donut [data-action="table"]').click();await expect(page.locator('#rt-story-X-donut .psd-chart-panel')).toContainText('240');
@@ -137,11 +140,66 @@ test('delta story separates gross positive composition, declines and the net usi
 });
 test('story keeps the selected common year and exposes missing latest country endpoints',async({page})=>{
  await page.goto('/deep-dives/russia-trade/?lang=en&story_year=2025');
- await expect(page.locator('#rt-story-year')).toHaveValue('2025');await expect(page.locator('#rt-story-X-copy')).toContainText('missing: 87');
+ await expect(page.locator('#rt-story-year')).toHaveValue('2025');await expect(page.locator('#rt-story-X-copy')).toContainText('missing: Vehicles');
  await expect(page.locator('#rt-story-X-donut svg')).toHaveCount(0);
  await page.locator('#rt-story-year').selectOption('2024');await expect(page.locator('#rt-story-X-donut svg')).toHaveCount(1);await expect(page).toHaveURL(/story_year=2024/);
 });
 
 test('complete delta CSV keeps all categories and missing coverage with exact endpoints',async({page})=>{
  await page.goto('/deep-dives/russia-trade/?lang=en&story_year=2024');await expect(page.locator('#rt-story-download')).toBeEnabled();const downloading=page.waitForEvent('download');await page.locator('#rt-story-download').click();const file=await (await downloading).path();const csv=await (await import('node:fs/promises')).readFile(file,'utf8');expect(csv).toContain('comparison_status');expect(csv).toContain('category,87,CHN,X,2019,2024,current USD,80,320,240,paired');expect(csv).toContain('observed_basket,TOTAL,CHN,M');expect(csv).toContain('hub_route,WORLD_IMPORTS,KAZ,M');
+});
+
+// Suppliers as [reporter, to Russia, to Kazakhstan, to Kyrgyzstan], a 2019 and 2025 value for each, US$bn.
+const supplierSample=()=>{const data=sample();data.countries=[...data.countries,{iso3:'PAK',iso2:'pk',name:'East and West Pakistan (...1971)'},{iso3:'PAK',iso2:'pk',name:'Pakistan'}];
+ data.suppliers=[['CHN',50,104,10,20,6,22],['DEU',30,8,2,3,.1,.5],['KOR',8,4,1,1.5,.1,3.5],['PAK',1,null,1,1,1,1]].flatMap(([reporter_iso3,...v])=>['RUS','KAZ','KGZ'].flatMap((partner_iso3,i)=>['2019','2025'].map((period,j)=>({reporter_iso3,partner_iso3,period,value_usd:v[i*2+j]===null?null:v[i*2+j]*1e9})).filter(o=>o.value_usd!==null)));return data;};
+const useSuppliers=page=>page.route('**/api/v1/trade/russia-report?**',route=>{const u=new URL(route.request().url()),data={...supplierSample()};if(u.searchParams.get('frequency')==='M'){const monthly=sample('M');data.frequency='M';data.observations=monthly.observations;}return route.fulfill({json:{data}});});
+
+test('first screen puts gains and declines on one zero line with full country names',async({page})=>{
+ await useSuppliers(page);await page.goto('/deep-dives/russia-trade/?lang=en');
+ const chart=page.locator('#rt-story-suppliers');
+ await expect(page.locator('h1')).toHaveText('Trade around Russia: China doubled its exports while Germany’s fell by three quarters');
+ await expect(chart.locator('.psd-plot-bar-name')).toHaveText(['China','Germany','South Korea']);
+ await expect(chart.locator('.psd-plot-bar-value')).toHaveText(['+54.0','−22.0','−4.0']);
+ await expect(page.locator('#rt-supplier-note')).toContainText('3 of 4 suppliers report both years');
+ await chart.locator('[data-point="0"]').focus();await expect(chart.locator('.psd-plot-tooltip')).toContainText('US$104bn');
+ await page.keyboard.press('ArrowDown');await expect(chart.locator('.psd-plot-tooltip')).toContainText('Germany');
+ await page.keyboard.press('Escape');await expect(chart.locator('.psd-plot-tooltip')).toBeHidden();
+ await page.locator('#rt-supplier-find').fill('pak');await expect(page.locator('#rt-supplier-status')).toContainText('Pakistan: no figure for 2019 or 2025');
+ await page.locator('#rt-supplier-find').fill('germ');await expect(chart.locator('.psd-plot-bar-name')).toHaveText(['Germany']);
+ await expect(page.locator('body')).not.toContainText('1971');
+});
+test('dark band counts suppliers that moved towards Kazakhstan and Kyrgyzstan',async({page})=>{
+ await useSuppliers(page);await page.goto('/deep-dives/russia-trade/?lang=en');
+ await expect(page.locator('#rt-shift-title')).toHaveText('2 of 3 suppliers sell less to Russia and more to Kazakhstan and Kyrgyzstan');
+ await expect(page.locator('#rt-shift-chart .psd-plot-bar-name')).toHaveText(['South Korea','Germany']);
+ // A sign, never a proof: the gain (US$5.3bn) is set against the loss (US$26bn) in the same sentence.
+ await expect(page.locator('#rt-shift-lead')).toContainText('It is not proof');
+ await expect(page.locator('#rt-shift-lead')).toContainText('US$5.3bn gained in the two countries equals only 20.4% of the US$26bn lost');
+ await expect(page.locator('#rt-shift-note')).toContainText('Full years 2019 and 2025, all goods, exporters’ own declarations, current US$');
+ for(const term of ['Period','Goods','Countries','China','Onward exports to Russia','What proof would need'])await expect(page.locator('#rt-shift-facts dt',{hasText:term}).first()).toBeAttached();
+ await expect(page.locator('#rt-supplier-scale')).toHaveText('Of every US$100 of goods these countries sold to Russia, China accounted for US$57 in 2019 and US$90 in 2025.');
+});
+test('first screen names and values stay inside the plot on a narrow layout',async({page})=>{
+ await useSuppliers(page);await page.goto('/deep-dives/russia-trade/?lang=en');await expect(page.locator('#rt-shift-chart svg')).toBeVisible();
+ for(const id of ['#rt-story-suppliers','#rt-shift-chart'])expect(await page.locator(id).evaluate(el=>{const box=el.querySelector('svg').getBoundingClientRect();return [...el.querySelectorAll('.psd-plot-bar-name,.psd-plot-bar-value')].filter(n=>{const r=n.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1;}).map(n=>n.textContent);})).toEqual([]);
+});
+test('Czech page signals readiness and marks its language without waiting for data',async({page})=>{
+ await page.route('**/api/v1/trade/**',()=>{});
+ await page.goto('/deep-dives/russia-trade/?lang=cs',{waitUntil:'domcontentloaded'});
+ await expect(page.locator('html')).not.toHaveAttribute('data-language-pending',/.*/,{timeout:3000});
+ await expect(page.locator('[data-lang="cs"]').first()).toHaveClass(/active/);
+ for(const id of ['#rt-story-country','#rt-bilateral-country']){await expect(page.locator(id+' option[value="CHN"]')).toHaveText('Čína');await expect(page.locator(id+' option[value="PRK"]')).toHaveText('Severní Korea');}
+});
+test('incomplete Kazakhstan years are separated, and storage names stay out of the page',async({page})=>{
+ await page.goto('/deep-dives/russia-trade/?lang=en');
+ await expect(page.locator('#rt-trend-wrapper .psd-plot-legend')).toContainText('Kazakhstan, incomplete data');
+ await expect(page.locator('#rt-history-note')).toContainText('2020–2022');
+ await page.locator('#rt-growth-KAZ [data-action="table"]').click();await expect(page.locator('#rt-growth-KAZ .psd-chart-panel')).toContainText('2021*');
+ await expect(page.locator('#rt-source')).toContainText('annual data');await expect(page.locator('#rt-source')).not.toContainText('synthetic');
+});
+test('monthly view keeps the latest complete annual panel for direct trade',async({page})=>{
+ await useSuppliers(page);await page.goto('/deep-dives/russia-trade/?lang=en');await expect(page.locator('#rt-direct tbody tr')).toHaveCount(3);
+ await page.route('**/api/v1/trade/russia-report?**',route=>{const data=supplierSample();data.frequency='M';data.observations=['202601','202602'].flatMap(period=>['KAZ','KGZ'].flatMap(hub=>[obs(period,hub,'M','WORLD','TOTAL',10),obs(period,hub,'X','RUS','TOTAL',5)]));return route.fulfill({json:{data}});});
+ await page.locator('[data-frequency=M]').click();await expect(page.locator('#rt-month')).toHaveText('Feb 2026');
+ await expect(page.locator('#rt-direct tbody tr')).toHaveCount(3);await expect(page.locator('#rt-direct-summary')).toContainText('latest complete year, 2025');
 });

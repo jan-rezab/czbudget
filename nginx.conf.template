@@ -816,7 +816,7 @@ server {
     sub_filter_once off;
     sub_filter '<head>' $psd_head_inject;
     sub_filter 'https://publicspendingdata.org/countries/czechia' 'https://publicspendingdata.org$country_canonical_path';
-    sub_filter 'global-nav.js?v=20260824-logo-120' 'global-nav.js?v=674fda3526c06634b0362c227869fdba38c7d47ffc6729e15eb38f80c1f23223';
+    sub_filter 'global-nav.js?v=20260824-logo-120' 'global-nav.js?v=76da6dbda2bf895786276c2fc6ea13bc09d2e95ec1dfbc6d22e96d7b03a8d3f4';
     sub_filter 'country-parity.css?v=20260822-parity-contract' 'country-parity.css?v=20260824-readable-country-routes';
     sub_filter 'country-cash-in.js?v=20260824-loaded-layers' 'country-cash-in.js?v=20260824-readable-country-routes';
     sub_filter 'country-insights.js?v=20260824-dashboard-sections' 'country-insights.js?v=20260824-readable-country-routes';
@@ -893,20 +893,20 @@ server {
     sub_filter 'municipal-benchmark-profile.css"' 'municipal-benchmark-profile.css?v=20260824-box-sizing"';
     sub_filter 'municipal-expanded-profile.css"' 'municipal-expanded-profile.css?v=20260827-unified-municipal-profile"';
     sub_filter 'municipal-expanded-profile.js"' 'municipal-expanded-profile.js?v=67bf4b6c039076dde30de65579a61478cf2dea7d773793173e3f0f35331cb8ae"';
-    sub_filter 'global-nav.js?v=20260822-component"' 'global-nav.js?v=674fda3526c06634b0362c227869fdba38c7d47ffc6729e15eb38f80c1f23223"';
-    sub_filter 'global-nav.js?v=20260824-budget-stages"' 'global-nav.js?v=674fda3526c06634b0362c227869fdba38c7d47ffc6729e15eb38f80c1f23223"';
-    sub_filter 'global-nav.js?v=20260824-identity-outlines"' 'global-nav.js?v=674fda3526c06634b0362c227869fdba38c7d47ffc6729e15eb38f80c1f23223"';
-    sub_filter 'global-nav.js?v=20260824-logo-120' 'global-nav.js?v=674fda3526c06634b0362c227869fdba38c7d47ffc6729e15eb38f80c1f23223';
-    sub_filter 'global-footer.js?v=20260822-hlidac' 'global-footer.js?v=20260825-footer-align';
-    sub_filter 'global-footer.js?v=20260823-footer' 'global-footer.js?v=20260825-footer-align';
-    sub_filter 'global-footer.js?v=20260824-compact' 'global-footer.js?v=20260825-footer-align';
+    sub_filter 'global-nav.js?v=20260822-component"' 'global-nav.js?v=76da6dbda2bf895786276c2fc6ea13bc09d2e95ec1dfbc6d22e96d7b03a8d3f4"';
+    sub_filter 'global-nav.js?v=20260824-budget-stages"' 'global-nav.js?v=76da6dbda2bf895786276c2fc6ea13bc09d2e95ec1dfbc6d22e96d7b03a8d3f4"';
+    sub_filter 'global-nav.js?v=20260824-identity-outlines"' 'global-nav.js?v=76da6dbda2bf895786276c2fc6ea13bc09d2e95ec1dfbc6d22e96d7b03a8d3f4"';
+    sub_filter 'global-nav.js?v=20260824-logo-120' 'global-nav.js?v=76da6dbda2bf895786276c2fc6ea13bc09d2e95ec1dfbc6d22e96d7b03a8d3f4';
+    sub_filter 'global-footer.js?v=20260822-hlidac' 'global-footer.js?v=69c1f7d93a786365ff26d8699d47e2c7afcee77e0cd1f8ef1442e9ce9ce21a5c';
+    sub_filter 'global-footer.js?v=20260823-footer' 'global-footer.js?v=69c1f7d93a786365ff26d8699d47e2c7afcee77e0cd1f8ef1442e9ce9ce21a5c';
+    sub_filter 'global-footer.js?v=20260824-compact' 'global-footer.js?v=69c1f7d93a786365ff26d8699d47e2c7afcee77e0cd1f8ef1442e9ce9ce21a5c';
     sub_filter 'global-footer.css?v=20260822-hlidac' 'global-footer.css?v=20260825-footer-align';
     sub_filter 'global-footer.css?v=20260824-dark' 'global-footer.css?v=20260825-footer-align';
     sub_filter 'homepage-v2.js?v=20260822-separate-pages' 'homepage-v2.js?v=20260825-country-expansion';
     sub_filter 'ageing-bill.js?v=20260824-ageing' 'ageing-bill.js?v=20260824-readable-country-routes';
     sub_filter 'assets/favicon.svg"' 'assets/favicon.svg?v=20260824-archivo-lockup"';
-    sub_filter 'site-header.css?v=20260824-header-lockup"' 'site-header.css?v=7e8747553e56e1618ea066f22515c13ecab29cc1a1f2d82b2f78969a0d8d8acb"';
-    sub_filter 'site-header.css?v=20260822-component"' 'site-header.css?v=7e8747553e56e1618ea066f22515c13ecab29cc1a1f2d82b2f78969a0d8d8acb"';
+    sub_filter 'site-header.css?v=20260824-header-lockup"' 'site-header.css?v=31ddb640aef7d57218f9c549e31ff06fd435c234b66a613765ae06223bd16e95"';
+    sub_filter 'site-header.css?v=20260822-component"' 'site-header.css?v=31ddb640aef7d57218f9c549e31ff06fd435c234b66a613765ae06223bd16e95"';
     try_files $psd_route_file $uri $psd_index_file $psd_directory/ =404;
   }
 

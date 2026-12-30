@@ -1,9 +1,81 @@
-.economy-page{--econ-blue:#59798d}.economy-hero em{color:var(--acid);font-style:normal}.economy-stat-panel strong{font-size:clamp(2.7rem,7vw,6.5rem);letter-spacing:-.08em;line-height:.9}.economy-stat-panel small{line-height:1.5}.economy-section{padding:5.5rem max(5vw,calc((100vw - 1320px)/2));border-bottom:1px solid var(--chart-grid)}
-.sample-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--chart-grid);background:var(--white)}.sample-ladder article{min-height:270px;padding:1.4rem;border-right:1px solid var(--chart-grid);display:flex;flex-direction:column}.sample-ladder article:last-child{border-right:0}.sample-ladder article>span,.sample-ladder h3,.economy-filter span,.explorer-controls span{font:700 .72rem/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.sample-ladder strong{font-size:3.2rem;line-height:1;margin:2rem 0 auto;letter-spacing:-.06em}.sample-ladder p{color:#55594f;line-height:1.45}.sample-ladder .recommended{background:var(--ink);color:var(--white);box-shadow:inset 0 6px 0 var(--acid)}.sample-ladder .recommended p{color:#d8d6cf}.adequacy-note,.method-warning{margin-top:1.5rem;padding:1.25rem 1.4rem;border-left:6px solid var(--acid);background:#e7e7cf;display:grid;grid-template-columns:180px 1fr;gap:1.5rem}.adequacy-note p,.method-warning p{margin:0;line-height:1.55}
-.economy-filter{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.5rem 0 2rem;padding:1rem;background:var(--ink);color:var(--white)}.economy-filter label,.explorer-controls label{display:grid;gap:.45rem}.economy-filter select,.explorer-controls select{min-width:260px;padding:.75rem;border:1px solid var(--chart-grid);background:var(--white);font:700 .95rem Arial,sans-serif}.economy-filter>div{text-align:right}.economy-filter b{display:block;font-size:1.4rem}.economy-filter>div span{color:var(--acid)}
-.cycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid)}.cycle-card{background:var(--white);padding:1.3rem;min-width:0}.cycle-card:first-child{grid-column:span 2}.cycle-card header{display:flex;justify-content:space-between;align-items:start;gap:1rem}.cycle-card h3{margin:.1rem 0 .2rem;font-size:1.1rem}.cycle-card header span{color:#666;font:700 .72rem Arial,sans-serif}.cycle-card header strong{font-size:1.5rem;font-variant-numeric:tabular-nums}.economy-chart-svg{width:100%;height:auto;display:block;overflow:visible}.economy-chart-svg .grid{stroke:var(--chart-grid);stroke-width:1}.economy-chart-svg .zero{stroke:#777;stroke-width:1}.economy-chart-svg .line{fill:none;stroke:var(--acid);stroke-width:3;vector-effect:non-scaling-stroke}.economy-chart-svg .line.warning{stroke:var(--coral)}.economy-chart-svg text{font:11px Arial,sans-serif;fill:#5d6058}.economy-empty{min-height:180px;display:grid;place-items:center;color:#6d7069;border:1px dashed var(--chart-grid)}
-.explorer-controls{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}.explorer-controls select{width:100%}.explorer-chart-card{padding:1.4rem;background:var(--ink);color:var(--white)}.explorer-chart-card .chart-head{display:flex;justify-content:space-between;gap:1rem}.explorer-chart-card h3{margin:0 0 .25rem}.explorer-chart-card .chart-head span{color:#b9bbb4;font-size:.8rem}.explorer-chart-card .chart-head>b{font-size:1.7rem;color:var(--acid)}.economy-line-chart{margin-top:1rem}.explorer-chart-card .economy-chart-svg .grid{stroke:#444842}.explorer-chart-card .economy-chart-svg .zero{stroke:#8b8d83}.explorer-chart-card .economy-chart-svg text{fill:#babdb5}.series-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.series-meta span,.series-meta a{padding:.35rem .5rem;border:1px solid #4c504a;color:#d8d9d3;font:700 .68rem Arial,sans-serif;text-decoration:none}.series-meta a{color:var(--acid)}
-.coverage-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid);margin-bottom:1.5rem}.coverage-summary article{padding:1.1rem;background:var(--white)}.coverage-summary strong{display:block;font-size:2rem}.coverage-summary span{font-size:.76rem;color:#5d6058}.coverage-table-wrap{overflow:auto}.coverage-table{width:100%;border-collapse:collapse;background:var(--white)}.coverage-table th,.coverage-table td{padding:.9rem;border-bottom:1px solid var(--chart-grid);text-align:left}.coverage-table th{background:var(--ink);color:var(--white);font-size:.73rem;text-transform:uppercase;letter-spacing:.05em}.coverage-table td:nth-child(n+2){font-variant-numeric:tabular-nums}.coverage-bar{height:7px;background:#dedbd3;margin-top:.4rem;min-width:130px}.coverage-bar i{height:100%;display:block;background:var(--acid)}
-.data-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:1rem}.data-flow article{padding:1.3rem;border:1px solid var(--chart-grid);background:var(--white)}.data-flow article b{color:var(--coral)}.data-flow h3{margin:.6rem 0}.data-flow p{line-height:1.45;color:#55594f}.data-flow>span{align-self:center;font-size:2rem}.source-register{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid);margin-top:2rem}.source-register a{padding:1.1rem;background:var(--white);color:var(--ink);text-decoration:none}.source-register a:hover{background:#e8e6dd}.source-register strong,.source-register span{display:block}.source-register span{font-size:.72rem;color:#666;margin-top:.4rem}.method-warning{border-left-color:var(--coral);background:#ead6d3}
-@media(max-width:900px){.sample-ladder{grid-template-columns:1fr 1fr}.sample-ladder article:nth-child(2){border-right:0}.sample-ladder article{border-bottom:1px solid var(--chart-grid)}.cycle-grid{grid-template-columns:1fr}.cycle-card:first-child{grid-column:auto}.source-register{grid-template-columns:1fr 1fr}.adequacy-note,.method-warning{grid-template-columns:1fr}.data-flow{grid-template-columns:1fr}.data-flow>span{display:none}}
-@media(max-width:620px){.economy-section{padding:3.5rem 1rem}.sample-ladder,.explorer-controls,.coverage-summary,.source-register{grid-template-columns:1fr}.sample-ladder article{border-right:0}.economy-filter{align-items:stretch;flex-direction:column}.economy-filter>div{text-align:left}.economy-filter select{min-width:0;width:100%}.coverage-summary{grid-template-columns:1fr 1fr}}
+.economy-page{--econ-pad:max(5vw,calc((100vw - 1320px)/2))}
+.economy-page [hidden]{display:none!important}
+.economy-page main h1,.economy-page main h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.economy-lead{padding:26px var(--econ-pad) 30px;border-bottom:1px solid var(--chart-grid)}
+.economy-lead h1{margin:0 0 20px;max-width:1100px;font-size:clamp(28px,3.3vw,44px);line-height:1.08}
+.economy-notice{margin:0 0 18px;padding:12px 16px;border-left:5px solid var(--acid);background:#e7e7cf;font-size:15px;line-height:1.45}
+.economy-lead-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.economy-card{min-width:0;padding:18px 20px 14px;border:1px solid var(--chart-grid);background:var(--white);box-shadow:7px 7px 0 #d7d0c4}
+.economy-card>header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px}
+.economy-card h2{margin:0;font-size:21px;line-height:1.15;letter-spacing:-.015em}
+.economy-card h3{display:flex;justify-content:space-between;gap:12px;margin:12px 0 2px;font:700 13px/1.3 Arial,sans-serif}
+.economy-card h3 b{flex:none;font-variant-numeric:tabular-nums}
+.economy-readout{margin:6px 0 0;color:#55594f;font-size:14px;line-height:1.4}
+.economy-readout.is-error{color:#a3262b}
+.economy-country-picker{flex:none}
+.economy-country-picker select{max-width:190px;padding:.6rem;border:1px solid var(--chart-grid);background:var(--white);font:700 .9rem Arial,sans-serif}
+.economy-plot{min-height:170px}
+.economy-card .economy-plot.psd-shared-plot{border:0;padding:0;background:transparent}
+.economy-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0 0;color:#55594f;font-size:12px}
+.economy-key>span{display:inline-flex;align-items:center;gap:7px}
+.economy-key i{width:10px;height:10px;background:#a8b63f}.economy-key .is-deficit{background:#c93237}.economy-key .is-estimate{background:#d8a9a6}
+.economy-toggle{display:flex;flex:none;border:1px solid var(--ink)}
+.economy-toggle button{min-width:60px;min-height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:700 14px Arial,sans-serif;cursor:pointer}
+.economy-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.economy-toggle button:focus-visible,.downturn-table button:focus-visible{outline:3px solid #59798d;outline-offset:2px}
+.downturn-table{width:100%;margin-top:8px;border-collapse:collapse;font:14px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.downturn-table th,.downturn-table td{padding:0 0 0 10px;height:25px;text-align:right;white-space:nowrap}
+.downturn-table th:first-child{padding-left:0;text-align:left}
+.downturn-table thead th{color:#55594f;font-size:12px;border-bottom:1px solid var(--chart-grid)}
+.downturn-table tbody th{width:1%;font-weight:400}
+.downturn-table td:nth-child(2),.downturn-table td:last-child{width:1%}
+.downturn-table tbody button{padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.downturn-table tbody button:hover{text-decoration:underline}
+.downturn-table .is-selected th,.downturn-table .is-selected td{font-weight:700;background:#eee7d8}
+.downturn-table .is-selected th{box-shadow:inset 4px 0 0 #c93237}.downturn-table .is-selected button{padding-left:9px}
+.downturn-bar i{display:block;height:13px;background:#b9b3a5}.downturn-bar .is-better{background:#a8b63f}.is-selected .downturn-bar .is-worse,.is-selected .is-worse{background:#c93237}
+.economy-source{margin:20px 0 0;max-width:1000px;color:#55594f;font-size:13px;line-height:1.55}
+.economy-section{padding:3.6rem var(--econ-pad);border-bottom:1px solid var(--chart-grid)}
+.economy-section,.economy-section [id],#overview,#overview [id]{scroll-margin-top:114px}
+.economy-section>h2,.method-section summary h2{margin:0 0 1.4rem;font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.money-head{display:flex;align-items:start;justify-content:space-between;gap:24px}.money-head h2{margin:0;max-width:860px;font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.money-explain{max-width:820px;margin:14px 0 22px;font-size:16px;line-height:1.55}
+.money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.economy-card .money-card-title{margin:0 0 12px;font:500 21px/1.2 Georgia,serif;letter-spacing:-.015em}
+.money-row{display:grid;grid-template-columns:40px minmax(0,1fr) 132px;gap:10px;align-items:center;min-height:42px;font:14px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.money-row b{text-align:right}.money-row small{display:block;margin-top:3px;color:#55594f;font-size:13px;font-weight:400}
+#money-picture h4{margin:14px 0 2px;font:700 14px/1.3 Arial,sans-serif}
+.money-track{display:flex;height:26px}.money-track i{display:block;flex:none;box-sizing:border-box}
+.is-income{--money:#a8b63f}.is-spending{--money:#171918}.money-track .is-income,.money-track .is-spending,.money-bar{background:var(--money)}.money-track .is-before{opacity:.45}
+.money-track .is-gap{border:2px dashed #c93237;border-left:0}
+.money-gap{margin:16px 0 0;font:700 16px/1.35 Arial,sans-serif}.money-gap.is-short{color:#b3262c}
+.money-share{margin:10px 0 0;color:#55594f;font-size:13px;line-height:1.5}
+.money-table th.is-income:before,.money-table th.is-spending:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--money)}
+.money-cell span{position:relative;display:block;height:18px;background:linear-gradient(#8b8d83,#8b8d83) var(--zero) 0/1px 100% no-repeat}
+.money-bar{position:absolute;height:8px}.money-bar.is-income{top:0}.money-bar.is-spending{top:9px}
+.cycle-card .cycle-meaning{margin:0 0 .8rem;min-height:2.7em;font-size:13px;line-height:1.35}
+.cycle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid)}
+.cycle-card{background:var(--white);padding:1.2rem;min-width:0}.cycle-card header{display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:.7rem}.cycle-card h3{margin:.1rem 0 0;font-size:1.05rem}
+.cycle-card strong{font-size:1.45rem;line-height:1;text-align:right;font-variant-numeric:tabular-nums}.cycle-card strong small{display:block;margin-top:5px;color:#5d6058;font:400 13px Arial,sans-serif}
+.cycle-card p{margin:.7rem 0 0;color:#55594f;font-size:12px}
+.cycle-card .psd-shared-plot{border:0;padding:0}
+.economy-empty{min-height:180px;display:grid;place-items:center;color:#5d6058;border:1px dashed var(--chart-grid)}
+.explorer-controls{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}.explorer-controls label{display:grid;gap:.45rem}.explorer-controls label>span:first-child{font:700 13px/1.2 Arial,sans-serif}.explorer-controls select{width:100%;min-width:0;padding:.75rem;border:1px solid var(--chart-grid);background:var(--white);font:700 .95rem Arial,sans-serif}
+.explorer-chart-card{padding:1.4rem;background:var(--ink);color:var(--white)}.explorer-chart-card .chart-head{display:flex;justify-content:space-between;gap:1rem}.explorer-chart-card h3{margin:0 0 .3rem;font-size:1.15rem}.explorer-chart-card .chart-head span{color:#c4c6bf;font-size:.85rem}.explorer-chart-card .chart-head>b{font-size:1.7rem;line-height:1;color:var(--acid);text-align:right;white-space:nowrap}.explorer-chart-card .chart-head small{display:block;margin-top:6px;color:#c4c6bf;font:400 13px Arial,sans-serif}
+.explorer-stale{margin:1rem 0 0;padding:.6rem .8rem;border-left:4px solid var(--acid);background:#2a2d29;font-size:14px}
+.economy-line-chart{margin-top:1rem}.series-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.series-meta span,.series-meta a{padding:.35rem .5rem;border:1px solid #4c504a;color:#d8d9d3;font:12px Arial,sans-serif;text-decoration:none}.series-meta a{color:var(--acid)}
+#oecd-gdp-coverage{max-width:900px;color:#55594f;font-size:13px;line-height:1.55}
+.method-section summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none}.method-section summary::-webkit-details-marker{display:none}.method-section summary h2{margin:0}
+.method-section summary:before{content:"+";width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--ink);font:22px/1 Arial,sans-serif}.method-section details[open]>summary:before{content:"−"}
+.method-body{padding-top:1rem}.method-body h3{margin:2rem 0 .6rem;font-size:1.1rem}.method-body>p,.method-body li{max-width:760px;font-size:15px;line-height:1.6}.method-body ul{margin:0;padding-left:1.2rem}
+.coverage-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid);margin-bottom:1rem}.coverage-summary article{padding:1rem;background:var(--white)}.coverage-summary strong{display:block;font-size:1.7rem}.coverage-summary span{font-size:13px;color:#5d6058}
+.coverage-table-wrap{overflow:auto}.coverage-table{width:100%;border-collapse:collapse;background:var(--white)}.coverage-table th,.coverage-table td{padding:.7rem .9rem;border-bottom:1px solid var(--chart-grid);text-align:left}.coverage-table th{background:var(--ink);color:var(--white);font-size:13px}.coverage-table td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.coverage-bar{height:7px;background:#dedbd3;margin-top:.4rem;min-width:90px}.coverage-bar i{height:100%;display:block;background:var(--acid)}
+.source-register{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--chart-grid);border:1px solid var(--chart-grid);margin-top:1rem}.source-register a{padding:1rem;background:var(--white);color:var(--ink);text-decoration:none}.source-register a:hover{background:#e8e6dd}.source-register strong,.source-register span{display:block}.source-register span{font-size:13px;color:#5d6058;margin-top:.4rem}
+@media(max-width:1000px){.money-grid,.economy-lead-grid{grid-template-columns:minmax(0,1fr)}.cycle-grid{grid-template-columns:minmax(0,1fr)}.source-register{grid-template-columns:1fr 1fr}}
+/* The header takes two rows on tablets and phones; the section menu sticks below both. */
+@media(max-width:1000px){.economy-page .deep-topic-rail{top:142px}.economy-section,.economy-section [id],#overview,#overview [id]{scroll-margin-top:188px}}
+@media(max-width:600px){.economy-page .deep-topic-rail{top:138px}}
+@media(max-width:620px){.money-head{flex-direction:column;gap:14px}.money-row{grid-template-columns:36px minmax(0,1fr) 104px;gap:8px}.economy-lead{padding:20px 1rem 24px}.economy-section{padding:2.6rem 1rem}.economy-card{padding:14px 14px 12px;box-shadow:5px 5px 0 #d7d0c4}.economy-card>header{flex-wrap:wrap}.explorer-controls,.coverage-summary,.source-register{grid-template-columns:minmax(0,1fr)}.coverage-summary{grid-template-columns:1fr 1fr}.downturn-table th,.downturn-table td{height:32px}.coverage-table th,.coverage-table td{padding:.6rem .5rem}}
+@media(max-width:350px){.downturn-table{font-size:13px}.downturn-table th,.downturn-table td{padding-left:7px}}
+@media(max-width:1000px){.cycle-card .cycle-meaning{min-height:0}}

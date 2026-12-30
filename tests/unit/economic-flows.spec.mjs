@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateRelease,borderModel,sectorModel,preferredYear,observation,completeSum,bopReconciliation,annualLedgerRows,serializeLedgerCSV,balanceBridge} from '../../lib/economic-flow-model.mjs';
+import {validateRelease,borderModel,sectorModel,preferredYear,observation,completeSum,bopReconciliation,annualLedgerRows,serializeLedgerCSV,balanceBridge,currentAccountSteps, householdModel, flowKinds} from '../../lib/economic-flow-model.mjs';
 import {fixture} from '../fixtures/economic-flows.mjs';
 
 test('accounting boundaries preserve net negatives, zeros, exact source precision and stock basis',()=>{
@@ -70,4 +70,42 @@ test('unknown or inconsistent travel retains combined services; an observed zero
   const zero=fixture();observation(zero,'imports_travel',2024).value=0;
   const b=borderModel(zero,2024);assert.equal(b.travelSplit,true);
   assert.equal(b.outgoing.find(r=>r.id==='imports_services_other').observation.value,950000);
+});
+
+test('current-account steps start where the last ended and keep the published balance',()=>{
+  const d=validateRelease(fixture()),model=currentAccountSteps(d,2024),by=Object.fromEntries(model.steps.map(s=>[s.id,s]));
+  const net=(a,b)=>observation(d,a,2024).value-observation(d,b,2024).value;
+  assert.equal(model.complete,true);
+  assert.equal(by.goods.value,net('exports_goods','imports_goods'));assert.equal(by.services.start,by.goods.value);
+  assert.equal(by.trade.value,by.goods.value+by.services.value);assert.equal(by.trade.start,0);
+  assert.equal(by.income.start,by.trade.value);assert.equal(by.transfers.start,by.trade.value+by.income.value);
+  assert.equal(by.balance.value,observation(d,'current_account',2024).value);assert.equal(by.balance.start,0);
+});
+test('a year with any missing receipt, payment or balance has no steps at all',()=>{
+  for(const id of ['exports_goods','primary_paid','secondary_received','current_account']){
+    const d=fixture();d.observations=d.observations.filter(r=>!(r.id===id&&r.year===2024));
+    const model=currentAccountSteps(d,2024);
+    assert.equal(model.complete,false,id);assert.ok(model.steps.every(s=>s.value===null&&s.start===null),id);
+  }
+  assert.equal(currentAccountSteps(null,null).complete,false);
+});
+
+test('the household path starts each step where the last ended and keeps the published totals',()=>{
+  const d=validateRelease(fixture()),model=householdModel(d,2024),by=Object.fromEntries(model.steps.map(s=>[s.id,s]));
+  const read=id=>observation(d,id,2024).value;
+  assert.equal(model.complete,true);
+  assert.equal(by.taxes.start,by.wages.value);assert.equal(by.benefits.start,by.wages.value+by.taxes.value);
+  assert.equal(by.other.start+by.other.value,read('household_income'));
+  assert.equal(by.income.value,read('household_income'));assert.equal(by.spending.value,-read('household_consumption'));assert.equal(by.saving.value,read('household_saving'));
+  assert.equal(model.spentPer100,100*read('household_consumption')/(read('household_consumption')+read('household_saving')));
+  assert.equal(model.pension,read('household_consumption')+read('household_saving')-read('household_income'));
+});
+test('a household year with a missing line has no path, and a missing kind has no share',()=>{
+  const d=fixture();d.sector_accounts=d.sector_accounts.filter(r=>!(r.transaction==='D62'&&r.sector==='S14_S15'&&r.year===2024));
+  assert.deepEqual(householdModel(d,2024).steps,[]);assert.equal(householdModel(null,null).complete,false);
+  d.observations=d.observations.filter(r=>r.id!=='credit_transfers');
+  const kinds=Object.fromEntries(flowKinds(d,2024).map(k=>[k.id,k]));
+  assert.equal(kinds.payments.value,null);assert.equal(kinds.payments.ofGDP,null);
+  assert.equal(kinds.spending.value,7250000);assert.equal(kinds.spending.ofGDP,7250000/7500000);
+  assert.ok(flowKinds(null,null).every(k=>k.value===null&&k.ofGDP===null));
 });

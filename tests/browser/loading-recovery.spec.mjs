@@ -7,7 +7,7 @@ const injectedHead = nginx.match(/map \$host \$psd_head_inject\s*\{\s*default '(
 for (const [pageUrl, resource, ready] of [
   ["/comparison.html?lang=en", "**/data/compare-metrics.v1.json", "#compare-result .cmp-row"],
   ["/map.html?lang=en", "**/data/world-map.v1.json", ".map-canvas svg"],
-  ["/deep-dives/education/?lang=en", "**/data/education-deep-dive.v1.json*", "#capacity-body tr"],
+  ["/deep-dives/education/?lang=en", "**/data/education-deep-dive.v1.json*", "#capacity-benchmark-chart .capacity-benchmark-row"],
 ]) {
   test(`${pageUrl} renders while the production analytics script is stalled`, async ({ page }) => {
     let releaseAnalytics;

@@ -602,67 +602,30 @@ test("deep dives expose dedicated topic hierarchies for countries and capital ci
   const cardSources = await page.locator(".deep-card header > span").evaluateAll((spans) => spans.map((span) => span.textContent.trim()));
   expect(cardSources).toHaveLength(cardTopics.length);
   expect(cardSources.filter((source) => !source)).toEqual([]);
-  // Two shelves, in this order: cross-country comparisons first, then the reports
-  // that stay inside one country or city. Their theme clusters are the reading
-  // order the index promises, so a report cannot quietly move between them.
-  await expect(page.locator(".deep-shelf > .deep-section-heading h2")).toHaveText(["Compare countries", "Regional deep dives"]);
+  // Five topics, in this order. The Czech reports sit inside their topic and are marked.
   await expect(page.locator(".deep-cluster-heading h3")).toHaveText([
-    "Where the money goes",
-    "Where the money comes from",
-    "Economy, industry and trade",
-    "Society and the state",
-    "Czechia",
+    "Public services",
+    "Budgets, taxes and government",
+    "People and work",
+    "Economy and industry",
+    "Trade",
   ]);
-  // Education leads the first cluster (validate-site.mjs pins it ahead of transportation).
-  await expect(page.locator(".deep-card.available").first()).toContainText("Education");
-  // A regional report is single-jurisdiction and carries no country switch, so it
-  // must never be filed under the comparison shelf.
-  const regionalTopics = await page.locator("#regional .deep-card").evaluateAll(topicOf);
-  expect(regionalTopics).toEqual(["water-resilience", "budget-planner", "public-employment", "economic-flows"]);
-  const compareTopics = await page.locator("#compare .deep-card").evaluateAll(topicOf);
-  expect(compareTopics.filter((topic) => regionalTopics.includes(topic))).toEqual([]);
+  await expect(page.locator(".deep-card.available").first()).toContainText("Health");
+  const czechTopics = await page.locator('.deep-card[data-report-country="CZE"]').evaluateAll(topicOf);
+  expect(czechTopics).toEqual(["water-resilience", "budget-planner", "public-employment", "economic-flows"]);
   // The header menu and this index share the report registry.
   const reportsLink = page.locator('psd-site-header [data-global-nav="deep-dives"]');
   await expect(reportsLink.locator(".reports-menu-all")).toHaveAttribute("href", /deep-dives\/\?lang=en$/);
   await expect(reportsLink).toHaveClass(/active/);
   await page.goto("/deep-dives/capital-cities/?city=prague-cz&lang=en", { waitUntil: "load" });
-  await expect(page.locator("h1")).toContainText("Capital-city budgets and visitor load");
+  await expect(page.locator("h1")).toContainText("Prague hosts three times as many overnight guests per resident as Warsaw, with similar planned spending");
   await expect(page.locator("#capital-pressure-city")).toHaveValue("prague-cz");
-  await expect(page.locator(".capital-bubble-group")).toHaveCount(28);
-  await expect(page.locator("#capital-city-readout")).toContainText("Prague");
-  const functionalCount = Object.keys((await published(page, "country-functional-budgets")).countries).length;
-  await page.goto("/deep-dives/transportation/?code=CZE&lang=en", { waitUntil: "load" });
-  await expect(page.locator("#deep-dive-country")).toHaveValue("CZE");
-  // Every country with a series, plus the full profiles that have only transport figures.
-  expect(await page.locator("#deep-dive-country option").count()).toBeGreaterThanOrEqual(functionalCount);
-  await expect(page.locator(".transport-network-year")).toHaveCount(10);
-  await expect(page.locator(".transport-budget-detail")).toContainText("Budget anatomy");
-  await expect(page.locator(".transport-budget-legend > div")).toHaveCount(6);
-  await expect(page.locator(".transport-investment-trend span")).toHaveCount(10);
-  await expect(page.locator(".transport-budget-detail")).toContainText("291,427 mil.");
-  await expect(page.locator(".transport-comparison tbody tr")).toHaveCount(functionalCount);
-  await expect(page.locator(".transport-coverage-matrix tbody tr")).toHaveCount(functionalCount);
-  await expect(page.locator(".transport-coverage-audit")).toContainText("Public data and gaps");
-  await expect(page.locator(".transport-comparison tr.scope-exception")).toHaveCount(2);
-  await expect(page.locator(".transport-money-answers")).toContainText("What the money supports");
-  await expect(page.locator(".transport-money-answers")).toContainText("€6,800");
-  await expect(page.locator(".transport-money-answers")).toContainText("€56,700");
-  await expect(page.locator(".transport-money-answers")).toContainText("Not published with a usable common definition");
-  await expect(page.locator(".transport-performance-audit")).toContainText("Network, upkeep and use");
-  await expect(page.locator(".transport-infra-kpis")).toContainText("9,514 km");
-  await expect(page.locator(".transport-infra-money")).toHaveCount(4);
-  await expect(page.locator(".transport-infra-comparison tbody tr")).toHaveCount(17);
-  await expect(page.locator(".transport-project-list > article")).toHaveCount(3);
-  await page.locator("#deep-dive-country").selectOption("POL");
-  await expect(page).toHaveURL(/code=POL/);
-  await expect(page.locator("#deep-dive-country-name")).toHaveText("Poland");
-  await expect(page.locator(".transport-kpis")).toContainText("1,888 km");
-  await expect(page.locator(".transport-budget-detail")).toContainText("125,864 mil.");
+  await expect(page.locator("#capital-ranking .cap-row")).toHaveCount(28);
+  await expect(page.locator("#capital-ranking .is-selected")).toContainText("Prague");
 });
 
 // Each independently loaded report gets the standard test deadline and its own trace.
 for (const [route, sourceSelector, nextValue] of [
-  ["/deep-dives/transportation/?code=CZE&lang=en", "#deep-dive-country", "POL"],
   ["/deep-dives/health/?code=CZE&lang=en", "#deep-dive-country", "POL"],
   ["/deep-dives/ageing/?code=CZE&lang=en", "#deep-dive-country", "POL"],
   ["/deep-dives/revenue/?code=CZE&lang=en", "#deep-dive-country", "POL"],
@@ -673,13 +636,22 @@ for (const [route, sourceSelector, nextValue] of [
     await page.goto(route, { waitUntil: "load" });
     const rail = page.locator(".deep-topic-rail.has-sticky-filter");
     const stickySelect = rail.locator(".deep-sticky-filter select");
-    await expect(stickySelect).toBeVisible();
     await expect(stickySelect.locator("option")).not.toHaveCount(0);
 
-    await page.evaluate(() => window.scrollTo(0, Math.max(700, document.body.scrollHeight * 0.45)));
-    const railBox = await rail.boundingBox();
+    // A report may show only its own picker until that one is scrolled away.
+    // The bar sticks below the page header, which is taller than 130px once its menu wraps on a phone.
+    const limit = Math.max(130, ((await page.locator("psd-site-header header").boundingBox())?.height ?? 0) + 2);
+    await expect.poll(async () => {
+      await page.evaluate(() => window.scrollTo(0, Math.max(700, document.body.scrollHeight * 0.45)));
+      return (await rail.boundingBox())?.y;
+    }).toBeLessThan(limit);
+    await expect(stickySelect).toBeVisible();
+    // Once stuck, the bar sits directly under the page header, on every screen size.
+    await expect.poll(async () => {
+      const headerBox = await page.locator("psd-site-header .site-header").boundingBox();
+      return Math.abs((await rail.boundingBox()).y - headerBox.y - headerBox.height);
+    }).toBeLessThanOrEqual(1);
     const selectBox = await stickySelect.boundingBox();
-    expect(railBox?.y).toBeLessThan(130);
     expect(selectBox?.x).toBeGreaterThan((page.viewportSize()?.width ?? 0) * 0.45);
 
     await stickySelect.selectOption(nextValue);
@@ -698,10 +670,27 @@ test("ageing deep dive stays inside official projections and transparent arithme
   await expect(page.locator(".aging-table tbody tr")).toHaveCount(projected);
   await expect(page.locator("#aging-calculator-results")).toContainText("This is not a forecast of employment, pensions, healthcare costs, taxes or public debt");
   await expect(page.locator("#aging-calculator-results")).toContainText("5,936,188");
+  const finding = page.locator("#ageing-finding-root");
+  await expect(finding.locator("h2")).toHaveText("In 2025, Czechia had 2.8 people of working age (20–64) for each person aged 65+. By 2045 it is projected to have 2.0.");
+  await expect(finding.locator("[data-finding-why]")).toContainText("for every 100 people aged 20–64 there were 36 aged 65+ in 2025, and 50 are projected for 2045");
+  await expect(page.locator(".aging-result")).toContainText("2.0 people aged 20–64 for each person aged 65+");
+  await expect(page.locator('[data-chart-slug="ageing-old-age-ratio-countries"] [data-action="csv"]')).toBeVisible();
+  await expect(page.locator('[data-chart-slug="ageing-population-by-age"] [data-action="csv"]')).toBeVisible();
+  await expect(finding.locator(".aging-dot-grid").nth(1).locator("i")).toHaveCount(36);
+  await expect(finding.locator("[data-finding-dots] i.more")).toHaveCount(14);
+  await expect(page.locator(".aging-all")).not.toHaveAttribute("open", "");
+  await expect(page.locator(".aging-source-card").first()).toContainText("Czech Statistical Office projection 2023–2100, middle variant");
   await page.locator("#aging-boundary").fill("70");
   await expect(page.locator("#aging-boundary-output")).toHaveText("70+");
+  await expect(page.locator(".aging-result")).toContainText("aged 20–69 for each person aged 70+. Counting from 65, it would be 2.0.");
+  // Both sliders share one year, and the link keeps it.
   await page.locator("#aging-year").fill("2035");
   await expect(page.locator("#aging-year-output")).toHaveText("2035");
+  await expect(page.locator("#aging-finding-year")).toHaveValue("2035");
+  await expect(finding.locator("h2")).toContainText("By 2035 it is projected to have 2.5.");
+  await page.locator("#aging-year").dispatchEvent("change");
+  await expect(page).toHaveURL(/year=2035/);
+  await expect(page.locator("[data-comparison-year]")).toHaveText("2035");
   await page.locator("#deep-dive-country").selectOption("POL");
   await expect(page).toHaveURL(/code=POL/);
   await expect(page.locator("#deep-dive-country-name")).toHaveText("Poland");
@@ -1106,51 +1095,86 @@ test("state-owned enterprise catalogue includes the Czech inventory and handles 
   const {runInNewContext}=await import("node:vm");const modelContext={};
   runInNewContext(await readFile(new URL("../../lib/state-enterprise-model.js",import.meta.url),"utf8"),modelContext);
   const merged=modelContext.StateEnterpriseModel.merge(dataset,shard);
-  const revenueRows = merged.filter(row => row.source_revenue_m > 0);
+  const revenueRows = modelContext.StateEnterpriseModel.additive(merged.filter(row => row.source_revenue_m > 0));
   const total = revenueRows.reduce((sum,row)=>sum+row.source_revenue_m/dataset.fx.rates[row.currency]/1000,0);
   await page.goto("/deep-dives/state-owned-enterprises/?lang=en", { waitUntil: "load" });
-  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(revenueRows.length);
-  await expect(page.locator("#soe-map-total")).toContainText(`€${total.toFixed(1)} bn`);
-  await expect(page.locator("#soe-map-detail-name")).toHaveText("EDF Group");
-  await page.locator('[data-map-value="weighted"]').click();
-  await expect(page.locator("#soe-map-total")).toContainText(`€${revenueRows.filter(row=>row.ownership_pct!==null).reduce((sum,row)=>sum+row.source_revenue_m/dataset.fx.rates[row.currency]/1000*row.ownership_pct/100,0).toFixed(1)} bn`);
-  await page.locator('[data-map-group="sector"]').click();
-  await expect(page.locator("#soe-map .map-group-frame")).toHaveCount(new Set(revenueRows.filter(row=>row.ownership_pct>0).map(row=>row.sector)).size);
-  await page.locator("#soe-map-country").selectOption("SWE");
-  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(3);
-  await expect(page.locator("#soe-country")).toHaveValue("SWE");
-  await page.locator("#soe-map .map-company-link").first().click();
-  await expect(page.locator("#soe-map-detail-name")).not.toHaveText("EDF Group");
+  // First screen: the ten largest, with the reader's country pinned when it ranks lower.
+  await expect(page.locator("#soe-lead-list li")).toHaveCount(10);
+  await expect(page.locator("#soe-lead-list li").first()).toContainText("EDF Group");
+  await expect(page.locator("#soe-lead-list li").first()).toContainText("118.7");
+  await expect(page.locator("#soe-lead-own")).toContainText("ČEZ Group");
+  // The state's accounts and ČEZ's own report differ; the page must say so beside the ranking.
+  await expect(page.locator("#soe-lead-note")).toContainText("€13.7 bn");
+  await expect(page.locator("#soe-lead-facts li")).toHaveCount(11);
+  await page.locator("#soe-map-country").selectOption("CHE");
+  await expect(page.locator("#soe-lead-own")).toContainText("SBB");
+  await page.locator("#soe-map-country").selectOption("FRA");
+  await expect(page.locator("#soe-lead-own")).toBeEmpty();
+  await expect(page.locator("#soe-lead-list li.is-own")).toHaveCount(3);
   await page.locator("#soe-map-country").selectOption("all");
-  await expect(page.locator("#soe-body tr")).toHaveCount(merged.length);
-  await expect(page.locator("#soe-body tr").first()).toContainText("EDF Group");
-  await expect(page.locator("#soe-body tr").first()).toContainText("€118.7 bn");
-  await expect(page.locator("#soe-country-grid article")).toHaveCount(10);
-  await page.locator("#soe-country").selectOption("SWE");
+  // Countries are compared on the same basis: the three largest enterprises of each.
+  const eur = row => row.source_revenue_m/dataset.fx.rates[row.currency]/1000;
+  const sum = rows => rows.reduce((total,row)=>total+eur(row),0);
+  const byCountry = new Map();
+  for (const row of revenueRows.slice().sort((a,b)=>eur(b)-eur(a))) byCountry.set(row.country_code,[...(byCountry.get(row.country_code)||[]),row].slice(0,3));
+  const compared = [...byCountry.values()].flat();
+  await expect(page.locator("#soe-country-list > li")).toHaveCount(byCountry.size);
+  await expect(page.locator("#soe-country-list > li").first()).toContainText("France");
+  await expect(page.locator('#soe-country-list > li[data-code="CZE"] .soe-country-total')).toHaveText(sum(byCountry.get("CZE")).toFixed(1));
+  await expect(page.locator('#soe-country-list > li[data-code="CZE"]')).toHaveClass(/is-own/);
+  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(compared.length);
+  await expect(page.locator("#soe-map .map-group-frame")).toHaveCount(new Set(compared.map(row=>row.sector)).size);
+  await expect(page.locator("#soe-map-total")).toHaveText(`€${sum(compared).toFixed(1)} bn`);
+  await expect(page.locator("#soe-map-detail-name")).toHaveText("EDF Group");
+  const weighted = compared.filter(row=>row.ownership_pct!==null);
+  await page.locator('[data-map-value="weighted"]').click();
+  await expect(page.locator("#soe-map-total")).toHaveText(`€${weighted.reduce((total,row)=>total+eur(row)*row.ownership_pct/100,0).toFixed(1)} bn`);
+  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(weighted.length);
+  await page.locator('[data-map-value="revenue"]').click();
+  await page.locator('[data-map-group="country"]').click();
+  await expect(page.locator("#soe-map .map-group-frame")).toHaveCount(byCountry.size);
+  // A chosen country is marked everywhere; the comparison itself stays complete.
+  await page.locator("#soe-map-country").selectOption("SWE");
+  await expect(page.locator("#soe-country")).toHaveValue("SWE");
+  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(compared.length);
+  await expect(page.locator("#soe-map .map-company-link.is-own")).toHaveCount(3);
+  await expect(page.locator("#soe-map-detail-name")).toHaveText("Vattenfall AB");
+  await expect(page.locator("#soe-country-list > li.is-own")).toContainText("Sweden");
   await expect(page.locator("#soe-body tr")).toHaveCount(3);
   await expect(page.locator("#soe-body")).toContainText("Vattenfall");
+  await page.locator("#soe-map-country").selectOption("all");
+  await expect(page.locator("#soe-body tr")).toHaveCount(compared.length);
+  await expect(page.locator("#soe-body tr").first()).toContainText("EDF Group");
+  await expect(page.locator("#soe-body tr").first()).toContainText("€118.7 bn");
+  await page.locator("#soe-scope").selectOption("revenue");
+  await expect(page.locator("#soe-body tr")).toHaveCount(merged.filter(row=>row.source_revenue_m!==null).length);
+  await page.locator("#soe-scope").selectOption("all");
+  await expect(page.locator("#soe-body tr")).toHaveCount(merged.length);
   await page.locator("#soe-country").selectOption("CZE");
   await expect(page.locator("#soe-body tr")).toHaveCount(merged.filter(row=>row.country_code==="CZE").length);
-  await expect(page.locator("#soe-body")).toContainText("Dopravní podnik hl. m. Prahy");
   await expect(page.locator("#soe-body")).toContainText("Plzeňské městské dopravní podniky");
+  await expect(page.locator("#soe-body")).toContainText("České dráhy");
+  await expect(page.locator("#soe-body")).toContainText("Lesy České republiky");
+  await expect(page.locator("#soe-body")).not.toContainText("_");
   const dpp=page.locator("#soe-body tr").filter({hasText:"Dopravní podnik hl. m. Prahy"});
   await expect(dpp.locator("[data-history-slot]")).toBeEmpty();
   await dpp.locator("summary").click();
   await expect(dpp).toContainText("2025 · Individual accounts");
   await expect(dpp).toContainText("2024 · Individual accounts");
-  await expect(page.locator("#soe-body")).toContainText("České dráhy");
-  await expect(page.locator("#soe-body")).toContainText("Lesy České republiky");
   const missing = page.locator("#soe-body tr").filter({hasText:"CENDIS"});
   await expect(missing).toContainText("Not available");
   await expect(missing).not.toContainText("€0.0");
-  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(3);
-  await page.locator('[data-map-value="revenue"]').click();
-  await expect(page.locator("#soe-map .map-company-link")).toHaveCount(revenueRows.filter(row=>row.country_code==="CZE").length);
-  await page.locator("#soe-search").fill("CENDIS");
-  await expect(page.locator("#soe-body tr")).toHaveCount(1);
+  await expect(missing.locator(".soe-rank")).toHaveText("–");
   await page.locator("#soe-reset").click();
+  await expect(page.locator("#soe-body tr")).toHaveCount(compared.length);
+  // Search looks through every enterprise, whatever the "Show" filter says, and ignores accents.
+  await page.locator("#soe-search").fill("ceske drahy");
+  await expect(page.locator("#soe-body")).toContainText("České dráhy");
   await page.locator("#soe-search").fill("postal");
-  await expect(page.locator("#soe-body tr")).toHaveCount(3);
+  await expect(page.locator("#soe-body")).toContainText("U.S. Postal Service");
+  const download = page.waitForEvent("download");
+  await page.locator("#soe-download").click();
+  expect((await download).suggestedFilename()).toBe("state-owned-enterprises-2024.csv");
   await page.locator('[data-lang="cs"]').click();
   await expect(page).toHaveURL(/lang=cs/);
   // The Czech heading is authored in the page HTML and mirrored by the cs copy map in

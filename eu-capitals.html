@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-v2.css?v=20260822-brand">
   <link rel="stylesheet" href="chart-system.css?v=20260821-city-navigation">
-  <link rel="stylesheet" href="eu-capitals.css?v=20260824-budget-stages">
-  <script src="eu-capitals.js?v=20260918-chart-integrity" defer></script>
+  <link rel="stylesheet" href="eu-capitals.css?v=f032e4d0a199f01c8bbe22102a0b6b45c9a7ea7d6cff8b7763d5e82dda7d534d">
+  <script src="capital-city-groups.js?v=5d502ca653b74fa163892d246bb5863646548d8d0dc0167d62aa99a906bc02ad" defer></script><script src="eu-capitals.js?v=362367cb727efb89420ca8a3d3f4e9083401c398f996e7342f35bc2528c61e09" defer></script>
 
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 
   <main id="top">
     <section class="capital-consolidation-overview" aria-labelledby="consolidation-title">
-      <div><span class="kicker" data-i18n="consolidationKicker">Rozsah měst</span><h2 id="consolidation-title" data-i18n="consolidationTitle">Tři typy městských rozpočtů</h2><p data-i18n="consolidationCopy">Barva rozlišuje konsolidovaný městský celek, město se statutem regionu a samostatnou obec bez podřízených rozpočtů.</p></div>
+      <div><span class="kicker" data-i18n="consolidationKicker">Rozsah měst</span><h2 id="consolidation-title" data-i18n="consolidationTitle">Co který rozpočet platí</h2><p data-i18n="consolidationCopy">Města nemají stejné úkoly, proto výdaje srovnávejte jen uvnitř jednoho typu. Barva typu je i v tabulce.</p></div>
       <div class="consolidation-cards" id="consolidation-cards"></div>
     </section>
     <section class="capitals-hero">
@@ -84,7 +84,7 @@
       <div class="capital-method-grid">
         <article><b>01</b><h3 data-i18n="methodBudgetTitle">Rozpočtové plány</h3><p data-i18n="methodBudgetCopy">Nejširší oficiální plán výdajů dostupný k 20. srpnu 2026. Nejde o skutečné plnění; rok, stav a rozsah jsou v detailu města.</p></article>
         <article><b>02</b><h3 data-i18n="methodFxTitle">Přepočet měn</h3><p data-i18n="methodFxCopy">EUR hodnoty používají referenční kurzy ECB z 20. srpna 2026. Místní částka zůstává uložená beze změny.</p></article>
-        <article><b>03</b><h3 data-i18n="methodPopulationTitle">Obyvatelé</h3><p data-i18n="methodPopulationCopy">Nejnovější dostupný údaj Eurostatu. Rok a případné širší území „greater city“ zobrazujeme přímo u hodnoty.</p></article>
+        <article><b>03</b><h3 data-i18n="methodPopulationTitle">Obyvatelé</h3><p data-i18n="methodPopulationCopy">Kde známe počet obyvatel přesně pro území rozpočtu, používáme ho. Jinde jde o údaj Eurostatu, většinou za město s okolím. Osm počtů je z let 2013 až 2018 a jsou u hodnoty označené.</p></article>
         <article><b>04</b><h3 data-i18n="methodTourismTitle">Cestovní ruch</h3><p data-i18n="methodTourismCopy">Přenocování za rok 2024. Dublin a Londýn používají širší místní zdroje, proto jsou v detailu zvlášť označené.</p></article>
       </div>
     </section>

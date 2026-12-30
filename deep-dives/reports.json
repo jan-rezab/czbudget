@@ -27,237 +27,69 @@
       "en": "Interactive models"
     }
   },
-  "shelves": [
+  "topics": [
     {
-      "id": "compare",
-      "kicker": {
-        "cs": "Napříč zeměmi",
-        "en": "Across countries"
-      },
+      "id": "services",
       "title": {
-        "cs": "Srovnání zemí",
-        "en": "Compare countries"
+        "cs": "Veřejné služby",
+        "en": "Public services"
       },
       "intro": {
-        "en": "Follow a topic across borders, with original sources and coverage explained in each report.",
-        "cs": "Sledujte téma napříč zeměmi. Původní zdroje a rozsah dat najdete v každém reportu."
-      },
-      "clusters": [
-        {
-          "id": "spend",
-          "title": {
-            "cs": "Kam peníze jdou",
-            "en": "Where the money goes"
-          },
-          "intro": {
-            "cs": "Velké výdajové oblasti státu: kolik stojí, co za to je a jak se to mění.",
-            "en": "The state's large spending areas: what they cost, what they buy and how they change."
-          }
-        },
-        {
-          "id": "raise",
-          "title": {
-            "cs": "Odkud peníze jsou",
-            "en": "Where the money comes from"
-          },
-          "intro": {
-            "cs": "Daně, úrovně vlády a peníze, které přitékají z Evropské unie a odtékají do ní.",
-            "en": "Taxes, levels of government, and the money that flows to and from the European Union."
-          }
-        },
-        {
-          "id": "economy",
-          "title": {
-            "cs": "Ekonomika, průmysl a obchod",
-            "en": "Economy, industry and trade"
-          },
-          "intro": {
-            "cs": "Základna, ze které se veřejné rozpočty platí: výkon ekonomiky, výroba a zboží překračující hranice.",
-            "en": "The base that public budgets are paid from: economic performance, production and goods crossing borders."
-          }
-        },
-        {
-          "id": "society",
-          "title": {
-            "cs": "Společnost a stát",
-            "en": "Society and the state"
-          },
-          "intro": {
-            "cs": "Kdo v zemi žije, kdo jí vládne a co stát přímo vlastní nebo spravuje.",
-            "en": "Who lives in a country, who governs it, and what the state directly owns or runs."
-          }
-        }
-      ]
+        "cs": "Zdraví, školy, doprava, obrana a řeky: kolik stojí a co přinášejí.",
+        "en": "Health, schools, transport, defense and rivers: what they cost and what they deliver."
+      }
     },
     {
-      "id": "regional",
-      "kicker": {
-        "cs": "Jedna země, jedno město",
-        "en": "One country, one city"
-      },
+      "id": "budgets",
       "title": {
-        "cs": "Regionální reporty",
-        "en": "Regional deep dives"
+        "cs": "Rozpočty, daně a vláda",
+        "en": "Budgets, taxes and government"
       },
       "intro": {
-        "en": "A closer look at one country or city, down to the details behind its budget.",
-        "cs": "Bližší pohled na jednu zemi nebo město — až k detailům jejich rozpočtů."
+        "cs": "Odkud veřejné peníze přicházejí, jak velké jsou schodky a co vlády slíbily.",
+        "en": "Where public money comes from, how large deficits are and what governments promised."
+      }
+    },
+    {
+      "id": "people",
+      "title": {
+        "cs": "Lidé a práce",
+        "en": "People and work"
       },
-      "clusters": [
-        {
-          "id": "cz",
-          "title": {
-            "cs": "Česko",
-            "en": "Czechia"
-          },
-          "menu": {
-            "cs": "Regionální · Česko",
-            "en": "Regional · Czechia"
-          },
-          "intro": {
-            "cs": "Státní rozpočet a veřejný sektor v detailu.",
-            "en": "The state budget and public sector in detail."
-          }
-        },
-        {
-          "id": "us",
-          "title": {
-            "cs": "Spojené státy",
-            "en": "United States"
-          },
-          "menu": {
-            "cs": "Regionální · Spojené státy",
-            "en": "Regional · United States"
-          },
-          "intro": {
-            "cs": "Stejná struktura jako český report o penězích, jiná centrální banka.",
-            "en": "The same structure as the Czech money report, a different central bank."
-          }
-        }
-      ]
+      "intro": {
+        "cs": "Kde lidé pracují, jak se liší příjmy a jak obyvatelstvo stárne a stěhuje se.",
+        "en": "Where people work, how incomes differ, and how populations age and move."
+      }
+    },
+    {
+      "id": "economy",
+      "title": {
+        "cs": "Ekonomika a průmysl",
+        "en": "Economy and industry"
+      },
+      "intro": {
+        "cs": "Růst, továrny, státní podniky a peněžní toky v české ekonomice.",
+        "en": "Growth, factories, state-owned enterprises and money flows in the Czech economy."
+      }
+    },
+    {
+      "id": "trade",
+      "title": {
+        "cs": "Obchod",
+        "en": "Trade"
+      },
+      "intro": {
+        "cs": "Kdo co komu prodává: zboží, ropa a plyn, auta a obchod kolem Ruska.",
+        "en": "Who sells what to whom: goods, oil and gas, cars, and trade around Russia."
+      }
     }
   ],
   "reports": [
     {
-      "slug": "funding",
-      "type": "flows",
-      "key": "funding",
-      "shelf": "compare",
-      "cluster": "raise",
-      "href": "funding/",
-      "navPath": "deep-dives/funding/",
-      "badge": "5 zemí / countries",
-      "title": {
-        "cs": "Jak peníze dorazí ke službám",
-        "en": "How money reaches services"
-      },
-      "card": {
-        "cs": "Částky vstupující do rozpočtů a cesty přes prostředníky ke školám, péči, důchodům a dávkám.",
-        "en": "Amounts entering budgets and the intermediaries connecting schools, care, pensions and benefits."
-      },
-      "menu": {
-        "cs": "Od příjmů přes rozpočty ke službám",
-        "en": "From revenue through budgets to services"
-      },
-      "source": {
-        "cs": "MF ČR · Census · SSA · OECD · národní účty",
-        "en": "MF ČR · Census · SSA · OECD · national accounts"
-      },
-      "preview": {
-        "cs": "assets/report-previews/funding.cs.719e6ea7dd59.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/funding/?lang=cs#fund-budget-map",
-            "selector": "#fund-budget-map",
-            "capturedAt": "2026-09-27T07:47:50.765Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/funding/?lang=en#fund-budget-map",
-            "selector": "#fund-budget-map",
-            "capturedAt": "2026-09-27T07:41:43.283Z"
-          }
-        },
-        "en": "assets/report-previews/funding.en.bf562edce0cd.webp"
-      }
-    },
-    {
-      "slug": "water-resilience",
-      "type": "analysis",
-      "key": "waterResilience",
-      "shelf": "regional",
-      "cluster": "cz",
-      "href": "water-resilience/",
-      "navPath": "deep-dives/water-resilience/",
-      "badge": "Česko + Evropa / Czechia + Europe",
-      "title": {
-        "cs": "Voda v krajině",
-        "en": "Water in the landscape"
-      },
-      "card": {
-        "cs": "Peníze, dokončené projekty a měřené výsledky obnovy řek a mokřadů, s evropským srovnáním.",
-        "en": "Money, completed projects and measured results for river and wetland restoration, with European comparisons."
-      },
-      "menu": {
-        "cs": "Voda v krajině",
-        "en": "Water in the landscape"
-      },
-      "source": {
-        "cs": "MF ČR · AOPK · MŽP · evropské úřady",
-        "en": "Czech MF · AOPK · MŽP · European agencies"
-      },
-      "preview": {
-        "unavailable": true,
-        "reason": "New report; source-backed preview capture pending."
-      }
-    },
-    {
-      "slug": "education",
-      "type": "comparison",
-      "key": "education",
-      "shelf": "compare",
-      "cluster": "spend",
-      "href": "education/",
-      "navPath": "deep-dives/education/",
-      "badge": "1 / 48",
-      "title": {
-        "cs": "Školství",
-        "en": "Education"
-      },
-      "card": {
-        "cs": "Celý tok od ministerstva přes kraje a obce až k typům škol, bez dvojího započtení transferů.",
-        "en": "The full flow from ministry through regions and municipalities to school types, without double-counting transfers."
-      },
-      "menu": {
-        "cs": "Od ministerstva k typu školy",
-        "en": "From ministry to school type"
-      },
-      "source": {
-        "cs": "MŠMT · Eurostat · OECD",
-        "en": "MŠMT · Eurostat · OECD"
-      },
-      "preview": {
-        "cs": "assets/report-previews/education.cs.f3b074edf459.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/education/?lang=cs#education-level-chart",
-            "selector": "#education-level-chart",
-            "capturedAt": "2026-09-27T07:49:19.329Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/education/?lang=en#education-level-chart",
-            "selector": "#education-level-chart",
-            "capturedAt": "2026-09-27T07:49:10.243Z"
-          }
-        },
-        "en": "assets/report-previews/education.en.71719a20a5bb.webp"
-      }
-    },
-    {
       "slug": "health",
       "type": "comparison",
       "key": "health",
-      "shelf": "compare",
-      "cluster": "spend",
+      "topic": "services",
       "href": "health/?code=CZE",
       "navPath": "deep-dives/health/?code=CZE",
       "badge": "10 / 10",
@@ -295,11 +127,51 @@
       }
     },
     {
+      "slug": "education",
+      "type": "comparison",
+      "key": "education",
+      "topic": "services",
+      "href": "education/",
+      "navPath": "deep-dives/education/",
+      "badge": "1 / 48",
+      "title": {
+        "cs": "Školství",
+        "en": "Education"
+      },
+      "card": {
+        "cs": "Celý tok od ministerstva přes kraje a obce až k typům škol, bez dvojího započtení transferů.",
+        "en": "The full flow from ministry through regions and municipalities to school types, without double-counting transfers."
+      },
+      "menu": {
+        "cs": "Od ministerstva k typu školy",
+        "en": "From ministry to school type"
+      },
+      "source": {
+        "cs": "MŠMT · Eurostat · OECD",
+        "en": "MŠMT · Eurostat · OECD"
+      },
+      "preview": {
+        "cs": "assets/report-previews/education.cs.f3b074edf459.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/education/?lang=cs#education-level-chart",
+            "selector": "#education-level-chart",
+            "capturedAt": "2026-09-27T07:49:19.329Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/education/?lang=en#education-level-chart",
+            "selector": "#education-level-chart",
+            "capturedAt": "2026-09-27T07:49:10.243Z"
+          }
+        },
+        "en": "assets/report-previews/education.en.71719a20a5bb.webp"
+      }
+    },
+    {
       "slug": "transportation",
       "type": "comparison",
       "key": "transport",
-      "shelf": "compare",
-      "cluster": "spend",
+      "topic": "services",
       "href": "transportation/?code=CZE",
       "navPath": "deep-dives/transportation/?code=CZE",
       "badge": "10 / 10",
@@ -340,8 +212,7 @@
       "slug": "defense",
       "type": "comparison",
       "key": "defense",
-      "shelf": "compare",
-      "cluster": "spend",
+      "topic": "services",
       "href": "defense/?code=USA",
       "navPath": "deep-dives/defense/?code=USA",
       "badge": "17 / 17",
@@ -379,53 +250,81 @@
       }
     },
     {
-      "slug": "redistribution",
-      "type": "comparison",
-      "key": "redistribution",
-      "shelf": "compare",
-      "cluster": "spend",
-      "href": "redistribution/?code=CZE",
-      "navPath": "deep-dives/redistribution/?code=CZE",
-      "badge": "15 OECD",
+      "slug": "funding",
+      "type": "flows",
+      "key": "funding",
+      "topic": "services",
+      "href": "funding/",
+      "navPath": "deep-dives/funding/",
+      "badge": "5 zemí / countries",
       "title": {
-        "cs": "Daně, transfery a příjmová nerovnost",
-        "en": "Taxes, transfers and income inequality"
+        "cs": "Jak peníze dorazí ke službám",
+        "en": "How money reaches services"
       },
       "card": {
-        "cs": "Příjmová nerovnost před daněmi a transfery a po nich; chudoba a sociální výdaje zvlášť.",
-        "en": "Income inequality before and after taxes and transfers, with poverty and spending shown separately."
+        "cs": "Částky vstupující do rozpočtů a cesty přes prostředníky ke školám, péči, důchodům a dávkám.",
+        "en": "Amounts entering budgets and the intermediaries connecting schools, care, pensions and benefits."
       },
       "menu": {
-        "cs": "Nerovnost před daněmi a po nich",
-        "en": "Inequality before and after taxes"
+        "cs": "Od příjmů přes rozpočty ke službám",
+        "en": "From revenue through budgets to services"
       },
       "source": {
-        "cs": "OECD",
-        "en": "OECD"
+        "cs": "MF ČR · Census · SSA · OECD · národní účty",
+        "en": "MF ČR · Census · SSA · OECD · national accounts"
       },
       "preview": {
-        "cs": "assets/report-previews/redistribution.cs.f4dcb47708f1.webp",
+        "cs": "assets/report-previews/funding.cs.719e6ea7dd59.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/redistribution/?code=CZE&lang=cs#bridge",
-            "selector": "[data-oecd-chart=\"redistribution_bridge\"]",
-            "capturedAt": "2026-09-27T07:43:45.875Z"
+            "url": "https://publicspendingdata.org/deep-dives/funding/?lang=cs#fund-budget-map",
+            "selector": "#fund-budget-map",
+            "capturedAt": "2026-09-27T07:47:50.765Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/redistribution/?code=CZE&lang=en#bridge",
-            "selector": "[data-oecd-chart=\"redistribution_bridge\"]",
-            "capturedAt": "2026-09-27T07:36:23.432Z"
+            "url": "https://publicspendingdata.org/deep-dives/funding/?lang=en#fund-budget-map",
+            "selector": "#fund-budget-map",
+            "capturedAt": "2026-09-27T07:41:43.283Z"
           }
         },
-        "en": "assets/report-previews/redistribution.en.42a862a8ba6d.webp"
+        "en": "assets/report-previews/funding.en.bf562edce0cd.webp"
+      }
+    },
+    {
+      "slug": "water-resilience",
+      "type": "analysis",
+      "key": "waterResilience",
+      "topic": "services",
+      "country": "CZE",
+      "href": "water-resilience/",
+      "navPath": "deep-dives/water-resilience/",
+      "badge": "Česko + Evropa / Czechia + Europe",
+      "title": {
+        "cs": "Voda v krajině",
+        "en": "Water in the landscape"
+      },
+      "card": {
+        "cs": "Peníze, dokončené projekty a měřené výsledky obnovy řek a mokřadů, s evropským srovnáním.",
+        "en": "Money, completed projects and measured results for river and wetland restoration, with European comparisons."
+      },
+      "menu": {
+        "cs": "Voda v krajině",
+        "en": "Water in the landscape"
+      },
+      "source": {
+        "cs": "MF ČR · AOPK · MŽP · evropské úřady",
+        "en": "Czech MF · AOPK · MŽP · European agencies"
+      },
+      "preview": {
+        "unavailable": true,
+        "reason": "New report; source-backed preview capture pending."
       }
     },
     {
       "slug": "revenue",
       "type": "flows",
       "key": "revenue",
-      "shelf": "compare",
-      "cluster": "raise",
+      "topic": "budgets",
       "href": "revenue/?code=CZE",
       "navPath": "deep-dives/revenue/?code=CZE",
       "badge": "10 / 10",
@@ -434,8 +333,8 @@
         "en": "Where the state gets its money"
       },
       "card": {
-        "cs": "Daňový mix, úrovně vlády, vývoj v krizích a cesta k obecním transferům.",
-        "en": "The tax mix, government levels, behaviour in downturns and the path to municipal transfers."
+        "cs": "Které daně stát vybírá, která úroveň vlády je dostane a kolik z nich jde obcím.",
+        "en": "Which taxes the state collects, which level of government receives them and how much reaches municipalities."
       },
       "menu": {
         "cs": "Daně, úrovně vlády a transfery",
@@ -466,8 +365,7 @@
       "slug": "tax-burden",
       "type": "comparison",
       "key": "taxBurden",
-      "shelf": "compare",
-      "cluster": "raise",
+      "topic": "budgets",
       "href": "tax-burden/?code=CZE",
       "navPath": "deep-dives/tax-burden/?code=CZE",
       "badge": "15 / 17",
@@ -505,53 +403,10 @@
       }
     },
     {
-      "slug": "eu-budget",
-      "type": "flows",
-      "key": "euBudget",
-      "shelf": "compare",
-      "cluster": "raise",
-      "href": "eu-budget/?code=CZE",
-      "navPath": "deep-dives/eu-budget/?code=CZE",
-      "badge": "27 / 27",
-      "title": {
-        "cs": "Peníze mezi zeměmi a EU",
-        "en": "Money between countries and the EU"
-      },
-      "card": {
-        "cs": "Přiřazené výdaje, národní příspěvky a vysvětlení, proč nejde o jeden řádek státního rozpočtu.",
-        "en": "Attributed spending, national contributions and why they are not a single national-budget line."
-      },
-      "menu": {
-        "cs": "27 zemí, příspěvky a přiřazené výdaje",
-        "en": "27 countries, contributions and attributed spending"
-      },
-      "source": {
-        "cs": "Evropská komise",
-        "en": "European Commission"
-      },
-      "preview": {
-        "cs": "assets/report-previews/eu-budget.cs.ed2bddd86fca.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/eu-budget/?code=CZE&lang=cs#eu-history-chart",
-            "selector": "#eu-history-chart",
-            "capturedAt": "2026-09-27T07:42:46.297Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/eu-budget/?code=CZE&lang=en#eu-history-chart",
-            "selector": "#eu-history-chart",
-            "capturedAt": "2026-09-27T07:35:14.616Z"
-          }
-        },
-        "en": "assets/report-previews/eu-budget.en.68968acce6e5.webp"
-      }
-    },
-    {
       "slug": "deficits",
       "type": "trends",
       "key": "deficits",
-      "shelf": "compare",
-      "cluster": "raise",
+      "topic": "budgets",
       "href": "deficits/",
       "navPath": "deep-dives/deficits/",
       "badge": "197 zemí / countries",
@@ -592,11 +447,175 @@
       "listing": "reports"
     },
     {
+      "slug": "eu-budget",
+      "type": "flows",
+      "key": "euBudget",
+      "topic": "budgets",
+      "href": "eu-budget/?code=CZE",
+      "navPath": "deep-dives/eu-budget/?code=CZE",
+      "badge": "27 / 27",
+      "title": {
+        "cs": "Peníze mezi zeměmi a EU",
+        "en": "Money between countries and the EU"
+      },
+      "card": {
+        "cs": "Přiřazené výdaje, národní příspěvky a vysvětlení, proč nejde o jeden řádek státního rozpočtu.",
+        "en": "Attributed spending, national contributions and why they are not a single national-budget line."
+      },
+      "menu": {
+        "cs": "27 zemí, příspěvky a přiřazené výdaje",
+        "en": "27 countries, contributions and attributed spending"
+      },
+      "source": {
+        "cs": "Evropská komise",
+        "en": "European Commission"
+      },
+      "preview": {
+        "cs": "assets/report-previews/eu-budget.cs.ed2bddd86fca.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/eu-budget/?code=CZE&lang=cs#eu-history-chart",
+            "selector": "#eu-history-chart",
+            "capturedAt": "2026-09-27T07:42:46.297Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/eu-budget/?code=CZE&lang=en#eu-history-chart",
+            "selector": "#eu-history-chart",
+            "capturedAt": "2026-09-27T07:35:14.616Z"
+          }
+        },
+        "en": "assets/report-previews/eu-budget.en.68968acce6e5.webp"
+      }
+    },
+    {
+      "slug": "capital-cities",
+      "type": "comparison",
+      "key": "capitalCities",
+      "topic": "budgets",
+      "href": "capital-cities/?city=prague-cz",
+      "navPath": "deep-dives/capital-cities/?city=prague-cz",
+      "badge": "28 / 28",
+      "title": {
+        "cs": "Hlavní města",
+        "en": "Capital cities"
+      },
+      "card": {
+        "cs": "Rozpočtové plány hlavních měst, návštěvnost a srovnání ve skupinách podobných měst.",
+        "en": "Capital-city budget plans, visitor numbers and comparisons within groups of similar cities."
+      },
+      "menu": {
+        "cs": "Rozpočty, obyvatelé a turistický tlak",
+        "en": "Budget plans, residents and visitor pressure"
+      },
+      "source": {
+        "cs": "Oficiální rozpočty měst · Eurostat",
+        "en": "Official city budgets · Eurostat"
+      },
+      "preview": {
+        "cs": "assets/report-previews/capital-cities.cs.0e428a2f834e.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/capital-cities/?city=prague-cz&lang=cs#capital-bubble-chart",
+            "selector": "#capital-bubble-chart",
+            "capturedAt": "2026-09-27T07:43:49.812Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/capital-cities/?city=prague-cz&lang=en#capital-bubble-chart",
+            "selector": "#capital-bubble-chart",
+            "capturedAt": "2026-09-27T07:36:30.671Z"
+          }
+        },
+        "en": "assets/report-previews/capital-cities.en.0b1ef54f2e25.webp"
+      }
+    },
+    {
+      "slug": "european-politics",
+      "type": "explorer",
+      "key": "politics",
+      "topic": "budgets",
+      "href": "european-politics/?code=CZE",
+      "navPath": "deep-dives/european-politics/?code=CZE",
+      "badge": "10 / 10",
+      "title": {
+        "cs": "Sliby vlád a veřejný dluh",
+        "en": "Government promises and public debt"
+      },
+      "card": {
+        "cs": "Kdo vládl, co slíbil a jak se vyvíjelo HDP a dluh v původním benchmarku deseti zemí.",
+        "en": "Who governed, what they promised and how GDP and debt evolved across the original ten-country benchmark."
+      },
+      "menu": {
+        "cs": "Vlády, programy a ekonomika",
+        "en": "Governments, programmes and the economy"
+      },
+      "source": {
+        "cs": "Vládní programy · IMF WEO",
+        "en": "Government programmes · IMF WEO"
+      },
+      "preview": {
+        "cs": "assets/report-previews/european-politics.cs.1428cf17e31a.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/european-politics/?code=CZE&lang=cs#chart-container",
+            "selector": "#chart-container",
+            "capturedAt": "2026-09-27T07:43:48.693Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/european-politics/?code=CZE&lang=en#chart-container",
+            "selector": "#chart-container",
+            "capturedAt": "2026-09-27T07:36:26.969Z"
+          }
+        },
+        "en": "assets/report-previews/european-politics.en.a1c3f1e4134d.webp"
+      }
+    },
+    {
+      "slug": "budget-planner",
+      "type": "model",
+      "key": "budgetPlanner",
+      "topic": "budgets",
+      "country": "CZE",
+      "href": "budget-planner/",
+      "navPath": "deep-dives/budget-planner/",
+      "badge": "2027 / MF",
+      "title": {
+        "cs": "Plánovač rozpočtu 2027",
+        "en": "2027 budget planner"
+      },
+      "card": {
+        "cs": "Projděte návrh podle funkcí, změňte výdaje nebo příjmy a sledujte dopad na schodek.",
+        "en": "Explore the proposal by function, change expenditure or revenue and see the effect on the deficit."
+      },
+      "menu": {
+        "cs": "Změňte návrh a sledujte schodek",
+        "en": "Change the proposal and track the deficit"
+      },
+      "source": {
+        "cs": "Ministerstvo financí ČR",
+        "en": "Czech Ministry of Finance"
+      },
+      "preview": {
+        "cs": "assets/report-previews/budget-planner.cs.49e87d2975b2.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/budget-planner/?lang=cs#budget-treemap",
+            "selector": "#budget-treemap",
+            "capturedAt": "2026-09-27T07:43:51.579Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/budget-planner/?lang=en#budget-treemap",
+            "selector": "#budget-treemap",
+            "capturedAt": "2026-09-27T07:36:44.954Z"
+          }
+        },
+        "en": "assets/report-previews/budget-planner.en.11c077d3bc00.webp"
+      }
+    },
+    {
       "slug": "job-market",
       "type": "explorer",
       "key": "jobMarket",
-      "shelf": "compare",
-      "cluster": "economy",
+      "topic": "people",
       "href": "job-market/?country=USA",
       "navPath": "deep-dives/job-market/?country=USA",
       "badge": "6 zemí / countries · 2024",
@@ -634,377 +653,93 @@
       }
     },
     {
-      "slug": "economy",
-      "type": "analysis",
-      "key": "economy",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "economy/?code=CZE",
-      "navPath": "deep-dives/economy/?code=CZE",
-      "badge": "217 / 4",
-      "title": {
-        "cs": "Ekonomika v kontextu",
-        "en": "Economy in context"
-      },
-      "card": {
-        "cs": "Globální dlouhé řady, hospodářský cyklus, pokrytí a datový kontrakt pro další ekonometrické reporty.",
-        "en": "Global long-run series, the economic cycle, coverage and a reusable contract for econometric reporting."
-      },
-      "menu": {
-        "cs": "Dlouhé řady, cyklus a fiskální kontext",
-        "en": "Long-run series, the cycle and fiscal context"
-      },
-      "source": {
-        "cs": "World Bank · IMF · OECD",
-        "en": "World Bank · IMF · OECD"
-      },
-      "preview": {
-        "cs": "assets/report-previews/economy.cs.7729a5a50213.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/economy/?code=CZE&lang=cs#explorer-chart",
-            "selector": "#explorer-chart",
-            "capturedAt": "2026-09-27T07:42:48.434Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/economy/?code=CZE&lang=en#explorer-chart",
-            "selector": "#explorer-chart",
-            "capturedAt": "2026-09-27T07:35:18.147Z"
-          }
-        },
-        "en": "assets/report-previews/economy.en.00edc485c235.webp"
-      }
-    },
-    {
-      "slug": "industry",
+      "slug": "public-employment",
       "type": "trends",
-      "key": "industry",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "industry/?code=CZE&channel=eurostat",
-      "navPath": "deep-dives/industry/?code=CZE&channel=eurostat",
-      "badge": "2010–2026",
+      "key": "publicEmployment",
+      "topic": "people",
+      "country": "CZE",
+      "href": "public-employment/",
+      "navPath": "deep-dives/public-employment/",
+      "badge": "2015–2024",
       "title": {
-        "cs": "Průmysl měsíc po měsíci",
-        "en": "Industry month by month"
+        "cs": "Veřejná zaměstnanost",
+        "en": "Public employment"
       },
       "card": {
-        "cs": "Která odvětví rostou a která klesají. Měsíce, roční souhrny a dohledatelné národní i evropské zdroje.",
-        "en": "Which sectors grow and which contract. Monthly trends, annual summaries, and traceable national and European sources."
+        "cs": "Kolik lidí pracuje pro stát, školy, nemocnice a veřejné firmy a jak se to za deset let změnilo.",
+        "en": "How many people work for government, schools, hospitals and public companies, and how that changed over ten years."
       },
       "menu": {
-        "cs": "Odvětví, měsíční a roční vývoj",
-        "en": "Sectors, monthly and annual trends"
+        "cs": "Úřady, školy, nemocnice a veřejné firmy",
+        "en": "Government, schools, hospitals and public corporations"
       },
       "source": {
-        "cs": "Eurostat · národní statistiky",
-        "en": "Eurostat · national statistics"
+        "cs": "ČSÚ · MŠMT · OECD",
+        "en": "ČSÚ · MŠMT · OECD"
       },
       "preview": {
-        "cs": "assets/report-previews/industry.cs.81c55a2a468d.webp",
+        "cs": "assets/report-previews/public-employment.cs.05b6aa70c1ec.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/industry/?code=CZE&channel=eurostat&lang=cs#industry-ranked-chart",
-            "selector": "#industry-ranked-chart",
-            "capturedAt": "2026-09-27T07:47:53.181Z"
+            "url": "https://publicspendingdata.org/deep-dives/public-employment/?lang=cs#employment-history-chart",
+            "selector": "#employment-history-chart",
+            "capturedAt": "2026-09-27T07:43:52.739Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/industry/?code=CZE&channel=eurostat&lang=en#industry-ranked-chart",
-            "selector": "#industry-ranked-chart",
-            "capturedAt": "2026-09-27T07:41:54.774Z"
+            "url": "https://publicspendingdata.org/deep-dives/public-employment/?lang=en#employment-history-chart",
+            "selector": "#employment-history-chart",
+            "capturedAt": "2026-09-27T07:36:46.202Z"
           }
         },
-        "en": "assets/report-previews/industry.en.ba240d0f3377.webp"
+        "en": "assets/report-previews/public-employment.en.533d92371b18.webp"
       }
     },
     {
-      "slug": "industrial-diagnostics",
-      "type": "analysis",
-      "key": "industrialDiagnostics",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "industry/diagnostics/",
-      "navPath": "deep-dives/industry/diagnostics/",
-      "badge": "120 datasets",
+      "slug": "redistribution",
+      "type": "comparison",
+      "key": "redistribution",
+      "topic": "people",
+      "href": "redistribution/?code=CZE",
+      "navPath": "deep-dives/redistribution/?code=CZE",
+      "badge": "15 OECD",
       "title": {
-        "cs": "Uvnitř průmyslu",
-        "en": "Inside industry"
+        "cs": "Daně, transfery a příjmová nerovnost",
+        "en": "Taxes, transfers and income inequality"
       },
       "card": {
-        "cs": "Firemní přebytek a investice, kapacity, výrobní objemy a konkrétní výrobky. Data Eurostatu od roku 2010.",
-        "en": "Business earnings and investment, factory capacity, real output and individual products. Eurostat data since 2010."
+        "cs": "Příjmová nerovnost před daněmi a transfery a po nich; chudoba a sociální výdaje zvlášť.",
+        "en": "Income inequality before and after taxes and transfers, with poverty and spending shown separately."
       },
       "menu": {
-        "cs": "Investice, kapacity, výrobky a řetězce",
-        "en": "Investment, capacity, products and value chains"
+        "cs": "Nerovnost před daněmi a po nich",
+        "en": "Inequality before and after taxes"
       },
       "source": {
-        "cs": "Eurostat",
-        "en": "Eurostat"
+        "cs": "OECD",
+        "en": "OECD"
       },
       "preview": {
-        "cs": "assets/report-previews/industrial-diagnostics.cs.7d93000817b3.webp",
+        "cs": "assets/report-previews/redistribution.cs.f4dcb47708f1.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/industry/diagnostics/?lang=cs#investment-chart",
-            "selector": "#investment-chart",
-            "capturedAt": "2026-09-27T07:42:54.099Z"
+            "url": "https://publicspendingdata.org/deep-dives/redistribution/?code=CZE&lang=cs#bridge",
+            "selector": "[data-oecd-chart=\"redistribution_bridge\"]",
+            "capturedAt": "2026-09-27T07:43:45.875Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/industry/diagnostics/?lang=en#investment-chart",
-            "selector": "#investment-chart",
-            "capturedAt": "2026-09-27T07:35:21.883Z"
+            "url": "https://publicspendingdata.org/deep-dives/redistribution/?code=CZE&lang=en#bridge",
+            "selector": "[data-oecd-chart=\"redistribution_bridge\"]",
+            "capturedAt": "2026-09-27T07:36:23.432Z"
           }
         },
-        "en": "assets/report-previews/industrial-diagnostics.en.b16bf412e20b.webp"
+        "en": "assets/report-previews/redistribution.en.42a862a8ba6d.webp"
       }
-    },
-    {
-      "slug": "trade",
-      "type": "explorer",
-      "key": "trade",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "trade/?code=DEU",
-      "navPath": "deep-dives/trade/?code=DEU",
-      "badge": "UN / BQ",
-      "title": {
-        "cs": "Zahraniční obchod",
-        "en": "Foreign trade"
-      },
-      "card": {
-        "cs": "Dovoz, vývoz, obchodní bilance, partneři a zboží v interaktivním průzkumníku UN Comtrade.",
-        "en": "Imports, exports, the trade balance, partners and goods in an interactive UN Comtrade explorer."
-      },
-      "menu": {
-        "cs": "Dovoz, vývoz, partneři a zboží",
-        "en": "Imports, exports, partners and goods"
-      },
-      "source": {
-        "cs": "UN Comtrade",
-        "en": "UN Comtrade"
-      },
-      "preview": {
-        "cs": "assets/report-previews/trade.cs.b93655b07974.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/trade/?code=DEU&lang=cs#trade-annual-explorer",
-            "selector": "#trade-annual-explorer",
-            "capturedAt": "2026-09-27T07:42:56.163Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/trade/?code=DEU&lang=en#trade-annual-explorer",
-            "selector": "#trade-annual-explorer",
-            "capturedAt": "2026-09-27T07:35:23.903Z"
-          }
-        },
-        "en": "assets/report-previews/trade.en.1bbb28850855.webp"
-      }
-    },
-    {
-      "slug": "energy-trade",
-      "type": "explorer",
-      "key": "energyTrade",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "energy-trade/",
-      "navPath": "deep-dives/energy-trade/",
-      "badge": "HS6 · A/M",
-      "title": {
-        "cs": "Světový obchod s ropou a plynem",
-        "en": "World oil and gas trade"
-      },
-      "card": {
-        "cs": "Mapa dovozu surové ropy, LNG a zemního plynu od vykázaného původu k trhu, ročně i měsíčně.",
-        "en": "A map of crude petroleum, LNG and natural-gas imports from reported origin to market, annually and monthly."
-      },
-      "menu": {
-        "cs": "Surová ropa, LNG a zemní plyn",
-        "en": "Crude petroleum, LNG and natural gas"
-      },
-      "source": {
-        "cs": "UN Comtrade",
-        "en": "UN Comtrade"
-      },
-      "preview": {
-        "unavailable": true,
-        "reason": "The published energy-periods endpoint returned HTTP 502 during capture on 2026-09-27."
-      }
-    },
-    {
-      "slug": "russia-trade",
-      "type": "explorer",
-      "key": "russiaTrade",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "russia-trade/",
-      "navPath": "deep-dives/russia-trade/",
-      "badge": "2014–2025 · M 2024+",
-      "title": {
-        "cs": "Obchod kolem Ruska",
-        "en": "Trade around Russia"
-      },
-      "card": {
-        "cs": "Všichni dodavatelé Kazachstánu a Kyrgyzstánu. Roční a měsíční obchod, výrobkové vazby a vývoz do Ruska.",
-        "en": "All suppliers to Kazakhstan and Kyrgyzstan. Annual and monthly trade, product dependencies and exports to Russia."
-      },
-      "menu": {
-        "cs": "Obchod kolem Ruska",
-        "en": "Trade around Russia"
-      },
-      "source": {
-        "cs": "UN Comtrade",
-        "en": "UN Comtrade"
-      },
-      "preview": {
-        "cs": "assets/report-previews/russia-trade.cs.c5009447a1b8.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/russia-trade/?lang=cs#rt-map",
-            "selector": "#rt-map",
-            "capturedAt": "2026-09-27T07:43:02.265Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/russia-trade/?lang=en#rt-map",
-            "selector": "#rt-map",
-            "capturedAt": "2026-09-27T07:35:42.003Z"
-          }
-        },
-        "en": "assets/report-previews/russia-trade.en.1f6b17309368.webp"
-      }
-    },
-    {
-      "slug": "automotive",
-      "type": "explorer",
-      "key": "automotive",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "automotive/",
-      "navPath": "deep-dives/automotive/",
-      "badge": "HS6 · M",
-      "title": {
-        "cs": "Automobilový průmysl",
-        "en": "Automotive"
-      },
-      "card": {
-        "cs": "USA, EU, Čína a zbytek světa. Měsíční obchod s osobními a lehkými vozidly, těžkými nákladními vozidly a autodíly.",
-        "en": "US, EU, China and rest of world. Monthly trade in passenger and light vehicles, heavy trucks and auto parts."
-      },
-      "menu": {
-        "cs": "Vozidla, nákladní auta a díly měsíčně",
-        "en": "Vehicles, heavy trucks and parts, monthly"
-      },
-      "source": {
-        "cs": "UN Comtrade",
-        "en": "UN Comtrade"
-      },
-      "preview": {
-        "cs": "assets/report-previews/automotive.cs.ffa15b5359c0.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/automotive/?lang=cs#auto-charts",
-            "selector": "#auto-charts > :first-child",
-            "capturedAt": "2026-09-27T07:47:55.307Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/automotive/?lang=en#auto-charts",
-            "selector": "#auto-charts > :first-child",
-            "capturedAt": "2026-09-27T07:42:06.685Z"
-          }
-        },
-        "en": "assets/report-previews/automotive.en.a1f840fe084e.webp"
-      }
-    },
-    {
-      "slug": "product-markets",
-      "type": "explorer",
-      "key": "productMarkets",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "product-markets/",
-      "navPath": "deep-dives/product-markets/",
-      "badge": "HS6 / BQ",
-      "title": {
-        "cs": "Globální produktové trhy",
-        "en": "Global product markets"
-      },
-      "card": {
-        "cs": "Sledujte chytré telefony, vozidla, léčiva, čipy a baterie od vykázaného původu až po dovozní trh.",
-        "en": "Follow smartphones, vehicles, medicines, chips and batteries from reported origin to importing market."
-      },
-      "menu": {
-        "cs": "HS6 původ, dovozní trhy a bilaterální toky",
-        "en": "HS6 origins, import markets and bilateral flows"
-      },
-      "source": {
-        "cs": "UN Comtrade",
-        "en": "UN Comtrade"
-      },
-      "preview": {
-        "cs": "assets/report-previews/product-markets.cs.416aa2f1aa56.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/product-markets/?lang=cs#product-flow",
-            "selector": "#product-flow",
-            "capturedAt": "2026-09-27T07:43:03.275Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/product-markets/?lang=en#product-flow",
-            "selector": "#product-flow",
-            "capturedAt": "2026-09-27T07:35:46.361Z"
-          }
-        },
-        "en": "assets/report-previews/product-markets.en.f2d611b63cfc.webp"
-      }
-    },
-    {
-      "slug": "digital-spillover",
-      "key": "digitalSpillover",
-      "shelf": "compare",
-      "cluster": "economy",
-      "href": "digital-spillover/",
-      "navPath": "deep-dives/digital-spillover/",
-      "badge": "10 / 10",
-      "title": {
-        "cs": "Kdo si ponechá digitální ekonomiku?",
-        "en": "Who keeps the digital economy?"
-      },
-      "card": {
-        "cs": "Deset ekonomik pod stejnými předpoklady: modelovaný únik, domácí reinvestice a citlivost bez falešné přesnosti.",
-        "en": "Ten economies under the same assumptions: modelled leakage, domestic reinvestment and sensitivity without false precision."
-      },
-      "menu": {
-        "cs": "Model: 10 zemí, únik a reinvestice",
-        "en": "Model: 10 countries, leakage and reinvestment"
-      },
-      "source": {
-        "cs": "Scénářový model · World Bank · IMF",
-        "en": "Scenario model · World Bank · IMF"
-      },
-      "preview": {
-        "cs": "assets/report-previews/digital-spillover.cs.149af25636a0.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/digital-spillover/?lang=cs#digital-country-bars",
-            "selector": "#digital-country-bars",
-            "capturedAt": "2026-09-27T07:47:53.716Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/digital-spillover/?lang=en#digital-country-bars",
-            "selector": "#digital-country-bars",
-            "capturedAt": "2026-09-27T07:42:00.728Z"
-          }
-        },
-        "en": "assets/report-previews/digital-spillover.en.2c521140a1e4.webp"
-      },
-      "listing": "stories"
     },
     {
       "slug": "ageing",
       "type": "trends",
       "key": "ageing",
-      "shelf": "compare",
-      "cluster": "society",
+      "topic": "people",
       "href": "ageing/?code=CZE",
       "navPath": "deep-dives/ageing/?code=CZE",
       "badge": "10 / 10",
@@ -1045,8 +780,7 @@
       "slug": "migration",
       "type": "trends",
       "key": "migration",
-      "shelf": "compare",
-      "cluster": "society",
+      "topic": "people",
       "href": "migration/",
       "navPath": "deep-dives/migration/",
       "badge": "33 / 33",
@@ -1084,53 +818,175 @@
       }
     },
     {
-      "slug": "european-politics",
-      "type": "explorer",
-      "key": "politics",
-      "shelf": "compare",
-      "cluster": "society",
-      "href": "european-politics/?code=CZE",
-      "navPath": "deep-dives/european-politics/?code=CZE",
-      "badge": "10 / 10",
+      "slug": "rosling",
+      "type": "model",
+      "key": "rosling",
+      "topic": "people",
+      "href": "rosling/",
+      "navPath": "deep-dives/rosling/",
+      "badge": "7 views / pohledů",
       "title": {
-        "cs": "Evropská politika",
-        "en": "European politics"
+        "cs": "Zdraví a bohatství: pocta Hansi Roslingovi",
+        "en": "Health and wealth: a tribute to Hans Rosling"
       },
       "card": {
-        "cs": "Kdo vládl, co slíbil a jak se vyvíjelo HDP a dluh v původním benchmarku deseti zemí.",
-        "en": "Who governed, what they promised and how GDP and debt evolved across the original ten-country benchmark."
-      },
-      "menu": {
-        "cs": "Vlády, programy a ekonomika",
-        "en": "Governments, programmes and the economy"
+        "cs": "Sedm vzdělávacích pohledů na zdraví, prosperitu, výdaje, rozdělení, populaci a běžný život.",
+        "en": "Seven educational views of health, prosperity, spending, distributions, population and everyday life."
       },
       "source": {
-        "cs": "Vládní programy · IMF WEO",
-        "en": "Government programmes · IMF WEO"
+        "cs": "IMF · World Bank · OSN · OECD · ČSSZ",
+        "en": "IMF · World Bank · UN · OECD · ČSSZ"
+      },
+      "menu": {
+        "cs": "Sedm interaktivních vzdělávacích pohledů",
+        "en": "Seven interactive educational views"
       },
       "preview": {
-        "cs": "assets/report-previews/european-politics.cs.1428cf17e31a.webp",
+        "cs": "assets/report-previews/rosling.cs.7c8f7e9904f0.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/european-politics/?code=CZE&lang=cs#chart-container",
-            "selector": "#chart-container",
-            "capturedAt": "2026-09-27T07:43:48.693Z"
+            "url": "https://publicspendingdata.org/deep-dives/rosling/?lang=cs#rosling-health-wealth",
+            "selector": "#rosling-health-wealth",
+            "capturedAt": "2026-09-27T07:43:55.772Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/european-politics/?code=CZE&lang=en#chart-container",
-            "selector": "#chart-container",
-            "capturedAt": "2026-09-27T07:36:26.969Z"
+            "url": "https://publicspendingdata.org/deep-dives/rosling/?lang=en#rosling-health-wealth",
+            "selector": "#rosling-health-wealth",
+            "capturedAt": "2026-09-27T07:37:29.693Z"
           }
         },
-        "en": "assets/report-previews/european-politics.en.a1c3f1e4134d.webp"
+        "en": "assets/report-previews/rosling.en.1090a79a95c3.webp"
+      },
+      "listing": "reports"
+    },
+    {
+      "slug": "economy",
+      "type": "analysis",
+      "key": "economy",
+      "topic": "economy",
+      "href": "economy/?code=CZE",
+      "navPath": "deep-dives/economy/?code=CZE",
+      "badge": "17",
+      "title": {
+        "cs": "Ekonomika a rozpočet",
+        "en": "Economy and the budget"
+      },
+      "card": {
+        "cs": "Jak se saldo rozpočtu mění s růstem ekonomiky v 17 zemích, s porovnáním krizí 2009 a 2020.",
+        "en": "How budget balances move with economic growth in 17 countries, with the 2009 and 2020 downturns compared."
+      },
+      "menu": {
+        "cs": "Růst, saldo, dluh, inflace a nezaměstnanost",
+        "en": "Growth, balance, debt, inflation and unemployment"
+      },
+      "source": {
+        "cs": "World Bank · IMF · OECD",
+        "en": "World Bank · IMF · OECD"
+      },
+      "preview": {
+        "cs": "assets/report-previews/economy.cs.7729a5a50213.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/economy/?code=CZE&lang=cs#explorer-chart",
+            "selector": "#explorer-chart",
+            "capturedAt": "2026-09-27T07:42:48.434Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/economy/?code=CZE&lang=en#explorer-chart",
+            "selector": "#explorer-chart",
+            "capturedAt": "2026-09-27T07:35:18.147Z"
+          }
+        },
+        "en": "assets/report-previews/economy.en.00edc485c235.webp"
+      }
+    },
+    {
+      "slug": "industry",
+      "type": "trends",
+      "key": "industry",
+      "topic": "economy",
+      "href": "industry/?code=CZE&channel=eurostat",
+      "navPath": "deep-dives/industry/?code=CZE&channel=eurostat",
+      "badge": "2010–2026",
+      "title": {
+        "cs": "Průmysl měsíc po měsíci",
+        "en": "Industry month by month"
+      },
+      "card": {
+        "cs": "Která odvětví rostou a která klesají. Měsíce, roční souhrny a dohledatelné národní i evropské zdroje.",
+        "en": "Which sectors grow and which contract. Monthly trends, annual summaries, and traceable national and European sources."
+      },
+      "menu": {
+        "cs": "Odvětví, měsíční a roční vývoj",
+        "en": "Sectors, monthly and annual trends"
+      },
+      "source": {
+        "cs": "Eurostat · národní statistiky",
+        "en": "Eurostat · national statistics"
+      },
+      "preview": {
+        "cs": "assets/report-previews/industry.cs.81c55a2a468d.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/industry/?code=CZE&channel=eurostat&lang=cs#industry-ranked-chart",
+            "selector": "#industry-ranked-chart",
+            "capturedAt": "2026-09-27T07:47:53.181Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/industry/?code=CZE&channel=eurostat&lang=en#industry-ranked-chart",
+            "selector": "#industry-ranked-chart",
+            "capturedAt": "2026-09-27T07:41:54.774Z"
+          }
+        },
+        "en": "assets/report-previews/industry.en.ba240d0f3377.webp"
+      }
+    },
+    {
+      "slug": "industrial-diagnostics",
+      "type": "analysis",
+      "key": "industrialDiagnostics",
+      "topic": "economy",
+      "href": "industry/diagnostics/",
+      "navPath": "deep-dives/industry/diagnostics/",
+      "badge": "120 datasets",
+      "title": {
+        "cs": "Co brzdí továrny",
+        "en": "What holds factories back"
+      },
+      "card": {
+        "cs": "Firemní přebytek a investice, kapacity, výrobní objemy a konkrétní výrobky. Data Eurostatu od roku 2010.",
+        "en": "Business earnings and investment, factory capacity, real output and individual products. Eurostat data since 2010."
+      },
+      "menu": {
+        "cs": "Investice, kapacity, výrobky a řetězce",
+        "en": "Investment, capacity, products and value chains"
+      },
+      "source": {
+        "cs": "Eurostat",
+        "en": "Eurostat"
+      },
+      "preview": {
+        "cs": "assets/report-previews/industrial-diagnostics.cs.7d93000817b3.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/industry/diagnostics/?lang=cs#investment-chart",
+            "selector": "#investment-chart",
+            "capturedAt": "2026-09-27T07:42:54.099Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/industry/diagnostics/?lang=en#investment-chart",
+            "selector": "#investment-chart",
+            "capturedAt": "2026-09-27T07:35:21.883Z"
+          }
+        },
+        "en": "assets/report-previews/industrial-diagnostics.en.b16bf412e20b.webp"
       }
     },
     {
       "slug": "state-owned-enterprises",
       "type": "explorer",
       "key": "stateCompanies",
-      "shelf": "compare",
-      "cluster": "society",
+      "topic": "economy",
       "href": "state-owned-enterprises/",
       "navPath": "deep-dives/state-owned-enterprises/",
       "badge": "30 / 10",
@@ -1168,136 +1024,273 @@
       }
     },
     {
-      "slug": "capital-cities",
-      "type": "comparison",
-      "key": "capitalCities",
-      "shelf": "compare",
-      "cluster": "society",
-      "href": "capital-cities/?city=prague-cz",
-      "navPath": "deep-dives/capital-cities/?city=prague-cz",
-      "badge": "28 / 28",
+      "slug": "economic-flows",
+      "type": "flows",
+      "key": "economicFlows",
+      "topic": "economy",
+      "country": "CZE",
+      "href": "economic-flows/",
+      "navPath": "deep-dives/economic-flows/",
+      "badge": "CZE / ATLAS",
       "title": {
-        "cs": "Hlavní města",
-        "en": "Capital cities"
+        "cs": "Peněžní toky Česka",
+        "en": "Czech money flows"
       },
       "card": {
-        "cs": "Rozpočtové plány hlavních měst, návštěvnost a srovnání ve skupinách podobných měst.",
-        "en": "Capital-city budget plans, visitor numbers and comparisons within groups of similar cities."
+        "en": "Follow trade, income, finance and money through the Czech economy, with every accounting boundary visible.",
+        "cs": "Sledujte obchod, důchody, finance a peníze v české ekonomice s jasnými účetními hranicemi."
       },
       "menu": {
-        "cs": "Rozpočty, obyvatelé a turistický tlak",
-        "en": "Budget plans, residents and visitor pressure"
+        "en": "An atlas of the whole economy",
+        "cs": "Atlas celé ekonomiky"
       },
       "source": {
-        "cs": "Oficiální rozpočty měst · Eurostat",
-        "en": "Official city budgets · Eurostat"
+        "en": "ČSÚ · ČNB · Eurostat",
+        "cs": "ČSÚ · ČNB · Eurostat"
       },
       "preview": {
-        "cs": "assets/report-previews/capital-cities.cs.0e428a2f834e.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/capital-cities/?city=prague-cz&lang=cs#capital-bubble-chart",
-            "selector": "#capital-bubble-chart",
-            "capturedAt": "2026-09-27T07:43:49.812Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/capital-cities/?city=prague-cz&lang=en#capital-bubble-chart",
-            "selector": "#capital-bubble-chart",
-            "capturedAt": "2026-09-27T07:36:30.671Z"
-          }
-        },
-        "en": "assets/report-previews/capital-cities.en.0b1ef54f2e25.webp"
+        "unavailable": true,
+        "reason": "Interactive accounting atlas; first verified observation release pending."
       }
     },
     {
-      "slug": "budget-planner",
-      "type": "model",
-      "key": "budgetPlanner",
-      "shelf": "regional",
-      "cluster": "cz",
-      "href": "budget-planner/",
-      "navPath": "deep-dives/budget-planner/",
-      "badge": "2027 / MF",
+      "slug": "trade",
+      "type": "explorer",
+      "key": "trade",
+      "topic": "trade",
+      "href": "trade/?code=DEU",
+      "navPath": "deep-dives/trade/?code=DEU",
+      "badge": "UN / BQ",
       "title": {
-        "cs": "Plánovač rozpočtu 2027",
-        "en": "2027 budget planner"
+        "cs": "Zahraniční obchod",
+        "en": "Foreign trade"
       },
       "card": {
-        "cs": "Projděte návrh podle funkcí, změňte výdaje nebo příjmy a sledujte dopad na schodek.",
-        "en": "Explore the proposal by function, change expenditure or revenue and see the effect on the deficit."
+        "cs": "Dovoz, vývoz, obchodní bilance, partneři a zboží v interaktivním průzkumníku UN Comtrade.",
+        "en": "Imports, exports, the trade balance, partners and goods in an interactive UN Comtrade explorer."
       },
       "menu": {
-        "cs": "Změňte návrh a sledujte schodek",
-        "en": "Change the proposal and track the deficit"
+        "cs": "Dovoz, vývoz, partneři a zboží",
+        "en": "Imports, exports, partners and goods"
       },
       "source": {
-        "cs": "Ministerstvo financí ČR",
-        "en": "Czech Ministry of Finance"
+        "cs": "UN Comtrade",
+        "en": "UN Comtrade"
       },
       "preview": {
-        "cs": "assets/report-previews/budget-planner.cs.49e87d2975b2.webp",
+        "cs": "assets/report-previews/trade.cs.b93655b07974.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/budget-planner/?lang=cs#budget-treemap",
-            "selector": "#budget-treemap",
-            "capturedAt": "2026-09-27T07:43:51.579Z"
+            "url": "https://publicspendingdata.org/deep-dives/trade/?code=DEU&lang=cs#trade-annual-explorer",
+            "selector": "#trade-annual-explorer",
+            "capturedAt": "2026-09-27T07:42:56.163Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/budget-planner/?lang=en#budget-treemap",
-            "selector": "#budget-treemap",
-            "capturedAt": "2026-09-27T07:36:44.954Z"
+            "url": "https://publicspendingdata.org/deep-dives/trade/?code=DEU&lang=en#trade-annual-explorer",
+            "selector": "#trade-annual-explorer",
+            "capturedAt": "2026-09-27T07:35:23.903Z"
           }
         },
-        "en": "assets/report-previews/budget-planner.en.11c077d3bc00.webp"
+        "en": "assets/report-previews/trade.en.1bbb28850855.webp"
       }
     },
     {
-      "slug": "public-employment",
-      "type": "trends",
-      "key": "publicEmployment",
-      "shelf": "regional",
-      "cluster": "cz",
-      "href": "public-employment/",
-      "navPath": "deep-dives/public-employment/",
-      "badge": "2015–2024",
+      "slug": "product-markets",
+      "type": "explorer",
+      "key": "productMarkets",
+      "topic": "trade",
+      "href": "product-markets/",
+      "navPath": "deep-dives/product-markets/",
+      "badge": "HS6 / BQ",
       "title": {
-        "cs": "Veřejná zaměstnanost",
-        "en": "Public employment"
+        "cs": "Globální produktové trhy",
+        "en": "Global product markets"
       },
       "card": {
-        "cs": "Úplná institucionální hranice, desetiletá řada a oddělené zdrojové vrstvy bez dvojího započtení.",
-        "en": "The complete institutional boundary, a ten-year series and source layers kept separate to prevent double counting."
+        "cs": "Sledujte chytré telefony, vozidla, léčiva, čipy a baterie od vykázaného původu až po dovozní trh.",
+        "en": "Follow smartphones, vehicles, medicines, chips and batteries from reported origin to importing market."
       },
       "menu": {
-        "cs": "Úřady, školy, nemocnice a veřejné firmy",
-        "en": "Government, schools, hospitals and public corporations"
+        "cs": "HS6 původ, dovozní trhy a bilaterální toky",
+        "en": "HS6 origins, import markets and bilateral flows"
       },
       "source": {
-        "cs": "ČSÚ · MŠMT · OECD",
-        "en": "ČSÚ · MŠMT · OECD"
+        "cs": "UN Comtrade",
+        "en": "UN Comtrade"
       },
       "preview": {
-        "cs": "assets/report-previews/public-employment.cs.05b6aa70c1ec.webp",
+        "cs": "assets/report-previews/product-markets.cs.416aa2f1aa56.webp",
         "source": {
           "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/public-employment/?lang=cs#employment-history-chart",
-            "selector": "#employment-history-chart",
-            "capturedAt": "2026-09-27T07:43:52.739Z"
+            "url": "https://publicspendingdata.org/deep-dives/product-markets/?lang=cs#product-flow",
+            "selector": "#product-flow",
+            "capturedAt": "2026-09-27T07:43:03.275Z"
           },
           "en": {
-            "url": "https://publicspendingdata.org/deep-dives/public-employment/?lang=en#employment-history-chart",
-            "selector": "#employment-history-chart",
-            "capturedAt": "2026-09-27T07:36:46.202Z"
+            "url": "https://publicspendingdata.org/deep-dives/product-markets/?lang=en#product-flow",
+            "selector": "#product-flow",
+            "capturedAt": "2026-09-27T07:35:46.361Z"
           }
         },
-        "en": "assets/report-previews/public-employment.en.533d92371b18.webp"
+        "en": "assets/report-previews/product-markets.en.f2d611b63cfc.webp"
       }
+    },
+    {
+      "slug": "energy-trade",
+      "type": "explorer",
+      "key": "energyTrade",
+      "topic": "trade",
+      "href": "energy-trade/",
+      "navPath": "deep-dives/energy-trade/",
+      "badge": "HS6 · A/M",
+      "title": {
+        "cs": "Světový obchod s ropou a plynem",
+        "en": "World oil and gas trade"
+      },
+      "card": {
+        "cs": "Mapa dovozu surové ropy, LNG a zemního plynu od vykázaného původu k trhu, ročně i měsíčně.",
+        "en": "A map of crude petroleum, LNG and natural-gas imports from reported origin to market, annually and monthly."
+      },
+      "menu": {
+        "cs": "Surová ropa, LNG a zemní plyn",
+        "en": "Crude petroleum, LNG and natural gas"
+      },
+      "source": {
+        "cs": "UN Comtrade",
+        "en": "UN Comtrade"
+      },
+      "preview": {
+        "unavailable": true,
+        "reason": "The published energy-periods endpoint returned HTTP 502 during capture on 2026-09-27."
+      }
+    },
+    {
+      "slug": "automotive",
+      "type": "explorer",
+      "key": "automotive",
+      "topic": "trade",
+      "href": "automotive/",
+      "navPath": "deep-dives/automotive/",
+      "badge": "HS6 · M",
+      "title": {
+        "cs": "Obchod s auty a nákladními vozy",
+        "en": "Car and truck trade"
+      },
+      "card": {
+        "cs": "Měsíční obchod s osobními auty, nákladními vozy a autodíly podle zemí.",
+        "en": "Monthly trade in cars, trucks and auto parts, country by country."
+      },
+      "menu": {
+        "cs": "Vozidla, nákladní auta a díly měsíčně",
+        "en": "Vehicles, heavy trucks and parts, monthly"
+      },
+      "source": {
+        "cs": "UN Comtrade",
+        "en": "UN Comtrade"
+      },
+      "preview": {
+        "cs": "assets/report-previews/automotive.cs.ffa15b5359c0.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/automotive/?lang=cs#auto-charts",
+            "selector": "#auto-charts > :first-child",
+            "capturedAt": "2026-09-27T07:47:55.307Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/automotive/?lang=en#auto-charts",
+            "selector": "#auto-charts > :first-child",
+            "capturedAt": "2026-09-27T07:42:06.685Z"
+          }
+        },
+        "en": "assets/report-previews/automotive.en.a1f840fe084e.webp"
+      }
+    },
+    {
+      "slug": "russia-trade",
+      "type": "explorer",
+      "key": "russiaTrade",
+      "topic": "trade",
+      "href": "russia-trade/",
+      "navPath": "deep-dives/russia-trade/",
+      "badge": "2014–2025 · M 2024+",
+      "title": {
+        "cs": "Obchod kolem Ruska",
+        "en": "Trade around Russia"
+      },
+      "card": {
+        "cs": "Všichni dodavatelé Kazachstánu a Kyrgyzstánu. Roční a měsíční obchod, výrobkové vazby a vývoz do Ruska.",
+        "en": "All suppliers to Kazakhstan and Kyrgyzstan. Annual and monthly trade, product dependencies and exports to Russia."
+      },
+      "menu": {
+        "cs": "Obchod kolem Ruska",
+        "en": "Trade around Russia"
+      },
+      "source": {
+        "cs": "UN Comtrade",
+        "en": "UN Comtrade"
+      },
+      "preview": {
+        "cs": "assets/report-previews/russia-trade.cs.c5009447a1b8.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/russia-trade/?lang=cs#rt-map",
+            "selector": "#rt-map",
+            "capturedAt": "2026-09-27T07:43:02.265Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/russia-trade/?lang=en#rt-map",
+            "selector": "#rt-map",
+            "capturedAt": "2026-09-27T07:35:42.003Z"
+          }
+        },
+        "en": "assets/report-previews/russia-trade.en.1f6b17309368.webp"
+      }
+    },
+    {
+      "slug": "digital-spillover",
+      "key": "digitalSpillover",
+      "topic": "economy",
+      "href": "digital-spillover/",
+      "navPath": "deep-dives/digital-spillover/",
+      "badge": "10 / 10",
+      "title": {
+        "cs": "Kdo si ponechá digitální ekonomiku?",
+        "en": "Who keeps the digital economy?"
+      },
+      "card": {
+        "cs": "Deset ekonomik pod stejnými předpoklady: modelovaný únik, domácí reinvestice a citlivost bez falešné přesnosti.",
+        "en": "Ten economies under the same assumptions: modelled leakage, domestic reinvestment and sensitivity without false precision."
+      },
+      "menu": {
+        "cs": "Model: 10 zemí, únik a reinvestice",
+        "en": "Model: 10 countries, leakage and reinvestment"
+      },
+      "source": {
+        "cs": "Scénářový model · World Bank · IMF",
+        "en": "Scenario model · World Bank · IMF"
+      },
+      "preview": {
+        "cs": "assets/report-previews/digital-spillover.cs.149af25636a0.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/digital-spillover/?lang=cs#digital-country-bars",
+            "selector": "#digital-country-bars",
+            "capturedAt": "2026-09-27T07:47:53.716Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/digital-spillover/?lang=en#digital-country-bars",
+            "selector": "#digital-country-bars",
+            "capturedAt": "2026-09-27T07:42:00.728Z"
+          }
+        },
+        "en": "assets/report-previews/digital-spillover.en.2c521140a1e4.webp"
+      },
+      "listing": "stories"
     },
     {
       "slug": "money-cze",
       "key": "moneyCze",
-      "shelf": "regional",
-      "cluster": "cz",
+      "topic": "economy",
       "href": "money/cze/",
       "navPath": "deep-dives/money/cze/",
       "badge": "2002–2026",
@@ -1336,10 +1329,50 @@
       "listing": "stories"
     },
     {
+      "slug": "money-usa",
+      "key": "moneyUsa",
+      "topic": "economy",
+      "href": "money/usa/",
+      "navPath": "deep-dives/money/usa/",
+      "badge": "FRED",
+      "title": {
+        "cs": "Kam šly peníze? Spojené státy",
+        "en": "Where did the money go? United States"
+      },
+      "card": {
+        "cs": "Peněžní zásoba, kupní síla a zásahy Fedu ve stejné struktuře jako český report.",
+        "en": "Money supply, purchasing power and Federal Reserve interventions, in the same structure as the Czech report."
+      },
+      "menu": {
+        "cs": "Peníze, kupní síla a Fed",
+        "en": "Money, purchasing power and the Fed"
+      },
+      "source": {
+        "cs": "Federal Reserve · FRED",
+        "en": "Federal Reserve · FRED"
+      },
+      "preview": {
+        "cs": "assets/report-previews/money-usa.cs.e8ad4e1bce90.webp",
+        "source": {
+          "cs": {
+            "url": "https://publicspendingdata.org/deep-dives/money/usa/?lang=cs#money-level-chart",
+            "selector": "#money-level-chart",
+            "capturedAt": "2026-09-27T07:43:53.749Z"
+          },
+          "en": {
+            "url": "https://publicspendingdata.org/deep-dives/money/usa/?lang=en#money-level-chart",
+            "selector": "#money-level-chart",
+            "capturedAt": "2026-09-27T07:36:48.393Z"
+          }
+        },
+        "en": "assets/report-previews/money-usa.en.71f965b8e525.webp"
+      },
+      "listing": "stories"
+    },
+    {
       "slug": "plzen-contracts",
       "key": "plzenContracts",
-      "shelf": "regional",
-      "cluster": "cz",
+      "topic": "budgets",
       "href": "plzen-contracts/",
       "navPath": "deep-dives/plzen-contracts/",
       "badge": "555 / 48 558",
@@ -1380,121 +1413,6 @@
         "en": "assets/report-previews/plzen-contracts.en.1ddd9e4b0572.webp"
       },
       "listing": "hidden"
-    },
-    {
-      "slug": "money-usa",
-      "key": "moneyUsa",
-      "shelf": "regional",
-      "cluster": "us",
-      "href": "money/usa/",
-      "navPath": "deep-dives/money/usa/",
-      "badge": "FRED",
-      "title": {
-        "cs": "Kam šly peníze? Spojené státy",
-        "en": "Where did the money go? United States"
-      },
-      "card": {
-        "cs": "Peněžní zásoba, kupní síla a zásahy Fedu ve stejné struktuře jako český report.",
-        "en": "Money supply, purchasing power and Federal Reserve interventions, in the same structure as the Czech report."
-      },
-      "menu": {
-        "cs": "Peníze, kupní síla a Fed",
-        "en": "Money, purchasing power and the Fed"
-      },
-      "source": {
-        "cs": "Federal Reserve · FRED",
-        "en": "Federal Reserve · FRED"
-      },
-      "preview": {
-        "cs": "assets/report-previews/money-usa.cs.e8ad4e1bce90.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/money/usa/?lang=cs#money-level-chart",
-            "selector": "#money-level-chart",
-            "capturedAt": "2026-09-27T07:43:53.749Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/money/usa/?lang=en#money-level-chart",
-            "selector": "#money-level-chart",
-            "capturedAt": "2026-09-27T07:36:48.393Z"
-          }
-        },
-        "en": "assets/report-previews/money-usa.en.71f965b8e525.webp"
-      },
-      "listing": "stories"
-    },
-    {
-      "slug": "rosling",
-      "type": "model",
-      "key": "rosling",
-      "shelf": "compare",
-      "cluster": "society",
-      "href": "rosling/",
-      "navPath": "deep-dives/rosling/",
-      "badge": "7 views / pohledů",
-      "title": {
-        "cs": "Pocta Hansi Roslingovi",
-        "en": "A tribute to Hans Rosling"
-      },
-      "card": {
-        "cs": "Sedm vzdělávacích pohledů na zdraví, prosperitu, výdaje, rozdělení, populaci a běžný život.",
-        "en": "Seven educational views of health, prosperity, spending, distributions, population and everyday life."
-      },
-      "source": {
-        "cs": "IMF · World Bank · OSN · OECD · ČSSZ",
-        "en": "IMF · World Bank · UN · OECD · ČSSZ"
-      },
-      "menu": {
-        "cs": "Sedm interaktivních vzdělávacích pohledů",
-        "en": "Seven interactive educational views"
-      },
-      "preview": {
-        "cs": "assets/report-previews/rosling.cs.7c8f7e9904f0.webp",
-        "source": {
-          "cs": {
-            "url": "https://publicspendingdata.org/deep-dives/rosling/?lang=cs#rosling-health-wealth",
-            "selector": "#rosling-health-wealth",
-            "capturedAt": "2026-09-27T07:43:55.772Z"
-          },
-          "en": {
-            "url": "https://publicspendingdata.org/deep-dives/rosling/?lang=en#rosling-health-wealth",
-            "selector": "#rosling-health-wealth",
-            "capturedAt": "2026-09-27T07:37:29.693Z"
-          }
-        },
-        "en": "assets/report-previews/rosling.en.1090a79a95c3.webp"
-      },
-      "listing": "reports"
-    },
-    {
-      "slug": "economic-flows",
-      "type": "flows",
-      "key": "economicFlows",
-      "shelf": "regional",
-      "cluster": "cz",
-      "href": "economic-flows/",
-      "navPath": "deep-dives/economic-flows/",
-      "badge": "CZE / ATLAS",
-      "title": {
-        "en": "Czech annual money flows",
-        "cs": "Roční peněžní toky Česka"
-      },
-      "card": {
-        "en": "Follow trade, income, finance and money through the Czech economy, with every accounting boundary visible.",
-        "cs": "Sledujte obchod, důchody, finance a peníze v české ekonomice s jasnými účetními hranicemi."
-      },
-      "menu": {
-        "en": "An atlas of the whole economy",
-        "cs": "Atlas celé ekonomiky"
-      },
-      "source": {
-        "en": "ČSÚ · ČNB · Eurostat",
-        "cs": "ČSÚ · ČNB · Eurostat"
-      },
-      "preview": {
-        "unavailable": true,
-        "reason": "Interactive accounting atlas; first verified observation release pending."
-      }
     }
   ],
   "chrome": {
@@ -1523,8 +1441,8 @@
       "en": "What every country comparison covers"
     },
     "contractCopy": {
-      "cs": "Výdaje země, kapacitu a výsledky systému, vývoj v čase a srovnání se stejnou skupinou zemí. Pořadí sekcí je ve všech reportech stejné. Regionální reporty tento kontrakt nesdílejí, protože jdou do detailu jednoho rozpočtu.",
-      "en": "Country spending, system capacity and outcomes, change over time, and a comparison against the same group of countries, in the same order in every report. Regional deep dives do not share this contract, because they go into the detail of a single budget."
+      "cs": "Výdaje země, kapacita a výsledky systému, vývoj v čase a srovnání se stejnou skupinou zemí. Reporty se značkou CZ jdou do detailu Česka a mají vlastní pořadí.",
+      "en": "Country spending, system capacity and outcomes, change over time, and a comparison against the same group of countries. Reports marked CZ look at Czechia in more detail and follow their own order."
     },
     "topic": {
       "cs": "Téma",
@@ -1545,10 +1463,6 @@
     "method": {
       "cs": "Metodika",
       "en": "Method"
-    },
-    "heroNote": {
-      "cs": "Srovnání zemí sdílejí jednu strukturu. Regionální reporty jdou hlouběji do jednoho rozpočtu.",
-      "en": "Country comparisons share one structure. Regional deep dives go deeper into a single budget."
     },
     "browseReports": {
       "en": "Explore the reports",
@@ -1585,7 +1499,19 @@
     "previewSnapshot": {
       "cs": "Snímek",
       "en": "Snapshot"
+    },
+    "czechFocus": {
+      "cs": "Zaměřeno na Česko",
+      "en": "Focus on Czechia"
+    },
+    "czechFilter": {
+      "cs": "Česko",
+      "en": "Czechia"
     }
   },
-  "featured": "funding"
+  "startHere": [
+    "health",
+    "deficits",
+    "job-market"
+  ]
 }

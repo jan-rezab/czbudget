@@ -14,7 +14,7 @@
   }
   if (!document.querySelector('script[data-report-loader]')) {
     const script = document.createElement('script');
-    script.src = `${assetRoot}data-report.js?v=20260919-footer-dock`;
+    script.src = `${assetRoot}data-report.js?v=c342f277a0fc801de7032418dad5b6d124035a5888cff2f1a9bfb0e5344667cd`;
     script.dataset.reportLoader = 'true';
     document.head.append(script);
   }

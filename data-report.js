@@ -62,7 +62,8 @@
   let lifting = false;
   function lift() {
     lifting = false;
-    const footer = document.querySelector('body > footer');
+    // Some reports keep an older, hidden footer before the shared one.
+    const footer = document.querySelector('body > footer:not([hidden])');
     const room = innerHeight - 140;
     if (!footer || room <= 0) return button.style.setProperty('--dr-lift', '0px');
     const top = footer.getBoundingClientRect().top;
@@ -74,6 +75,8 @@
   const queueLift = () => { if (lifting) return; lifting = true; requestAnimationFrame(lift); setTimeout(lift, 100); };
   addEventListener('scroll', queueLift, { passive: true });
   addEventListener('resize', queueLift);
+  // A report's charts arrive after the footer, so the page grows without a scroll.
+  if (window.ResizeObserver) new ResizeObserver(queueLift).observe(document.body);
   document.addEventListener('psd:shared-footer-ready', queueLift);
   queueLift();
   document.addEventListener('click', event => { const trigger = event.target.closest('[data-report-target]'); if (trigger) { event.preventDefault(); open(trigger.dataset.reportTarget); } });

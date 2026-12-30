@@ -65,3 +65,53 @@ test('native population people take precedence over a converted thousands field'
   const b={countries:[{country_code:'CZE'}],series:[]},h={countries:{}},w={countries:{CZE:{wpp:[{year:1980,population_thousands:12345.6789,source_population_persons:12345679,kind:'estimate'}]}}};
   assert.equal(model.journey(b,h,w,1980)[0].population,12345679);
 });
+
+const row=(code,year,y,extra={})=>({code,year,x:1000,y,population:10,...extra});
+test('the story window covers only years in which the most countries have all three measures',()=>{
+  const history=[row('CZE',1980,70,{x:null}),row('USA',1980,74),row('CZE',1995,73),row('USA',1995,75),row('CZE',2024,80),row('USA',2024,79),row('USA',2025,79)];
+  assert.deepEqual(model.storyWindow(history),{start:1995,end:2024,countries:2});
+  assert.equal(model.storyWindow([]),null);
+  assert.equal(model.storyWindow([row('CZE',1995,73)]),null);
+});
+test('life gains use both endpoints, keep losses and skip countries missing one',()=>{
+  const history=[row('CZE',1995,73),row('CZE',2024,80),row('USA',1995,75),row('USA',2024,74),row('BRA',1995,68)];
+  assert.deepEqual(model.lifeGains(history,{start:1995,end:2024}),[{code:'CZE',from:73,to:80,gain:7},{code:'USA',from:75,to:74,gain:-1}]);
+});
+test('leadership dates the last uninterrupted lead and admits ties and gaps at the end',()=>{
+  const span={start:2014,end:2017},of=(a,b)=>a.flatMap((v,i)=>[row('CZE',2014+i,v),row('USA',2014+i,b[i])]);
+  const crossing=of([77,79,78,80],[78,78,79,79]);
+  assert.deepEqual(model.leadership(crossing,'CZE','USA',span),{leader:'CZE',gap:1,since:2017,always:false});
+  assert.equal(model.leadership(crossing,'USA','CZE',span).leader,'CZE');
+  const always=model.leadership(of([80,80,80,80],[79,79,79,79]),'CZE','USA',span);
+  assert.equal(always.always,true);assert.equal(always.since,2014);
+  assert.equal(model.leadership(of([80,80,80,80],[79,79,79,80]),'CZE','USA',span),null);
+  assert.equal(model.leadership(of([80,80,80,null],[79,79,79,79]),'CZE','USA',span),null);
+});
+test('a half-reported latest year is not the default',()=>{
+  const counts={2022:17,2023:16,2024:8};
+  assert.equal(model.coveredYear([2022,2023,2024],y=>counts[y]),2023);
+  assert.equal(model.coveredYear([2022],()=>0),2022);
+});
+
+test('the biggest spender is compared with every other country that has both measures',()=>{
+  const rows=[{code:'USA',x:13000,y:78},{code:'CHE',x:10000,y:84},{code:'POL',x:3000,y:78},{code:'BRA',x:2000,y:75},{code:'UKR',x:null,y:74}];
+  assert.deepEqual(model.spendingLeader(rows),{code:'USA',others:3,better:1});
+  assert.deepEqual(model.spendingLeader(rows,true),{code:'USA',others:3,better:1});
+  assert.equal(model.spendingLeader(rows.slice(4)),null);
+});
+
+test('a share under a round amount is refused when a source band straddles it',()=>{
+  const d={count:100,bands:[{lower:1,upper:4999,count:10},{lower:5000,upper:9999,count:20},{lower:10000,upper:null,count:70}]};
+  assert.equal(model.shareBelow(d,10000),30);assert.equal(model.shareBelow(d,7000),null);assert.equal(model.shareBelow(d,15000),null);assert.equal(model.shareBelow(null,1),null);
+});
+
+test('the largest fall ignores gaps between reported years',()=>{
+  assert.deepEqual(model.largestFall([{year:2018,value:79},{year:2019,value:79.5},{year:2020,value:78.5},{year:2021,value:null},{year:2022,value:70}]),{year:2020,delta:-1,next:true});
+  assert.equal(model.largestFall([{year:2018,value:1},{year:2019,value:2}]),null);
+});
+
+test('a range names its ends, its coverage and the years used',()=>{
+  const r=model.spread([{code:'A',value:3,year:2022},{code:'B',value:1,year:2024},{code:'C'},{code:'D',value:null,year:2020}]);
+  assert.equal(r.low.code,'B');assert.equal(r.high.code,'A');assert.equal(r.count,2);assert.deepEqual(r.years,[2022,2024]);
+  assert.equal(model.spread([{value:1,year:2020}]),null);
+});

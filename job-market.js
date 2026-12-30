@@ -7,116 +7,234 @@
     G45:['Motorová vozidla','Motor vehicles'],G46:['Velkoobchod','Wholesale trade'],G47:['Maloobchod','Retail trade'],H49:['Pozemní doprava','Land transport'],H50:['Vodní doprava','Water transport'],H51:['Letecká doprava','Air transport'],H52:['Skladování a podpora dopravy','Warehousing and transport support'],H53:['Pošta a kurýři','Postal and courier'],I55:['Ubytování','Accommodation'],I56:['Stravování','Food and beverage'],J58:['Vydavatelství','Publishing'],J59:['Film, video a hudba','Film, video and music'],J60:['Vysílání','Broadcasting'],J61:['Telekomunikace','Telecommunications'],J62:['Programování a IT poradenství','Computer programming and IT consultancy'],J63:['Informační služby','Information services'],K64:['Finanční služby','Financial services'],K65:['Pojištění a penze','Insurance and pensions'],K66:['Podpora finančních služeb','Financial support services'],L68:['Činnosti v nemovitostech','Real estate activities'],M69:['Právo a účetnictví','Legal and accounting'],M70:['Řízení podniků a poradenství','Head offices and management consulting'],M71:['Architektura a inženýrství','Architecture and engineering'],M72:['Výzkum a vývoj','Research and development'],M73:['Reklama a průzkum trhu','Advertising and market research'],M74:['Ostatní odborné činnosti','Other professional activities'],M75:['Veterinární činnosti','Veterinary activities'],N77:['Pronájem a leasing','Rental and leasing'],N78:['Zprostředkování práce','Employment activities'],N79:['Cestovní kanceláře','Travel agencies'],N80:['Bezpečnostní činnosti','Security activities'],N81:['Správa budov a úklid','Building services and cleaning'],N82:['Kancelářské a podpůrné činnosti','Office and business support'],O84:['Veřejná správa a obrana','Public administration and defence'],P85:['Vzdělávání','Education'],Q86:['Zdravotní péče','Human health'],Q87:['Pobytová sociální péče','Residential care'],Q88:['Ambulantní sociální péče','Social work'],R90:['Tvůrčí a umělecké činnosti','Creative and performing arts'],R91:['Knihovny, archivy a muzea','Libraries, archives and museums'],R92:['Hazardní hry','Gambling and betting'],R93:['Sport a rekreace','Sports and recreation'],S94:['Členské organizace','Membership organisations'],S95:['Opravy počítačů a zboží','Repair of computers and goods'],S96:['Ostatní osobní služby','Other personal services']
   };
   const copy = {
-    cs:{eyebrow:'Trh práce / 2024',title:'Kde lidé pracují.<br><em>Kdo je zaměstnává.</em>',intro:'Šest zemí, tři velká odvětví a úplný rozpad 45 druhů služeb. Veřejné zaměstnavatele a lidi mimo pracovní sílu měříme odděleně.',market:'Země',how:'Jak číst čísla ↓',compareTitle:'Šest trhů vedle sebe',compareNote:'Podíl služeb mezi zaměstnanými, podíl veřejných zaměstnavatelů mezi všemi zaměstnanými a míra nezaměstnanosti používají tři různé řady. Chybějící veřejný podíl není nula.',structureTitle:'Tři velká odvětví',structureNote:'Podíl všech zaměstnaných. Modelované odhady ILO přes World Bank WDI.',servicesTitle:'Všech 45 druhů služeb',servicesNote:'Pozorovaná šetření ILOSTAT, sekce G–S klasifikace ISIC Rev. 4. Procenta v kruhu jsou podíly pouze mezi těmito vykázanými druhy služeb.',division:'Oddíl',people:'Zaměstnaní, tisíce',ofListed:'Podíl vykázaných služeb',quality:'Kvalita',serviceCaveat:'Součet 45 oddílů není totožný s modelovaným podílem služeb výše. Jde o jiný zdroj a metodu; řady nesčítáme dohromady.',ownershipTitle:'Kdo zaměstnává: veřejný, nebo soukromý sektor?',ownershipNote:'Podíl veřejných zaměstnavatelů mezi zaměstnanými v daném odvětví. Veřejný sektor ILO zahrnuje vládní jednotky i podniky s nejméně 50% státním vlastnictvím; tyto dvě skupiny zdroj nerozděluje.',statusTitle:'Zaměstnaní, nezaměstnaní a ostatní',statusNote:'Tři podíly používají jako základ populaci v produktivním věku podle národního šetření. Míra nezaměstnanosti má jiný základ: pouze pracovní sílu.',methodTitle:'Zdroje a hranice srovnání',methodIntro:'Přesné hodnoty, jejich jednotky a odkazy jsou zachované v publikovaném datovém vydání.',allReports:'Všechny reporty',agriculture:'Zemědělství',industry:'Průmysl a stavebnictví',services:'Služby',listed:'vykázaných služeb',public:'Veřejní zaměstnavatelé',private:'Soukromí zaměstnavatelé',all:'Všichni zaměstnaní',opq:'Veřejná správa + vzdělávání + zdraví',noOwnership:'ILOSTAT pro tuto zemi nezveřejňuje rozpad podle odvětví × vlastníka v roce 2024. Národní celkový údaj je níže; není dosazen do chybějících odvětví.',fte:'přepočtených pracovních míst',snapshot:'tisíc osob · stav 30. června 2024',annual:'ročně',employed:'Zaměstnaní',unemployed:'Nezaměstnaní',outside:'Mimo pracovní sílu',rate:'Míra nezaměstnanosti',labour:'pracovní síly',population:'populace ve sledovaném věku',source:'Přesný zdroj',unreliable:'U · nízká spolehlivost',reported:'vykázáno',loading:'Načítání publikovaných dat…',failed:'Data se nepodařilo načíst.',share:'Podíl',of:'z',calculated:'vypočteno',modelled:'Modelovaný podíl',observed:'Pozorovaný počet',national:'Národní veřejná zaměstnanost',nationalWarning:'Národní řada používá jinou jednotku a metodiku než ILO rozpad. Německý veřejný počet je červnový stav, celková zaměstnanost roční průměr; jejich podíl je pouze orientační.',sourceValues:'Zdrojové hodnoty',coverage:'Pokrytí',usaAge:'USA: věk 16+; ostatní země: národní šetření 15+.',sectors:'sekcí',total:'Celkem',note:'Metodika',release:'Datové vydání'},
-    en:{eyebrow:'Labour market / 2024',title:'Where people work.<br><em>Who employs them.</em>',intro:'Six countries, three broad sectors and the complete breakdown of 45 service divisions. Public employers and people outside the labour force are measured separately.',market:'Country',how:'How to read the figures ↓',compareTitle:'Six markets side by side',compareNote:'Services among the employed, public employers among all employed and the unemployment rate are three distinct series. A missing public share is not zero.',structureTitle:'Three broad sectors',structureNote:'Share of all employed people. ILO modelled estimates via World Bank WDI.',servicesTitle:'All 45 service divisions',servicesNote:'Observed ILOSTAT surveys, ISIC Rev. 4 sections G–S. Pie percentages use only the sum of these reported service divisions.',division:'Division',people:'Employed, thousands',ofListed:'Share of listed services',quality:'Quality',serviceCaveat:'The sum of 45 divisions does not equal the modelled services share above. They come from different sources and methods and are not combined.',ownershipTitle:'Who employs workers: public or private?',ownershipNote:'Public employers as a share of employment in each industry. ILO public sector includes government units and enterprises at least 50% state owned; this source does not split those groups.',statusTitle:'Employed, unemployed and others',statusNote:'The three shares use the surveyed working-age population as denominator. The unemployment rate uses a different denominator: the labour force alone.',methodTitle:'Sources and comparison limits',methodIntro:'Exact source values, units and URLs are preserved in the published data release.',allReports:'All reports',agriculture:'Agriculture',industry:'Industry and construction',services:'Services',listed:'of listed services',public:'Public employers',private:'Private employers',all:'All employed',opq:'Public administration + education + health',noOwnership:'ILOSTAT does not publish the 2024 industry × owner split for this country. A national total appears below and is not used to fill missing industries.',fte:'full-time-equivalent jobs',snapshot:'thousand people · 30 June 2024 snapshot',annual:'annual',employed:'Employed',unemployed:'Unemployed',outside:'Outside labour force',rate:'Unemployment rate',labour:'of labour force',population:'of surveyed age population',source:'Exact source',unreliable:'U · low reliability',reported:'reported',loading:'Loading published data…',failed:'Could not load data.',share:'Share',of:'of',calculated:'calculated',modelled:'Modelled share',observed:'Observed count',national:'National public employment',nationalWarning:'The national series has a different unit and method from the ILO industry split. Germany’s public count is a June snapshot and total employment an annual average; their ratio is indicative only.',sourceValues:'Source values',coverage:'Coverage',usaAge:'US: age 16+; other countries: national age-15+ surveys.',sectors:'sections',total:'Total',note:'Method',release:'Data release'}
+    cs:{title:"Kde lidé pracují a kdo je zaměstnává",allIndustries:"Všech 13 odvětví služeb ↓",sixCountries:"Šest zemí vedle sebe ↓",how:"Jak číst čísla ↓",shareTabs:"Odvětví",shareNote:"Jedna tečka je 1 % lidí zaměstnaných v dané skupině v roce 2024, zaokrouhleno. Plná tečka znamená veřejného zaměstnavatele: vládní instituci nebo podnik s nejméně 50% státním vlastnictvím.",ownershipTitle:"Veřejní zaměstnavatelé ve 13 odvětvích služeb",ownershipNote:"Podíl lidí s veřejným zaměstnavatelem ze všech zaměstnaných v odvětví, 2024. Odvětví jsou seřazená podle průměru čtyř zemí.",industryColumn:"Odvětví",opq:"Veřejná správa, vzdělávání a zdravotnictví dohromady",allWorkers:"Všichni zaměstnaní, včetně průmyslu a zemědělství",countsTitle:"Počty lidí, ze kterých podíly vycházejí",countsNote:"Lidé u veřejných zaměstnavatelů / všichni zaměstnaní v odvětví, v tisících, 2024.",scrollHint:"Tabulku posunete do strany →",nationalTitle:"Česko a Německo: jen celkové národní údaje",nationalNote:"ILOSTAT za ně nezveřejňuje rozpad podle odvětví a zaměstnavatele za rok 2024. Tyto údaje používají jinou metodiku, proto je se sloupci v tabulce neporovnávejte přímo.",comparisonTitle:"Šest zemí vedle sebe",comparisonNote:"Odvětví: podíl ze všech zaměstnaných lidí, modelované odhady ILO, 2024.",agriculture:"Zemědělství",industry:"Průmysl a stavebnictví",services:"Služby",publicColumn:"Veřejný zaměstnavatel",rate:"Míra nezaměstnanosti",workIn:"V čem lidé pracují",ofPeople:"zaměstnaných lidí",ofFte:"úvazků přepočtených na plné",ofIndicative:"zaměstnaných, orientačně",ofLabour:"lidí, kteří pracují nebo práci hledají",comparisonFoot:"Přerušovaný rámeček: národní údaj podle jiné metodiky. Česko počítá úvazky přepočtené na plné, ne lidi. Německo dělí počet k 30. červnu ročním průměrem.",picker:"Vyberte zemi",pickerNote:"Části 03 a 04 ukazují vybranou zemi.",servicesTitle:"Ve kterých službách lidé pracují",servicesNote:"Podíl z lidí zaměstnaných ve službách podle šetření pracovních sil, 2024. Nejdelší pruh má největší odvětví. Po rozbalení odvětví uvidíte jeho podrobné obory.",openAll:"Zobrazit všech 45 oborů",closeAll:"Skrýt obory",unreliable:"nízká spolehlivost",serviceCaveat:"Součet oborů se mírně liší od podílu služeb v části 02. Zde jde o výsledky šetření, tam o modelované odhady ILO.",statusTitle:"Kdo pracuje, kdo práci hledá a kdo ne",employed:"Pracují",unemployed:"Práci nemají a hledají ji",outside:"Nepracují a práci nehledají",outsideNote:"Ekonomicky neaktivní, například studenti a důchodci.",rateNote:"Počítá se jen z lidí, kteří pracují nebo práci hledají. Proto je vyšší než podíl nezaměstnaných ze všech lidí.",methodTitle:"Jak číst čísla",sourcesTitle:"Zdroje",release:"Kódy datového vydání",download:"Stáhnout všechna čísla (CSV)",source:"Zdroj",allReports:"Všechny reporty",loading:"Načítání publikovaných dat…",failed:"Data se nepodařilo načíst."},
+    en:{title:"Where people work and who employs them",allIndustries:"All 13 service industries ↓",sixCountries:"Six countries side by side ↓",how:"How to read the figures ↓",shareTabs:"Industry",shareNote:"One dot is 1 % of people employed in the group in 2024, rounded. A filled dot means a public employer: a government body or an enterprise at least 50 % state owned.",ownershipTitle:"Public employers in 13 service industries",ownershipNote:"People with a public employer as a share of everyone employed in the industry, 2024. Industries are ordered by the average of the four countries.",industryColumn:"Industry",opq:"Public administration, education and health combined",allWorkers:"All workers, including industry and farming",countsTitle:"The numbers of people behind these shares",countsNote:"People with a public employer / all people employed in the industry, thousands, 2024.",scrollHint:"Scroll the table sideways →",nationalTitle:"Czechia and Germany: national totals only",nationalNote:"ILOSTAT publishes no 2024 split by industry and employer for them. These figures use other methods, so do not compare them directly with the columns in the table.",comparisonTitle:"Six countries side by side",comparisonNote:"Industries: share of all employed people, ILO modelled estimates, 2024.",agriculture:"Agriculture",industry:"Industry and construction",services:"Services",publicColumn:"Public employer",rate:"Unemployment rate",workIn:"What people work in",ofPeople:"of employed people",ofFte:"of full-time-equivalent jobs",ofIndicative:"of employed people, indicative",ofLabour:"of people working or looking for work",comparisonFoot:"Dashed outline: a national figure with a different method. Czechia counts full-time-equivalent jobs, not people. Germany divides a 30 June count by an annual average.",picker:"Choose a country",pickerNote:"Parts 03 and 04 show the country you choose.",servicesTitle:"Which services people work in",servicesNote:"Share of people employed in services, from labour force surveys, 2024. The largest industry has the longest bar. Open an industry to see its detailed activities.",openAll:"Show all 45 activities",closeAll:"Hide activities",unreliable:"low reliability",serviceCaveat:"The activities add up to slightly more or less than the services share in part 02. These are survey results; that share is an ILO modelled estimate.",statusTitle:"Who works, who is looking and who is not",employed:"Working",unemployed:"Not working, looking for work",outside:"Not working, not looking",outsideNote:"Outside the labour force, for example students and pensioners.",rateNote:"Counted only among people who work or look for work. That is why it is higher than the unemployed share of all people.",methodTitle:"How to read the figures",sourcesTitle:"Sources",release:"Data release codes",download:"Download all figures (CSV)",source:"Source",allReports:"All reports",loading:"Loading published data…",failed:"Could not load data."}
   };
+  // Definitions a reader needs before quoting a figure. Each pair is Czech, English.
+  const methodNotes = [
+    [['Veřejný zaměstnavatel','Public employer'],['Definice ILO: vládní instituce a podniky s nejméně 50% státním vlastnictvím. Zdroj tyto dvě skupiny neodděluje. Část lidí ve veřejné správě má podle zdroje soukromého zaměstnavatele; hodnoty uvádíme tak, jak jsou zveřejněné.','The ILO definition: government bodies and enterprises at least 50 % state owned. The source does not separate the two. It records some people in public administration with a private employer; we show the values as published.']],
+    [['Lidé, ne úvazky','People, not jobs'],['Údaje ILOSTAT počítají zaměstnané lidi. Jen český národní údaj počítá úvazky přepočtené na plné: dva poloviční úvazky jsou jeden plný.','ILOSTAT figures count employed people. Only the Czech national figure counts full-time equivalents: two half-time jobs make one.']],
+    [['Šetření a odhad','Survey and estimate'],['Podíly služeb, průmyslu a zemědělství v části 02 jsou modelované odhady ILO. Ostatní údaje ILOSTAT pocházejí z národních šetření. Kvůli tomu se podíl a součet služeb mírně liší.','The shares of services, industry and agriculture in part 02 are ILO modelled estimates. Other ILOSTAT figures come from national surveys. That is why the services share and the services total differ slightly.']],
+    [['Věk','Age'],['Spojené státy sledují lidi od 16 let, ostatní země od 15 let.','The United States covers people aged 16 and over, the other countries 15 and over.']],
+    [['Německo','Germany'],['Počet lidí u veřejných zaměstnavatelů je stav k 30. červnu 2024. Celkem 45,96 milionu zaměstnaných je roční průměr národní statistiky, proto se liší od šetření v části 04.','The number of people with public employers is a count on 30 June 2024. The total of 45.96 million employed is an annual average from national statistics, so it differs from the survey in part 04.']],
+    [['Nízká spolehlivost','Low reliability'],['Tak označuje ILOSTAT malé skupiny s nepřesným odhadem ze šetření.','ILOSTAT marks small groups this way when the survey estimate is imprecise.']],
+  ];
+  const sourceNames = [
+    ['ownership',['ILOSTAT, zaměstnanost podle odvětví a institucionálního sektoru','ILOSTAT, employment by economic activity and institutional sector']],
+    ['employment_shares',['Světová banka, modelované odhady ILO','World Bank, ILO modelled estimates']],
+    ['service_divisions',['ILOSTAT, zaměstnanost podle oddílů ISIC Rev. 4, šetření pracovních sil','ILOSTAT, employment by ISIC Rev. 4 division, labour force surveys']],
+    ['labour_status',['ILOSTAT, ekonomická aktivita obyvatel, šetření pracovních sil','ILOSTAT, population by labour force status, labour force surveys']],
+  ];
   const order = ['USA','CZE','DEU','FRA','GBR','POL'];
-  const colors = ['#bf4a35','#e28b3b','#f0bd64','#d9a31b','#879b69','#478978','#2e6f72','#35768f','#555c99','#886c9e','#a65a80','#bd6b55','#7a8271'];
-  let data, lang, country = 'USA', selectedSection = null;
+  const inCountry = {USA:['Ve Spojených státech','In the United States'],CZE:['V Česku','In Czechia'],DEU:['V Německu','In Germany'],FRA:['Ve Francii','In France'],GBR:['Ve Spojeném království','In the United Kingdom'],POL:['V Polsku','In Poland']};
+  const shareGroups = [
+    ['Q',null,['lidí ve zdravotnictví a sociální péči','health and social care workers']],
+    ['P',null,['lidí ve vzdělávání','people working in education']],
+    ['O',null,['lidí ve veřejné správě a obraně','people working in public administration and defence']],
+    ['TOTAL',['Všichni zaměstnaní','All workers'],['všech zaměstnaných','all workers']],
+  ];
+  let data, lang, country = 'USA', shareGroup = 'Q', openSections = new Set();
   const $ = id => document.getElementById(id);
   const val = row => Number(String(row?.source_value ?? row?.persons_thousands ?? 0).replace(/,/g,''));
   const number = (value, digits=1) => new Intl.NumberFormat(lang === 'cs' ? 'cs-CZ' : 'en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
-  const pct = value => `${number(value,1)} %`;
+  const pct = value => `${number(value,1)}\u00a0%`;
+  // Source counts are in thousands of people.
+  const people = thousands => thousands >= 1000
+    ? `${number(thousands/1000,1)} ${lang==='cs'?'milionu lidí':'million people'}`
+    : `${number(thousands,thousands<10?1:0)} ${lang==='cs'?(thousands<10?'tisíce lidí':'tisíc lidí'):'thousand people'}`;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const sourceLink = (url,label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
   const loc = pair => pair?.[lang === 'cs' ? 0 : 1] || '';
   const c = () => copy[lang];
+  const lowerFirst = text => text.charAt(0).toLowerCase()+text.slice(1);
+  const within = code => lowerFirst(loc(inCountry[code]));
+  const national = (code,metric) => data.series.national_public.find(row => row.country_code===code && row.metric===metric);
+  const bar = (value,className='') => `<i class="jm-track ${className}"><i style="width:${Math.max(0,Math.min(100,value))}%"></i></i>`;
 
-  function renderComparison() {
-    $('jm-comparison').innerHTML=`<div class="jm-compare-head"><span>${esc(c().market)}</span><span>${esc(c().services)} / ${esc(c().all)}</span><span>${esc(c().public)} / ${esc(c().all)}</span><span>${esc(c().rate)}</span></div>${order.map(code=>{
-      const services=data.series.employment_shares.find(row=>row.country_code===code&&row.sector==='services');
-      const ownership=data.series.ownership.filter(row=>row.country_code===code&&row.isic_section==='TOTAL');
-      const publicRow=ownership.find(row=>row.employer_sector==='public'),totalRow=ownership.find(row=>row.employer_sector==='total');
-      const rate=data.series.labour_status.find(row=>row.country_code===code&&row.metric==='unemployment_rate');
-      const serviceValue=services?Number(services.source_value):null;
-      const publicValue=publicRow&&totalRow?val(publicRow)/val(totalRow)*100:null;
-      return `<button type="button" class="jm-compare-row ${code===country?'active':''}" data-country="${code}" aria-pressed="${code===country}"><b>${esc(loc(countryNames[code]))}</b><span><i class="jm-mini-track"><i style="width:${serviceValue??0}%"></i></i><strong>${serviceValue===null?'—':pct(serviceValue)}</strong></span><span>${publicValue===null?'—':pct(publicValue)}</span><span>${rate?pct(val(rate)):'—'}</span></button>`;
-    }).join('')}<p class="jm-footnote">${esc(c().compareNote)} ${sourceLink(data.series.employment_shares.find(row=>row.sector==='services').source_url,c().services)} · ${sourceLink(data.series.ownership.find(row=>row.isic_section==='TOTAL').source_url,c().public)} · ${sourceLink(data.series.labour_status.find(row=>row.metric==='unemployment_rate').source_url,c().rate)}. ${esc(c().public)}: ${esc(c().calculated)} = ${esc(c().public)} ÷ ${esc(c().all)}.</p>`;
-    $('jm-comparison').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{country=button.dataset.country;selectedSection=null;render();$('jm-comparison').querySelector(`[data-country="${country}"]`)?.focus();history.replaceState(null,'',`?lang=${lang}&country=${country}`);}));
+  function publicShares(section) {
+    return order.flatMap(code => {
+      const row = sector => data.series.ownership.find(item => item.country_code===code && item.isic_section===section && item.employer_sector===sector);
+      const publicRow=row('public'), totalRow=row('total');
+      return publicRow && totalRow ? [{code,value:val(publicRow)/val(totalRow)*100}] : [];
+    });
   }
 
-  function renderBroad() {
-    const rows = data.series.employment_shares.filter(row => row.country_code === country);
-    const names = {agriculture:c().agriculture,industry:c().industry,services:c().services};
-    $('jm-broad').innerHTML = rows.map(row => `<article><span>${esc(names[row.sector])}</span><strong>${pct(Number(row.source_value))}</strong><div class="jm-track"><i style="width:${Math.max(0,Math.min(100,Number(row.source_value)))}%"></i></div><small>${esc(c().modelled)} · ${esc(row.source_value)} %</small>${sourceLink(row.source_url,c().source)}</article>`).join('');
+  function renderShare() {
+    // Countries keep the health order in every group, so switching compares like with like.
+    const healthOrder = publicShares('Q').sort((a,b) => b.value-a.value).map(item => item.code);
+    const shares = publicShares(shareGroup).sort((a,b) => healthOrder.indexOf(a.code)-healthOrder.indexOf(b.code));
+    const subject = loc(shareGroups.find(([key]) => key===shareGroup)[2]);
+    const whole = value => `${number(value,0)}\u00a0%`;
+    $('jm-share').hidden = !shares.length;
+    if (!shares.length) return;
+    const ranked = [...shares].sort((a,b) => b.value-a.value), top=ranked[0], low=ranked.at(-1);
+    const compared = ranked.length>1;
+    $('jm-share-title').textContent = lang==='cs'
+      ? `${loc(inCountry[top.code])} má veřejného zaměstnavatele ${whole(top.value)} ${subject}.${compared?` ${loc(inCountry[low.code])} je to ${whole(low.value)}.`:''}`
+      : `${loc(inCountry[top.code])}, ${whole(top.value)} of ${subject} have a public employer.${compared?` ${loc(inCountry[low.code])}, ${whole(low.value)}.`:''}`;
+    $('jm-share-tabs').setAttribute('aria-label',c().shareTabs);
+    $('jm-share-tabs').innerHTML = shareGroups.map(([key,label]) => `<button type="button" data-share="${key}" aria-pressed="${key===shareGroup}">${esc(loc(label || sectionNames[key]))}</button>`).join('');
+    $('jm-share-tabs').querySelectorAll('button').forEach(button => button.addEventListener('click',() => {shareGroup=button.dataset.share;renderShare();$('jm-share-tabs').querySelector(`[data-share="${shareGroup}"]`).focus();}));
+    // One dot is one percent, filled from the bottom row up.
+    $('jm-share-grid').innerHTML = shares.map(({code,value}) => {
+      const filled=Math.round(value);
+      const dots=Array.from({length:100},(_,index) => `<i${(9-Math.floor(index/10))*10+index%10<filled?' class="on"':''}></i>`).join('');
+      return `<div data-country-share="${code}"><div class="jm-dots" aria-hidden="true">${dots}</div><strong>${pct(value)}</strong><span>${esc(loc(countryNames[code]))}</span></div>`;
+    }).join('');
+    const missing = order.filter(code => !shares.some(item => item.code===code)).map(code => loc(countryNames[code]));
+    const names = missing.join(lang==='cs'?' a ':' and ');
+    let gap = missing.length ? (lang==='cs' ? `${names}: ILOSTAT za rok 2024 nezveřejňuje rozpad podle odvětví a zaměstnavatele.` : `${names}: ILOSTAT publishes no 2024 split by industry and owner.`) : '';
+    if (shareGroup==='TOTAL') {
+      const czech=national('CZE','reported_public_sector_share'), german=national('DEU','public_employers_total_persons'), germanTotal=national('DEU','total_employed_persons');
+      const parts=[];
+      if (czech) parts.push(`${loc(countryNames.CZE)} ${pct(val(czech))} ${lang==='cs'?'úvazků přepočtených na plné':'of full-time-equivalent jobs'}`);
+      if (german && germanTotal) parts.push(`${loc(countryNames.DEU)} ${lang==='cs'?'přibližně':'about'} ${pct(val(german)/val(germanTotal)*100)} ${lang==='cs'?'zaměstnaných':'of people employed'}`);
+      if (parts.length) gap = `${lang==='cs'?'Národní údaje podle jiné metodiky':'National figures, different method'}: ${parts.join(', ')}.`;
+    }
+    $('jm-share-note').innerHTML = `${esc(c().shareNote)} ${sourceLink(data.series.ownership[0].source_url,'ILOSTAT')}${gap?`<br>${esc(gap)}`:''}`;
+  }
+
+  function renderOwnership() {
+    const sections = Object.keys(sectionNames);
+    const codes = publicShares('TOTAL').sort((a,b) => b.value-a.value).map(item => item.code);
+    $('ownership').hidden = !codes.length;
+    if (!codes.length) return;
+    const row = (code,section,sector) => data.series.ownership.find(item => item.country_code===code && item.isic_section===section && item.employer_sector===sector);
+    const counts = (code,keys) => {
+      const pairs = keys.map(key => [row(code,key,'public'),row(code,key,'total')]);
+      return pairs.every(([a,b]) => a&&b) ? [pairs.reduce((sum,[a]) => sum+val(a),0),pairs.reduce((sum,[,b]) => sum+val(b),0)] : null;
+    };
+    const lines = sections.map(section => ({section,label:loc(sectionNames[section]),cells:codes.map(code => counts(code,[section]))}))
+      .map(line => {const shares=line.cells.filter(Boolean).map(([a,b]) => a/b*100);return {...line,shares,mean:shares.reduce((a,b) => a+b,0)/shares.length};})
+      .filter(line => line.shares.length).sort((a,b) => b.mean-a.mean);
+    const summary = [
+      {label:c().opq,cells:codes.map(code => counts(code,['O','P','Q'])),total:true},
+      {label:c().allWorkers,cells:codes.map(code => counts(code,['TOTAL'])),total:true},
+    ];
+    const widest = [...lines].filter(line => line.shares.length===codes.length).sort((a,b) => (Math.max(...b.shares)-Math.min(...b.shares))-(Math.max(...a.shares)-Math.min(...a.shares)))[0];
+    if (widest && codes.length>1) {
+      const high=widest.shares.indexOf(Math.max(...widest.shares)), low=widest.shares.indexOf(Math.min(...widest.shares));
+      $('jm-ownership-lead').textContent = lang==='cs'
+        ? `Největší rozdíl je v odvětví ${lowerFirst(widest.label)}: ${within(codes[high])} má veřejného zaměstnavatele ${pct(widest.shares[high])} lidí, ${within(codes[low])} ${pct(widest.shares[low])}.`
+        : `The widest gap is in ${lowerFirst(widest.label)}: ${within(codes[high])} ${pct(widest.shares[high])} of workers have a public employer, ${within(codes[low])} ${pct(widest.shares[low])}.`;
+    }
+    const cell = pair => pair ? `<span role="cell"><b>${pct(pair[0]/pair[1]*100)}</b>${bar(pair[0]/pair[1]*100)}</span>` : '<span role="cell"><b>—</b></span>';
+    $('jm-ownership').innerHTML = `<div class="jm-matrix" role="table" aria-label="${esc(c().ownershipTitle)}" style="--jm-columns:${codes.length}"><div role="row" class="jm-matrix-head"><span role="columnheader">${esc(c().industryColumn)}</span>${codes.map(code => `<span role="columnheader">${esc(loc(countryNames[code]))}</span>`).join('')}</div>${[...lines,...summary].map(line => `<div role="row"${line.total?' class="total"':''}><span role="rowheader">${esc(line.label)}</span>${line.cells.map(cell).join('')}</div>`).join('')}</div>`;
+    const thousands = value => number(value,value<10?1:0);
+    $('jm-counts').innerHTML = `<p>${esc(c().countsNote)}</p><p class="jm-scroll-hint" aria-hidden="true">${esc(c().scrollHint)}</p><div class="jm-table-wrap" tabindex="0" role="region" aria-label="${esc(c().countsTitle)}"><table><thead><tr><th scope="col">${esc(c().industryColumn)}</th>${codes.map(code => `<th scope="col">${esc(loc(countryNames[code]))}</th>`).join('')}</tr></thead><tbody>${[...lines,...summary].map(line => `<tr><th scope="row">${esc(line.label)}</th>${line.cells.map(pair => `<td>${pair?`${thousands(pair[0])} / ${thousands(pair[1])}`:'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    $('jm-ownership-source').innerHTML = sourceLink(data.series.ownership[0].source_url,'ILOSTAT');
+    renderNational();
+  }
+
+  function renderNational() {
+    const cards=[];
+    const czShare=national('CZE','reported_public_sector_share'), czPublic=national('CZE','public_sector_fte'), czTotal=national('CZE','total_economy_fte'), czGov=national('CZE','general_government_fte');
+    if (czShare && czPublic && czTotal && czGov) {
+      const n = value => number(value,0);
+      cards.push([countryNames.CZE,pct(val(czShare)),c().ofFte,lang==='cs'
+        ? `${n(val(czPublic))} ze ${n(val(czTotal))} plných úvazků, rok 2024. Z toho vládní instituce ${n(val(czGov))} a veřejné podniky ${n(val(czPublic)-val(czGov))} (vypočteno odečtením).`
+        : `${n(val(czPublic))} of ${n(val(czTotal))} full-time equivalents, 2024. Government bodies account for ${n(val(czGov))} and public corporations for ${n(val(czPublic)-val(czGov))} (calculated by subtraction).`,
+        [[czPublic.source_url,lang==='cs'?'Český statistický úřad':'Czech Statistical Office']]]);
+    }
+    const dePublic=national('DEU','public_employers_total_persons'), deTotal=national('DEU','total_employed_persons'), deCore=national('DEU','public_service_persons'), deOwned=national('DEU','majority_public_private_law_entities_persons');
+    if (dePublic && deTotal && deCore && deOwned) {
+      const m = value => number(value/1000,2);
+      cards.push([countryNames.DEU,pct(val(dePublic)/val(deTotal)*100),c().ofIndicative,lang==='cs'
+        ? `Vypočteno: ${m(val(dePublic))} milionu lidí u veřejných zaměstnavatelů k 30. červnu 2024 děleno ${m(val(deTotal))} milionu zaměstnaných, roční průměr. Veřejná služba má ${m(val(deCore))} milionu lidí, převážně veřejné firmy ${m(val(deOwned))} milionu.`
+        : `Calculated: ${m(val(dePublic))} million people with public employers on 30 June 2024, divided by ${m(val(deTotal))} million employed, annual average. The public service has ${m(val(deCore))} million people and majority-public companies ${m(val(deOwned))} million.`,
+        [[dePublic.source_url,'Destatis'],[deTotal.source_url,lang==='cs'?'Destatis, zaměstnaní celkem':'Destatis, total employed']]]);
+    }
+    $('jm-national').hidden = !cards.length;
+    $('jm-national-cards').innerHTML = cards.map(([name,value,unit,text,links]) => `<article><h4>${esc(loc(name))}</h4><p><strong>${value}</strong> ${esc(unit)}</p><p>${esc(text)}</p><p>${links.map(([url,label]) => sourceLink(url,label)).join(' · ')}</p></article>`).join('');
+  }
+
+  function renderComparison() {
+    const sectors=['services','industry','agriculture'];
+    const totals=Object.fromEntries(publicShares('TOTAL').map(item => [item.code,item.value]));
+    const czech=national('CZE','reported_public_sector_share'), german=national('DEU','public_employers_total_persons'), germanTotal=national('DEU','total_employed_persons');
+    const publicShare = code => totals[code]!==undefined ? [totals[code],c().ofPeople]
+      : code==='CZE'&&czech ? [val(czech),c().ofFte,true]
+      : code==='DEU'&&german&&germanTotal ? [val(german)/val(germanTotal)*100,c().ofIndicative,true] : null;
+    const rows=order.map(code => ({code,shares:sectors.map(sector => data.series.employment_shares.find(row => row.country_code===code && row.sector===sector)),rate:data.series.labour_status.find(row => row.country_code===code && row.metric==='unemployment_rate')})).filter(row => row.shares.every(Boolean));
+    const ranked=rows.map(row => ({code:row.code,value:val(row.shares[0])})).sort((a,b) => a.value-b.value), low=ranked[0], high=ranked.at(-1);
+    $('jm-comparison-lead').textContent = low && low.value>50 && ranked.length>1 ? (lang==='cs'
+      ? `Ve všech zemích pracuje většina lidí ve službách: ${within(low.code)} ${pct(low.value)}, ${within(high.code)} ${pct(high.value)}.`
+      : `Most people work in services in every country: ${pct(low.value)} ${within(low.code)}, ${pct(high.value)} ${within(high.code)}.`) : '';
+    $('jm-broad').innerHTML = `<p class="jm-legend">${sectors.map(sector => `<span><i class="${sector}"></i>${esc(c()[sector])}</span>`).join('')}</p><div class="jm-six" role="table" aria-label="${esc(c().comparisonTitle)}"><div role="row" class="jm-six-head"><span role="columnheader">${esc(loc(['Země','Country']))}</span><span role="columnheader">${esc(c().workIn)}</span><span role="columnheader">${esc(c().publicColumn)}</span><span role="columnheader">${esc(c().rate)}</span></div>${rows.map(({code,shares,rate}) => {
+      const share=publicShare(code);
+      return `<div role="row" data-country-row="${code}"><span role="rowheader">${esc(loc(countryNames[code]))}</span><span role="cell"><i class="jm-stack" aria-hidden="true">${shares.map((row,index) => `<i class="${sectors[index]}" style="width:${val(row)}%"></i>`).join('')}</i><small>${shares.map((row,index) => `<span class="jm-part"><span class="jm-sr">${esc(c()[sectors[index]])} </span><i class="${sectors[index]}"></i>${pct(val(row))}</span>`).join('')}</small></span><span role="cell" class="${share?.[2]?'other-method':''}"><em>${esc(c().publicColumn)}</em><b>${share?pct(share[0]):'—'}</b>${share?`${bar(share[0])}<small>${esc(share[1])}</small>`:''}</span><span role="cell"><em>${esc(c().rate)}</em><b>${rate?pct(val(rate)):'—'}</b><small>${esc(c().ofLabour)}</small></span></div>`;
+    }).join('')}</div>`;
+    $('jm-comparison-source').innerHTML = `${sourceLink(data.series.employment_shares.find(row => row.sector==='services').source_url,lang==='cs'?'Světová banka / ILO':'World Bank / ILO')} · ${sourceLink(data.series.labour_status[0].source_url,'ILOSTAT')}`;
   }
 
   function renderServices() {
     const rows = data.series.service_divisions.filter(row => row.country_code === country).sort((a,b) => a.isic_division.localeCompare(b.isic_division));
-    const total = rows.reduce((sum,row) => sum + Number(row.persons_thousands),0);
-    const sections = Object.keys(sectionNames).map((section,index) => ({section,index,rows:rows.filter(row => row.isic_section === section)})).map(group => ({...group,value:group.rows.reduce((sum,row) => sum + Number(row.persons_thousands),0)}));
-    let angle=0;
-    const segments = sections.map(group => {const start=angle;angle+=group.value/total*360;return `${colors[group.index]} ${start}deg ${angle}deg`;});
-    const active = sections.find(group => group.section === selectedSection);
-    $('jm-pie').innerHTML = `<div class="jm-pie" role="img" aria-label="${esc(c().share)}: ${esc(sections.map(g=>`${loc(sectionNames[g.section])} ${pct(g.value/total*100)}`).join(', '))}" style="background:conic-gradient(${segments.join(',')})"><div><small>${esc(active ? loc(sectionNames[active.section]) : c().services)}</small><strong>${pct((active?.value ?? total)/total*100)}</strong><span>${esc(c().listed)}</span></div></div><p>${esc(c().observed)} · ${number(total,3)} ${lang==='cs'?'tisíc osob':'thousand people'} · ${sections.length} ${esc(c().sectors)} / 45 ${esc(c().division.toLowerCase())}</p>`;
-    $('jm-service-sections').innerHTML = sections.map(group => `<button type="button" class="jm-section-button ${selectedSection===group.section?'active':''}" data-section="${group.section}" aria-pressed="${selectedSection===group.section}"><i style="background:${colors[group.index]}"></i><b>${group.section}</b><span>${esc(loc(sectionNames[group.section]))}</span><strong>${pct(group.value/total*100)}</strong></button>`).join('');
-    $('jm-service-sections').querySelectorAll('button').forEach(button => {
-      button.addEventListener('click',()=>{const section=button.dataset.section;selectedSection=selectedSection===section?null:section;renderServices();$('jm-service-sections').querySelector(`[data-section="${section}"]`)?.focus();});
-      button.addEventListener('keydown',event=>{
-        if(event.key==='Escape'){selectedSection=null;renderServices();$('jm-service-sections').querySelector(`[data-section="${button.dataset.section}"]`)?.focus();return;}
-        if(!['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(event.key))return;
-        event.preventDefault();
-        const buttons=[...$('jm-service-sections').querySelectorAll('button')],index=buttons.indexOf(button),step=['ArrowDown','ArrowRight'].includes(event.key)?1:-1;
-        buttons[(index+step+buttons.length)%buttons.length].focus();
-      });
-    });
-    $('jm-divisions').innerHTML = rows.map(row => `<tr class="${selectedSection && selectedSection!==row.isic_section?'dim':''}"><th scope="row"><b>${esc(row.isic_division)}</b> ${esc(loc(divisionNames[row.isic_division]))}</th><td>${number(Number(row.persons_thousands),3)}</td><td>${pct(Number(row.persons_thousands)/total*100)}</td><td>${row.obs_status==='U'?`<span class="jm-flag">${esc(c().unreliable)}</span>`:esc(c().reported)}</td></tr>`).join('');
-  }
-
-  function renderOwnership() {
-    const rows = data.series.ownership.filter(row => row.country_code === country);
-    const root = $('jm-ownership');
-    if (!rows.length) {
-      const national = data.series.national_public.filter(row => row.country_code === country);
-      const metric = name => national.find(row => row.metric === name);
-      let summary = '';
-      if (country==='CZE') {
-        const publicRow=metric('public_sector_fte'), total=metric('total_economy_fte'), gov=metric('general_government_fte'), share=metric('reported_public_sector_share');
-        const corporations=val(publicRow)-val(gov);
-        summary = `<strong>${esc(share.source_value)} %</strong><p>${esc(publicRow.source_value)} ${esc(c().fte)} ${esc(c().of)} ${esc(total.source_value)} · 2024 ${esc(c().annual)}. ${esc(gov.source_value)} ${esc(c().fte)}: ${lang==='cs'?'vládní instituce':'general government'}. ${number(corporations,0)} ${esc(c().fte)}: ${lang==='cs'?'veřejné korporace (vypočteno: veřejný sektor minus vládní instituce)':'public corporations (calculated: public sector minus general government)'}.</p>${sourceLink(publicRow.source_url,c().source)}`;
-      } else if (country==='DEU') {
-        const publicRow=metric('public_employers_total_persons'),total=metric('total_employed_persons'),core=metric('public_service_persons'),entities=metric('majority_public_private_law_entities_persons');
-        summary = `<strong>${esc(publicRow.source_value)} ${lang==='cs'?'tisíc':'thousand'}</strong><p>${esc(core.source_value)} + ${esc(entities.source_value)} ${lang==='cs'?'tisíc osob u veřejných zaměstnavatelů':'thousand people at public employers'} · ${esc(c().snapshot)}. ${esc(total.source_value)} ${lang==='cs'?'tisíc zaměstnaných':'thousand employed'} · 2024 ${esc(c().annual)}. ${esc(c().calculated)}: ${esc(publicRow.source_value)} / ${esc(total.source_value)} = ${pct(val(publicRow)/val(total)*100)} ${lang==='cs'?'orientačně':'indicative'}.</p>${sourceLink(publicRow.source_url,c().source)} · ${sourceLink(total.source_url,lang==='cs'?'Roční jmenovatel':'Annual denominator')}`;
-      }
-      root.innerHTML=`<div class="jm-unavailable"><p>${esc(c().noOwnership)}</p><article><span>${esc(c().national)}</span>${summary}<small>${esc(c().nationalWarning)}</small></article></div>`;
-      return;
-    }
-    const by = (section,sector) => rows.find(row=>row.isic_section===section&&row.employer_sector===sector);
-    const ratio = section => {const a=by(section,'public'),b=by(section,'total');return a&&b?{public:a,total:b,value:val(a)/val(b)*100}:null;};
-    const overall=ratio('TOTAL');
-    const opq=['O','P','Q'].map(ratio);
-    const opqPublic=opq.reduce((sum,item)=>sum+val(item.public),0),opqTotal=opq.reduce((sum,item)=>sum+val(item.total),0);
-    root.innerHTML=`<div class="jm-ownership-kpis"><article><span>${esc(c().public)} / ${esc(c().all)}</span><strong>${pct(overall.value)}</strong><small>${esc(c().calculated)}: ${esc(overall.public.source_value)} / ${esc(overall.total.source_value)} ${lang==='cs'?'tisíc osob':'thousand people'}</small></article><article><span>${esc(c().public)} / O+P+Q</span><strong>${pct(opqPublic/opqTotal*100)}</strong><small>${esc(c().calculated)}: ${number(opqPublic,3)} / ${number(opqTotal,3)} ${lang==='cs'?'tisíc osob':'thousand people'}</small></article></div><div class="jm-ownership-list">${Object.keys(sectionNames).map(section=>{const item=ratio(section);return item?`<div><span><b>${section}</b> ${esc(loc(sectionNames[section]))}</span><div class="jm-track"><i style="width:${Math.max(0,Math.min(100,item.value))}%"></i></div><strong>${pct(item.value)}</strong><small>${esc(item.public.source_value)} / ${esc(item.total.source_value)} ${lang==='cs'?'tisíc':'thousand'}</small></div>`:''}).join('')}</div><p class="jm-footnote">${sourceLink(overall.public.source_url,c().source)} · ${esc(c().ownershipNote)}</p>`;
+    const total = rows.reduce((sum,row) => sum + val(row),0);
+    const sections = Object.keys(sectionNames).map(section => {const own=rows.filter(row => row.isic_section === section);return {section,rows:own,value:own.reduce((sum,row) => sum+val(row),0)};}).sort((a,b) => b.value-a.value);
+    const top=sections[0], name=loc(sectionNames[top.section]);
+    $('jm-services-lead').textContent = lang==='cs'
+      ? `${loc(inCountry[country])} pracuje ve službách ${people(total)}. Nejvíc v odvětví ${lowerFirst(name)}: ${pct(top.value/total*100)}.`
+      : `${loc(inCountry[country])}, ${people(total)} work in services. The largest industry is ${lowerFirst(name)}, with ${pct(top.value/total*100)}.`;
+    // Bars share one scale: the largest industry fills the track.
+    const scaled = value => value/top.value*100;
+    $('jm-service-sections').innerHTML = sections.map(group => `<details data-section="${group.section}"${openSections.has(group.section)?' open':''}><summary><span>${esc(loc(sectionNames[group.section]))}</span>${bar(scaled(group.value))}<b>${pct(group.value/total*100)}</b><small>${people(group.value)}</small></summary><ul>${[...group.rows].sort((a,b) => val(b)-val(a)).map(row => `<li data-division="${esc(row.isic_division)}"><span><abbr title="ISIC Rev. 4">${esc(row.isic_division)}</abbr> ${esc(loc(divisionNames[row.isic_division]))}${row.obs_status==='U'?` <em class="jm-flag">${esc(c().unreliable)}</em>`:''}</span>${bar(scaled(val(row)),'small')}<b>${pct(val(row)/total*100)}</b><small>${people(val(row))}</small></li>`).join('')}</ul></details>`).join('');
+    const all=$('jm-open-all'), panels=[...$('jm-service-sections').querySelectorAll('details')];
+    const label = () => {const open=panels.every(panel => panel.open);all.textContent=open?c().closeAll:c().openAll;all.setAttribute('aria-expanded',String(open));};
+    panels.forEach(panel => panel.addEventListener('toggle',() => {openSections[panel.open?'add':'delete'](panel.dataset.section);label();}));
+    all.onclick = () => {const open=!panels.every(panel => panel.open);panels.forEach(panel => {panel.open=open;});};
+    label();
+    $('jm-services-source').innerHTML = sourceLink(rows[0].source_url,'ILOSTAT');
   }
 
   function renderLabour() {
-    const rows=data.series.labour_status.filter(row=>row.country_code===country);
-    const metric=name=>rows.find(row=>row.metric===name);
-    const labour=val(metric('labour_force')), outside=val(metric('outside_labour_force')), population=labour+outside;
-    const parts=[['employed',c().employed,'#627f5c'],['unemployed',c().unemployed,'#c75b49'],['outside_labour_force',c().outside,'#beb7a6']];
-    $('jm-labour').innerHTML=`<div class="jm-labour-bar">${parts.map(([name,label,color])=>`<div style="width:${val(metric(name))/population*100}%;background:${color}" title="${esc(label)} ${pct(val(metric(name))/population*100)}"></div>`).join('')}</div><div class="jm-labour-grid">${parts.map(([name,label,color])=>{const row=metric(name);return `<article><i style="background:${color}"></i><span>${esc(label)}</span><strong>${pct(val(row)/population*100)}</strong><small>${esc(row.source_value)} ${lang==='cs'?'tisíc osob':'thousand people'} · ${esc(c().population)}</small>${sourceLink(row.source_url,c().source)}</article>`}).join('')}<article class="jm-rate"><span>${esc(c().rate)}</span><strong>${pct(val(metric('unemployment_rate')))}</strong><small>${esc(metric('unemployment_rate').source_value)} % · ${esc(c().labour)}</small>${sourceLink(metric('unemployment_rate').source_url,c().source)}</article></div><p class="jm-footnote">${esc(c().usaAge)} ${esc(c().calculated)}: ${esc(c().employed)} / ${esc(c().unemployed)} / ${esc(c().outside)} ÷ (${esc(c().sourceValues)} ${esc(c().labour)} + ${esc(c().outside)}).</p>`;
+    const metric=name => data.series.labour_status.find(row => row.country_code===country && row.metric===name);
+    const population=val(metric('labour_force'))+val(metric('outside_labour_force')), age=country==='USA'?16:15;
+    const parts=[['employed',c().employed],['unemployed',c().unemployed],['outside_labour_force',c().outside]];
+    const share=name => val(metric(name))/population*100;
+    $('jm-status-lead').textContent = lang==='cs'
+      ? `${loc(inCountry[country])} pracuje ${pct(share('employed'))} lidí ve věku od ${age} let.`
+      : `${loc(inCountry[country])}, ${pct(share('employed'))} of people aged ${age} and over are working.`;
+    const base = lang==='cs'?`lidí od ${age} let`:`of people aged ${age}+`;
+    $('jm-labour').innerHTML=`<div class="jm-labour-bar" aria-hidden="true">${parts.map(([name]) => `<div class="${name}" style="width:${share(name)}%"></div>`).join('')}</div><div class="jm-labour-grid">${parts.map(([name,label]) => `<article><i class="${name}"></i><h3>${esc(label)}</h3><strong>${pct(share(name))}</strong><p>${esc(base)}<br>${people(val(metric(name)))}</p>${name==='outside_labour_force'?`<p>${esc(c().outsideNote)}</p>`:''}</article>`).join('')}<article class="jm-rate"><h3>${esc(c().rate)}</h3><strong>${pct(val(metric('unemployment_rate')))}</strong><p>${esc(c().rateNote)}</p></article></div><p class="jm-footnote">${sourceLink(metric('employed').source_url,'ILOSTAT')}</p>`;
   }
 
-  function renderSources() {
-    const series=data.series;
-    const sample=(key)=>series[key].find(row=>row.country_code===country);
-    const items=[['employment_shares',c().modelled],['service_divisions',c().observed],['ownership',c().ownershipTitle],['labour_status',c().statusTitle],['national_public',c().national]];
-    $('jm-sources').innerHTML=`<div class="jm-source-grid">${items.map(([key,label])=>{const row=sample(key);return row?`<article><span>${esc(label)}</span><b>${esc(data.releases[key])}</b><p>${esc(row.source_name||row.source_code||row.source_id||'National statistical office')} · 2024</p>${sourceLink(row.source_url,c().source)}</article>`:''}).join('')}</div><p>${esc(c().serviceCaveat)} ${esc(c().nationalWarning)}</p><small>${esc(c().release)}: ${esc(data.release_id)} · ${esc(c().coverage)}: 6 ${lang==='cs'?'zemí':'countries'}, 45 ${lang==='cs'?'oddílů služeb':'service divisions'} / ${lang==='cs'?'zemi':'country'}.</small>`;
+  function renderMethod() {
+    $('jm-notes').innerHTML = methodNotes.map(([term,text]) => `<div><dt>${esc(loc(term))}</dt><dd>${esc(loc(text))}</dd></div>`).join('');
+    const sources=sourceNames.map(([key,label]) => [data.series[key][0].source_url,loc(label)]);
+    for (const [code,label] of [['CZE',['Český statistický úřad, satelitní účet veřejného sektoru','Czech Statistical Office, public sector satellite account']],['DEU',['Destatis, zaměstnanci veřejných zaměstnavatelů','Destatis, personnel of public employers']]]) {
+      const row=data.series.national_public.find(item => item.country_code===code);
+      if (row) sources.push([row.source_url,loc(label)]);
+    }
+    $('jm-sources').innerHTML = sources.map(([url,label]) => `<li>${sourceLink(url,label)}</li>`).join('');
+    $('jm-release').innerHTML = `<li>${esc(data.release_id)}</li>${Object.entries(data.releases).map(([key,id]) => `<li>${esc(key)}: ${esc(id)}</li>`).join('')}`;
+  }
+
+  // One row per published value, with the unit and source beside it.
+  function csv() {
+    const s=data.series, rows=[['series','country','item','employer','period','value','unit','quality','source']];
+    s.ownership.forEach(r => rows.push(['employment_by_employer',r.country_code,r.isic_section,r.employer_sector,r.period,val(r),'thousand people',r.obs_status,r.source_url]));
+    s.employment_shares.forEach(r => rows.push(['employment_share_modelled',r.country_code,r.sector,'',r.period,val(r),'% of employed people','',r.source_url]));
+    s.service_divisions.forEach(r => rows.push(['service_employment',r.country_code,r.isic_division,'',r.period,val(r),'thousand people',r.obs_status,r.source_url]));
+    s.labour_status.forEach(r => rows.push(['labour_status',r.country_code,r.metric,'',r.period,val(r),r.metric==='unemployment_rate'?'% of labour force':'thousand people',r.obs_status,r.source_url]));
+    s.national_public.forEach(r => rows.push(['national_public_employment',r.country_code,r.metric,'',r.reference_basis||r.period,val(r),r.unit,'',r.source_url]));
+    return rows.map(row => row.map(value => `"${String(value ?? '').replace(/"/g,'""')}"`).join(',')).join('\r\n');
   }
 
   function render() {
     document.documentElement.lang=lang;
     document.querySelectorAll('[data-copy]').forEach(element=>{const value=c()[element.dataset.copy];if(value)element.innerHTML=value;});
     $('jm-country').innerHTML=order.map(code=>`<option value="${code}" ${code===country?'selected':''}>${esc(loc(countryNames[code]))}</option>`).join('');
-    renderComparison();renderBroad();renderServices();renderOwnership();renderLabour();renderSources();
+    renderShare();renderOwnership();renderComparison();renderServices();renderLabour();renderMethod();
   }
   async function init() {
     lang=document.documentElement.lang==='en'?'en':'cs';
     $('jm-status').textContent=c().loading;
-    $('jm-country').addEventListener('change',event=>{country=event.target.value;selectedSection=null;render();history.replaceState(null,'',`?lang=${lang}&country=${country}`);});
-    const selected=new URLSearchParams(location.search).get('country');if(order.includes(selected))country=selected;
+    $('jm-country').addEventListener('change',event=>{country=event.target.value;renderServices();renderLabour();history.replaceState(null,'',`?lang=${lang}&country=${country}`);});
+    $('jm-download').addEventListener('click',()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv()],{type:'text/csv'}));link.download='psd-job-market-2024.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);});
+    const selected=new URLSearchParams(location.search).get('country');
+    country=order.includes(selected)?selected:lang==='cs'?'CZE':'USA';
     try {const response=await fetch('/api/v1/job-market/2024');if(!response.ok)throw Error(`HTTP ${response.status}`);data=await response.json();render();$('jm-status').textContent='';}
-    catch(error){$('jm-status').textContent=c().failed;console.error(error);}
+    catch(error){document.querySelector('.job-market-page').classList.add('jm-failed');$('jm-status').textContent=c().failed;console.error(error);}
     window.addEventListener('psdlanguagechange',event=>{lang=event.detail?.lang==='en'?'en':'cs';if(data)render();});
   }
   init();

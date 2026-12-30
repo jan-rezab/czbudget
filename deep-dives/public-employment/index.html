@@ -3,42 +3,135 @@
 <head><script src="/language-bootstrap.js?v=20260822-no-language-flash"></script><link rel="stylesheet" href="../../site-header.css?v=20260824-header-lockup" data-psd-site-header>
   <script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Who works for the Czech public sector — Public Spending Data</title>
-  <meta name="description" content="A reconciled 2015–2024 history and browsable breakdown of Czech public-sector employment, from government and schools to local administration and strategic entities.">
+  <title>Veřejná zaměstnanost — Public Spending Data</title>
+  <meta name="description" content="Téměř čtvrtina zaměstnanců v Česku pracuje pro veřejný sektor. Kolik míst přibylo od roku 2015, ve kterých službách, kolik stojí a jak si Česko stojí v Evropě.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/public-employment/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/public-employment/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/public-employment/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../public-employment.css?v=20260902-reconciled-explorer"><link rel="stylesheet" href="../../public-employment-growth.css?v=20260902-growth-accounting"><link rel="stylesheet" href="../../public-employment-explorer.css?v=20260902-unified-map"><link rel="stylesheet" href="../../public-employment-reconciliation.css?v=20260902-full-reconciliation"><link rel="stylesheet" href="../../public-employment-benchmark.css?v=20260902-europe-benchmark">
-  <script src="../../public-employment.js?v=20260929-language-switch" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../public-employment.css?v=704d528d1d5beac1cc30bad63b3c20b75fcfda76d8a4386b44fefe4b356b8fd9">
+  <script src="../../public-employment.js?v=0534b24ebec6007f03330a5288f250dfeb78280ace70d6644bdb1fd862cd9f16" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Czech public-sector employment 2015–2024","description":"Full-time-equivalent jobs in all Czech institutional units controlled by government, with reconciled source-scoped detail.","url":"https://publicspendingdata.org/deep-dives/public-employment/","temporalCoverage":"2015/2024","spatialCoverage":{"@type":"Country","name":"Czechia"},"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://publicspendingdata.org/data/cz-public-employment.v1.json"}}</script>
 </head>
 <body class="deep-dives-page employment-page">
   <psd-site-header></psd-site-header>
   <main id="top">
-    <section class="deep-hero deep-topic-hero employment-hero" id="overview"><div><h1><span data-emp-copy="titleLead">Kdo pracuje</span> <em data-emp-copy="titleEm">pro český veřejný sektor</em></h1><p data-emp-copy="intro">Ministerstva jsou jen začátek. Jedna hranice spojuje úřady, školy, nemocnice, samosprávy, infrastrukturu i veřejné podniky — bez dvojího započtení.</p></div><aside class="employment-hero-total"><span data-emp-copy="heroLabel">Veřejný sektor celkem</span><strong id="employment-hero-total">—</strong><small data-emp-copy="heroUnit">FTE · 2024 · oficiální kontrolní součet</small><div><b id="employment-hero-share">—</b><span data-emp-copy="heroShare">všech pracovních míst v ekonomice</span></div></aside></section>
-    <nav class="deep-topic-rail" aria-label="Public employment report sections"><a href="#history" data-emp-copy="navHistory">Vývoj</a><a href="#europe" data-emp-copy="navEurope">Evropa</a><a href="#growth" data-emp-copy="navGrowth">Růst</a><a href="#explorer" data-emp-copy="navExplorer">Celá mapa</a><a href="#entities" data-emp-copy="navEntities">Subjekty</a><a href="#method" data-emp-copy="navMethod">Metodika</a></nav>
+    <section class="employment-hero" id="overview">
+      <h1 data-emp-copy="title">Téměř čtvrtina zaměstnanců v Česku pracuje pro veřejný sektor</h1>
+      <div class="employment-hero-grid">
+        <article class="employment-dots-card">
+          <h2 data-emp-copy="dotsTitle">100 teček jsou všichni zaměstnanci v Česku</h2>
+          <p class="employment-dots-legend"><i></i><span><b id="employment-hero-share">—</b> <span data-emp-copy="dotsLegend">ve veřejném sektoru, 2024</span></span></p>
+          <div class="employment-dots" id="employment-dots"></div>
+          <strong id="employment-hero-total">—</strong>
+          <p data-emp-copy="heroUnit">plných úvazků: učitelé, zdravotní sestry, policisté, vojáci, úředníci i lidé ve státních a obecních firmách</p>
+          <p id="employment-hero-change">—</p>
+        </article>
+        <article class="employment-card">
+          <h2 data-emp-copy="heroBarsTitle">Nejvíc míst přibylo ve školství a zdravotnictví</h2>
+          <p class="employment-scope" data-emp-copy="heroBarsScope">Změna počtu plných úvazků, 2015 až 2024 · odhad podle služeb</p>
+          <div id="employment-service-change"></div>
+          <p class="employment-note" data-emp-copy="heroBarsNote">Celkový přírůstek je oficiální údaj ČSÚ. Rozdělení mezi služby je odhad podle podílu na platech; údaj za veřejné podniky je oficiální.</p>
+        </article>
+      </div>
+    </section>
+    <nav class="deep-topic-rail" aria-label="Public employment report sections"><a href="#growth" data-emp-copy="navJobs">Kde místa přibyla</a><a href="#schools" data-emp-copy="navSchools">Školy</a><a href="#history" data-emp-copy="navHistory">Deset let</a><a href="#pay" data-emp-copy="navPay">Platy</a><a href="#europe" data-emp-copy="navEurope">Evropa</a><a href="#method" data-emp-copy="navMethod">Metodika</a></nav>
 
-    <section class="employment-section" id="history"><header class="employment-heading"><div><span data-emp-copy="historyKicker">Desetiletá řada</span><h2 data-emp-copy="historyTitle">O 121 744 veřejných FTE více než v roce 2015</h2></div><p data-emp-copy="historyIntro">ČSÚ měří pracovní místa v přepočtených osobách. Řada je srovnatelná v čase a zahrnuje všechny institucionální jednotky kontrolované vládními institucemi.</p></header><div class="employment-kpis" id="employment-kpis"></div><div class="employment-history-layout"><article class="employment-chart-panel"><header><strong data-emp-copy="chartTitle">Pracovní místa podle institucionálního sektoru</strong><span>FTE</span></header><div id="employment-history-chart"></div><div class="employment-legend"><span><i class="total"></i><b data-emp-copy="publicSector">Veřejný sektor</b></span><span><i class="government"></i><b data-emp-copy="generalGovernment">Vládní instituce</b></span><span><i class="corporations"></i><b data-emp-copy="publicCorporations">Veřejné korporace</b></span></div></article><div class="employment-history-table"><table><thead><tr><th data-emp-copy="year">Rok</th><th data-emp-copy="publicSector">Veřejný sektor</th><th data-emp-copy="generalGovernment">Vládní instituce</th><th data-emp-copy="publicCorporations">Veřejné korporace</th><th data-emp-copy="share">Podíl</th></tr></thead><tbody id="employment-history-body"></tbody></table></div></div></section>
-
-    <section class="employment-section employment-benchmark" id="europe"><header class="employment-heading"><div><span data-emp-copy="benchmarkKicker">Evropský benchmark</span><h2 data-emp-copy="benchmarkTitle">Česko je uprostřed Evropy, daleko od severských hodnot</h2></div><p data-emp-copy="benchmarkIntro">Srovnání OECD používá jednu harmonizovanou hranici: zaměstnanost ve vládních institucích jako podíl celkové zaměstnanosti. „Nejvyšší“ zde znamená největší podíl, nikoli nejlepší výkon státu.</p></header><div id="employment-benchmark"></div></section>
-
-    <section class="employment-section employment-growth" id="growth"><header class="employment-heading"><div><span data-emp-copy="growthKicker">Kam šel růst</span><h2 data-emp-copy="growthTitle">98,5 % nových veřejných FTE vzniklo uvnitř vládních institucí</h2></div><p data-emp-copy="growthIntro">Mezi roky 2015 a 2024 přibylo 121 744 veřejných FTE. Vládní instituce vysvětlují 119 974; veřejné korporace pouze 1 770. To je přesný, plně srovnatelný rozklad.</p></header>
-      <div class="employment-growth-overview"><article class="employment-growth-split"><header><strong data-emp-copy="growthSplitTitle">Rozdělení přírůstku veřejného sektoru</strong><span>2015 → 2024</span></header><div id="employment-growth-split"></div></article><article class="employment-growth-reading" id="employment-growth-reading"></article></div>
-      <aside class="employment-growth-limit"><strong data-emp-copy="growthLimitTitle">Zde končí přesný rozpad 121 744 FTE</strong><p data-emp-copy="growthLimitBody">ČSÚ pod sektorem S.13 nezveřejňuje pro roky 2015–2024 sčitatelný počet FTE podle ministerstva, funkce ani zaměstnavatele. Následující panely jsou samostatné výkazy — nejsou dalšími větvemi tohoto součtu.</p></aside>
-      <article class="employment-growth-accounting"><header><div><span data-emp-copy="accountingKicker">Samostatný výkaz 2015–2024</span><h3 data-emp-copy="accountingTitle">Ve vládou regulované sféře přibylo 64 633 zaměstnanců</h3></div><p data-emp-copy="accountingIntro">Stejná tabulka Ministerstva financí za roky 2015 a 2024 rozděluje změnu beze zbytku. Ukazuje růst školství, bezpečnostních sborů a příspěvkových organizací i pokles civilních zaměstnanců státu.</p></header><div id="employment-regulated-growth"></div><footer data-emp-copy="accountingCaveat">Tento rozpad se přesně sčítá uvnitř vládou regulované sféry. Není však úplným rozkladem sektoru S.13: jiné veřejné jednotky leží mimo tento rozpočtový výkaz.</footer></article>
-      <div class="employment-evidence-grid"><article class="employment-school-evidence"><div><span data-emp-copy="schoolKicker">Širší desetiletý pohled</span><h3 data-emp-copy="schoolTitle">Regionální školství: +65 899 FTE</h3><p data-emp-copy="schoolIntro">Samostatná řada MŠMT zahrnuje všechny zřizovatele: přibylo 56 743 pedagogických a 9 156 nepedagogických FTE.</p></div><div id="employment-school-growth"></div><footer data-emp-copy="schoolCaveat">Řada zahrnuje veřejné, soukromé i církevní školy. Proto potvrzuje motor růstu, ale nelze ji odečíst od sektoru S.13.</footer></article><article class="employment-profession-evidence"><header><span data-emp-copy="professionKicker">Uvnitř školství</span><h3 data-emp-copy="professionTitle">Které profese rostly v letech 2020–2024</h3><p data-emp-copy="professionIntro">Novější tabulka MŠMT umožňuje rozdělit pedagogický přírůstek až na jednotlivé profese.</p></header><div id="employment-profession-growth"></div><footer data-emp-copy="professionCaveat">Školští logopedi byli v roce 2024 poprvé vykázáni samostatně; jejich 45,4 FTE proto není označeno jako čistý přírůstek.</footer></article></div>
-
-      <header class="employment-cost-heading"><div><span data-emp-copy="costKicker">Kolik to stálo</span><h3 data-emp-copy="costTitle">Průměrný náklad zaměstnavatele vzrostl na 68 194 Kč za FTE měsíčně</h3></div><p data-emp-copy="costIntro">Kompenzace zaměstnanců D.1 zahrnuje hrubé mzdy a platy i sociální příspěvky zaměstnavatele. Není to čistá mzda zaměstnance.</p></header>
-      <div class="employment-cost-kpis" id="employment-cost-kpis"></div>
-      <article class="employment-cost-waterfall"><header><div><span data-emp-copy="costFunctionKicker">Úplný nákladový rozpad</span><strong data-emp-copy="functionTitle">Kam šlo dalších 377,9 mld. Kč</strong></div><span data-emp-copy="functionUnit">kompenzace zaměstnanců podle funkce · 2015 → 2024</span></header><div id="employment-function-growth"></div></article>
-      <div class="employment-cost-layout"><article class="employment-chart-panel employment-cost-chart"><header><strong data-emp-copy="costChartTitle">Průměrná měsíční kompenzace na FTE</strong><span>CZK</span></header><div id="employment-cost-chart"></div><div class="employment-legend"><span><i class="cost-nominal"></i><b data-emp-copy="nominal">Nominálně</b></span><span><i class="cost-real"></i><b data-emp-copy="real2015">V cenách roku 2015</b></span></div></article><article class="employment-salary-panel"><header><strong data-emp-copy="salaryTitle">Hrubý měsíční plat ve státní sféře</strong><span data-emp-copy="salaryUnit">2015 → 2024 · Kč</span></header><div id="employment-salary-comparison"></div></article></div>
-      <p class="employment-growth-note" data-emp-copy="costCaveat">Funkční rozpad měří růst mzdových nákladů, nikoli počtu lidí: kombinuje více FTE, vyšší platy a příspěvky. Po očištění spotřebitelskou inflací vzrostl průměrný náklad na FTE o 12,5 %.</p>
+    <section class="employment-section" id="growth">
+      <h2 data-emp-copy="jobsTitle">Veřejná místa podle služeb</h2>
+      <article class="employment-card" id="explorer">
+        <p class="employment-scope" data-emp-copy="jobsScope">Plné úvazky · ≈ označuje odhad</p>
+        <div id="employment-reconciliation"></div>
+        <p class="employment-note" id="employment-growth-split"></p>
+        <p class="employment-note" data-emp-copy="jobsNote">ČSÚ nezveřejňuje počty míst podle služeb. Součet za vládní instituce proto dělíme podle podílu každé služby na nákladech na zaměstnance. Kde platy rostly rychleji než průměr, může odhad přírůstek nadsadit. U škol ukazuje podobný růst i počet Ministerstva školství (+65 899 včetně soukromých a církevních škol). Pro zdravotnictví takovou kontrolu nemáme.</p>
+        <p class="employment-source" data-emp-sources="czso_public_sector_satellite_account_2024 czso_general_government_cofog_2024"></p>
+      </article>
+      <details class="employment-card employment-details">
+        <summary data-emp-copy="regulatedTitle">Další oficiální počet: zaměstnavatelé s platy řízenými státem, +64 633 zaměstnanců</summary>
+        <p class="employment-scope" data-emp-copy="regulatedScope">Průměrný počet zaměstnanců, ne plné úvazky</p>
+        <div id="employment-regulated-growth"></div>
+        <p class="employment-note" data-emp-copy="regulatedNote">Tabulka Ministerstva financí se sčítá přesně, ale nepokrývá celý veřejný sektor. S počty výše ji nelze sčítat ani odečítat.</p>
+        <p class="employment-source" data-emp-sources="mf_state_final_account_2015 mf_state_final_account_2024"></p>
+      </details>
     </section>
 
-    <section class="employment-section employment-explorer" id="explorer"><header class="employment-heading"><div><span data-emp-copy="explorerKicker">Úplná rekonciliace</span><h2 data-emp-copy="explorerTitle">Kam patří všech 1 112 290 veřejných FTE</h2></div><p data-emp-copy="explorerIntro">Jediný kruh rozděluje celý kontrolní součet bez překryvu. Funkční členění vládních institucí je transparentní model podle oficiálních podílů nákladů; veřejné korporace a celkové součty zůstávají přesné.</p></header><div class="employment-reconciliation" id="employment-reconciliation" aria-live="polite"></div></section>
+    <section class="employment-section" id="schools">
+      <h2 data-emp-copy="schoolTitle">Školy přidaly 65 899 plných úvazků</h2>
+      <div class="employment-tiles" id="employment-school-growth"></div>
+      <article class="employment-card">
+        <h3 data-emp-copy="professionTitle">Které pedagogické profese rostly, 2020 až 2024</h3>
+        <p class="employment-scope" data-emp-copy="professionScope">Plné úvazky</p>
+        <div id="employment-profession-growth"></div>
+        <p class="employment-note" data-emp-copy="schoolNote">Počty Ministerstva školství zahrnují veřejné, soukromé i církevní školy, proto je nelze odečíst od veřejného sektoru. Školní logopedi byli samostatně vykázáni poprvé v roce 2024.</p>
+        <p class="employment-source" data-emp-sources="msmt_regional_education_workforce_history_2019 msmt_regional_education_workforce_2024 msmt_education_statistics_2024"></p>
+      </article>
+    </section>
 
-    <section class="employment-section employment-entities" id="entities"><header class="employment-heading"><div><span data-emp-copy="entitiesKicker">Od součtu k organizaci</span><h2 data-emp-copy="entitiesTitle">18 238 jmen. Zatím 38 přímých údajů o zaměstnanosti.</h2></div><p data-emp-copy="entitiesIntro">Konsolidační registr dává IČO a úplný seznam veřejných jednotek, nikoli počet zaměstnanců. Další krok je spojovat resortní výkazy a výroční zprávy přes IČO a zbytek ponechat jako nepřiřazený — ne jako nulu.</p></header><div class="employment-entity-status" id="employment-entity-status"></div><a class="employment-download" href="../../data/cz-public-employment.v1.json?v=1.5.0" download data-emp-copy="download">Stáhnout auditovatelný JSON ↓</a></section>
+    <section class="employment-section" id="history">
+      <h2 data-emp-copy="historyTitle">Veřejných míst přibylo o 12 %, ve zbytku ekonomiky o 3 %</h2>
+      <div class="employment-tiles" id="employment-history-tiles"></div>
+      <div class="employment-history-layout">
+        <article class="employment-card">
+          <p class="employment-scope" data-emp-copy="historyScope">Plné úvazky, 2015 až 2024 · osa začíná na 750 tisících</p>
+          <div class="employment-line" id="employment-history-chart"></div>
+          <p class="employment-source" data-emp-sources="czso_public_sector_satellite_account_2024"></p>
+        </article>
+        <article class="employment-card">
+          <table class="employment-history-table"><thead><tr><th scope="col" data-emp-copy="year">Rok</th><th scope="col" data-emp-copy="publicSector">Veřejný sektor</th><th scope="col" data-emp-copy="government">Vládní instituce</th><th scope="col" data-emp-copy="companies">Veřejné podniky</th><th scope="col" data-emp-copy="share">Podíl</th></tr></thead><tbody id="employment-history-body"></tbody></table>
+          <p class="employment-note" data-emp-copy="historyNote">Podíl je ze všech zaměstnanců v ekonomice, v plných úvazcích; osoby samostatně výdělečně činné v něm nejsou. * Veřejné podniky za rok 2024 jsou rozdílem dvou oficiálních součtů; ČSÚ je samostatně zveřejnil naposledy za rok 2023.</p>
+        </article>
+      </div>
+    </section>
 
-    <section class="employment-section employment-method" id="method"><header class="employment-heading"><div><span data-emp-copy="methodKicker">Metodika</span><h2 data-emp-copy="methodTitle">Jeden kontrolní součet. Mnoho nepřičitatelných důkazů.</h2></div><p data-emp-copy="methodIntro">Přepočtené osoby, fyzické osoby, systemizovaná místa a rozpočtované pozice nejsou zaměnitelné. Datový kontrakt je proto uchovává odděleně.</p></header><div class="employment-method-grid" id="employment-method-grid"></div><div class="employment-sources" id="employment-sources"></div></section>
+    <section class="employment-section" id="pay">
+      <h2 data-emp-copy="payTitle">Jedno místo ve vládních institucích stojí 68 194 Kč měsíčně</h2>
+      <div class="employment-tiles" id="employment-cost-kpis"></div>
+      <div class="employment-pay-layout">
+        <article class="employment-card">
+          <h3 data-emp-copy="costChartTitle">Měsíční náklad na jeden plný úvazek</h3>
+          <p class="employment-scope" data-emp-copy="costChartScope">Kč, vládní instituce, 2015 až 2024 · osa začíná na 30 tisících</p>
+          <div class="employment-line" id="employment-cost-chart"></div>
+          <p class="employment-note" id="employment-pay-note"></p>
+          <details class="employment-details"><summary data-emp-copy="payYears">Všechny roky v tabulce</summary><table class="employment-history-table"><thead><tr><th scope="col" data-emp-copy="year">Rok</th><th scope="col" data-emp-copy="nominal">V běžných cenách</th><th scope="col" data-emp-copy="real">V cenách roku 2015</th><th scope="col" data-emp-copy="payTotal">Celkem, mld. Kč</th></tr></thead><tbody id="employment-cost-years"></tbody></table></details>
+          <p class="employment-source" data-emp-sources="czso_general_government_compensation_2024 czso_consumer_price_index_2024"></p>
+        </article>
+        <article class="employment-card">
+          <h3 data-emp-copy="salaryTitle">Hrubý měsíční plat podle skupin</h3>
+          <p class="employment-scope" data-emp-copy="salaryScope">Kč na zaměstnance, bez očištění o inflaci · zaměstnavatelé s platy řízenými státem</p>
+          <div id="employment-salary-comparison"></div>
+          <p class="employment-note" data-emp-copy="salaryNote">Odsazené řádky jsou součástí řádku nad nimi.</p>
+          <p class="employment-source" data-emp-sources="mf_state_final_account_2015 mf_state_final_account_2024"></p>
+        </article>
+      </div>
+      <details class="employment-card employment-details">
+        <summary data-emp-copy="billTitle">Kam šlo dalších 377,9 mld. Kč na platy a odvody</summary>
+        <p class="employment-scope" data-emp-copy="billScope">Mld. Kč podle služby, vládní instituce</p>
+        <div id="employment-function-growth"></div>
+        <p class="employment-note" data-emp-copy="billNote">Růst nákladů spojuje více míst, vyšší platy i odvody.</p>
+        <p class="employment-source" data-emp-sources="czso_general_government_cofog_2024"></p>
+      </details>
+    </section>
+
+    <section class="employment-section employment-benchmark" id="europe">
+      <h2 data-emp-copy="benchmarkTitle">Lidé ve vládních institucích: Česko je s 17,8 % uprostřed Evropy</h2>
+      <article class="employment-card">
+        <p class="employment-scope" data-emp-copy="benchmarkScope">% všech pracujících lidí, 2023, pokud není uveden jiný rok</p>
+        <div id="employment-benchmark"></div>
+        <p class="employment-note" id="employment-benchmark-why"></p>
+        <p class="employment-source" data-emp-sources="oecd_government_at_a_glance_2025"></p>
+      </article>
+    </section>
+
+    <section class="employment-section" id="method">
+      <h2 data-emp-copy="methodTitle">Metodika a zdroje</h2>
+      <div class="employment-method-grid">
+        <article><h3 data-emp-copy="methodPublicTitle">Co je veřejný sektor</h3><p data-emp-copy="methodPublicBody">Všechny instituce řízené státem, kraji a obcemi: vládní instituce (sektor S.13), tedy i státní a obecní školy, veřejné nemocnice, policie a armáda, a veřejné podniky včetně centrální banky.</p></article>
+        <article><h3 data-emp-copy="methodFteTitle">Místa, lidé a plné úvazky</h3><p data-emp-copy="methodFteBody">Hlavní čísla jsou plné úvazky zaměstnanců (FTE): dva poloviční úvazky jsou jedno místo. Podíl 24,2 % je ze všech zaměstnanců v ekonomice, bez osob samostatně výdělečně činných. Srovnání OECD počítá osoby. Tabulky Ministerstva financí uvádějí průměrný počet zaměstnanců. Tyto jednotky nikdy nesčítáme.</p></article>
+        <article><h3 data-emp-copy="methodEstimateTitle">Co je oficiální a co odhad</h3><p data-emp-copy="methodEstimateBody">Součty za veřejný sektor, vládní instituce a veřejné podniky vycházejí z údajů ČSÚ. Rozdělení mezi služby je náš odhad: počet míst ve vládních institucích v daném roce krát podíl služby na nákladech na zaměstnance (D.1) v témže roce.</p></article>
+        <article><h3 data-emp-copy="methodYearsTitle">Které roky</h3><p data-emp-copy="methodYearsBody">České údaje jsou za roky 2015 až 2024. ČSÚ zveřejnil 30. listopadu 2026 údaje za rok 2025; na této stránce zatím nejsou.</p><p><a href="https://apl.czso.cz/nufile/jkfoisr/Comment2024.pdf" target="_blank" rel="noopener" data-emp-copy="methodCzso">Komentář ČSÚ k roku 2024 (PDF) ↗</a></p></article>
+        <article id="entities"><h3 data-emp-copy="entitiesTitle">Jednotlivé organizace</h3><p id="employment-entity-status"></p></article>
+      </div>
+      <a class="employment-download" href="../../data/cz-public-employment.v1.json?v=1.5.0" download data-emp-copy="download">Stáhnout data (JSON) ↓</a>
+      <div class="employment-sources" id="employment-sources"></div>
+    </section>
   </main>
   <footer><div><span>Public Spending Data</span><small>Public employment · ČSÚ, MF, MŠMT and MV</small></div><a href="#top">↑</a></footer>
 </body>

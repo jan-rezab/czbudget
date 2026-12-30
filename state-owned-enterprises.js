@@ -5,120 +5,178 @@
 
   const copy = {
     cs: {
-      eyebrow:"Report / Státní podniky", title:"Největší státní podniky", intro:"Katalog největších celostátně ovládaných podniků v deseti zemích. Výnosy za rok 2024 převádíme na eura jedním kurzem a necháváme viditelnou původní hodnotu i zdroj.", largestLabel:"Největší podnik v katalogu", heroNote:"30 podniků · 10 zemí · výnosy 2024 · EUR podle průměrného ročního kurzu",
-      map:"Mapa portfolia", mapKicker:"30 podniků / společná plocha", mapTitle:"Srovnání velikosti podniků", mapIntro:"Plocha každého obdélníku odpovídá výnosům podniku. Přepněte na vlastnický podíl státu, seskupte podniky podle země či odvětví a najeďte nebo přejděte klávesnicí na libovolnou dlaždici pro detail.", mapHoverHint:"Najeďte nebo přejděte klávesnicí na dlaždici pro metriky", mapSizeBy:"Velikost dlaždice", mapRevenue:"Vykázané výnosy", mapWeighted:"Podíl podle vlastnictví", mapGroupBy:"Seskupit podle", mapGroupCountry:"Země", mapGroupSector:"Odvětví", mapCompanyKey:"Podnik", mapSelectedKey:"Vybraný podnik", mapRevenueLabel:"Výnosy", mapOwnershipLabel:"Podíl státu", mapWeightedLabel:"Vlastnický podíl výnosů", mapTotalRevenue:"Součet vykázaných výnosů", mapTotalWeighted:"Součet podle podílu státu", mapMethodRevenue:"Výnosy převedené průměrným kurzem roku 2024.", mapMethodWeighted:"Výnosy × vlastnický podíl státu; analytický podíl, nikoli ocenění podniku.",
-      catalogue:"Katalog", countries:"Země", method:"Metodika", sources:"Zdroje", catalogueKicker:"30 podniků / seřazeno podle výnosů", catalogueTitle:"Výnosy 2024 přepočtené na eura", catalogueIntro:"Pořadí měří velikost provozu, nikoli hodnotu firmy, ziskovost nebo přínos veřejným rozpočtům. U každé položky uvádíme typ veřejné kontroly a případnou odchylku v účetním rozsahu.",
-      search:"Hledat", searchPlaceholder:"Podnik nebo odvětví", countryFilter:"Země", sectorFilter:"Odvětví", sort:"Řazení", sortRevenue:"Výnosy: nejvyšší", sortCountry:"Země A–Z", displayed:"zobrazených podniků", reset:"Zrušit filtry", rank:"#", company:"Podnik", ownership:"Veřejná kontrola", reported:"Vykázané výnosy", eur:"Výnosy v EUR", source:"Zdroj", empty:"Tomuto filtru neodpovídá žádný podnik.", allCountries:"Všechny země", allSectors:"Všechna odvětví", openSource:"Otevřít zdroj", detail:"Rozsah a poznámka", convertedAt:"Přepočteno kurzem", perEuro:"za 1 EUR",
-      countryKicker:"Podle zemí", countryTitle:"Tři největší podniky v každé zemi", countryIntro:"Součet je pouze součtem tří položek v tomto katalogu. Není to velikost celého státního portfolia a mezi zeměmi se nesmí zaměňovat za fiskální expozici státu.", leader:"Největší", topThree:"Součet prvních tří", openCountry:"Filtrovat katalog",
-      methodKicker:"Jak katalog číst", methodTitle:"Hranice srovnání a výjimky", methodIntro:"Výnosy jsou nejdostupnější společný ukazatel rozsahu. Ani ten však není ekonomicky totožný mezi energetikou, železnicí, poštou a veřejnoprávní televizí.",
-      sourceKicker:"Primární dokumenty", sourceTitle:"Odkazy na výroční zprávy a závěrky", sourceIntro:"Odkazy vedou na výroční zprávy, auditované účetní závěrky, výsledkové zprávy a oficiální dokumenty vlastníka. Přepočet používá průměrné kurzy za rok 2024.", fxTitle:"Kurzy a přepočet", fxNote:"Místních jednotek za 1 EUR; průměr roku 2024.", footer:"Státní podniky · oficiální firemní a vládní zdroje",
-      sectors:{energy:"Energetika",transport:"Doprava",postal:"Pošta a logistika",retail:"Maloobchod",mining:"Těžba",telecom:"Telekomunikace",media:"Média"},
+      title:"V deseti zemích jsou největší státní podniky z energetiky, železnice a pošty",
+      leadEnergy:"Energetika", leadRail:"Železnice", leadPost:"Pošta", countryFilter:"Země",
+      leadTitle:"Deset největších podle výnosů, 2024, mld. €",
+      leadMeaning:"Výnosy jsou vše, co podnik za rok utržil, ještě před odečtením nákladů. Nejsou to zisk ani peníze pro stát.",
+      leadScope:"Vybíráme z deseti zemí, nejde o světový žebříček.", leadAll:"Všechny podniky a zdroje", leadFold:"Co jednotlivá čísla zahrnují",
+      countries:"Podle zemí", map:"Podle odvětví", catalogue:"Všechny podniky", method:"Jak srovnáváme", sources:"Zdroje",
+      countryTitle:"Tři největší v každé zemi", countryIntro:"Délka pruhu je součet výnosů tří největších podniků za rok 2024 v mld. €.",
+      countryCaveat:"Větší země mívají větší podniky a některé, například Vattenfall, působí i v zahraničí. Graf proto ukazuje velikost podniků, ne to, kolik toho stát celkem vlastní.",
+      companyOnly:"Účetnictví samotné společnosti, bez dceřiných firem. Údaj je proto užší než u ostatních.",
+      leadTransport:"Doprava", leadOther:"Ostatní",
+      mapTitle:"Třicet podniků podle odvětví", mapIntro:"Větší dlaždice znamená vyšší výnosy. Vyberte dlaždici a pod grafem uvidíte podíl státu, vysvětlení a zdroj.",
+      mapSizeBy:"Velikost dlaždice", mapRevenue:"Celé výnosy", mapWeighted:"Část podle podílu státu", mapGroupBy:"Seskupit podle", mapGroupCountry:"Země", mapGroupSector:"Odvětví",
+      mapRevenueLabel:"Výnosy", mapOwnershipLabel:"Podíl státu", mapWeightedLabel:"Výnosy × podíl státu", mapTotalRevenue:"Třicet podniků dohromady", mapTotalWeighted:"Dohromady podle podílu státu",
+      mapMethodRevenue:"Přepočteno průměrným kurzem roku 2024. Obchody mezi podniky nejsou odečteny.", mapMethodWeighted:"Výnosy vynásobené podílem státu. Pomocné měřítko, ne příjem státu ani hodnota podniku.",
+      catalogueTitle:"Všechny podniky v tabulce", catalogueIntro:"Z devíti zemí jsou v seznamu tři největší podniky, z Česka všechny veřejné podniky, které máme v registru, včetně městských a krajských. Počty podniků proto mezi zeměmi nesrovnávejte.",
+      search:"Hledat", searchPlaceholder:"Podnik nebo odvětví", sectorFilter:"Odvětví", sort:"Řazení", sortRevenue:"Výnosy: nejvyšší", sortCountry:"Země A–Z", scopeFilter:"Zobrazit", scopeCompared:"Tři největší z každé země", scopeRevenue:"Všechny s výnosy za rok 2024", scopeAll:"Všechny, i bez údaje o výnosech",
+      reset:"Zrušit filtry", download:"Stáhnout tabulku (CSV)", rank:"#", company:"Podnik", ownership:"Co vlastní stát", reported:"Vykázané výnosy", eur:"Výnosy v €", source:"Zdroj", empty:"Tomuto filtru neodpovídá žádný podnik.", allCountries:"Všechny země", allSectors:"Všechna odvětví", openSource:"Otevřít zdroj", detail:"Co číslo zahrnuje",
+      methodTitle:"Jak srovnáváme", methodIntro:"Výnosy jsou nejdostupnější společné měřítko velikosti. Mezi energetikou, železnicí a poštou ale neznamenají úplně totéž.",
+      sourceTitle:"Zdroje a kurzy", sourceIntro:"Výroční zprávy, účetní závěrky a dokumenty vlastníků pro třicet srovnávaných podniků. Ostatní české podniky mají odkaz na zdroj přímo v tabulce.",
+      fxTitle:"Kurzy", fxNote:"Kolik místní měny stálo 1 euro, průměr roku 2024.", footer:"Státní podniky · oficiální firemní a vládní zdroje",
+      unavailable:"Nedostupné", noShare:"podíl neuveden", viaGroup:"Prostřednictvím Skupiny ČEZ, v níž má stát 69,78 %", mixedOwner:"Stát nebo jiný veřejný vlastník; přesný podíl zdroj neuvádí", includedIn:"Součást Skupiny ČEZ; do součtů se nepřičítá",
+      sectors:{energy:"Energetika",transport:"Doprava",postal:"Pošta a logistika",retail:"Maloobchod",mining:"Těžba",telecom:"Telekomunikace",media:"Média",finance:"Finance",real_estate_tourism:"Nemovitosti a cestovní ruch",public_services:"Veřejné služby",defence:"Obrana",natural_resources:"Přírodní zdroje",agriculture_food:"Zemědělství a potraviny",water:"Vodní hospodářství",other:"Odvětví neurčeno"},
+      measures:{net_turnover:"čistý obrat",reported_turnover:"vykázaný obrat",net_turnover_prior_definition:"čistý obrat podle definice platné do roku 2023",reported_sales:"vykázané tržby",reported_operating_revenue:"vykázané provozní výnosy",total_income:"výnosy celkem včetně ostatních",total_revenue:"výnosy celkem",revenue_IFRS_standalone:"výnosy podle IFRS, samostatná společnost",net_turnover_as_reported_sum_of_revenue_accounts:"čistý obrat jako součet výnosových účtů",net_turnover_sales_of_products_services_and_goods:"tržby za výrobky, služby a zboží",ifrs_revenue:"výnosy podle IFRS",net_turnover_including_transport_operating_subsidies:"čistý obrat včetně provozních dotací na dopravu"},
       methods:[
-        ["01","Výběr","Tři podniky s nejvyššími dostupnými výnosy v každé z deseti sledovaných zemí. Zahrnujeme celostátní přímou či nepřímou veřejnou kontrolu; vynecháváme obce, regiony, centrální banky a finanční instituce, jejichž horní řádka není s výnosy nefinančních podniků rozumně srovnatelná."],
-        ["02","Kontrola","Základ je více než 50 % kapitálu nebo hlasů, zákonná veřejná kontrola či federální korporace. ORLEN je označená výjimka: stát má 49,9 %, ale je kontrolujícím akcionářem. La Poste je veřejně kontrolována zčásti nepřímo."],
-        ["03","Účetní rozsah","Preferujeme konsolidované skupinové výnosy za rok 2024. Odlišný finanční rok, ukončované činnosti, samostatná závěrka nebo zahrnutí dotace jsou označeny přímo u řádku."],
-        ["04","Přepočet","Místní měnu dělíme počtem jejích jednotek za 1 EUR. Používáme průměrný kurz 2024, ne kurz ke konci roku. U UAH je to aritmetický průměr dvanácti měsíčních průměrů NBU."],
-        ["05","Co pořadí neříká","Výnos není hodnota podniku, zisk, veřejná dotace ani fiskální riziko. Součet prvních tří není úplná konsolidace státního portfolia a může obsahovat vnitroskupinové či mezifiremní obchody."],
-        ["06","Aktualizace","Katalog je roční snímek. Vlastnictví, restrukturalizace i prodeje mohou po účetním období změnit hranice skupiny; datum poslední redakční kontroly je 24. srpna 2026."]
+        ["Které podniky","Z každé z deseti zemí tři podniky s nejvyššími dostupnými výnosy: Česko, Dánsko, Francie, Německo, Polsko, Spojené království, Spojené státy, Švédsko, Švýcarsko a Ukrajina. U devíti zahraničních výběrů vynecháváme obce, regiony, centrální banky a finanční instituce. Český seznam v tabulce je širší a zahrnuje i městské, krajské a finanční podniky."],
+        ["Kdy je podnik státní","Stát drží víc než polovinu kapitálu nebo hlasů, ovládá podnik ze zákona, nebo jde o federální korporaci. ORLEN je výjimka: stát má 49,9 %, ale je kontrolujícím akcionářem. La Poste vlastní z 34 % stát a z 66 % veřejná Caisse des Dépôts, proto ji počítáme jako veřejnou ze 100 %."],
+        ["Skupina, nebo jedna firma","U zahraničních podniků používáme přednostně výnosy celé skupiny. Naftogaz a Ukrzaliznytsia jsou jen za mateřskou společnost. Údaje ČEZ, OTE a ČEPRO pocházejí z konsolidace státu, ostatní české podniky mají samostatnou závěrku. Deutsche Bahn zahrnuje DB Schenker, vykázaný jako ukončovaná činnost."],
+        ["Jak počítáme ČEZ","Údaj ČEZ platí za celou skupinu. Třináct jejích dceřiných firem s vlastní závěrkou zůstává v tabulce s poznámkou, ale nemají pořadí a do žádného součtu ani grafu nevstupují. GasNet je součástí skupiny od 1. září 2024; jeho dřívější měsíce započteny nejsou. Pořadí používá 259,2 mld. Kč z konsolidované účetní závěrky státu. Výroční zpráva samotného ČEZ uvádí za rok 2024 provozní výnosy 344,7 mld. Kč (po úpravě). S tímto číslem by byl ČEZ desátý místo patnáctého.","https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2025/vyrocni-financni-zprava-skupina-cez-2025.pdf#page=166","Výroční finanční zpráva Skupiny ČEZ 2025, strana 166 PDF"],
+        ["Rok a kurz","Údaje jsou za kalendářní rok 2024, v běžných cenách. Network Rail a DfT OLR mají finanční rok 2023/24, americké podniky rok končící 30. září 2024. Na eura převádíme průměrným kurzem roku 2024, i u podniků s jiným finančním rokem."],
+        ["Co výnosy neříkají","Výnosy nejsou zisk, hodnota podniku, dotace ani příjem státního rozpočtu. Někdy zahrnují i dotaci na provoz. Chybějící údaj není nula: takový podnik je v tabulce, ale nemá pořadí."]
       ]
     },
     en: {
-      eyebrow:"Report / State-owned enterprises", title:"The largest state-owned enterprises", intro:"A catalogue of the largest nationally controlled enterprises in ten countries. We convert 2024 revenue to euros using one exchange-rate basis while keeping the original value and source visible.", largestLabel:"Largest enterprise in the catalogue", heroNote:"30 enterprises · 10 countries · 2024 revenue · EUR at annual-average rates",
-      map:"Portfolio map", mapKicker:"30 enterprises / one shared area", mapTitle:"Enterprise size compared", mapIntro:"Each rectangle is sized by enterprise revenue. Switch to the state's ownership-weighted share, group by country or sector, and hover or keyboard-focus any tile for its detail.", mapHoverHint:"Hover or keyboard-focus any tile for metrics", mapSizeBy:"Size tiles by", mapRevenue:"Reported revenue", mapWeighted:"State-weighted share", mapGroupBy:"Group tiles by", mapGroupCountry:"Country", mapGroupSector:"Sector", mapCompanyKey:"Enterprise", mapSelectedKey:"Selected enterprise", mapRevenueLabel:"Revenue", mapOwnershipLabel:"State ownership", mapWeightedLabel:"State-weighted revenue", mapTotalRevenue:"Reported revenue total", mapTotalWeighted:"State-weighted total", mapMethodRevenue:"Revenue converted at 2024 annual-average exchange rates.", mapMethodWeighted:"Revenue × state ownership percentage; an analytical share, not an enterprise valuation.",
-      catalogue:"Catalogue", countries:"Countries", method:"Method", sources:"Sources", catalogueKicker:"30 enterprises / ranked by revenue", catalogueTitle:"2024 revenue converted to euros", catalogueIntro:"The ranking measures operating scale, not enterprise value, profitability or benefit to public budgets. Each entry shows the type of public control and any accounting-scope exception.",
-      search:"Search", searchPlaceholder:"Company or sector", countryFilter:"Country", sectorFilter:"Sector", sort:"Sort", sortRevenue:"Revenue: highest", sortCountry:"Country A–Z", displayed:"enterprises shown", reset:"Reset filters", rank:"#", company:"Enterprise", ownership:"Public control", reported:"Reported revenue", eur:"Revenue in EUR", source:"Source", empty:"No enterprise matches these filters.", allCountries:"All countries", allSectors:"All sectors", openSource:"Open source", detail:"Scope and note", convertedAt:"Converted at", perEuro:"per EUR",
-      countryKicker:"By country", countryTitle:"The three largest enterprises in each country", countryIntro:"The sum is only the three entries in this catalogue. It is not the size of the entire state portfolio and must not be read as the state's fiscal exposure.", leader:"Largest", topThree:"Top-three total", openCountry:"Filter catalogue",
-      methodKicker:"How to read the catalogue", methodTitle:"Comparison limits and exceptions", methodIntro:"Revenue is the most available common measure of scale. Even so, it is not economically identical across energy, rail, postal services and public broadcasting.",
-      sourceKicker:"Primary documents", sourceTitle:"Links to annual reports and financial statements", sourceIntro:"Links lead to annual reports, audited financial statements, results releases and official owner documents. Conversion uses 2024 annual-average exchange rates.", fxTitle:"Rates and conversion", fxNote:"Local-currency units per EUR; 2024 annual average.", footer:"State-owned enterprises · official company and government sources",
-      sectors:{energy:"Energy",transport:"Transport",postal:"Postal & logistics",retail:"Retail",mining:"Mining",telecom:"Telecommunications",media:"Media"},
+      title:"In ten countries, the largest state-owned enterprises are in energy, rail and post",
+      leadEnergy:"Energy", leadRail:"Rail", leadPost:"Post", countryFilter:"Country",
+      leadTitle:"Ten largest by revenue, 2024, € bn",
+      leadMeaning:"Revenue is everything an enterprise took in during the year, before its costs. It is not profit, and it is not money for the state.",
+      leadScope:"Chosen from ten countries; this is not a world ranking.", leadAll:"All enterprises and sources", leadFold:"What each figure includes",
+      countries:"By country", map:"By sector", catalogue:"All enterprises", method:"How we compare", sources:"Sources",
+      countryTitle:"Three largest in each country", countryIntro:"The length of a bar is the 2024 revenue of the three largest enterprises added together, in € bn.",
+      countryCaveat:"Larger countries tend to have larger enterprises, and some, such as Vattenfall, also operate abroad. The chart shows the size of enterprises, not how much each state owns in total.",
+      companyOnly:"Accounts of the company alone, without its subsidiaries, so the figure is narrower than the others.",
+      leadTransport:"Transport", leadOther:"Other",
+      mapTitle:"The thirty enterprises by sector", mapIntro:"A larger tile means higher revenue. Choose a tile to see the state's share, an explanation and the source below the chart.",
+      mapSizeBy:"Size of a tile", mapRevenue:"All revenue", mapWeighted:"Part matching the state's share", mapGroupBy:"Group by", mapGroupCountry:"Country", mapGroupSector:"Sector",
+      mapRevenueLabel:"Revenue", mapOwnershipLabel:"State share", mapWeightedLabel:"Revenue × state share", mapTotalRevenue:"The thirty together", mapTotalWeighted:"Together, by state share",
+      mapMethodRevenue:"Converted at the 2024 average exchange rate. Trade between the enterprises is not deducted.", mapMethodWeighted:"Revenue multiplied by the state's share. A scale for comparison, not income of the state or the value of the enterprise.",
+      catalogueTitle:"Every enterprise in one table", catalogueIntro:"The list has the three largest enterprises from nine countries, and for Czechia every public enterprise in our register, city and regional ones included. So do not compare the number of enterprises between countries.",
+      search:"Search", searchPlaceholder:"Company or sector", sectorFilter:"Sector", sort:"Sort", sortRevenue:"Revenue: highest", sortCountry:"Country A–Z", scopeFilter:"Show", scopeCompared:"Three largest per country", scopeRevenue:"All with 2024 revenue", scopeAll:"All, including those without revenue",
+      reset:"Reset filters", download:"Download table (CSV)", rank:"#", company:"Enterprise", ownership:"What the state owns", reported:"Reported revenue", eur:"Revenue in €", source:"Source", empty:"No enterprise matches these filters.", allCountries:"All countries", allSectors:"All sectors", openSource:"Open source", detail:"What the figure includes",
+      methodTitle:"How we compare", methodIntro:"Revenue is the most available common measure of size. It still does not mean exactly the same in energy, rail and post.",
+      sourceTitle:"Sources and exchange rates", sourceIntro:"Annual reports, financial statements and owner documents for the thirty compared enterprises. The other Czech enterprises have their source link in the table.",
+      fxTitle:"Exchange rates", fxNote:"How much local currency bought 1 euro, 2024 average.", footer:"State-owned enterprises · official company and government sources",
+      unavailable:"Not available", noShare:"share not given", viaGroup:"Through ČEZ Group, in which the state holds 69.78%", mixedOwner:"State or another public owner; the source gives no exact share", includedIn:"Part of ČEZ Group; not added to totals",
+      sectors:{energy:"Energy",transport:"Transport",postal:"Postal & logistics",retail:"Retail",mining:"Mining",telecom:"Telecommunications",media:"Media",finance:"Finance",real_estate_tourism:"Real estate & tourism",public_services:"Public services",defence:"Defence",natural_resources:"Natural resources",agriculture_food:"Agriculture & food",water:"Water",other:"Sector not recorded"},
+      measures:{net_turnover:"net turnover",reported_turnover:"turnover as reported",net_turnover_prior_definition:"net turnover, definition used until 2023",reported_sales:"sales as reported",reported_operating_revenue:"operating revenue as reported",total_income:"total income including other income",total_revenue:"total revenue",revenue_IFRS_standalone:"revenue under IFRS, single company",net_turnover_as_reported_sum_of_revenue_accounts:"net turnover, sum of revenue accounts",net_turnover_sales_of_products_services_and_goods:"sales of products, services and goods",ifrs_revenue:"revenue under IFRS",net_turnover_including_transport_operating_subsidies:"net turnover including transport operating subsidies"},
       methods:[
-        ["01","Selection","The three enterprises with the highest available revenue in each of the ten tracked countries. We include national direct or indirect public control; municipalities, regions, central banks and financial institutions whose top lines are not reasonably comparable with non-financial-company revenue are excluded."],
-        ["02","Control","The baseline is more than 50% of capital or votes, statutory public control, or federal-corporation status. ORLEN is a disclosed exception: the state holds 49.9% but is the controlling shareholder. La Poste is partly under indirect public control."],
-        ["03","Accounting scope","We prefer consolidated group revenue for calendar 2024. A different fiscal year, discontinued operations, separate-company accounts or included subsidy is marked directly on the row."],
-        ["04","Conversion","Local currency is divided by its units per EUR. We use the 2024 average, not the year-end rate. For UAH, this is the arithmetic mean of twelve NBU monthly averages."],
-        ["05","What the rank does not say","Revenue is not enterprise value, profit, public subsidy or fiscal risk. The top-three sum is not a full state-portfolio consolidation and may include trade between companies."],
-        ["06","Updates","The catalogue is an annual snapshot. Ownership, restructuring and disposals after the reporting period may change group boundaries; the latest editorial check was 24 August 2026."]
+        ["Which enterprises","The three enterprises with the highest available revenue in each of ten countries: Czechia, Denmark, France, Germany, Poland, Sweden, Switzerland, Ukraine, the United Kingdom and the United States. For the nine countries other than Czechia we leave out municipalities, regions, central banks and financial institutions. The Czech list in the table is wider and includes city, regional and financial enterprises."],
+        ["When an enterprise counts as state-owned","The state holds more than half of the capital or votes, controls it by law, or it is a federal corporation. ORLEN is an exception: the state holds 49.9% but is the controlling shareholder. La Poste is owned 34% by the state and 66% by the public Caisse des Dépôts, so we count it as 100% public."],
+        ["Whole group or single company","For enterprises abroad we prefer the revenue of the whole group. Naftogaz and Ukrzaliznytsia are the parent company only. The figures for ČEZ, OTE and ČEPRO come from the state's consolidated accounts; other Czech enterprises use their own single-company accounts. Deutsche Bahn includes DB Schenker, reported as a discontinued operation."],
+        ["How ČEZ is counted","The ČEZ figure covers the whole group. Thirteen of its subsidiaries with their own accounts stay in the table with a note, but they have no rank and enter no total or chart. GasNet joined the group on 1 September 2024; its earlier months are not counted. The ranking uses CZK 259.2 bn from the state's consolidated accounts. ČEZ's own annual report gives operating revenue of CZK 344.7 bn for 2024 (restated). With that figure ČEZ would be tenth instead of fifteenth.","https://www.cez.cz/webpublic/file/edee/ospol/fileexport/investori/vz-2025/vyrocni-financni-zprava-skupina-cez-2025.pdf#page=166","ČEZ Group annual financial report 2025 (in Czech), PDF page 166"],
+        ["Year and exchange rate","Figures are for calendar 2024, in current prices. Network Rail and DfT OLR use the 2023/24 financial year, the US enterprises the year ending 30 September 2024. We convert to euros at the 2024 average rate, also where the financial year differs."],
+        ["What revenue does not say","Revenue is not profit, the value of the enterprise, a subsidy or income of the state budget. It sometimes includes an operating subsidy. A missing figure is not zero: the enterprise is in the table but has no rank."]
       ]
     }
   };
-  Object.assign(copy.en, {
-    unavailable:"Not available",
-    intro:"Czech state-controlled companies from our public-entity inventory, alongside three selected enterprises in each of nine other countries. Available 2024 revenue is converted to euros; companies with missing revenue remain in the catalogue.",
-    mapIntro:"Tiles show enterprises with available revenue. The ownership-weighted view includes only documented ownership percentages. Companies with missing values remain searchable in the catalogue.",
-    countryIntro:"Totals cover only the three largest entries with available revenue per country, not the entire state portfolio or fiscal exposure.",
-  });
-  Object.assign(copy.cs, {
-    unavailable:"Nedostupné",
-    intro:"České státem ovládané firmy z našeho inventáře veřejných subjektů a tři vybrané podniky v každé z devíti dalších zemí. Dostupné výnosy za rok 2024 převádíme na eura; firmy bez výnosů zůstávají v katalogu.",
-    mapIntro:"Dlaždice zobrazují podniky s dostupnými výnosy. Zobrazení podle podílu státu zahrnuje jen doložené vlastnické podíly. Firmy s chybějícími hodnotami zůstávají vyhledatelné v katalogu.",
-    countryIntro:"Součty zahrnují pouze tři největší položky s dostupnými výnosy za každou zemi, nikoli celé státní portfolio nebo fiskální expozici.",
-  });
-  Object.assign(copy.en.sectors, {finance:"Finance",real_estate_tourism:"Real estate & tourism",public_services:"Public services",defence:"Defence",natural_resources:"Natural resources",agriculture_food:"Agriculture & food",water:"Water",other:"Other / unclassified"});
-  Object.assign(copy.cs.sectors, {finance:"Finance",real_estate_tourism:"Nemovitosti a cestovní ruch",public_services:"Veřejné služby",defence:"Obrana",natural_resources:"Přírodní zdroje",agriculture_food:"Zemědělství a potraviny",water:"Vodní hospodářství",other:"Ostatní / nezařazeno"});
-  copy.en.methods[0][2] = "Czech coverage includes all companies identified as state-controlled in our 2024 public-entity inventory; the published Czech directory also includes city, regional and other public enterprises. Ranking uses verified standalone 2024 history; later years remain in details. ČEZ retains the labelled state-consolidation editorial comparator. Other countries retain three selected enterprises each. Coverage is uneven and does not claim a complete state portfolio. Financial institutions are included and labelled separately.";
-  copy.cs.methods[0][2] = "Český katalog zahrnuje všechny firmy označené jako státem ovládané v našem inventáři veřejných subjektů za rok 2024; publikovaný český registr doplňuje městské, krajské a další veřejné podniky. Pořadí používá samostatné závěrky 2024; novější roky jsou v detailu. ČEZ zachovává označený redakční údaj z konsolidace státu. Ostatní země obsahují po třech vybraných podnicích. Pokrytí není rovnoměrné ani úplným státním portfoliem. Finanční instituce jsou zahrnuty a samostatně označeny.";
-  copy.en.methods[2][2] += " Additional Czech rows use individual-entity turnover from the Ministry of Finance strategic-company report, not consolidated group revenue. Missing revenue is not zero; missing ownership shares are excluded from the weighted map.";
-  copy.cs.methods[2][2] += " Doplněné české řádky používají obrat samostatných subjektů ze zprávy MF o strategických společnostech, nikoli výnosy konsolidované skupiny. Chybějící výnos není nula; chybějící vlastnický podíl je vynechán z vážené mapy.";
-  copy.en.methods[5][2] = "2024 financial snapshot; Czech inventory integration checked on 8 September 2026. Ownership and group boundaries may change after the reporting period.";
-  copy.cs.methods[5][2] = "Finanční snímek roku 2024; propojení českého inventáře ověřeno 8. září 2026. Vlastnictví a hranice skupin se mohou po účetním období změnit.";
-  Object.assign(copy.en,{title:"The largest public enterprises",intro:"Czech state, city and regional enterprises alongside selected foreign public enterprises. Rankings use 2024 accounts and documented annual-average exchange rates; financial history and funding remain visible in the details.",ownership:"Public ownership / control",ownerFilter:"Public owner",mapOwnershipLabel:"Public ownership",mapWeighted:"Public ownership share",mapTotalWeighted:"Public ownership-weighted total",mapMethodWeighted:"Revenue × documented public ownership percentage; an analytical share, not valuation."});
-  Object.assign(copy.cs,{title:"Největší veřejné podniky",intro:"České státní, městské a krajské podniky vedle vybraných zahraničních veřejných podniků. Pořadí používá závěrky 2024 a doložené průměrné roční kurzy; historie a financování zůstávají v detailu.",ownership:"Veřejné vlastnictví / kontrola",ownerFilter:"Veřejný vlastník",mapOwnershipLabel:"Veřejné vlastnictví",mapWeighted:"Veřejný vlastnický podíl",mapTotalWeighted:"Součet podle veřejného vlastnictví",mapMethodWeighted:"Výnosy × doložený veřejný vlastnický podíl; analytický podíl, nikoli ocenění."});
-copy.en.methods[2][2]="Czech rows use verified standalone calendar-2024 accounts where available. Documented 2024 editorial snapshots remain labelled fallbacks; ČEZ retains its explicit state-consolidation comparator. Foreign group scopes are unchanged. Later years are history, never substitutes for 2024. Grants can already be included in revenue. Public transport bodies with audited fare or public-service compensation evidence are also included; their legal form remains explicit.";
-  copy.cs.methods[2][2]="České řádky používají ověřené samostatné závěrky kalendářního roku 2024, jsou-li dostupné. Doložené redakční snímky 2024 zůstávají označenou náhradní hodnotou; ČEZ zachovává výslovný údaj konsolidace státu. Zahraniční skupinové rozsahy zůstávají zachovány. Novější roky jsou historií, nikoli náhradou roku 2024. Dotace mohou být zahrnuty ve výnosech. Zahrnuty jsou také veřejné dopravní organizace s doloženým jízdným či kompenzací veřejné služby; jejich právní forma zůstává uvedena.";
-  copy.en.methods[5][2]="Published annual accounts are loaded independently from the website release. Source report years and ownership snapshots can differ from the 2024 ranking period. Coverage remains incomplete; missing values are not zero.";
-  copy.cs.methods[5][2]="Publikované závěrky se načítají nezávisle na vydání webu. Rok zdrojové zprávy a snímek vlastnictví se mohou lišit od pořadí za rok 2024. Pokrytí zůstává neúplné; chybějící údaj není nula.";
   const t = copy[lang];
+  const en = lang === "en";
   const flag = {CZE:"cz",DEU:"de",DNK:"dk",FRA:"fr",GBR:"gb",POL:"pl",SWE:"se",CHE:"ch",UKR:"ua",USA:"us"};
-  const number = new Intl.NumberFormat(lang === "en" ? "en-GB" : "cs-CZ", {maximumFractionDigits:1});
-  const euro = new Intl.NumberFormat(lang === "en" ? "en-GB" : "cs-CZ", {style:"currency",currency:"EUR",maximumFractionDigits:1});
+  const locale = en ? "en-GB" : "cs-CZ";
+  const number = new Intl.NumberFormat(locale, {maximumFractionDigits:1});
+  const share = new Intl.NumberFormat(locale, {maximumFractionDigits:2});
+  const rate = new Intl.NumberFormat(locale, {maximumFractionDigits:4});
+  const amount = new Intl.NumberFormat(locale, {minimumFractionDigits:1,maximumFractionDigits:1});
+  const euro = (value, unit) => en ? `${value < 0 ? "-" : ""}€${amount.format(Math.abs(value))} ${unit}` : `${amount.format(value)} ${unit} €`;
   const escape = value => String(value ?? "").replace(/[&<>'"]/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[character]);
-  const countryName = record => record[lang === "en" ? "country_en" : "country_cs"];
-  const localRevenue = record => record.source_revenue_m === null ? t.unavailable : `${number.format(record.source_revenue_m)} mil. ${record.currency}`;
+  const fold = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(lang);
+  const countryName = record => record[en ? "country_en" : "country_cs"];
+  const localRevenue = record => record.source_revenue_m === null ? t.unavailable : en ? `${record.currency} ${number.format(record.source_revenue_m)} m` : `${number.format(record.source_revenue_m)} mil. ${record.currency}`;
   const eurBn = record => record.source_revenue_m === null ? null : record.source_revenue_m / record.fx_rate / 1000;
-  const formatEur = value => value === null ? t.unavailable : Math.abs(value) > 0 && Math.abs(value) < 0.1 ? `${euro.format(value * 1000)} ${lang === "en" ? "m" : "mil."}` : `${euro.format(value)} ${lang === "en" ? "bn" : "mld."}`;
+  const formatEur = value => value === null ? t.unavailable : Math.abs(value) > 0 && Math.abs(value) < 0.1 ? euro(value * 1000, en ? "m" : "mil.") : euro(value, en ? "bn" : "mld.");
   const revenueOrder = (a,b) => (a.source_revenue_m === null) - (b.source_revenue_m === null) || eurBn(b)-eurBn(a);
   const ownershipWeightedBn = record => record.ownership_pct === null || eurBn(record) === null ? null : eurBn(record) * record.ownership_pct / 100;
-  const formatOwnership = value => value === null ? t.unavailable : `${number.format(value)} %`;
+  const formatOwnership = value => value === null ? t.unavailable : en ? `${share.format(value)}%` : `${share.format(value)}\u00a0%`;
+  // La Poste is held partly through a public bank, so its 100% is public ownership, not the state's own share.
+  const stateShare = record => record.ownership_pct === null ? t.noShare : `${record.id === "FRA-LAPOSTE" ? (en ? "public" : "veřejné") : (en ? "state" : "stát")} ${formatOwnership(record.ownership_pct)}`;
+  const measure = value => t.measures[value] || String(value ?? "").replace(/_/g, " ");
+  const period = record => en ? record.period : String(record.period).replace(/^FY /,"finanční rok ");
+  const metricText = record => measure(record[en ? "metric_en" : "metric_cs"]);
+  // Operating revenue for 2024 (restated) in ČEZ Group's annual financial report 2025, PDF page 166, CZK million.
+  const CEZ_OWN_REPORT_M = 344709;
+  const cezOwnBn = record => CEZ_OWN_REPORT_M / record.fx_rate / 1000;
+  const cezOwnRank = record => ranked.filter(item=>item.id !== record.id && eurBn(item) > cezOwnBn(record)).length + 1;
+  const cezNote = record => en ? `ČEZ's own annual report gives ${formatEur(cezOwnBn(record))}; that would make it number ${cezOwnRank(record)}.` : `Výroční zpráva ČEZ uvádí ${formatEur(cezOwnBn(record))}; s\u00a0tímto číslem by byl ${cezOwnRank(record)}.`;
+  const noteText = record => `${record[en ? "note_en" : "note_cs"]}${record.id === "CZE-CEZ" ? ` ${cezNote(record)}` : ""}`;
+  const ownershipText = record => { if (record.included_in) return t.viaGroup; const value = record[en ? "ownership_en" : "ownership_cs"]; return OWNER_CODES.has(value) ? ownerLabel(value) : value; };
+  const enterpriseName = record => record.id === "CZE-CEZ" ? (en ? "ČEZ Group" : "Skupina ČEZ") : record.company;
+  const companyOnly = record => record.country_code !== "CZE" ? /separate/.test(record.metric_en) : record.source_revenue_m !== null && !/state consolidation/.test(record.metric_en);
+  const colour = record => ["energy","transport","postal"].includes(record.sector) ? record.sector : "other";
   const svgNs = "http://www.w3.org/2000/svg";
+  const COMPARED = 3, LEAD_COUNT = 10;
+  const OWNER_CODES = new Set(["national","local","municipal","regional","central_or_mixed","unknown"]);
 
   let dataset;
   let records = [];
-  const state = {country:"all", sector:"all", query:"", sort:"revenue", owner:"all", mapValue:"revenue", mapGroup:"country", selectedId:null};
+  let ranked = [];    // every enterprise with 2024 revenue, ČEZ counted once
+  let compared = [];  // the three largest per country: the only set used to compare countries
+  const additive = rows => window.StateEnterpriseModel.additive(rows);
+  const state = {country:"all", sector:"all", query:"", sort:"revenue", scope:"compared", mapValue:"revenue", mapGroup:"sector", selectedId:null};
+  // With no country chosen, Czechia is the reference row, as in the other reports.
+  const ownCode = () => state.country === "all" ? "CZE" : state.country;
   let mapWidth = 0;
+  const pen = document.createElement("canvas").getContext("2d");
+  const textWidth = (text, font) => { pen.font = `${font} Arial, sans-serif`; return pen.measureText(text).width; };
 
   function translate() {
     document.querySelectorAll("[data-copy]").forEach(node => { const value = t[node.dataset.copy]; if (typeof value === "string") node.textContent = value; });
-    document.querySelectorAll("[data-soe-lang],[data-lang]").forEach(button => button.classList.toggle("active", (button.dataset.soeLang || button.dataset.lang) === lang));
-    const search = document.querySelector("#soe-search"); if (search) search.placeholder = t.searchPlaceholder;
-    document.title = lang === "en" ? "Largest state-owned enterprises — Public Spending Data" : "Největší státní podniky — Public Spending Data";
+    document.querySelectorAll("[data-lang]").forEach(button => button.classList.toggle("active", button.dataset.lang === lang));
+    document.querySelector("#soe-search").placeholder = t.searchPlaceholder;
+    document.title = en ? "Largest state-owned enterprises — Public Spending Data" : "Největší státní podniky — Public Spending Data";
   }
 
   function setupFilters() {
     const country = document.querySelector("#soe-country");
-    const mapCountry = document.querySelector("#soe-map-country");
     const sector = document.querySelector("#soe-sector");
     const countries = [...new Map(records.map(record => [record.country_code, countryName(record)])).entries()].sort((a,b)=>a[1].localeCompare(b[1],lang));
     country.innerHTML = `<option value="all">${t.allCountries}</option>${countries.map(([code,name])=>`<option value="${code}">${escape(name)}</option>`).join("")}`;
-    mapCountry.innerHTML = country.innerHTML;
-    const owner=document.querySelector("#soe-owner");
-    owner.innerHTML=`<option value="all">${lang === "en" ? "All public owners" : "Všichni veřejní vlastníci"}</option>${[...new Set(records.map(r=>r.owner_level))].sort().map(level=>`<option value="${escape(level)}">${escape(ownerLabel(level))}</option>`).join("")}`;
-    const sectors = [...new Set(records.map(record => record.sector))].sort((a,b)=>t.sectors[a].localeCompare(t.sectors[b],lang));
+    document.querySelector("#soe-map-country").innerHTML = country.innerHTML;
+    const sectors = [...new Set(records.map(record => record.sector))].sort((a,b)=>(a==="other")-(b==="other")||t.sectors[a].localeCompare(t.sectors[b],lang));
     sector.innerHTML = `<option value="all">${t.allSectors}</option>${sectors.map(value=>`<option value="${value}">${escape(t.sectors[value])}</option>`).join("")}`;
   }
 
   function ownerLabel(level) {
-    const labels=lang==="en"?{national:"State",local:"City / municipality",municipal:"City / municipality",regional:"Region",central_or_mixed:"Unknown / mixed public ownership",unknown:"Unknown public owner"}:{national:"Stát",local:"Město / obec",municipal:"Město / obec",regional:"Kraj",central_or_mixed:"Neurčené / smíšené veřejné vlastnictví",unknown:"Neurčený veřejný vlastník"};
-    return labels[level] || level;
-  }
-  function filteredRecords() {
-    const query = state.query.trim().toLocaleLowerCase(lang);
-    return records.filter(record => state.country === "all" || record.country_code === state.country)
-      .filter(record => state.sector === "all" || record.sector === state.sector)
-      .filter(record => state.owner === "all" || record.owner_level === state.owner)
-      .filter(record => !query || [record.company,countryName(record),t.sectors[record.sector],record[lang === "en" ? "ownership_en" : "ownership_cs"]].join(" ").toLocaleLowerCase(lang).includes(query))
-      .sort((a,b) => state.sort === "country" ? countryName(a).localeCompare(countryName(b),lang) || revenueOrder(a,b) : revenueOrder(a,b));
+    const names = en ? {national:"State",local:"City or municipality",municipal:"City or municipality",regional:"Region"} : {national:"Stát",local:"Město nebo obec",municipal:"Město nebo obec",regional:"Kraj"};
+    return names[level] || t.mixedOwner;
   }
 
+  // First screen ---------------------------------------------------------------------------------------------------
+  function renderLead() {
+    const top = ranked.slice(0,LEAD_COUNT);
+    const scale = eurBn(top[0]);
+    const code = ownCode();
+    const cells = (record,rank) => `<span class="soe-lead-rank">${rank}</span><span class="soe-lead-name"><strong>${escape(enterpriseName(record))}</strong><small>${escape(countryName(record))}</small></span><span class="soe-lead-track" aria-hidden="true"><i class="is-${colour(record)}" style="width:${(eurBn(record)/scale*100).toFixed(2)}%"></i></span><span class="soe-lead-value">${amount.format(eurBn(record))}</span><span class="soe-lead-share">${escape(stateShare(record))}</span>`;
+    document.querySelector("#soe-lead-list").innerHTML = top.map((record,index)=>`<li class="soe-lead-row${record.country_code===code?" is-own":""}">${cells(record,index+1)}</li>`).join("");
+    const own = ranked.find(record=>record.country_code===code);
+    const pinned = own && !top.includes(own) ? own : null;
+    document.querySelector("#soe-lead-own").innerHTML = pinned ? `<div class="soe-lead-row is-own">${cells(pinned,ranked.indexOf(pinned)+1)}</div>` : "";
+    const times = own ? scale/eurBn(own) : 1;
+    const ratio = (times < 10 ? number : new Intl.NumberFormat(locale,{maximumFractionDigits:0})).format(times);
+    const scaleLine = !own || own === top[0] ? "" : en ? `${enterpriseName(top[0])} takes in ${ratio} times as much as ${enterpriseName(own)}.` : `${enterpriseName(top[0])} má výnosy ${ratio}krát vyšší než ${enterpriseName(own)}.`;
+    document.querySelector("#soe-lead-note").textContent = [scaleLine,own?.id === "CZE-CEZ" ? (en ? `For ČEZ the ranking uses the state's accounts. ${cezNote(own)}` : `U\u00a0ČEZ pořadí vychází z\u00a0účetnictví státu. ${cezNote(own)}`) : "",t.leadScope].filter(Boolean).join(" ");
+    document.querySelector("#soe-lead-facts").innerHTML = (pinned ? [...top,pinned] : top).map(record=>`<li><strong>${escape(enterpriseName(record))}</strong> · ${escape(period(record))} · ${escape(ownershipText(record))} · ${escape(metricText(record))}. ${escape(noteText(record))}</li>`).join("");
+  }
+
+  // Three largest per country --------------------------------------------------------------------------------------
+  function renderCountries() {
+    const groups = [...new Set(compared.map(record=>record.country_code))].map(code=>{
+      const items = compared.filter(record=>record.country_code===code);
+      return {code,name:countryName(items[0]),items,total:items.reduce((sum,record)=>sum+eurBn(record),0)};
+    }).sort((a,b)=>b.total-a.total);
+    const max = groups[0].total;
+    const own = groups.find(group=>group.code===ownCode());
+    const mark = record => companyOnly(record) ? "*" : "";
+    document.querySelector("#soe-country-list").innerHTML = groups.map(group=>`<li class="soe-country-row${group===own?" is-own":""}" data-code="${group.code}"><h3><img src="../../assets/flags/${flag[group.code]}.svg" alt="">${escape(group.name)}</h3><div class="soe-country-track" aria-hidden="true">${group.items.map(record=>`<i class="is-${colour(record)}" style="width:${(eurBn(record)/max*100).toFixed(2)}%"></i>`).join("")}</div><strong class="soe-country-total">${amount.format(group.total)}</strong><p>${group.items.map(record=>`<span>${escape(enterpriseName(record))}${mark(record)} <b>${amount.format(eurBn(record))}</b></span>`).join("")}</p></li>`).join("");
+    const first = groups[0], place = groups.indexOf(own)+1;
+    document.querySelector("#soe-country-message").textContent = en
+      ? `The three largest in ${first.name} take in ${formatEur(first.total)}, the most of the ten countries.${own!==first?` ${own.name} is number ${place} with ${formatEur(own.total)}.`:""}`
+      : `Nejvyšší součet má ${first.name}: ${formatEur(first.total)}.${own!==first?` ${own.name} je na ${place}. místě, součet je ${formatEur(own.total)}.`:""}`;
+    document.querySelector("#soe-country-footnote").textContent = compared.some(companyOnly) ? `* ${t.companyOnly}` : "";
+  }
+
+  // Tiles ---------------------------------------------------------------------------------------------------------
   function mapRecordValue(record) {
     return state.mapValue === "weighted" ? ownershipWeightedBn(record) : eurBn(record);
   }
@@ -157,26 +215,27 @@ copy.en.methods[2][2]="Czech rows use verified standalone calendar-2024 accounts
     return node;
   }
 
+  // The whole name if it fits the tile, then the name without its legal form, otherwise no label.
   function companyLabelLines(name, width, height) {
-    const maxChars = Math.max(7, Math.floor((width - 14) / 7));
     const maxLines = Math.max(1, Math.min(3, Math.floor((height - 26) / 15)));
-    const words = name.split(/\s+/);
-    const lines = [];
-    let line = "";
-    words.forEach(word=>{
-      const next = line ? `${line} ${word}` : word;
-      if (next.length > maxChars && line) { lines.push(line); line = word; }
-      else line = next;
-    });
-    if (line) lines.push(line);
-    return lines.slice(0,maxLines);
+    const fits = text => textWidth(text,"700 13px")+14 < width;
+    for (const candidate of [name, name.replace(/,? (?:Group|Groupe|Holdings|Holding A\/S|AG|SE|AB|A\/S|a\.s\.)$/, "")]) {
+      const lines = [];
+      candidate.split(/\s+/).forEach(word=>{
+        const joined = lines.length ? `${lines[lines.length-1]} ${word}` : word;
+        if (lines.length && fits(joined)) lines[lines.length-1] = joined;
+        else lines.push(word);
+      });
+      if (lines.length <= maxLines && lines.every(fits)) return lines;
+    }
+    return [];
   }
 
   function updateMapDetail(record) {
     state.selectedId = record.id;
-    document.querySelector("#soe-map-detail-context").textContent = `${countryName(record)} · ${t.sectors[record.sector]} · ${record.period}`;
-    document.querySelector("#soe-map-detail-name").textContent = record.company;
-    document.querySelector("#soe-map-detail-note").textContent = record[lang === "en" ? "note_en" : "note_cs"];
+    document.querySelector("#soe-map-detail-context").textContent = `${countryName(record)} · ${t.sectors[record.sector]} · ${period(record)}`;
+    document.querySelector("#soe-map-detail-name").textContent = enterpriseName(record);
+    document.querySelector("#soe-map-detail-note").textContent = `${ownershipText(record)}. ${noteText(record)}`;
     document.querySelector("#soe-map-detail-revenue").textContent = formatEur(eurBn(record));
     document.querySelector("#soe-map-detail-ownership").textContent = formatOwnership(record.ownership_pct);
     document.querySelector("#soe-map-detail-weighted").textContent = formatEur(ownershipWeightedBn(record));
@@ -202,22 +261,17 @@ copy.en.methods[2][2]="Czech rows use verified standalone calendar-2024 accounts
 
   function showMapTooltip(record, clientX, clientY) {
     const tooltip = document.querySelector("#soe-map-tooltip");
-    if (!tooltip) return;
-    const note = record[lang === "en" ? "note_en" : "note_cs"];
-    tooltip.innerHTML = `<strong>${escape(record.company)}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(record.period)}</small><dl><div><dt>${escape(t.mapRevenueLabel)}</dt><dd>${escape(formatEur(eurBn(record)))}</dd></div><div><dt>${escape(t.mapOwnershipLabel)}</dt><dd>${escape(formatOwnership(record.ownership_pct))}</dd></div><div><dt>${escape(t.mapWeightedLabel)}</dt><dd>${escape(formatEur(ownershipWeightedBn(record)))}</dd></div></dl><p>${escape(note)}</p>`;
+    tooltip.innerHTML = `<strong>${escape(enterpriseName(record))}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(period(record))}</small><dl><div><dt>${escape(t.mapRevenueLabel)}</dt><dd>${escape(formatEur(eurBn(record)))}</dd></div><div><dt>${escape(t.mapOwnershipLabel)}</dt><dd>${escape(formatOwnership(record.ownership_pct))}</dd></div></dl><p>${escape(noteText(record))}</p>`;
     tooltip.hidden = false;
     positionMapTooltip(clientX, clientY);
   }
 
-  function hideMapTooltip() {
-    const tooltip = document.querySelector("#soe-map-tooltip");
-    if (tooltip) tooltip.hidden = true;
-  }
+  function hideMapTooltip() { document.querySelector("#soe-map-tooltip").hidden = true; }
 
   function renderPortfolioMap() {
     const svg = document.querySelector("#soe-map");
     const stage = document.querySelector(".soe-map-stage");
-    if (!svg || !stage || !records.length) return;
+    if (!compared.length) return;
     const width = Math.max(300, Math.round(stage.getBoundingClientRect().width));
     const height = Math.max(420, Math.round(stage.getBoundingClientRect().height));
     mapWidth = width;
@@ -225,165 +279,178 @@ copy.en.methods[2][2]="Czech rows use verified standalone calendar-2024 accounts
     svg.querySelectorAll("g.map-chart").forEach(node=>node.remove());
     const chart = svgElement("g",{class:"map-chart"});
     svg.append(chart);
-    const shown = records.filter(record=>state.owner==="all"||record.owner_level===state.owner).filter(record=>state.country==="all"||record.country_code===state.country).filter(record=>mapRecordValue(record) > 0);
-    const groupMap = new Map();
+    const shown = compared.filter(record=>mapRecordValue(record) > 0);
+    const byKey = new Map();
     shown.forEach(record=>{
       const key = state.mapGroup === "country" ? record.country_code : record.sector;
-      if (!groupMap.has(key)) groupMap.set(key,[]);
-      groupMap.get(key).push(record);
+      if (!byKey.has(key)) byKey.set(key,[]);
+      byKey.get(key).push(record);
     });
-    const groups = [...groupMap.entries()].map(([key,items])=>({
-      key,
-      name:state.mapGroup === "country" ? countryName(items[0]) : t.sectors[key],
-      items,
-      value:items.reduce((sum,item)=>sum+mapRecordValue(item),0)
-    }));
-    const groupRects = layoutBinary(groups,0,0,width,height);
-    const visibleIds = new Set(shown.map(record=>record.id));
-    let selected = records.find(record=>record.id===state.selectedId&&visibleIds.has(record.id));
-    if (!selected) selected = shown.slice().sort((a,b)=>mapRecordValue(b)-mapRecordValue(a))[0];
-
-    groupRects.forEach(groupRect=>{
-      const frame = svgElement("rect",{class:"map-group-frame",x:groupRect.x+.5,y:groupRect.y+.5,width:Math.max(0,groupRect.width-1),height:Math.max(0,groupRect.height-1)});
-      chart.append(frame);
-      const headerHeight = groupRect.height > 48 && groupRect.width > 52 ? 29 : 0;
+    const groups = [...byKey.entries()].map(([key,items])=>({name:state.mapGroup === "country" ? countryName(items[0]) : t.sectors[key],items,value:items.reduce((sum,item)=>sum+mapRecordValue(item),0)}));
+    // Choosing a country marks its enterprises; the detail follows it.
+    const own = shown.filter(record=>record.country_code===state.country).sort((a,b)=>mapRecordValue(b)-mapRecordValue(a))[0];
+    const selected = shown.find(record=>record.id===state.selectedId) || own || shown.slice().sort((a,b)=>mapRecordValue(b)-mapRecordValue(a))[0];
+    layoutBinary(groups,0,0,width,height).forEach(group=>{
+      chart.append(svgElement("rect",{class:"map-group-frame",x:group.x+.5,y:group.y+.5,width:Math.max(0,group.width-1),height:Math.max(0,group.height-1)}));
+      const full = `${group.name} ${formatEur(group.value)}`;
+      const label = [full,group.name].find(text=>textWidth(text,"700 13px")+14 < group.width) || "";
+      const headerHeight = label && group.height > 48 ? 26 : 0;
       if (headerHeight) {
-        chart.append(svgElement("rect",{class:"map-group-strip",x:groupRect.x+2,y:groupRect.y+2,width:Math.max(0,groupRect.width-4),height:3}));
-        const title = svgElement("text",{class:"map-group-title",x:groupRect.x+8,y:groupRect.y+19});
-        const fullFits = groupRect.width > groupRect.name.length * 7 + 78;
-        const label = fullFits ? groupRect.name : groupRect.width > 78 ? (state.mapGroup === "country" ? groupRect.key : groupRect.name.split(" ")[0]) : "";
+        const title = svgElement("text",{class:"map-group-title",x:group.x+7,y:group.y+18});
         title.textContent = label;
         chart.append(title);
-        if (groupRect.width > 148) {
-          const value = svgElement("text",{class:"map-group-value",x:groupRect.x+groupRect.width-8,y:groupRect.y+19,"text-anchor":"end"});
-          value.textContent = formatEur(groupRect.value);
-          chart.append(value);
-        }
       }
-      const companyRects = layoutBinary(groupRect.items.map(record=>({record,value:mapRecordValue(record)})),groupRect.x+2,groupRect.y+headerHeight+2,Math.max(0,groupRect.width-4),Math.max(0,groupRect.height-headerHeight-4));
-      companyRects.forEach(companyRect=>{
-        const record = companyRect.record;
-        const link = svgElement("a",{class:`map-company-link${record.id===selected.id?" is-selected":""}`,href:"#soe-map-detail","data-id":record.id,"aria-label":`${record.company}, ${countryName(record)}, ${formatEur(mapRecordValue(record))}`,"aria-describedby":"soe-map-tooltip"});
-        link.append(svgElement("rect",{class:"map-company-cell",x:companyRect.x,y:companyRect.y,width:Math.max(0,companyRect.width),height:Math.max(0,companyRect.height)}));
-        if (companyRect.width > 58 && companyRect.height > 40) {
-          const lines = companyLabelLines(record.company,companyRect.width,companyRect.height);
-          const name = svgElement("text",{class:"map-company-name",x:companyRect.x+8,y:companyRect.y+18});
-          lines.forEach((line,index)=>{
-            const span = svgElement("tspan",{x:companyRect.x+8,dy:index?15:0});
-            span.textContent = line;
-            name.append(span);
-          });
+      layoutBinary(group.items.map(record=>({record,value:mapRecordValue(record)})),group.x+2,group.y+headerHeight+2,Math.max(0,group.width-4),Math.max(0,group.height-headerHeight-4)).forEach(tile=>{
+        const record = tile.record;
+        const link = svgElement("a",{class:`map-company-link${record.id===selected.id?" is-selected":""}${record.country_code===state.country?" is-own":""}`,href:"#soe-map-detail","data-id":record.id,"aria-label":`${enterpriseName(record)}, ${countryName(record)}, ${formatEur(mapRecordValue(record))}`,"aria-describedby":"soe-map-tooltip"});
+        link.append(svgElement("rect",{class:`map-company-cell is-${colour(record)}`,x:tile.x,y:tile.y,width:Math.max(0,tile.width),height:Math.max(0,tile.height)}));
+        const lines = companyLabelLines(enterpriseName(record),tile.width,tile.height);
+        if (tile.height > 26 && lines.length) {
+          const name = svgElement("text",{class:`map-company-name is-${colour(record)}`,x:tile.x+8,y:tile.y+18});
+          lines.forEach((line,index)=>{ const span = svgElement("tspan",{x:tile.x+8,dy:index?15:0}); span.textContent = line; name.append(span); });
           link.append(name);
-          const metaY = companyRect.y + 20 + lines.length * 15;
-          if (companyRect.height > metaY - companyRect.y + 14 && companyRect.width > 76) {
-            const meta = svgElement("text",{class:"map-company-meta",x:companyRect.x+8,y:metaY});
-            meta.textContent = `${formatEur(mapRecordValue(record))} · ${state.mapGroup === "country" ? t.sectors[record.sector] : record.country_code}`;
-            link.append(meta);
+          const metaY = 20 + lines.length * 15;
+          const meta = [`${formatEur(mapRecordValue(record))} · ${state.mapGroup === "country" ? t.sectors[record.sector] : countryName(record)}`,formatEur(mapRecordValue(record))].find(value=>textWidth(value,"12px")+12 < tile.width);
+          if (meta && tile.height > metaY + 8) {
+            const node = svgElement("text",{class:`map-company-meta is-${colour(record)}`,x:tile.x+8,y:tile.y+metaY});
+            node.textContent = meta;
+            link.append(node);
           }
         }
-        link.addEventListener("pointerenter",event=>showMapTooltip(record,event.clientX,event.clientY));
+        link.addEventListener("pointerenter",event=>{if(event.pointerType!=="touch")showMapTooltip(record,event.clientX,event.clientY);});
         link.addEventListener("pointermove",event=>positionMapTooltip(event.clientX,event.clientY));
         link.addEventListener("pointerleave",hideMapTooltip);
-        link.addEventListener("focus",()=>{const rect=link.getBoundingClientRect();showMapTooltip(record,rect.left+rect.width/2,rect.top+rect.height/2);});
         link.addEventListener("blur",hideMapTooltip);
+        link.addEventListener("focus",()=>{if(!link.matches(":focus-visible"))return;const box=link.getBoundingClientRect();showMapTooltip(record,box.left+box.width/2,box.top+box.height/2);});
         link.addEventListener("click",event=>{event.preventDefault();updateMapDetail(record);});
         chart.append(link);
       });
     });
     const total = shown.reduce((sum,record)=>sum+mapRecordValue(record),0);
+    const left = compared.length-shown.length;
     document.querySelector("#soe-map-total").textContent = formatEur(total);
     document.querySelector("#soe-map-total-label").textContent = state.mapValue === "weighted" ? t.mapTotalWeighted : t.mapTotalRevenue;
-    document.querySelector("#soe-map-method").textContent = state.mapValue === "weighted" ? t.mapMethodWeighted : t.mapMethodRevenue;
-    svg.querySelector("title").textContent = lang === "en" ? "Revenue of selected state-owned enterprises" : "Výnosy vybraných státních podniků";
-    svg.querySelector("desc").textContent = lang === "en" ? "Each rectangle represents one enterprise and its area is proportional to the selected revenue measure." : "Každý obdélník představuje jeden podnik a jeho plocha odpovídá zvolenému ukazateli výnosů.";
-    if (selected) updateMapDetail(selected);
+    document.querySelector("#soe-map-method").textContent = [state.mapValue === "weighted" ? t.mapMethodWeighted : t.mapMethodRevenue,left?(en?`Left out because the source gives no share: ${left}.`:`Vynecháno, protože zdroj neuvádí podíl: ${left}.`):""].filter(Boolean).join(" ");
+    svg.querySelector("title").textContent = t.mapTitle;
+    svg.querySelector("desc").textContent = t.mapIntro;
+    updateMapDetail(selected);
   }
 
-  function rankingScopeLabel(scope) {
-    if(scope==="standalone") return lang==="en"?"Individual calendar-2024 accounts":"Samostatná závěrka za kalendářní rok 2024";
-    if(scope==="editorial state-consolidation comparator") return lang==="en"?"Editorial comparator from state consolidation":"Redakční srovnávací údaj z konsolidace státu";
-    if(scope?.startsWith("2024 editorial snapshot fallback")) return lang==="en"?"Documented editorial snapshot for 2024":"Doložený redakční snímek roku 2024";
-    return lang==="en"?"Editorial comparison":"Redakční srovnání";
+  function renderMapMessage() {
+    const sum = rows => rows.reduce((total,record)=>total+eurBn(record),0);
+    const energy = compared.filter(record=>record.sector==="energy"), part = Math.round(sum(energy)/sum(compared)*100);
+    document.querySelector("#soe-map-message").textContent = en
+      ? `Energy enterprises take in ${part}% of the thirty enterprises' revenue: ${formatEur(sum(energy))} of ${formatEur(sum(compared))}.`
+      : `Energetické podniky mají ${part}\u00a0% výnosů celé třicítky: ${formatEur(sum(energy))} z\u00a0celkových ${formatEur(sum(compared))}.`;
   }
-  function ownershipSnapshotLabel(kind) { return kind==="editorial snapshot"?(lang==="en"?"Ownership from editorial snapshot":"Vlastnictví podle redakčního snímku"):(lang==="en"?"Ownership from published directory":"Vlastnictví podle publikovaného registru"); }
+
+  // Table ---------------------------------------------------------------------------------------------------------
+  function filteredRecords() {
+    const query = fold(state.query.trim());
+    // A search or a sector looks through everything, so nothing seems to be missing from the short list.
+    const wide = Boolean(query) || state.sector !== "all";
+    const pool = wide || state.scope === "all" ? records : state.scope === "revenue" ? records.filter(record=>record.source_revenue_m !== null) : compared;
+    return pool.filter(record => state.country === "all" || record.country_code === state.country)
+      .filter(record => state.sector === "all" || record.sector === state.sector)
+      .filter(record => !query || fold([enterpriseName(record),record.company,record.ico,countryName(record),t.sectors[record.sector],ownershipText(record)].join(" ")).includes(query))
+      .sort((a,b) => state.sort === "country" ? countryName(a).localeCompare(countryName(b),lang) || revenueOrder(a,b) : revenueOrder(a,b));
+  }
+
+  function accountsText(record) {
+    if (record.source_revenue_m === null) return "";
+    if (record.id === "CZE-CEZ") return en ? "whole group" : "celá skupina";
+    return companyOnly(record) && !/separate|individual|standalone/i.test(record.metric_en) ? (en ? "single company" : "samostatná společnost") : "";
+  }
+
   function historyDetails(record) {
-    const names=lang==="en"?{revenue:"Revenue / turnover",fare_revenue:"Fares",net_result:"Net result",operating_result:"Operating result",public_service_compensation:"Public-service compensation",operating_grants:"Operating grants",capital_grants:"Capital grants"}:{revenue:"Výnosy / obrat",fare_revenue:"Jízdné",net_result:"Čistý výsledek",operating_result:"Provozní výsledek",public_service_compensation:"Kompenzace veřejné služby",operating_grants:"Provozní dotace",capital_grants:"Investiční dotace"};
-    const scopeName=scope=>scope==="standalone"?(lang==="en"?"Individual accounts":"Samostatná závěrka"):scope==="consolidated"?(lang==="en"?"Consolidated group":"Konsolidovaná skupina"):scope;
-    const rows=record.financial_history;
-    if(!rows?.length) return "";
-    const title=lang==="en"?"Financial history · CZK million":"Historie hospodaření · mil. Kč";
-    const warning=lang==="en"?"Compensation and operating grants may already be included in revenue. Funding bases differ; do not add these figures. Missing is not zero.":"Kompenzace a provozní dotace mohou být zahrnuty ve výnosech. Základy vykázání se liší; údaje nesčítejte. Chybějící údaj není nula.";
-    return `<h4>${title}</h4><p>${warning}</p>${rows.slice().sort((a,b)=>b.year-a.year).map(row=>`<section><h5>${escape(row.year)} · ${escape(scopeName(row.scope))}</h5><dl>${Object.entries(row.observations || {}).filter(([key])=>["revenue","fare_revenue","net_result","operating_result","public_service_compensation","operating_grants","capital_grants"].includes(key)).map(([key,obs])=>`<div><dt>${escape(names[key] || key)}</dt><dd>${escape(obs.normalized_value)} mil. CZK <small>${escape(obs.value)} ${escape(obs.unit)} · ${escape(obs.definition)} · ${escape(obs.basis)} · report ${escape(obs.source_report_year)}</small>${/^https:\/\//.test(obs.source_url)?`<a href="${escape(obs.source_url)}" target="_blank" rel="noopener">${t.openSource} · PDF ${escape(obs.page)}</a>`:""}</dd></div>`).join("")}</dl>${(row.funding_components || []).map(c=>`<p>${escape(c.provider)} · ${escape(c.value)} ${escape(c.unit)} · ${escape(c.definition)} · ${escape(c.basis)}${/^https:\/\//.test(c.source_url)?` · <a href="${escape(c.source_url)}" target="_blank" rel="noopener">PDF ${escape(c.page)} · ${escape(c.source_report_year)}</a>`:""}</p>`).join("")}<p>${escape(row.notes)}</p></section>`).join("")}`;
+    const names = en ? {revenue:"Revenue",fare_revenue:"Fares",net_result:"Net result",operating_result:"Operating result",public_service_compensation:"Public-service compensation",operating_grants:"Operating grants",capital_grants:"Capital grants"} : {revenue:"Výnosy",fare_revenue:"Jízdné",net_result:"Čistý výsledek",operating_result:"Provozní výsledek",public_service_compensation:"Kompenzace veřejné služby",operating_grants:"Provozní dotace",capital_grants:"Investiční dotace"};
+    const scopeName = scope => scope === "standalone" ? (en ? "Individual accounts" : "Samostatná závěrka") : scope === "consolidated" ? (en ? "Consolidated group" : "Konsolidovaná skupina") : scope;
+    const rows = record.financial_history;
+    if (!rows?.length) return "";
+    const title = en ? "Earlier and later years, CZK million" : "Další roky, mil. Kč";
+    const warning = en ? "Grants and compensation may already be part of revenue, so do not add these figures together. A missing figure is not zero." : "Dotace a kompenzace už mohou být součástí výnosů, údaje proto nesčítejte. Chybějící údaj není nula.";
+    return `<h4>${title}</h4><p>${warning}</p>${rows.slice().sort((a,b)=>b.year-a.year).map(row=>`<section><h5>${escape(row.year)} · ${escape(scopeName(row.scope))}</h5><dl>${Object.entries(row.observations || {}).filter(([key])=>names[key]).map(([key,item])=>`<div><dt>${escape(names[key])}</dt><dd>${Number.isFinite(Number(item.normalized_value))?number.format(Number(item.normalized_value)):escape(item.normalized_value)}${key==="revenue"?` <small>${escape(measure(item.definition))}</small>`:""}${/^https:\/\//.test(item.source_url)?` <a href="${escape(item.source_url)}" target="_blank" rel="noopener">PDF, ${en?"p.":"s."}\u00a0${escape(item.page)}</a>`:""}</dd></div>`).join("")}</dl></section>`).join("")}`;
   }
+
   function renderTable() {
     const shown = filteredRecords();
-    document.querySelector("#soe-count").textContent = shown.length;
+    const everyone = records.filter(record=>state.country === "all" || record.country_code === state.country);
+    const missing = shown.filter(record=>record.source_revenue_m===null).length;
+    document.querySelector("#soe-count").textContent = en
+      ? `Showing ${shown.length} of ${everyone.length} enterprises${missing?`, ${missing} without 2024 revenue`:""}`
+      : `Zobrazeno ${shown.length} z\u00a0${everyone.length} podniků${missing?`, z\u00a0toho bez výnosů za rok 2024: ${missing}`:""}`;
     document.querySelector("#soe-empty").hidden = shown.length > 0;
-    document.querySelector("#soe-body").innerHTML = shown.map((record,index) => {
-      const rank = records.slice().sort((a,b)=>revenueOrder(a,b)).findIndex(item=>item.id===record.id)+1;
-      const note = record[lang === "en" ? "note_en" : "note_cs"];
-      const metric = record[lang === "en" ? "metric_en" : "metric_cs"];
-      return `<tr data-country="${record.country_code}"><td class="soe-rank">${record.source_revenue_m === null ? "—" : state.sort === "revenue" ? index+1 : rank}</td><td class="soe-company"><div><img src="../../assets/flags/${flag[record.country_code]}.svg" alt=""><span><strong>${escape(record.company)}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(record.period)}</small></span></div><details><summary>${t.detail}</summary><p>${escape(note)} · ${escape(rankingScopeLabel(record.ranking_scope))}</p>${record.directory_record ? `<p>${escape(ownerLabel(record.owner_level))} · ${escape(record.directory_record.period)} · ${escape(record.directory_record.legal_form_native)}</p><p>${escape(record.directory_record.notes || "")}</p>`:""}${record.ownership_snapshot?`<p>${escape(ownershipSnapshotLabel(record.ownership_snapshot.kind))} · ${escape(record.ownership_snapshot.period)} · ${escape(formatOwnership(record.ownership_pct))} · <a href="${escape(record.ownership_snapshot.source_url)}" target="_blank" rel="noopener">${t.openSource}</a></p>`:""}<div data-history-slot></div></details></td><td><strong>${escape(record[lang === "en" ? "ownership_en" : "ownership_cs"])}</strong></td><td><strong>${escape(localRevenue(record))}</strong><small>${escape(metric)}</small></td><td class="soe-eur"><strong>${formatEur(eurBn(record))}</strong><small>${record.source_revenue_m === null ? "" : `${t.convertedAt} ${number.format(record.fx_rate)} ${record.currency} ${t.perEuro}`}</small></td><td><a class="soe-source-link" href="${escape(record.source_url)}" target="_blank" rel="noopener"><span>${t.openSource}</span> ↗</a></td></tr>`;
+    const rank = new Map(ranked.map((record,index)=>[record.id,index+1]));
+    document.querySelector("#soe-body").innerHTML = shown.map(record => {
+      const snapshot = record.ownership_snapshot;
+      const accounts = accountsText(record);
+      return `<tr data-country="${record.country_code}"><td class="soe-rank">${rank.get(record.id) || "–"}</td><td class="soe-company"><div><img src="../../assets/flags/${flag[record.country_code]}.svg" alt=""><span><strong>${escape(enterpriseName(record))}</strong><small>${escape(countryName(record))} · ${escape(t.sectors[record.sector])} · ${escape(period(record))}</small>${record.included_in ? `<small class="soe-included">${escape(t.includedIn)}</small>` : ""}</span></div><details><summary>${t.detail}</summary><p>${escape(noteText(record))}</p>${snapshot?`<p>${en?"Ownership as published for":"Vlastnictví podle údaje za"} ${escape(snapshot.period)} · <a href="${escape(snapshot.source_url)}" target="_blank" rel="noopener">${t.openSource}</a></p>`:""}<div data-history-slot></div></details></td><td data-label="${t.ownership}"><strong>${record.ownership_pct === null ? t.noShare : formatOwnership(record.ownership_pct)}</strong><small>${escape(ownershipText(record))}</small></td><td data-label="${t.reported}"><strong>${escape(localRevenue(record))}</strong><small>${escape([record.source_revenue_m === null ? "" : metricText(record),accounts].filter(Boolean).join(" · "))}</small></td><td class="soe-eur" data-label="${t.eur}"><strong>${formatEur(eurBn(record))}</strong><small>${record.source_revenue_m === null || record.currency === "EUR" ? "" : `1 € = ${rate.format(record.fx_rate)} ${record.currency}`}</small></td><td data-label="${t.source}"><a class="soe-source-link" href="${escape(record.source_url)}" target="_blank" rel="noopener" aria-label="${escape(`${t.openSource}: ${record.company}`)}">${t.openSource}</a></td></tr>`;
     }).join("");
-    // Keep the full catalogue searchable while expanding source-rich history on demand.
-    document.querySelectorAll("#soe-body details").forEach((details,index) => {
-      details.addEventListener("toggle",()=>{
-        if (!details.open || details.dataset.historyLoaded) return;
-        details.querySelector("[data-history-slot]").innerHTML=historyDetails(shown[index]);
-        details.dataset.historyLoaded="true";
-      });
-    });
+    document.querySelectorAll("#soe-body details").forEach((details,index) => details.addEventListener("toggle",()=>{
+      if (!details.open || details.dataset.historyLoaded) return;
+      details.querySelector("[data-history-slot]").innerHTML = historyDetails(shown[index]);
+      details.dataset.historyLoaded = "true";
+    }));
   }
 
-  function renderCountries() {
-    const grouped = [...new Set(records.map(record=>record.country_code))].map(code => {
-      const items = records.filter(record=>record.country_code===code).sort((a,b)=>revenueOrder(a,b));
-      return {code, name:countryName(items[0]), items, total:items.slice(0,3).reduce((sum,item)=>sum+eurBn(item),0)};
-    }).sort((a,b)=>b.items[0] && eurBn(b.items[0])-eurBn(a.items[0]));
-    document.querySelector("#soe-country-grid").innerHTML = grouped.map((group,index)=>`<article class="soe-country-card"><header><span>${String(index+1).padStart(2,"0")}</span><img src="../../assets/flags/${flag[group.code]}.svg" alt=""><h3>${escape(group.name)}</h3></header><dl><div><dt>${t.leader}</dt><dd><b>${escape(group.items[0].company)}</b><strong>${formatEur(eurBn(group.items[0]))}</strong></dd></div><div><dt>${t.topThree}</dt><dd><strong>${formatEur(group.total)}</strong></dd></div></dl><button type="button" data-country-pick="${group.code}">${t.openCountry} →</button></article>`).join("");
-    document.querySelectorAll("[data-country-pick]").forEach(button=>button.addEventListener("click",()=>{setCountry(button.dataset.countryPick);document.querySelector("#catalogue").scrollIntoView({behavior:"smooth"});}));
+  function downloadTable() {
+    const rank = new Map(ranked.map((record,index)=>[record.id,index+1]));
+    const columns = ["rank","country","enterprise","company_id","sector","period","state_share_pct","ownership","revenue_million_local","currency","local_currency_per_eur_2024","revenue_eur_million","measure","part_of_group","source_url"];
+    const rows = filteredRecords().map(record=>[rank.get(record.id),countryName(record),enterpriseName(record),record.ico,t.sectors[record.sector],period(record),record.ownership_pct,ownershipText(record),record.source_revenue_m,record.currency,record.fx_rate,record.source_revenue_m===null?null:(eurBn(record)*1000).toFixed(3),record.source_revenue_m===null?"":metricText(record),record.included_in?"ČEZ":"",record.source_url]);
+    const quote = value => { const text = String(value ?? ""); return `"${(/^[=+@-]/.test(text) && !Number.isFinite(Number(text)) ? "'" : "") + text.replace(/"/g,'""')}"`; };
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff"+[columns,...rows].map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+    link.download = "state-owned-enterprises-2024.csv";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }
 
+  // Method and sources --------------------------------------------------------------------------------------------
   function renderMethods() {
-    document.querySelector("#soe-method-grid").innerHTML = t.methods.map(([index,title,body])=>`<article><span>${index}</span><h3>${escape(title)}</h3><p>${escape(body)}</p></article>`).join("");
+    document.querySelector("#soe-method-grid").innerHTML = t.methods.map(([title,text,url,label])=>`<article><h3>${escape(title)}</h3><p>${escape(text)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${escape(label)}</a>`:""}</article>`).join("");
   }
 
   function renderSources() {
-    const byCountry = [...new Set(records.map(record=>record.country_code))].map(code=>({code, name:countryName(records.find(record=>record.country_code===code)), records:records.filter(record=>record.country_code===code)})).sort((a,b)=>a.name.localeCompare(b.name,lang));
-    const companies = byCountry.map(group=>`<article><header><img src="../../assets/flags/${flag[group.code]}.svg" alt=""><h3>${escape(group.name)}</h3></header>${group.records.map(record=>`<a href="${escape(record.source_url)}" target="_blank" rel="noopener"><span>${escape(record.company)}</span><small>${escape(record.source_title)}</small><b>↗</b></a>`).join("")}</article>`).join("");
-    const rates = Object.entries(dataset.fx.rates).map(([currency,rate])=>`<span><b>${currency}</b>${number.format(rate)}</span>`).join("");
-    const fxSources = dataset.fx.sources.map(source=>`<a href="${escape(source.url)}" target="_blank" rel="noopener">${escape(source.label)} ↗</a>`).join("");
-    document.querySelector("#soe-source-list").innerHTML = `<article class="soe-fx-source"><header><h3>${t.fxTitle}</h3></header><p>${t.fxNote}</p><div>${rates}</div>${fxSources}</article>${companies}`;
+    const groups = [...new Set(compared.map(record=>record.country_code))].map(code=>compared.filter(record=>record.country_code===code)).sort((a,b)=>countryName(a[0]).localeCompare(countryName(b[0]),lang));
+    document.querySelector("#soe-source-list").innerHTML = groups.map(items=>`<article><h3><img src="../../assets/flags/${flag[items[0].country_code]}.svg" alt="">${escape(countryName(items[0]))}</h3>${items.map(record=>`<a href="${escape(record.source_url)}" target="_blank" rel="noopener"><span>${escape(enterpriseName(record))}</span><small>${escape(record.source_title)}</small></a>`).join("")}</article>`).join("");
+    document.querySelector("#soe-rates").innerHTML = Object.entries(dataset.fx.rates).filter(([currency])=>currency!=="EUR").map(([currency,value])=>`<span><b>${currency}</b> ${rate.format(value)}</span>`).join("");
+    document.querySelector("#soe-rate-sources").innerHTML = dataset.fx.sources.map(source=>`<a href="${escape(source.url)}" target="_blank" rel="noopener">${escape(source.label)}</a>`).join("");
   }
 
+  // Controls ------------------------------------------------------------------------------------------------------
   function setCountry(value) {
     state.country = value;
+    state.selectedId = null;
     document.querySelector("#soe-country").value = value;
     document.querySelector("#soe-map-country").value = value;
     dispatchEvent(new Event("deepfilterchange"));
-    renderTable();
-    renderPortfolioMap();
+    renderLead(); renderCountries(); renderPortfolioMap(); renderTable();
   }
 
   function wireControls() {
-    document.querySelector("#soe-owner").addEventListener("change",event=>{state.owner=event.target.value;renderTable();renderPortfolioMap();});
-    document.querySelector("#soe-search").addEventListener("input",event=>{state.query=event.target.value;renderTable();});
-    document.querySelector("#soe-country").addEventListener("change",event=>setCountry(event.target.value));
-    document.querySelector("#soe-map-country").addEventListener("change",event=>setCountry(event.target.value));
-    document.querySelector("#soe-sector").addEventListener("change",event=>{state.sector=event.target.value;renderTable();});
-    document.querySelector("#soe-sort").addEventListener("change",event=>{state.sort=event.target.value;renderTable();});
-    document.querySelector("#soe-reset").addEventListener("click",()=>{Object.assign(state,{country:"all",sector:"all",query:"",sort:"revenue",owner:"all"});document.querySelector("#soe-owner").value="all";document.querySelector("#soe-search").value="";document.querySelector("#soe-country").value="all";document.querySelector("#soe-map-country").value="all";document.querySelector("#soe-sector").value="all";document.querySelector("#soe-sort").value="revenue";dispatchEvent(new Event("deepfilterchange"));renderTable();renderPortfolioMap();});
-    document.querySelectorAll("[data-map-value]").forEach(button=>button.addEventListener("click",()=>{
-      state.mapValue = button.dataset.mapValue;
-      document.querySelectorAll("[data-map-value]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-      renderPortfolioMap();
-    }));
-    document.querySelectorAll("[data-map-group]").forEach(button=>button.addEventListener("click",()=>{
-      state.mapGroup = button.dataset.mapGroup;
-      document.querySelectorAll("[data-map-group]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-      renderPortfolioMap();
-    }));
-    document.querySelectorAll("[data-soe-lang],[data-lang]").forEach(button=>button.addEventListener("click",()=>{const url=new URL(location.href);url.searchParams.set("lang",button.dataset.soeLang || button.dataset.lang);location.href=url.href;}));
+    const on = (selector,type,run) => document.querySelector(selector).addEventListener(type,run);
+    on("#soe-search","input",event=>{state.query=event.target.value;renderTable();});
+    on("#soe-country","change",event=>setCountry(event.target.value));
+    on("#soe-map-country","change",event=>setCountry(event.target.value));
+    on("#soe-sector","change",event=>{state.sector=event.target.value;renderTable();});
+    on("#soe-scope","change",event=>{state.scope=event.target.value;renderTable();});
+    on("#soe-sort","change",event=>{state.sort=event.target.value;renderTable();});
+    on("#soe-download","click",downloadTable);
+    on("#soe-reset","click",()=>{
+      Object.assign(state,{sector:"all",query:"",sort:"revenue",scope:"compared"});
+      document.querySelector("#soe-search").value = "";
+      for (const [id,value] of [["sector","all"],["sort","revenue"],["scope","compared"]]) document.querySelector(`#soe-${id}`).value = value;
+      setCountry("all");
+    });
+    for (const [attribute,key] of [["mapValue","mapValue"],["mapGroup","mapGroup"]]) {
+      const buttons = document.querySelectorAll(attribute === "mapValue" ? "[data-map-value]" : "[data-map-group]");
+      buttons.forEach(button=>button.addEventListener("click",()=>{
+        state[key] = button.dataset[attribute];
+        buttons.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+        renderPortfolioMap();
+      }));
+    }
+    document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{const url=new URL(location.href);url.searchParams.set("lang",button.dataset.lang);location.href=url.href;}));
   }
 
   async function init() {
@@ -399,21 +466,14 @@ copy.en.methods[2][2]="Czech rows use verified standalone calendar-2024 accounts
     } catch(error) {
       console.error(error);
       const notice=document.createElement("p");notice.setAttribute("role","status");
-      notice.textContent=lang==="en"?"Published Czech directory unavailable. Showing the older editorial catalogue only; city and regional coverage is incomplete.":"Publikovaný český registr není dostupný. Zobrazen pouze starší redakční katalog; pokrytí měst a krajů není úplné.";
-      document.querySelector("#soe-body").closest(".soe-table-wrap").before(notice);
+      notice.textContent=en?"The published Czech register could not be loaded. The table shows an older, shorter Czech list; city and regional enterprises are missing.":"Publikovaný český registr se nepodařilo načíst. Tabulka ukazuje starší a kratší český seznam; městské a krajské podniky chybí.";
+      document.querySelector(".soe-table-wrap").before(notice);
     }
     if (!records.length || records.some(record=>!Number.isFinite(record.fx_rate)||!record.source_url)) throw new Error("State-enterprise catalogue is incomplete");
-    const countryCount = new Set(records.map(record=>record.country_code)).size;
-    t.heroNote = `${records.length} ${lang === "en" ? "enterprises" : "podniků"} · ${countryCount} ${lang === "en" ? "countries" : "zemí"} · 2024`;
-    t.catalogueKicker = `${records.length} ${lang === "en" ? "enterprises / available revenue" : "podniků / dostupné výnosy"}`;
-    t.mapKicker = lang === "en" ? "Enterprises with available revenue" : "Podniky s dostupnými výnosy";
-    translate();
-    const largest = records.slice().sort((a,b)=>revenueOrder(a,b))[0];
-    state.selectedId = largest.id;
-    document.querySelector("#largest-value").textContent = formatEur(eurBn(largest));
-    document.querySelector("#largest-name").textContent = largest.company;
-    setupFilters(); renderPortfolioMap(); renderTable(); renderCountries(); renderMethods(); renderSources(); wireControls();
+    ranked = additive(records.filter(record=>record.source_revenue_m !== null)).sort(revenueOrder);
+    compared = ranked.filter(record=>ranked.filter(item=>item.country_code===record.country_code).indexOf(record)<COMPARED);
+    setupFilters(); renderLead(); renderCountries(); renderMapMessage(); renderPortfolioMap(); renderTable(); renderMethods(); renderSources(); wireControls();
     new ResizeObserver(entries=>{const width=Math.round(entries[0].contentRect.width);if(Math.abs(width-mapWidth)>2)renderPortfolioMap();}).observe(document.querySelector(".soe-map-stage"));
   }
-  addEventListener("DOMContentLoaded",()=>init().catch(error=>{console.error(error);document.querySelector("#soe-empty").hidden=false;}));
+  addEventListener("DOMContentLoaded",()=>init().catch(error=>{console.error(error);document.querySelector("#soe-empty").hidden=false;document.querySelector("#soe-lead-own").textContent=en?"The ranking could not be loaded. Please reload the page.":"Pořadí se nepodařilo načíst. Obnovte prosím stránku.";}));
 })();

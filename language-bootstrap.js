@@ -124,12 +124,12 @@
       en: ["Population ageing — Public Spending Data", "Official population projections and a demographic dependency calculator for 195 countries; we do not forecast fiscal outcomes."],
     },
     "/deep-dives/capital-cities/": {
-      cs: ["Rozpočty hlavních měst — Public Spending Data", "Rozpočty na obyvatele, turistická intenzita a rozpočtové saldo 27 hlavních měst EU a Londýna v porovnatelných skupinách."],
-      en: ["Capital-city budgets — Public Spending Data", "Budgets per resident, visitor pressure and fiscal balances across the 27 EU capitals and London in comparable groups."],
+      cs: ["Hlavní města: rozpočty a hosté na noc — Public Spending Data", "Kolik hostů na noc a kolik plánovaných výdajů připadá na obyvatele ve 27 hlavních městech EU a v Londýně."],
+      en: ["Capital cities: budgets and overnight guests — Public Spending Data", "Overnight guests and planned spending per resident in the 27 EU capitals and London."],
     },
     "/deep-dives/revenue/": {
-      cs: ["Odkud stát bere peníze — Public Spending Data", "Daňový mix, první příjemce každé daně a cesta k obecním rozpočtům v 17 zemích podle OECD."],
-      en: ["Where the state gets its money — Public Spending Data", "The tax mix, the first recipient of each tax and the path to municipal budgets across 17 countries, based on OECD data."],
+      cs: ["Odkud stát bere peníze — Public Spending Data", "Daňový mix, první příjemce každé daně a cesta k obecním rozpočtům v 64 zemích podle OECD."],
+      en: ["Where the state gets its money — Public Spending Data", "The tax mix, the first recipient of each tax and the path to municipal budgets across 64 countries, based on OECD data."],
     },
     "/deep-dives/migration/": {
       cs: ["Evropská migrace v čase — Public Spending Data", "Přistěhování, vystěhování a rozhodnutí o statusu ochrany ve 33 evropských zemích podle Eurostatu."],
@@ -144,8 +144,8 @@
       en: ["The 2024 job market — Public Spending Data", "Six countries, all 45 service divisions, public employers and labour-force status."],
     },
     "/deep-dives/economy/": {
-      cs: ["Ekonomika v kontextu — Public Spending Data", "Dlouhé ekonomické řady, hospodářský cyklus a fiskální kontext v globální datové vrstvě."],
-      en: ["Economy in context — Public Spending Data", "Long-run economic series, the business cycle and fiscal context in a global data layer."],
+      cs: ["Ekonomika a rozpočet — Public Spending Data", "Jak se v 17 zemích pohybovaly rozpočty s ekonomikou: růst, saldo, dluh, inflace a nezaměstnanost, s porovnáním krizí 2009 a 2020."],
+      en: ["Economy and the budget — Public Spending Data", "How budgets moved with the economy in 17 countries: growth, balance, debt, inflation and unemployment, with the 2009 and 2020 downturns compared."],
     },
     "/deep-dives/digital-spillover/": {
       cs: ["Digitální hodnota: co zůstává doma — Public Spending Data", "Scénářový model digitální hodnoty pro deset ekonomik, který odděluje zdrojová data od otevřených předpokladů."],
@@ -285,6 +285,9 @@
     style.remove();
     observer?.disconnect();
     clearTimeout(timeout);
+    // The shared header leaves its language switch unmarked while the page is hidden.
+    document.querySelectorAll("psd-site-header .lang-switch [data-lang]").forEach(button =>
+      button.classList.toggle("active", button.dataset.lang === language));
   };
 
   window.psdLanguageReady = reveal;
@@ -295,6 +298,10 @@
   // is on screen. The readiness heuristic below would let go far too early there:
   // the page marks its language toggle active while the headline still reads Česko.
   if (shellPending) return;
+
+  // A page whose script never reports that it is ready must not stay blank until the
+  // timeout: once everything has loaded, half a second is enough for its translator.
+  addEventListener("load", () => setTimeout(reveal, 500), { once: true });
 
   const activeSelector = [
     `[data-lang="${language}"].active`,

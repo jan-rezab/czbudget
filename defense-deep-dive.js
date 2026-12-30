@@ -1,14 +1,30 @@
 (() => {
   const lang = document.documentElement.lang === "en" ? "en" : "cs";
   const copy = {
-    cs:{eyebrow:"Report / Obrana",titleLead:"Výdaje",titleEm:"na obranu",intro:"Všech 32 členů NATO vedle Ruska, Číny a Ukrajiny. V dolarech, v podílu na HDP a v čase od roku 1990.",countryLabel:"Země",countryProfile:"Otevřít celý profil země",blocksNav:"Bloky",compareNav:"Žebříček",trajectoryNav:"Vývoj",detailNav:"Detail země",linesNav:"Rozpočtové řádky",methodNav:"Metodika",
-      blocksKicker:"Kolik to je",blocksTitle:"Jeden blok je jedna miliarda dolarů",blocksIntro:"Vojenské výdaje za zvolený rok v běžných cenách a tržních kurzech. Uvnitř NATO je vidět každý členský stát jako vlastní úsek.",yearLabel:"Rok",playLabel:"Přehrát roky",pauseLabel:"Zastavit",includeUS:"Počítat i Spojené státy",
+    cs:{eyebrow:"Report / Obrana",titleLead:"Výdaje",titleEm:"na obranu",intro:"Všech 32 členů NATO vedle Ruska, Číny a Ukrajiny. V dolarech, v podílu na HDP a v čase od roku 1990.",countryLabel:"Země",countryProfile:"Otevřít celý profil země",blocksNav:"Bloky",compareNav:"Žebříček",trajectoryNav:"Vývoj",detailNav:"Detail země",linesNav:"Rozpočet",methodNav:"Metodika",
+      sourceBreak:"Do roku 2025 SIPRI, rok 2026 odhady NATO a národní rozpočty. Skok mezi roky 2025 a 2026 je zčásti jen změna zdroje.",goalRankNote:"Tmavá čára označuje cíl 3,5 % HDP na jádrovou obranu do roku 2035.",
+      bShows:"Co ukazuje",bPrices:"Ceny",bSource:"Zdroj",
+      shareTopic:"vojenské výdaje USA jako část součtu dnešních 32 členů NATO",blocksTopic:"vojenské výdaje za jeden rok",
+      pCurrent:"běžné dolary a tržní kurzy daného roku; část změny v čase je tedy inflace a pohyb kurzů",pCurrent2026:"běžné dolary a tržní kurzy roku 2026",pConstant:"stálé dolary roku 2024, bez inflace a pohybu kurzů",pShare:"podíl, ne částka v dolarech",pShareNato:"podíl, ne částka v dolarech; NATO ho počítá v cenách roku 2021",pCapita:"stálé dolary roku 2024 na obyvatele",pCapita2026:"běžné dolary roku 2026 na obyvatele; hodnoty s * jsou ve stálých dolarech roku 2024, porovnávejte je opatrně",
+      sSipri:"SIPRI, vydání z dubna 2026",sSipriShare:"SIPRI, 1990–2025. Před rokem 2005 některým členům údaj chybí",sOutlookBlocks:"členové NATO podle NATO (červenec 2026), Ukrajina z rozpočtu, Rusko z odhadu SIPRI, Čína SIPRI za rok 2025",sOutlookRank:"členové NATO podle NATO (červenec 2026), ostatní z národních zdrojů; * = SIPRI za rok 2025",sCapita2026:"výdaje podle NATO (červenec 2026) a národních zdrojů, dělené počtem obyvatel podle MMF (duben 2026); * = SIPRI za rok 2025",imfPeople:"obyvatelé podle MMF",sGovt2026:"SIPRI za rok 2025 pro všechny země; za rok 2026 tento podíl nemáme",sTrajectory:"SIPRI, 1990–2025. Odhady NATO pro rok 2026 v grafu nejsou, protože počítají výdaje jinak",
+      tGdp:"kolik ze všeho, co ekonomika za rok vyprodukuje (HDP), jde na obranu",tAbs:"kolik země vydá na obranu celkem",tCapita:"výdaje na obranu na jednoho obyvatele",tGovt:"jaká část všech výdajů státu jde na armádu",tConst:"vojenské výdaje za rok",
+      linesHeading:"Co znamenají 2 % a 3,5 %",gdpPlain:"HDP je hodnota všeho, co ekonomika za rok vyprodukuje. Dvě procenta jsou dvě koruny z každé stovky.",line2Title:"2 %: dřívější cíl",line2Text:"Doporučení z roku 2006. V roce 2014 se lídři zavázali k 2 % směřovat, od roku 2023 šlo o minimum.",line35Title:"3,5 %: cíl pro rok 2035",line35Text:"Dohoda z Haagu, červen 2025. Počítají se vojáci, výzbroj, provoz armády i vojenské penze. Dalších až 1,5 % na širší bezpečnost doplňuje celek na 5 %; ta v tomto grafu nejsou.",lineSource:"NATO o obou závazcích ↗",
+      bandReached:"3,5 % a víc",bandFloor:"2 až 3,5 %",bandBelow:"pod 2 %",oldTarget:"dřívější cíl",newGoal:"cíl 2035",goalLabel:"Cíl na jádrovou obranu pro rok 2035",
+      outsideNato:"Je mimo NATO, cíle pro ni neplatí.",toDetail:"Historie a rozpočet ↓",showFewer:"Zobrazit méně",csv:"Stáhnout tabulku (CSV)",
+      icelandOut:"Island nemá armádu a NATO ho neuvádí",
+      wholeUs:"Jde o celý vojenský rozpočet USA po celém světě, ne o příspěvek do pokladny NATO.",
+      trajIntroConst:"Dolary roku 2024: bez inflace a pohybu kurzů, takže lze srovnat rok 1995 s rokem 2025. Kliknutím na název pod grafem linku vypnete nebo zapnete.",trajIntroGdp:"Jak velkou část své ekonomiky každá země vydává na armádu. Kliknutím na název pod grafem linku vypnete nebo zapnete.",
+      trendSource:"Řada SIPRI do roku 2025, jedna definice pro všechny roky. Dlaždice nahoře ukazují rok 2026 podle jiného zdroje, proto se od konce řady mohou lišit. Mezery nejsou nuly.",
+      nationalBudgetTotal:"národní rozpočet obrany",stage:"fáze",currentPrices:"běžné ceny",prices2024:"ceny roku 2024",covers:"Národní rozpočet zahrnuje",
+      ownRules:"Národní rozpočet se řídí pravidly dané země, proto se jeho součet liší od údajů NATO a SIPRI výše.",specialFund:"Součet obsahuje oddíl 14 spolkového rozpočtu i přílohu s plánem zvláštního fondu Bundeswehru",otherGroups:"Ostatní",net:"po odečtení příjmů",groupHint:"Kliknutím na skupinu zobrazíte její řádky.",
+      seriesTitle:"Který graf používá který zdroj",definitionSipri:"SIPRI: definice a metody ↗",definitionNato:"NATO: definice a závazky ↗",
+      blocksKicker:"Kolik to je",blocksTitle:"Jeden blok je jedna miliarda dolarů",blocksIntro:"Každý čtvereček je jedna miliarda dolarů. Porovnejte velikost čtyř skupin nebo změňte rok. Najetím nebo klepnutím na čtvereček zjistíte, které zemi patří.",yearLabel:"Rok",playLabel:"Přehrát roky",pauseLabel:"Zastavit",includeUS:"Počítat i Spojené státy",
       blocksNote:"Jeden blok odpovídá miliardě dolarů v běžných cenách a tržních kurzech daného roku. Odstíny modré oddělují sousední země, identitu nese popisek a legenda. Počty bloků jsou zaokrouhlené na celé miliardy.",exchangeNote:"Tržní kurzy podhodnocují nákupní sílu zemí s nižšími cenami. Ruské a čínské výdaje by v paritě kupní síly byly výrazně vyšší; SIPRI takový přepočet nezveřejňuje.",
-      natoLabel:"NATO",allNato:"Všichni členové NATO",natoNoUS:"Členové NATO bez USA",natoNoUSShort:"NATO bez USA",shareNav:"Podíl USA",shareKicker:"Podíl USA",shareTitle:"Kolik z výdajů NATO připadá na Spojené státy",shareIntro:"Rozdělení celkových vojenských výdajů aliance mezi Spojené státy a zbývající členské státy, rok po roce.",usShareLabel:"Podíl USA",usSpendLabel:"Spojené státy",othersLabel:"Ostatní členové",shareHigh:"Nejvyšší podíl",shareNote:"Běžné ceny a tržní kurzy. Součet je vždy sto procent výdajů aliance v daném roce; osa proto vede od nuly do sta.",ofNato:"z NATO",blockUnit:"bloků",otherMembers:"Ostatní členové",underOneBlock:"pod jednu miliardu dolarů",memberStates:"členských států",legendTitle:"Členské státy NATO, od největšího",legendTitleNoUS:"Členské státy NATO bez USA, od největšího",selectedCountry:"Vybraná země",
+      natoLabel:"NATO",allNato:"Všichni členové NATO",natoNoUS:"Členové NATO bez USA",natoNoUSShort:"NATO bez USA",shareNav:"Podíl USA",shareKicker:"Podíl USA",shareTitle:"Kolik z výdajů NATO připadá na Spojené státy",shareIntro:"Ze sta dolarů, které členové NATO dohromady vydají na armádu, kolik jich vydají Spojené státy? Tmavá plocha jsou USA, světlá všichni ostatní.",usShareLabel:"Podíl USA",usSpendLabel:"Spojené státy",othersLabel:"Ostatní členové",shareHigh:"Nejvyšší podíl",shareNote:"Běžné ceny a tržní kurzy. Součet je vždy sto procent výdajů aliance v daném roce; osa proto vede od nuly do sta.",ofNato:"z NATO",blockUnit:"bloků",otherMembers:"Ostatní členové",underOneBlock:"pod jednu miliardu dolarů",memberStates:"členských států",legendTitle:"Členské státy NATO, od největšího",legendTitleNoUS:"Členské státy NATO bez USA, od největšího",selectedCountry:"Vybraná země",
       compareKicker:"Žebříček zemí",compareTitle:"Všech 32 členů NATO a šest zemí mimo alianci",compareIntro:"Výdaje lze porovnat v dolarech, na obyvatele nebo jako podíl na HDP či výdajích státu.",
       trajectoryKicker:"Od roku 1990",trajectoryTitle:"NATO, Rusko, Čína a Ukrajina v čase",trajectoryIntro:"Stálé ceny roku 2024 odstraňují inflaci i pohyb kurzů, takže roky jsou srovnatelné mezi sebou. Vybraná země se přidá jako samostatná linka.",trajectoryNote:"Agregáty NATO počítají dnešních 32 členů zpětně.",completeFrom:"Všech 32 zemí vykazuje od roku",hiddenSeries:"Vypnuto v legendě, aby ostatní linky zůstaly čitelné:",mConst:"Stálé ceny",
       detailKicker:"Detail země",detailTitle:"v čase a v rozpočtu",trendKicker:"Historie",trendTitle:"Vojenské výdaje jako % HDP",trendNote:"Změna v čase používá jednu harmonizovanou řadu. Mezery nejsou nuly.",
-      linesKicker:"Původní rozpočet",linesTitle:"Rozpočtové řádky až do nejnižší dostupné úrovně",searchLabel:"Hledat v rozpočtu",shownLabel:"Zobrazeno",codeHeader:"Kód",parentHeader:"Program / kapitola",lineHeader:"Rozpočtový řádek",classHeader:"Klasifikace",amountHeader:"Částka",
+      linesKicker:"Národní rozpočet",linesTitle:"Na co jde rozpočet obrany",searchLabel:"Hledat v rozpočtu",shownLabel:"Zobrazeno",codeHeader:"Kód",parentHeader:"Program / kapitola",lineHeader:"Rozpočtový řádek",classHeader:"Klasifikace",amountHeader:"Částka",
       methodKicker:"Co lze srovnávat",methodTitle:"Metodika a zdroje",methodIntro:"Historické řady vycházejí ze SIPRI do roku 2025. Srovnání za rok 2026 kombinuje odhady NATO, národní rozpočty a nezávislé odhady. Hvězdička označuje údaj SIPRI za rok 2025.",
       methodRussiaTitle:"Rusko",
       methodChinaTitle:"Čína",
@@ -24,14 +40,30 @@
       mGdp:"% HDP",mAbs:"Dolary",mCapita:"Na obyvatele",mGovt:"% výdajů státu",perPerson:"na obyvatele",ofGovt:"z výdajů státu",
       outlookNote:"Rok 2026 zahrnuje odhady NATO, národní rozpočty a nezávislé odhady s různým rozsahem. * = údaj SIPRI za rok 2025, pokud pro daný ukazatel chybí hodnota za rok 2026.",outlookSources:"Odhady NATO pro rok 2026 ↗",natoEstimate:"odhad NATO",nationalBudget:"národní rozpočet",nationalEstimate:"rozpočtový odhad",nationalActual:"vykázaná skutečnost",fallback:"údaj SIPRI za rok 2025",estimate:"odhad SIPRI",uncertain:"vysoce nejistý údaj",since:"v NATO od",noArmy:"Island nemá stálou armádu; SIPRI vykazuje nulu.",
       caveatsTitle:"Co tato čísla neříkají",caveat1Title:"Kurzy, ne kupní síla",caveat2Title:"Definice se liší",caveat2:"SIPRI počítá vojenské výdaje po své vlastní definici. NATO, národní rozpočty a zákon o státním rozpočtu se s ní nekryjí. Číslo z jedné vrstvy nelze dosadit do druhé.",caveat3Title:"Odhady jsou označené",caveat3:"Modře tištěné hodnoty ve zdroji jsou odhady SIPRI, červeně tištěné jsou vysoce nejisté. Označení cestuje s čísly až do grafů a popisků.",caveat4Title:"Výdaje nejsou schopnosti",caveat4:"Rozpočet neměří výcvik, zásoby munice, stav techniky ani to, co armáda dokáže. Stejná částka koupí v každé zemi jiné množství sil."},
-    en:{eyebrow:"Report / Defense",titleLead:"Defense",titleEm:"spending",intro:"All 32 NATO members next to Russia, China and Ukraine. In dollars, as a share of GDP, and over time since 1990.",countryLabel:"Country",countryProfile:"Open full country profile",blocksNav:"Blocks",compareNav:"Ranking",trajectoryNav:"Over time",detailNav:"Country detail",linesNav:"Budget lines",methodNav:"Method",
-      blocksKicker:"The size of it",blocksTitle:"One block is one billion dollars",blocksIntro:"Military spending in the selected year, at current prices and market exchange rates. Inside NATO every member state is its own visible section.",yearLabel:"Year",playLabel:"Play the years",pauseLabel:"Stop",includeUS:"Count the United States",
+    en:{eyebrow:"Report / Defense",titleLead:"Defense",titleEm:"spending",intro:"All 32 NATO members next to Russia, China and Ukraine. In dollars, as a share of GDP, and over time since 1990.",countryLabel:"Country",countryProfile:"Open full country profile",blocksNav:"Blocks",compareNav:"Ranking",trajectoryNav:"Over time",detailNav:"Country detail",linesNav:"Budget",methodNav:"Method",
+      sourceBreak:"SIPRI up to 2025, NATO estimates and national budgets for 2026. Part of the step from 2025 to 2026 is only the change of source.",goalRankNote:"The dark line marks the goal of 3.5% of GDP on core defense by 2035.",
+      bShows:"Shows",bPrices:"Prices",bSource:"Source",
+      shareTopic:"US military spending as a part of the total of today's 32 NATO members",blocksTopic:"military spending in one year",
+      pCurrent:"current dollars at that year's market exchange rates, so part of any change over time is inflation and currency moves",pCurrent2026:"current 2026 dollars at market exchange rates",pConstant:"constant 2024 dollars, with inflation and currency moves taken out",pShare:"a share, not a dollar amount",pShareNato:"a share, not a dollar amount; NATO works it out in 2021 prices",pCapita:"constant 2024 dollars per person",pCapita2026:"current 2026 dollars per person; values with * are in constant 2024 dollars, so compare them with care",
+      sSipri:"SIPRI, April 2026 edition",sSipriShare:"SIPRI, 1990–2025. Before 2005 some members have no figure",sOutlookBlocks:"NATO (July 2026) for its members, the national budget for Ukraine, a SIPRI estimate for Russia, SIPRI 2025 for China",sOutlookRank:"NATO (July 2026) for its members, national sources for the others; * = SIPRI 2025",sCapita2026:"spending from NATO (July 2026) and national sources, divided by the IMF population (April 2026); * = SIPRI 2025",imfPeople:"IMF population",sGovt2026:"SIPRI 2025 for every country; we have no 2026 figure for this share",sTrajectory:"SIPRI, 1990–2025. NATO's 2026 estimates are left out because they count spending differently",
+      tGdp:"how much of everything the economy produces in a year (GDP) goes to defense",tAbs:"how much a country spends on defense in total",tCapita:"defense spending for each inhabitant",tGovt:"how much of all government spending goes to the military",tConst:"military spending per year",
+      linesHeading:"What 2% and 3.5% mean",gdpPlain:"GDP is the value of everything an economy produces in a year. Two percent is two dollars in every hundred.",line2Title:"2%: the earlier target",line2Text:"A guideline since 2006. In 2014 leaders pledged to move toward it, and from 2023 it was a minimum.",line35Title:"3.5%: the goal for 2035",line35Text:"Agreed in The Hague in June 2025. It counts soldiers, weapons, running the forces and military pensions. Up to 1.5% more for wider security brings the total to 5%; that part is not in this chart.",lineSource:"NATO on both commitments ↗",
+      bandReached:"3.5% and over",bandFloor:"2 to 3.5%",bandBelow:"below 2%",oldTarget:"earlier target",newGoal:"2035 goal",goalLabel:"Core defense goal for 2035",
+      outsideNato:"It is outside NATO, so the goals do not apply.",toDetail:"History and budget ↓",showFewer:"Show fewer",csv:"Download the table (CSV)",
+      icelandOut:"Iceland has no army and is not in NATO's table",
+      wholeUs:"This is the whole US military budget worldwide, not a payment into a NATO fund.",
+      trajIntroConst:"Dollars of 2024: inflation and currency moves are taken out, so 1995 can be compared with 2025. Click a name below the chart to switch its line on or off.",trajIntroGdp:"How large a part of its economy each country spends on the military. Click a name below the chart to switch its line on or off.",
+      trendSource:"SIPRI series to 2025, one definition for every year. The tiles above show 2026 from another source, so they can differ from the end of this line. Gaps are not zeroes.",
+      nationalBudgetTotal:"national defense budget",stage:"stage",currentPrices:"current prices",prices2024:"2024 prices",covers:"The national budget covers",
+      ownRules:"National budgets follow each country's own rules, so this total differs from the NATO and SIPRI figures above.",specialFund:"The total holds section 14 of the federal budget and the annexed plan of the special fund for the Bundeswehr",otherGroups:"Other",net:"net of receipts",groupHint:"Click a group to see its lines.",
+      seriesTitle:"Which chart uses which source",definitionSipri:"SIPRI: definition and methods ↗",definitionNato:"NATO: definition and commitments ↗",
+      blocksKicker:"The size of it",blocksTitle:"One block is one billion dollars",blocksIntro:"Each square is one billion dollars. Compare the size of the four groups, or change the year. Point at a square or tap it to see which country it belongs to.",yearLabel:"Year",playLabel:"Play the years",pauseLabel:"Stop",includeUS:"Count the United States",
       blocksNote:"One block is a billion dollars at the prices and market exchange rates of that year. The blue steps separate neighbouring countries; identity comes from the labels and the legend. Block counts are rounded to whole billions.",exchangeNote:"Market exchange rates understate what a dollar buys in cheaper economies. Russian and Chinese spending would be markedly higher at purchasing-power parity, which SIPRI does not publish.",
-      natoLabel:"NATO",allNato:"All NATO members",natoNoUS:"NATO members without the US",natoNoUSShort:"NATO without the US",shareNav:"US share",shareKicker:"The American share",shareTitle:"How much of NATO spending is the United States",shareIntro:"The alliance\u2019s whole military budget split between the United States and the other member states, year by year.",usShareLabel:"US share",usSpendLabel:"United States",othersLabel:"Other members",shareHigh:"Highest share",shareNote:"Current prices and market exchange rates. The two bands always sum to the whole alliance budget for that year, which is why the axis runs from zero to a hundred.",ofNato:"of NATO",blockUnit:"blocks",otherMembers:"Other members",underOneBlock:"under one billion dollars",memberStates:"member states",legendTitle:"NATO member states, largest first",legendTitleNoUS:"NATO member states without the US, largest first",selectedCountry:"Selected country",
+      natoLabel:"NATO",allNato:"All NATO members",natoNoUS:"NATO members without the US",natoNoUSShort:"NATO without the US",shareNav:"US share",shareKicker:"The American share",shareTitle:"How much of NATO spending is the United States",shareIntro:"Of every hundred dollars NATO members together spend on the military, how many does the United States spend? The dark area is the US, the light area everyone else.",usShareLabel:"US share",usSpendLabel:"United States",othersLabel:"Other members",shareHigh:"Highest share",shareNote:"Current prices and market exchange rates. The two bands always sum to the whole alliance budget for that year, which is why the axis runs from zero to a hundred.",ofNato:"of NATO",blockUnit:"blocks",otherMembers:"Other members",underOneBlock:"under one billion dollars",memberStates:"member states",legendTitle:"NATO member states, largest first",legendTitleNoUS:"NATO member states without the US, largest first",selectedCountry:"Selected country",
       compareKicker:"Country ranking",compareTitle:"All 32 NATO members and six countries outside the alliance",compareIntro:"Compare spending in dollars, per person, or as a share of GDP or government spending.",
       trajectoryKicker:"Since 1990",trajectoryTitle:"NATO, Russia, China and Ukraine over time",trajectoryIntro:"Constant 2024 prices strip out inflation and exchange-rate moves, so the years can be compared with each other. The selected country joins as its own line.",trajectoryNote:"NATO aggregates apply today's 32 members backwards.",completeFrom:"All 32 report from",hiddenSeries:"Switched off in the legend so the other lines stay readable:",mConst:"Constant prices",
       detailKicker:"Country detail",detailTitle:"over time and in the budget",trendKicker:"History",trendTitle:"Military expenditure as % of GDP",trendNote:"The time series uses one harmonised measure. Gaps are not zeroes.",
-      linesKicker:"Native budget",linesTitle:"Budget lines down to the lowest available level",searchLabel:"Search the budget",shownLabel:"Showing",codeHeader:"Code",parentHeader:"Programme / chapter",lineHeader:"Budget line",classHeader:"Classification",amountHeader:"Amount",
+      linesKicker:"National budget",linesTitle:"What the defense budget pays for",searchLabel:"Search the budget",shownLabel:"Showing",codeHeader:"Code",parentHeader:"Programme / chapter",lineHeader:"Budget line",classHeader:"Classification",amountHeader:"Amount",
       methodKicker:"What is comparable",methodTitle:"Methodology and sources",methodIntro:"Historical data through 2025 come from SIPRI. The 2026 comparison draws on NATO estimates, national budgets and independent estimates. An asterisk marks a 2025 SIPRI figure.",
       methodRussiaTitle:"Russia",
       methodChinaTitle:"China",
@@ -48,13 +80,12 @@
       outlookNote:"The 2026 view uses NATO estimates, national budgets and independent estimates with varying coverage. * = SIPRI figure for 2025 where the 2026 measure is unavailable.",outlookSources:"NATO 2026 estimates ↗",natoEstimate:"NATO estimate",nationalBudget:"national budget",nationalEstimate:"budget estimate",nationalActual:"reported outturn",fallback:"2025 SIPRI figure",estimate:"SIPRI estimate",uncertain:"highly uncertain figure",since:"in NATO since",noArmy:"Iceland has no standing army; SIPRI reports zero.",
       caveatsTitle:"What these figures do not say",caveat1Title:"Exchange rates, not purchasing power",caveat2Title:"The definitions differ",caveat2:"SIPRI counts military spending on its own definition. NATO, national budgets and the budget act do not line up with it. A number from one layer cannot be dropped into another.",caveat3Title:"Estimates are flagged",caveat3:"Values printed blue in the source are SIPRI estimates, red ones are highly uncertain. The flag travels with the number into the charts and readouts.",caveat4Title:"Spending is not capability",caveat4:"A budget does not measure training, ammunition stocks, the state of the equipment or what an army can do. The same sum buys a different force in every country."}
   }[lang];
-  document.querySelectorAll("[data-defense-copy]").forEach(node => { const value = copy[node.dataset.defenseCopy]; if (value) node.textContent = value; });
+  document.querySelectorAll("[data-defense-copy]").forEach(node => { const value = copy[node.dataset.defenseCopy]; if (value) node.textContent = value.replaceAll(" %", "\u00a0%"); });
 
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const locale = lang === "en" ? "en-US" : "cs-CZ";
   const number = (value, digits = 1) => new Intl.NumberFormat(locale, {maximumFractionDigits:digits, minimumFractionDigits:digits}).format(value);
-  const compact = value => new Intl.NumberFormat(locale, {notation:"compact", maximumFractionDigits:1}).format(value);
   const integer = value => new Intl.NumberFormat(locale, {maximumFractionDigits:0}).format(value);
   // SIPRI money arrives in US$ millions; every readout on this page speaks billions.
   const usd = millions => {
@@ -78,7 +109,7 @@
   const TRAJECTORY_MEASURES = ["constant_usd", "gdp_share"];
 
   let comparison, detail, outlook, viewYears;
-  const state = {code:"USA", year:2025, measure:"gdp_share", trajectory:"constant_usd", includeUS:true, search:"", hidden:{constant_usd:new Set(), gdp_share:new Set(["UKR"])}, playing:null};
+  const state = {code:"USA", year:2025, measure:"gdp_share", trajectory:"constant_usd", rankingOpen:false, includeUS:true, search:"", hidden:{constant_usd:new Set(), gdp_share:new Set(["UKR"])}, playing:null};
 
   const byCode = code => comparison.countries.find(item => item.code === code);
   const aggregate = id => comparison.aggregates.find(item => item.id === id);
@@ -91,6 +122,60 @@
     : measure === "current_usd" || measure === "constant_usd" ? usd(value)
     : measure === "per_capita" ? dollars(value)
     : percent(value);
+
+  // Whole-number gridlines: a rounded label must never sit on an unrounded line.
+  function axisTicks(peak) {
+    const power = Math.pow(10, Math.floor(Math.log10(peak)) - 1);
+    const step = Math.max(1, [1, 2, 5, 10, 20, 50].map(unit => unit * power).find(unit => peak / unit <= 5));
+    return Array.from({length:Math.ceil(peak / step) + 1}, (_, index) => index * step);
+  }
+
+  const say = (en, cs) => lang === "en" ? en : cs;
+  const billions = budget => budget.unit.startsWith("billion") ? 1 : 1 / 1000;
+  const budgetBn = (budget, bn) => `${number(bn, bn >= 1000 ? 0 : 1)} ${say(`${budget.currency} bn`, `mld. ${budget.currency}`)}`;
+  // The one-line label every chart carries: what it shows, in which prices, from which source.
+  function renderBasis(selector, shows, prices, source) {
+    $(selector).replaceChildren(...[[copy.bShows, shows], [copy.bPrices, prices], [copy.bSource, source]].map(([term, text]) => {
+      const row = document.createElement("div");
+      const dt = document.createElement("dt"); dt.textContent = term;
+      const dd = document.createElement("dd"); dd.textContent = (text[0].toLocaleUpperCase(locale) + text.slice(1)).replaceAll(" %", "\u00a0%");
+      row.append(dt, dd);
+      return row;
+    }));
+  }
+  // Charts are drawn at the width they are shown, so their text keeps its size on a phone.
+  function innerWidthOf(host) {
+    const style = getComputedStyle(host);
+    return Math.max(280, Math.round((host.clientWidth || 900) - parseFloat(style.paddingLeft || 0) - parseFloat(style.paddingRight || 0)));
+  }
+  const yearTicks = (years, narrow) => [...new Set([...years.filter(year => year % (narrow ? 10 : 5) === 0), years.at(-1)])];
+  // One reading per year by mouse, tap or arrow keys. A tapped reading stays until the next tap.
+  function bindYears(svg, years, xOf, width, show, hide) {
+    let index = years.length - 1;
+    const read = event => {
+      const box = svg.getBoundingClientRect();
+      const position = (event.clientX - box.left) / box.width * width;
+      index = years.reduce((best, year, at) => Math.abs(xOf(year) - position) < Math.abs(xOf(years[best]) - position) ? at : best, 0);
+      show(years[index], event);
+    };
+    const readAt = () => {
+      const box = svg.getBoundingClientRect();
+      show(years[index], {clientX:box.left + xOf(years[index]) / width * box.width, clientY:box.top + box.height / 2});
+    };
+    svg.setAttribute("tabindex", "0");
+    svg.addEventListener("pointermove", read);
+    svg.addEventListener("pointerdown", read);
+    svg.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") hide(); });
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", event => {
+      if (event.key === "Escape") return hide();
+      const next = {ArrowLeft:index - 1, ArrowRight:index + 1, Home:0, End:years.length - 1}[event.key];
+      if (next == null) return;
+      event.preventDefault();
+      index = Math.min(Math.max(next, 0), years.length - 1);
+      readAt();
+    });
+  }
 
   /* ---------------------------------------------------------------- tooltip */
   const isOutlook = year => outlook != null && outlook.year === year;
@@ -210,7 +295,7 @@
     const width = Math.max(220, (host.clientWidth || 900)
       - parseFloat(padding.paddingLeft || 0) - parseFloat(padding.paddingRight || 0));
     const gutter = width >= 900 ? 26 : 14;
-    const captionMin = width >= 620 ? 74 : 56;
+    const captionMin = width >= 620 ? 74 : 62;
     const maxHeight = width >= 900 ? 430 : width >= 620 ? 370 : 320;
     const counts = blocs.map(bloc => Math.round((bloc.total ?? 0) / BLOCK_VALUE));
     const {cell, rows} = blockGeometry(counts, width, blocs.length, gutter, captionMin, maxHeight);
@@ -291,7 +376,8 @@
       const ratio = document.createElement("small");
       if (bloc.id === "nato") {
         const coverage = isOutlook(state.year) ? `${bloc.entries.length}/` : "";
-        ratio.textContent = `${coverage}${bloc.members} ${copy.memberStates}`;
+        const iceland = coverage && !bloc.entries.some(entry => entry.code === "ISL") ? `. ${copy.icelandOut}` : "";
+        ratio.textContent = `${coverage}${bloc.members} ${copy.memberStates}${iceland}`;
       }
       caption.append(swatch, title, value, ratio);
       figure.style.width = `${Math.max(viewWidth, captionMin)}px`;
@@ -299,7 +385,7 @@
       host.append(figure);
       if (bloc.id === "nato") natoRuns = runs;
 
-      svg.addEventListener("pointermove", event => {
+      const readBlock = event => {
         const box = svg.getBoundingClientRect();
         const x = (event.clientX - box.left) / box.width * viewWidth;
         const y = (event.clientY - box.top) / box.height * viewHeight;
@@ -318,10 +404,20 @@
         ];
         if (natoTotal > 0 && !run.fallback) tooltipRows.splice(3, 0, {label:copy.ofNato, value:percent(run.value / natoTotal * 100, 1)});
         showTooltip(event, tooltipRows);
-      });
-      svg.addEventListener("pointerleave", () => { hideTooltip(); highlight(null, svg); });
+      };
+      svg.addEventListener("pointermove", readBlock);
+      svg.addEventListener("pointerdown", readBlock);
+      svg.addEventListener("pointerleave", event => { if (event.pointerType === "touch") return; hideTooltip(); highlight(null, svg); });
     }
 
+    const total = isOutlook(state.year) ? outlookAggregate("nato_total", "current_usd") : valueAt(aggregate("nato_total"), "current_usd", state.year);
+    const american = observation(byCode("USA"), "current_usd", state.year);
+    if (total && american.value) $("#blocks-title").textContent = isOutlook(state.year)
+      ? say(`NATO members spend ${usd(total)} on defense in ${state.year}, ${usd(american.value)} of it by the United States`,
+        `Členové NATO vydají v roce ${state.year} na obranu ${usd(total)}, z toho Spojené státy ${usd(american.value)}`)
+      : say(`Today's NATO members spent ${usd(total)} on the military in ${state.year}, ${usd(american.value)} of it by the United States`,
+        `Dnešní členové NATO vydali v roce ${state.year} na armádu ${usd(total)}, z toho Spojené státy ${usd(american.value)}`);
+    renderBasis("#blocks-basis", copy.blocksTopic, isOutlook(state.year) ? copy.pCurrent2026 : copy.pCurrent, isOutlook(state.year) ? copy.sOutlookBlocks : copy.sSipri);
     renderBlocksMeta(blocs);
     renderBlocksLegend(blocs[0], natoRuns, highlight);
     $("#blocks-note").textContent = [isOutlook(state.year) ? copy.outlookNote : "", copy.blocksNote, copy.exchangeNote].filter(Boolean).join(" ");
@@ -384,7 +480,7 @@
     strip.replaceChildren(...viewYears.map((year, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "defense-year-tick";
+      button.className = `defense-year-tick${isOutlook(year) ? " outlook" : ""}`;
       button.style.setProperty("--h", `${Math.max(4, (nato[index] || 0) / peak * 100)}%`);
       button.setAttribute("aria-label", `${year}: ${usd(nato[index] || 0)}`);
       button.setAttribute("aria-pressed", String(year === state.year));
@@ -435,6 +531,9 @@
     }));
   }
 
+  const bandOf = value => value >= comparison.commitments.nato_core_pct_gdp_2035 ? "reached"
+    : value >= comparison.commitments.legacy_nato_floor_pct_gdp ? "floor" : "below";
+
   function rankingRow(item, measure, scale, cap) {
     const point = observation(item, measure, state.year);
     const {value} = point;
@@ -442,6 +541,7 @@
     row.type = "button";
     row.className = `defense-rank-row${item.nato_member ? " nato" : ""}${item.code === state.code ? " selected" : ""}`;
     row.dataset.code = item.code;
+    if (measure === "gdp_share" && item.nato_member && value != null) row.classList.add(bandOf(value));
     const identity = document.createElement("span");
     identity.className = "defense-rank-name";
     const flagImage = document.createElement("img");
@@ -464,7 +564,11 @@
       tick.className = "defense-target-tick";
       tick.style.left = `${benchmark / scale * 100}%`;
       tick.setAttribute("aria-hidden", "true");
-      track.append(tick);
+      const goal = document.createElement("b");
+      goal.className = "defense-goal-tick";
+      goal.style.left = `${comparison.commitments.nato_core_pct_gdp_2035 / scale * 100}%`;
+      goal.setAttribute("aria-hidden", "true");
+      track.append(tick, goal);
     }
     const readout = document.createElement("strong");
     readout.textContent = readoutFor(measure, point);
@@ -500,13 +604,124 @@
       const left = document.createElement("span"); left.textContent = title;
       const right = document.createElement("span"); right.textContent = MEASURE_LABEL[measure];
       header.append(left, right);
-      group.append(header, ...members.map(item => rankingRow(item, measure, scale, cap)));
+      const rows = members.map(item => rankingRow(item, measure, scale, cap));
+      if (measure === "gdp_share") group.append(header, scaleLabels(scale), ...rows);
+      else group.append(header, ...rows);
       host.append(group);
+      if (members[0].nato_member) { foldRows(rows, members, measure); group.append(more); }
     }
+    renderRankingText(measure);
     const capped = cap && values.some(value => value > cap);
-    $("#comparison-note").textContent = [measure === "gdp_share" ? copy.benchmarkNote : "", isOutlook(state.year) ? copy.outlookNote : "",
+    $("#comparison-note").textContent = [measure === "gdp_share" ? `${copy.benchmarkNote} ${copy.goalRankNote}` : "", isOutlook(state.year) ? copy.outlookNote : "",
       capped ? copy.axisCapped : "", copy.noArmy].filter(Boolean).join(" ");
     renderRankingMeta();
+  }
+
+  function scaleLabels(scale) {
+    const row = document.createElement("div");
+    row.className = "defense-rank-scale";
+    row.setAttribute("aria-hidden", "true");
+    const track = document.createElement("span");
+    for (const [value, text, kind] of [
+      [comparison.commitments.legacy_nato_floor_pct_gdp, copy.oldTarget, "old"],
+      [comparison.commitments.nato_core_pct_gdp_2035, copy.newGoal, "goal"],
+    ]) {
+      const mark = document.createElement("b");
+      mark.className = kind;
+      mark.style.left = `${value / scale * 100}%`;
+      const words = document.createElement("small"); words.textContent = ` ${text}`;
+      mark.append(percent(value, value % 1 ? 1 : 0), words);
+      track.append(mark);
+    }
+    row.append(track);
+    return row;
+  }
+
+  // On a phone the 32 members fold to the top, the chosen country and those below 2%.
+  const more = $("#ranking-more");
+  function foldRows(rows, members, measure) {
+    let gap = false;
+    rows.forEach((row, index) => {
+      const value = observation(members[index], measure, state.year).value;
+      const keep = index < 5 || members[index].code === state.code || (measure === "gdp_share" && value != null && bandOf(value) === "below" && index >= rows.length - 3);
+      row.classList.toggle("folds", !keep);
+      row.classList.toggle("after-gap", keep && gap);
+      gap = !keep;
+    });
+    $("#defense-comparison-chart").classList.toggle("expanded", state.rankingOpen);
+    more.textContent = state.rankingOpen ? copy.showFewer : say(`Show all ${rows.length} members`, `Zobrazit všech ${rows.length} členů`);
+    more.setAttribute("aria-expanded", String(state.rankingOpen));
+  }
+
+  function renderRankingText(measure) {
+    const current = isOutlook(state.year);
+    const members = comparison.countries.filter(item => item.nato_member)
+      .map(item => ({item, point:observation(item, measure, state.year)})).filter(row => row.point.value != null)
+      .sort((a, b) => b.point.value - a.point.value);
+    const {legacy_nato_floor_pct_gdp:floor, nato_core_pct_gdp_2035:core} = comparison.commitments;
+    const count = limit => members.filter(row => row.point.value >= limit).length;
+    const atFloor = count(floor), atCore = count(core);
+    let title;
+    if (measure !== "gdp_share") {
+      const top = members[0];
+      title = say(`${MEASURE_LABEL[measure]}: ${name(top.item)} ranks highest in NATO with ${readoutFor(measure, top.point)}`,
+        `${MEASURE_LABEL[measure]}: nejvýš z členů NATO je ${name(top.item)}, ${readoutFor(measure, top.point)}`);
+    } else if (current) {
+      const reach = atCore === 1 ? "země" : atCore > 1 && atCore < 5 ? "země" : "zemí";
+      title = say(`${atFloor} of ${members.length} NATO members spend at least 2% of GDP on defense in ${state.year}; ${atCore} reach 3.5%`,
+        `${atFloor} z ${members.length} členů NATO dává v roce ${state.year} na obranu alespoň 2 % HDP, na 3,5 % dosáhne ${atCore} ${reach}`);
+    } else title = say(`In ${state.year}, ${atFloor} of ${members.length} of today's NATO members spent at least 2% of GDP on the military`,
+      `V roce ${state.year} dalo na armádu alespoň 2 % HDP ${atFloor} z ${members.length} dnešních členů NATO`);
+    $("#ranking-title").textContent = title.replaceAll(" %", "\u00a0%");
+
+    const share = measure === "gdp_share";
+    $("#ranking-lines").hidden = !share;
+    $("#ranking-bands").hidden = !share;
+    renderBasis("#ranking-basis", {gdp_share:copy.tGdp, current_usd:copy.tAbs, per_capita:copy.tCapita, govt_share:copy.tGovt}[measure],
+      share ? (current ? copy.pShareNato : copy.pShare) : measure === "govt_share" ? copy.pShare
+        : measure === "current_usd" ? (current ? copy.pCurrent2026 : copy.pCurrent) : current ? copy.pCapita2026 : copy.pCapita,
+      !current ? copy.sSipri : measure === "govt_share" ? copy.sGovt2026 : measure === "per_capita" ? copy.sCapita2026 : copy.sOutlookRank);
+
+    const item = byCode(state.code);
+    const point = key => observation(item, key, state.year);
+    const gdp = point("gdp_share");
+    const facts = [gdp.value == null ? "" : say(`${readoutFor("gdp_share", gdp)} of GDP`, `${readoutFor("gdp_share", gdp)} HDP`),
+      point("current_usd").value == null ? "" : readoutFor("current_usd", point("current_usd")),
+      point("per_capita").value == null ? "" : `${readoutFor("per_capita", point("per_capita"))} ${copy.perPerson}`].filter(Boolean).join(", ");
+    let verdict = "";
+    if (!item.nato_member) verdict = copy.outsideNato;
+    else if (gdp.value === 0) verdict = `${copy.icelandOut}.`;
+    else if (gdp.value != null && state.year >= 2025) {
+      const distance = Math.round((gdp.value - core) * 100) / 100;
+      const size = number(Math.abs(distance), 2);
+      verdict = distance === 0 ? say("That is exactly the 2035 goal of 3.5%.", "To je přesně cíl 3,5 % pro rok 2035.")
+        : distance > 0 ? say(`That is ${size} percentage points above the 2035 goal of 3.5%.`, `To je ${size} procentního bodu nad cílem 3,5 % pro rok 2035.`)
+        : say(`That is ${size} percentage points below the 2035 goal of 3.5%.`, `To je ${size} procentního bodu pod cílem 3,5 % pro rok 2035.`);
+    }
+    const strong = document.createElement("strong"); strong.textContent = `${name(item)}, ${state.year}: `;
+    const link = document.createElement("a"); link.href = "#country-detail"; link.textContent = copy.toDetail;
+    $("#ranking-answer").replaceChildren(strong, `${facts || "—"}. ${verdict} `, link);
+  }
+
+  // The full table for the chosen year: every country, every measure, with its price basis and source.
+  function downloadRanking() {
+    const current = isOutlook(state.year);
+    const cell = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const rows = [["country_code", "country", "nato_member", "measure", "unit", "value", "value_year", "source"]];
+    for (const item of comparison.countries) for (const measure of MEASURES) {
+      const point = observation(item, measure, state.year);
+      const fresh = current && !point.fallback;
+      rows.push([item.code, name(item), item.nato_member ? 1 : 0, measure,
+        measure === "current_usd" ? "million USD, current prices" : measure === "per_capita" ? (fresh ? "USD per person, current prices" : "USD per person, constant 2024 prices")
+          : measure === "gdp_share" ? "% of GDP" : "% of government spending",
+        point.value ?? "", point.value == null ? "" : point.year,
+        point.value == null ? "" : fresh ? (outlook.countries[item.code].sources || []).map(source => source.url).join(" ") || point.note : comparison.source.url]);
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(row => row.map(cell).join(",")).join("\n")], {type:"text/csv"}));
+    link.download = `defense-spending-${state.year}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
   function renderRankingMeta() {
@@ -517,7 +732,8 @@
       {value:String(state.year), label:copy.yearLabel},
       {value:gdp(nato), label:`${copy.natoLabel} · ${copy.mGdp}`},
       {value:gdp(europe), label:`${copy.natoNoUSShort} · ${copy.mGdp}`},
-      {value:percent(comparison.commitments.legacy_nato_floor_pct_gdp, 0), label:copy.benchmarkLabel},
+      state.year >= 2025 ? {value:percent(comparison.commitments.nato_core_pct_gdp_2035, 1), label:copy.goalLabel}
+        : {value:percent(comparison.commitments.legacy_nato_floor_pct_gdp, 0), label:copy.benchmarkLabel},
     ].map(cell => {
       const box = document.createElement("div");
       const value = document.createElement("strong"); value.textContent = cell.value;
@@ -539,7 +755,7 @@
     ];
     const selected = byCode(state.code);
     if (selected && !series.some(line => line.id === selected.code)) {
-      series.push({id:selected.code, label:`${name(selected)} · ${copy.selectedCountry}`, colour:"#171918", values:selected.series[measure], dash:"2 4"});
+      series.push({id:selected.code, label:`${name(selected)} · ${copy.selectedCountry}`, end:name(selected), colour:"#171918", values:selected.series[measure], dash:"2 4"});
     }
     const hidden = state.hidden[measure];
     return series.map(line => ({...line, hidden:hidden.has(line.id)}));
@@ -549,22 +765,32 @@
     const series = trajectorySeries();
     const visible = series.filter(line => !line.hidden);
     const years = comparison.years;
-    const W = 960, H = 380, pad = {l:66, r:26, t:22, b:34};
+    const host = $("#defense-trajectory");
+    const W = innerWidthOf(host), narrow = W < 620;
+    const H = narrow ? 300 : 380, pad = {l:state.trajectory === "gdp_share" ? 46 : lang === "en" ? 66 : 84, r:narrow ? 14 : 168, t:22, b:34};
     const peak = Math.max(...visible.flatMap(line => line.values.filter(Number.isFinite)), 1);
-    const step = Math.pow(10, Math.floor(Math.log10(peak)));
-    const maxY = Math.ceil(peak / step * 2) / 2 * step;
+    const gridValues = axisTicks(peak);
+    const maxY = gridValues.at(-1);
     const x = year => pad.l + (year - years[0]) / (years.at(-1) - years[0]) * (W - pad.l - pad.r);
     const y = value => pad.t + (maxY - value) / maxY * (H - pad.t - pad.b);
-    const axisLabel = value => state.trajectory === "gdp_share" ? percent(value, value && value < 1 ? 1 : 0) : usd(value);
+    const axisLabel = value => state.trajectory === "gdp_share" ? percent(value, 0) : usd(value);
 
     const parts = [];
-    for (const ratio of [0, .25, .5, .75, 1]) {
-      const value = maxY * ratio;
+    for (const value of gridValues) {
       parts.push(`<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"></line>`);
       parts.push(`<text class="axis" x="${pad.l - 10}" y="${(y(value) + 4).toFixed(1)}" text-anchor="end">${esc(axisLabel(value))}</text>`);
     }
-    for (const year of years.filter(item => item % 5 === 0).concat(years.at(-1))) {
+    for (const year of yearTicks(years, narrow)) {
       parts.push(`<text class="axis" x="${x(year).toFixed(1)}" y="${H - 11}" text-anchor="middle">${year}</text>`);
+    }
+    // Names at the line ends; close ends are pushed apart so no two names overlap.
+    if (!narrow) {
+      let last = -Infinity;
+      visible.map(line => ({line, at:y(line.values.at(-1))})).filter(row => Number.isFinite(row.line.values.at(-1)))
+        .sort((a, b) => a.at - b.at).forEach(({line, at}) => {
+          last = Math.max(at + 4, last + 15);
+          parts.push(`<text class="traj-end" x="${W - pad.r + 9}" y="${last.toFixed(1)}" fill="${line.colour}">${esc(line.end || line.label)}</text>`);
+        });
     }
     for (const line of visible) {
       let path = "", open = false;
@@ -576,16 +802,12 @@
       if (path) parts.push(`<path class="traj-line" d="${path}" stroke="${line.colour}" stroke-dasharray="${line.dash}"></path>`);
     }
     parts.push(`<g class="traj-cursor off"><line y1="${pad.t}" y2="${H - pad.b}"></line></g>`);
-    const host = $("#defense-trajectory");
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="defense-trajectory-svg" role="img" aria-label="${esc(copy.trajectoryTitle)}">${parts.join("")}</svg>`;
 
     const svg = host.querySelector("svg");
     const cursor = svg.querySelector(".traj-cursor");
     const cursorLine = cursor.querySelector("line");
-    svg.addEventListener("pointermove", event => {
-      const box = svg.getBoundingClientRect();
-      const position = (event.clientX - box.left) / box.width * W;
-      const year = years.reduce((best, item) => Math.abs(x(item) - position) < Math.abs(x(best) - position) ? item : best, years[0]);
+    bindYears(svg, years, x, W, (year, event) => {
       const index = yearIndex(year);
       cursor.classList.remove("off");
       cursorLine.setAttribute("x1", x(year)); cursorLine.setAttribute("x2", x(year));
@@ -601,8 +823,20 @@
       showTooltip(event, [{head:true, label:String(year), value:""}, ...visible
         .map(line => ({colour:line.colour, label:line.label, value:formatMeasure(state.trajectory, line.values[index])}))
         .sort((a, b) => (b.value === "—") - (a.value === "—"))]);
-    });
-    svg.addEventListener("pointerleave", () => { cursor.classList.add("off"); hideTooltip(); });
+    }, () => { cursor.classList.add("off"); hideTooltip(); });
+
+    const constant = state.trajectory === "constant_usd";
+    const base = aggregate("nato_total").complete_from, end = years.at(-1);
+    const nato = aggregate("nato_total"), china = byCode("CHN"), russia = byCode("RUS");
+    const times = item => number(valueAt(item, "constant_usd", end) / valueAt(item, "constant_usd", base), 1);
+    const part = (item, year) => percent(valueAt(item, "gdp_share", year), 1);
+    $("#trajectory-title").textContent = (constant
+      ? say(`After inflation, China spent ${times(china)} times as much in ${end} as in ${base}, Russia ${times(russia)} times, NATO members ${times(nato)} times`,
+        `Mezi lety ${base} a ${end} vzrostly výdaje Číny po odečtení inflace na ${times(china)}násobek, Ruska na ${times(russia)}násobek a členů NATO na ${times(nato)}násobek`)
+      : say(`NATO members spent ${part(nato, end)} of their GDP on the military in ${end} and ${part(nato, base)} in ${base}; Russia went from ${part(russia, base)} to ${part(russia, end)}`,
+        `Členové NATO vydali v roce ${end} na armádu ${part(nato, end)} HDP, v roce ${base} ${part(nato, base)}; Rusko přešlo z ${part(russia, base)} na ${part(russia, end)}`)).replaceAll(" %", "\u00a0%");
+    $("#trajectory-intro").textContent = constant ? copy.trajIntroConst : copy.trajIntroGdp;
+    renderBasis("#trajectory-basis", constant ? copy.tConst : copy.tGdp, constant ? copy.pConstant : copy.pShare, copy.sTrajectory);
 
     const legend = $("#trajectory-legend");
     legend.replaceChildren(...series.map(line => {
@@ -623,9 +857,8 @@
       });
       return button;
     }));
-    const measureNote = comparison.measures[state.trajectory][lang === "en" ? "note_en" : "note_cs"];
     const off = series.filter(line => line.hidden).map(line => line.label);
-    $("#trajectory-note").textContent = `${measureNote} ${copy.trajectoryNote} ${copy.completeFrom} ${aggregate("nato_total").complete_from}.`
+    $("#trajectory-note").textContent = `${copy.trajectoryNote} ${copy.completeFrom} ${aggregate("nato_total").complete_from}.`
       + (off.length ? ` ${copy.hiddenSeries} ${off.join(", ")}.` : "");
   }
 
@@ -643,7 +876,9 @@
     }).filter(Boolean);
     if (rows.length < 2) return;
 
-    const W = 960, H = 460, pad = {l:56, r:26, t:22, b:34};
+    const host = $("#defense-share");
+    const W = innerWidthOf(host), narrow = W < 620;
+    const H = narrow ? 300 : 400, pad = {l:narrow ? 46 : 56, r:narrow ? 14 : 26, t:22, b:34};
     const x = year => pad.l + (year - rows[0].year) / (rows.at(-1).year - rows[0].year) * (W - pad.l - pad.r);
     const y = value => pad.t + (100 - value) / 100 * (H - pad.t - pad.b);
     // The other members hold the floor and the United States sits on top of them.
@@ -658,20 +893,18 @@
       parts.push(`<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y(ratio).toFixed(1)}" y2="${y(ratio).toFixed(1)}"></line>`);
       parts.push(`<text class="axis" x="${pad.l - 10}" y="${(y(ratio) + 4).toFixed(1)}" text-anchor="end">${esc(percent(ratio, 0))}</text>`);
     }
-    for (const year of years.filter(item => item % 5 === 0).concat(rows.at(-1).year)) {
-      if (year < rows[0].year) continue;
+    for (const year of yearTicks(rows.map(row => row.year), narrow)) {
       parts.push(`<text class="axis" x="${x(year).toFixed(1)}" y="${H - 11}" text-anchor="middle">${year}</text>`);
     }
+    parts.push(`<text class="share-name" x="${pad.l + 16}" y="${(y(62.5) + 5).toFixed(1)}">${esc(copy.usSpendLabel)}</text>`,
+      `<text class="share-name dark" x="${pad.l + 16}" y="${(y(12.5) + 5).toFixed(1)}">${esc(copy.othersLabel)}</text>`);
     parts.push(`<g class="traj-cursor off"><line y1="${pad.t}" y2="${H - pad.b}"></line></g>`);
-    const host = $("#defense-share");
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="defense-share-svg" role="img" aria-label="${esc(copy.shareTitle)}">${parts.join("")}</svg>`;
 
     const svg = host.querySelector("svg");
     const cursor = svg.querySelector(".traj-cursor");
-    svg.addEventListener("pointermove", event => {
-      const box = svg.getBoundingClientRect();
-      const position = (event.clientX - box.left) / box.width * W;
-      const row = rows.reduce((best, item) => Math.abs(x(item.year) - position) < Math.abs(x(best.year) - position) ? item : best, rows[0]);
+    bindYears(svg, rows.map(row => row.year), x, W, (year, event) => {
+      const row = rows.find(item => item.year === year);
       cursor.classList.remove("off");
       cursor.querySelector("line").setAttribute("x1", x(row.year));
       cursor.querySelector("line").setAttribute("x2", x(row.year));
@@ -687,8 +920,7 @@
         {colour:NATO_RAMP[1], label:copy.othersLabel, value:usd(row.others)},
         {label:copy.natoLabel, value:usd(row.total)},
       ]);
-    });
-    svg.addEventListener("pointerleave", () => { cursor.classList.add("off"); hideTooltip(); });
+    }, () => { cursor.classList.add("off"); hideTooltip(); });
 
     const latest = rows.at(-1), first = rows[0];
     const peak = rows.reduce((best, row) => row.share > best.share ? row : best, rows[0]);
@@ -706,7 +938,7 @@
     }));
     $("#share-legend").replaceChildren(...[
       [US_COLOUR, copy.usSpendLabel, usd(latest.american)],
-      [NATO_RAMP[1], copy.othersLabel, usd(latest.others)],
+      ["#74a7cf", copy.othersLabel, usd(latest.others)],
     ].map(([colour, text, value]) => {
       const key = document.createElement("div");
       key.className = "share-key";
@@ -716,7 +948,15 @@
       key.append(swatch, label_, amount);
       return key;
     }));
-    $("#share-note").textContent = copy.shareNote;
+    const before = rows.at(-2);
+    const down = latest.share < before.share;
+    $("#share-title").textContent = say(`The United States made up ${percent(latest.share, 1)} of NATO members' military spending in ${latest.year}, ${down ? "down" : "up"} from ${percent(before.share, 1)} in ${before.year}`,
+      `V roce ${latest.year} tvořily Spojené státy ${percent(latest.share, 1)} vojenských výdajů členů NATO, v roce ${before.year} to bylo ${percent(before.share, 1)}`).replaceAll(" %", "\u00a0%");
+    renderBasis("#share-basis", copy.shareTopic, copy.pCurrent, copy.sSipriShare);
+    const total2026 = outlookAggregate("nato_total", "current_usd"), us2026 = outlook?.countries?.USA?.measures?.current_usd;
+    const nextYear = total2026 && us2026 ? say(` NATO's own estimates give ${percent(us2026 / total2026 * 100, 1)} for ${outlook.year}. They count spending differently, so the chart stops in ${latest.year}.`,
+      ` Podle odhadů samotného NATO je to za rok ${outlook.year} ${percent(us2026 / total2026 * 100, 1)}. NATO počítá výdaje jinak, proto graf končí rokem ${latest.year}.`) : "";
+    $("#share-note").textContent = `${copy.wholeUs}${nextYear} ${copy.trajectoryNote}`;
   }
 
   /* ---------------------------------------------------- country detail rows */
@@ -725,41 +965,127 @@
     const values = item.series.gdp_share;
     const points = years.map((year, index) => [year, values[index]]).filter(([, value]) => Number.isFinite(value));
     if (points.length < 2) return `<p class="defense-empty">—</p>`;
-    const W = 900, H = 300, pad = {l:58, r:24, t:25, b:35};
-    const maxY = Math.max(4, Math.ceil(Math.max(...points.map(row => row[1]))));
+    const W = innerWidthOf($("#defense-trend")), narrow = W < 620;
+    const H = narrow ? 240 : 300, pad = {l:narrow ? 44 : 58, r:narrow ? 16 : 24, t:25, b:35};
+    const gridValues = axisTicks(Math.max(4, ...points.map(row => row[1])));
+    const maxY = gridValues.at(-1);
     const x = year => pad.l + (year - points[0][0]) / (points.at(-1)[0] - points[0][0]) * (W - pad.l - pad.r);
     const y = value => pad.t + (maxY - value) / maxY * (H - pad.t - pad.b);
     const line = points.map((row, index) => `${index ? "L" : "M"}${x(row[0]).toFixed(1)},${y(row[1]).toFixed(1)}`).join(" ");
     const area = `${line} L${x(points.at(-1)[0])},${H - pad.b} L${x(points[0][0])},${H - pad.b} Z`;
-    const grid = [0, .25, .5, .75, 1].map(ratio => {
-      const value = maxY * ratio;
-      return `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value)}" y2="${y(value)}"></line><text x="${pad.l - 9}" y="${y(value) + 4}" text-anchor="end">${number(value, 0)} %</text>`;
+    const grid = gridValues.map(value => {
+      return `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value)}" y2="${y(value)}"></line><text x="${pad.l - 9}" y="${y(value) + 4}" text-anchor="end">${percent(value, 0)}</text>`;
     }).join("");
+    const goals = !item.nato_member ? "" : [
+      [comparison.commitments.legacy_nato_floor_pct_gdp, copy.oldTarget, "old"], [comparison.commitments.nato_core_pct_gdp_2035, copy.newGoal, "goal"],
+    ].map(([value, text, kind]) => `<line class="trend-goal ${kind}" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"></line><text class="trend-goal-label" x="${pad.l + 6}" y="${(y(value) - 5).toFixed(1)}">${esc(percent(value, value % 1 ? 1 : 0))} ${esc(text)}</text>`).join("");
     const ticks = [points[0][0], 2000, 2010, 2020, points.at(-1)[0]]
       .filter((value, index, all) => value >= points[0][0] && value <= points.at(-1)[0] && all.indexOf(value) === index)
       .map(value => `<text x="${x(value)}" y="${H - 10}" text-anchor="middle">${value}</text>`).join("");
     const dots = points.map(([year, value]) =>
       `<circle class="trend-dot" cx="${x(year).toFixed(1)}" cy="${y(value).toFixed(1)}" r="9" data-year="${year}" data-value="${value}"></circle>`).join("");
-    return `<svg class="defense-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name(item))} · ${esc(copy.gdpShare)}"><path class="area" d="${area}"></path>${grid}<path class="line" d="${line}"></path>${ticks}${dots}</svg>`;
+    return `<svg class="defense-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name(item))} · ${esc(copy.gdpShare)}"><path class="area" d="${area}"></path>${grid}<path class="line" d="${line}"></path>${goals}${ticks}${dots}</svg>`;
   }
 
   function renderLines(item) {
     const budget = detail.countries.find(row => row.code === item.code)?.budget;
     const section = $("#budget-lines");
     section.hidden = !budget;
+    $('.deep-topic-rail a[href="#budget-lines"]').hidden = !budget;
     if (!budget) return;
     const query = state.search.trim().toLocaleLowerCase(lang);
     const rows = budget.items.filter(row => !query || [row.id, row.parent, row.label_native, row.label_en, row.classification]
       .some(value => String(value || "").toLocaleLowerCase(lang).includes(query)));
-    const unit = budget.unit.startsWith("billion")
-      ? (lang === "en" ? `${budget.currency} bn` : `mld. ${budget.currency}`)
-      : (lang === "en" ? `${budget.currency} mn` : `mil. ${budget.currency}`);
+    const factor = billions(budget);
     $("#line-count").textContent = `${rows.length} / ${budget.item_count}`;
     $("#defense-lines-body").innerHTML = rows.length
-      ? rows.map(row => `<tr><td>${esc(row.id)}</td><td>${esc(row.parent)}</td><td>${esc((lang === "en" && row.label_en) || row.label_native)}</td><td>${esc(row.classification || row.subfunction || "—")}</td><td>${number(row.amount, Math.abs(row.amount) < 1 ? 2 : 1)} ${esc(unit)}</td></tr>`).join("")
+      ? rows.map(row => `<tr><td>${esc((lang === "en" && row.label_en) || row.label_native)}</td><td>${esc(row.parent)}</td><td>${esc(row.classification || row.subfunction || "—")}</td><td>${number(row.amount * factor, Math.abs(row.amount * factor) < 1 ? 3 : 1)} ${esc(say(`${budget.currency} bn`, `mld. ${budget.currency}`))}</td><td>${esc(row.id)}</td></tr>`).join("")
       : `<tr><td colspan="5" class="defense-empty">${esc(copy.noLines)}</td></tr>`;
-    $("#coverage-note").textContent = budget[lang === "en" ? "coverage_note_en" : "coverage_note_cs"];
-    $("#detail-scope").textContent = budget[lang === "en" ? "scope_en" : "scope_cs"];
+    renderBudgetGroups(item, budget);
+    const fund = budget.items.filter(row => /^Anlage 1 Wirtschaftsplan des Sonderverm/.test(row.parent)).reduce((sum, row) => sum + row.amount, 0);
+    // The German table does carry the special fund's plan, so the note names its part of the total.
+    const single = new Set(budget.items.map(row => row.parent)).size === 1;
+    $("#coverage-note").textContent = single ? copy.ownRules : `${fund ? `${copy.specialFund} (${budgetBn(budget, fund * factor)}).` : budget[say("coverage_note_en", "coverage_note_cs")]} ${copy.ownRules}`;
+    $("#detail-scope").textContent = `${copy.covers}: ${budget[say("scope_en", "scope_cs")]}.`;
+  }
+
+  // Plain names for the largest groups; the budget's own name stays underneath.
+  const GROUP_NAMES = {
+    "Operation and Maintenance":["Operation and maintenance", "Provoz a údržba"],
+    "Military Personnel":["Military personnel", "Vojenský personál"],
+    "Procurement":["Buying weapons and equipment", "Nákup zbraní a vybavení"],
+    "Research, Development, Test, and Evaluation":["Research, development and testing", "Výzkum, vývoj a testování"],
+    "National Nuclear Security Administration":["Nuclear security (Department of Energy)", "Jaderná bezpečnost (ministerstvo energetiky)"],
+    "Military Construction":["Military construction", "Vojenské stavby"],
+    "Anlage 1 Wirtschaftsplan des Sondervermögens Bundeswehr":["Special fund for the Bundeswehr", "Zvláštní fond Bundeswehru"],
+    "Kommandobehörden und Truppen":["Command, troops and their social security", "Velení, vojsko a sociální zabezpečení vojáků"],
+    "Militärische Beschaffungen":["Military procurement", "Vojenské nákupy"],
+    "Unterbringung":["Accommodation", "Ubytování"],
+    "Bundeswehrverwaltung":["Administration, universities and chaplaincy", "Správa, univerzity a duchovní služba"],
+    "Materialerhaltung der Bundeswehr":["Equipment maintenance", "Údržba techniky"],
+    "Soutien de la politique de la défense":["Support of defense policy, including pay", "Podpora obranné politiky včetně platů"],
+    "Équipement des forces":["Equipping the forces", "Vybavení ozbrojených sil"],
+    "Préparation et emploi des forces":["Preparing and deploying the forces", "Příprava a nasazení sil"],
+    "Environnement et prospective de la politique de défense":["Defense outlook and environment", "Prostředí a výhled obranné politiky"],
+  };
+  // The source prints some titles with their code in quotes: Bundeswehr" (1491)".
+  const ownName = parent => parent.split(" / ").at(-1).replace(/"\s*\(\d+\)"?/, "");
+  function groupName(parent) {
+    const own = ownName(parent);
+    const key = Object.keys(GROUP_NAMES).find(start => own.startsWith(start));
+    return key ? GROUP_NAMES[key][lang === "en" ? 0 : 1] : own;
+  }
+
+  function renderBudgetGroups(item, budget) {
+    const factor = billions(budget);
+    const sums = new Map();
+    for (const row of budget.items) sums.set(row.parent, (sums.get(row.parent) || 0) + row.amount * factor);
+    const groups = [...sums].sort((a, b) => b[1] - a[1]);
+    const total = budget.total_amount * factor;
+    const host = $("#budget-groups");
+    const single = groups.length === 1;
+    $("#budget-lines-title").textContent = `${single ? say("National defense budget", "Národní rozpočet obrany") : copy.linesTitle}: ${name(item)}, ${budget.period}`;
+    $("#lines-details").hidden = single;
+    $("#lines-summary").textContent = say(`Show all ${budget.item_count} budget lines`, `Zobrazit všechny rozpočtové řádky (${budget.item_count})`);
+    if (single) {
+      const text = document.createElement("p");
+      const lines = budget.items.map(row => {
+        const own = row.label_native, english = lang === "en" && row.label_en && row.label_en !== own ? ` (${row.label_en})` : "";
+        return `${own}${english}, ${budgetBn(budget, row.amount * factor)}`;
+      }).join("; ");
+      text.textContent = say(`The national source we hold gives defense only as a total: ${lines}. It does not say what the money buys.`,
+        `Národní zdroj, který máme, uvádí obranu jen souhrnně: ${lines}. Na co peníze jdou, z něj nezjistíme.`);
+      host.replaceChildren(text);
+      return;
+    }
+    const top = groups.slice(0, 6), rest = total - top.reduce((sum, [, value]) => sum + value, 0);
+    const peak = top[0][1];
+    const bar = (title, own, value, parent) => {
+      const row = document.createElement(parent ? "button" : "div");
+      row.className = "defense-budget-row";
+      const words = document.createElement("span"); words.textContent = title;
+      if (own && own.toLowerCase() !== title.toLowerCase()) { const small = document.createElement("small"); small.textContent = own; words.append(small); }
+      const track = document.createElement("i");
+      const fill = document.createElement("b"); fill.style.width = `${Math.max(0, value) / peak * 100}%`;
+      track.append(fill);
+      const amount = document.createElement("strong"); amount.textContent = budgetBn(budget, value);
+      const part = document.createElement("em"); part.textContent = percent(value / total * 100, 1);
+      row.append(words, track, amount, part);
+      if (parent) {
+        row.type = "button";
+        row.addEventListener("click", () => {
+          state.search = parent;
+          $("#defense-line-search").value = parent;
+          $("#lines-details").open = true;
+          renderLines(item);
+          $("#lines-details").scrollIntoView({block:"start"});
+        });
+      }
+      return row;
+    };
+    const hint = document.createElement("p"); hint.textContent = copy.groupHint;
+    host.replaceChildren(...top.map(([parent, value]) => bar(groupName(parent), ownName(parent), value, parent)),
+      ...(groups.length > top.length ? [bar(`${copy.otherGroups} (${groups.length - top.length})${groups.slice(6).some(([, value]) => value < 0) ? `, ${copy.net}` : ""}`, "", rest)] : []), hint);
   }
 
   function renderCountry() {
@@ -777,11 +1103,16 @@
       const note = outlook
         ? (point.value == null ? "" : `${point.year} · ${point.note}`)
         : (measure === "gdp_share" ? `${latestYear} · ${affiliation}` : String(latestYear));
-      return {label:labels[measure], value:readoutFor(measure, point), note};
+      const prices = point.value == null || measure.endsWith("share") ? ""
+        : ` · ${measure === "per_capita" && (point.fallback || !outlook) ? copy.prices2024 : copy.currentPrices}`;
+      const people = measure === "per_capita" && outlook && point.value != null && !point.fallback ? ` · ${copy.imfPeople}` : "";
+      return {label:labels[measure], value:readoutFor(measure, point), note:note + people + prices};
     });
+    // Every total is printed in billions, whichever unit the source table uses.
+    const totalBn = budget && budget.total_amount * billions(budget);
     if (budget) cards.push(
-      {label:copy.budgetTotal, value:compact(budget.total_amount), note:budget.unit.startsWith("billion") ? `${budget.currency} bn` : `${budget.currency} mn`},
-      {label:copy.budgetPeriod, value:budget.period, note:budget[lang === "en" ? "status_en" : "status_cs"]});
+      {label:copy.nationalBudgetTotal, value:number(totalBn, totalBn >= 1000 ? 0 : 1), note:`${say(`${budget.currency} bn`, `mld. ${budget.currency}`)} · ${copy.currentPrices}`},
+      {label:copy.budgetPeriod, value:budget.period, note:`${copy.stage}: ${budget[lang === "en" ? "status_en" : "status_cs"]}`});
     $("#defense-kpis").replaceChildren(...cards.map(card => {
       const article = document.createElement("article");
       const label_ = document.createElement("span"); label_.textContent = card.label;
@@ -791,12 +1122,20 @@
       return article;
     }));
 
+    const facts = ["current_usd", "gdp_share", "per_capita"].map(measure => observation(item, measure, outlook?.year || latestYear));
+    const [money, gdpPart, person] = facts;
+    const sentence = $("#detail-sentence");
+    sentence.hidden = !(money.value > 0) || facts.some(point => point.value == null || point.year !== money.year);
+    if (!sentence.hidden) sentence.textContent = say(
+      `${name(item)}, ${money.year}: ${usd(money.value)} on defense. That is $${number(gdpPart.value, 2)} of every $100 the economy produces, or ${dollars(person.value)} for each inhabitant.`,
+      `${name(item)}, ${money.year}: ${usd(money.value)} na obranu. Je to ${number(gdpPart.value, 2)} $ z každých 100 $, které ekonomika vyprodukuje, neboli ${dollars(person.value)} na každého obyvatele.`);
     $("#trend-latest").textContent = `${formatMeasure("gdp_share", valueAt(item, "gdp_share", latestYear))} · ${latestYear}`;
     $("#defense-trend").innerHTML = trendChart(item);
     $("#defense-trend").querySelectorAll(".trend-dot").forEach(dot => {
       const year = Number(dot.dataset.year);
       dot.addEventListener("pointerenter", event => showTooltip(event, countryTooltip(item, year)));
-      dot.addEventListener("pointerleave", hideTooltip);
+      dot.addEventListener("pointerdown", event => showTooltip(event, countryTooltip(item, year)));
+      dot.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") hideTooltip(); });
     });
 
     const sources = $("#national-sources");
@@ -842,6 +1181,25 @@
     for (const character of marker) if (symbols[character]) parts.push(symbols[character]);
     for (const digits of marker.match(/\d+/g) || []) if (numbered[digits]) parts.push(numbered[digits]);
     return parts.join(" ");
+  }
+
+  // Where each number comes from, in one table: chart, source, what is counted, prices, years.
+  function renderSeriesTable() {
+    const sipri = say("Armed forces, defense ministries, paramilitary and space units, pensions, military aid; not civil defense or veterans' benefits",
+      "Armáda, ministerstva obrany, polovojenské a kosmické jednotky, penze, vojenská pomoc; ne civilní ochrana a dávky veteránům");
+    const rows = [
+      [say("Chart", "Graf"), say("Source", "Zdroj"), say("What counts", "Co se počítá"), say("Prices", "Ceny"), say("Years", "Roky")],
+      [say("Squares and ranking, NATO members", "Čtverečky a žebříček, členové NATO"), say("NATO, July 2026", "NATO, červenec 2026"),
+        say("Payments of the national government for its own forces, allies and NATO, pensions included; not civil defense", "Platby vlády na vlastní síly, spojence a NATO včetně penzí; ne civilní ochrana"),
+        say("Current dollars; share of GDP at 2021 prices", "Běžné dolary; podíl na HDP v cenách roku 2021"), say("2026, estimate", "2026, odhad")],
+      [say("Squares and ranking, countries outside NATO", "Čtverečky a žebříček, země mimo NATO"), say("National budgets; SIPRI estimate for Russia; SIPRI 2025 for China", "Národní rozpočty; pro Rusko odhad SIPRI; pro Čínu SIPRI 2025"),
+        say("Each country's own scope, so compare with care", "Rozsah podle každé země, srovnávejte opatrně"), say("Current, converted at the IMF April 2026 rate", "Běžné, přepočet kurzem z dubnové predikce MMF 2026"), "2026"],
+      [say("Squares, ranking and US share", "Čtverečky, žebříček a podíl USA"), say("SIPRI, April 2026", "SIPRI, duben 2026"), sipri, say("Current dollars; per person in 2024 dollars", "Běžné dolary; na obyvatele v dolarech roku 2024"), "1990–2025"],
+      [say("Over time and country history", "Vývoj a historie země"), say("SIPRI, April 2026", "SIPRI, duben 2026"), sipri, say("Constant 2024 dollars, or share of GDP", "Stálé dolary roku 2024, nebo podíl na HDP"), "1990–2025"],
+      [say("National budget", "Národní rozpočet"), say("National budget documents", "Národní rozpočtové dokumenty"), say("The country's own budget rules", "Rozpočtová pravidla dané země"), say("Current, national currency", "Běžné, národní měna"), say("shown with each country", "uvedeno u každé země")],
+    ];
+    $("#series-table").innerHTML = `<thead><tr>${rows[0].map(cell => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(row =>
+      `<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map((cell, index) => `<td data-label="${esc(rows[0][index + 1])}">${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>`;
   }
 
   function renderCaveats() {
@@ -901,6 +1259,11 @@
     viewYears = outlook ? [...comparison.years, outlook.year] : comparison.years;
     state.year = viewYears.at(-1);
     $("#outlook-sources").hidden = !outlook;
+    $("#blocks-source-break").hidden = !outlook;
+    // NATO's own 2025 total (July 2026 report, table 2: 1,629,630 million current dollars) sizes the change of source.
+    if (outlook) $("#blocks-source-break").textContent = say(
+      `The dashed line is a change of source: SIPRI to ${lastHistoricalYear}, NATO and national figures for ${outlook.year}. They count differently. For 2025 SIPRI has ${usd(valueAt(aggregate("nato_total"), "current_usd", 2025))} for NATO members, NATO itself ${usd(1629630)}.`,
+      `Čárkovaná čára značí změnu zdroje: do roku ${lastHistoricalYear} SIPRI, za rok ${outlook.year} NATO a národní údaje. Počítají jinak. Za rok 2025 má SIPRI pro členy NATO ${usd(valueAt(aggregate("nato_total"), "current_usd", 2025))}, samo NATO ${usd(1629630)}.`);
     const requested = new URLSearchParams(location.search).get("code")?.toUpperCase();
     state.code = byCode(requested) ? requested : "USA";
 
@@ -936,11 +1299,15 @@
 
     renderYearStrip();
     renderCaveats();
+    renderSeriesTable();
     renderBlocks();
     renderUsShare();
     renderCountry();
     let width = innerWidth;
-    addEventListener("resize", () => { if (Math.abs(innerWidth - width) < 60) return; width = innerWidth; renderBlocks(); });
+    addEventListener("resize", () => { if (Math.abs(innerWidth - width) < 60) return; width = innerWidth; renderBlocks(); renderUsShare(); renderCountry(); });
+    more.addEventListener("click", () => { state.rankingOpen = !state.rankingOpen; renderRanking(); more.focus({preventScroll:true}); });
+    $("#ranking-csv").addEventListener("click", downloadRanking);
+    document.addEventListener("pointerdown", event => { if (!event.target.closest("svg, .defense-rank-row")) hideTooltip(); });
   }).catch(error => {
     console.error("defense deep dive", error);
     $("main").insertAdjacentHTML("afterbegin", `<p class="defense-load-error">${esc(copy.loadError)}</p>`);

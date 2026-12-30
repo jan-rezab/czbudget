@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="../../site-header.css?v=20260824-header-lockup" data-psd-site-header>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Peníze mezi Českem a EU — Public Spending Data</title>
+  <title>Peníze mezi zeměmi a EU — Public Spending Data</title>
   <meta name="description" content="Kolik každá země odvádí do rozpočtu EU, kolik výdajů EU je jí přiřazeno a proč tato čísla nejsou jedním řádkem státního rozpočtu.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/eu-budget/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/eu-budget/?lang=cs">
@@ -16,9 +16,10 @@
   <link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand">
   <link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives">
   <link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional">
-  <link rel="stylesheet" href="../../eu-budget-deep-dive.css?v=20260911-reconciliation">
-  <script src="../../deep-dives.js?v=92bc8030acf7dc4044b04ee31269ebab656dc631cd04ea4bcc9701c01640971c" defer></script>
-  <script src="../../eu-budget-deep-dive.js?v=cc76744758d7c1f9cd13964c91ed51457f23912f84b4b8af13b3a2c57a5b58dd" defer></script>
+  <link rel="stylesheet" href="../../eu-budget-deep-dive.css?v=6f2ccf3bca72290ef6138ec48a2e46378797a23566362cbf91d99b5851a2b54b">
+  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script>
+  <script src="../../chart-runtime.js?v=20260921-shared" defer></script>
+  <script src="../../eu-budget-deep-dive.js?v=fc4b8f62b32edf1622d223b1eefa7b45a64fad3466e8ee932e773f9078270567" defer></script>
   <script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
 
   <style>html[lang="en"] [data-report-lang="cs"], html:not([lang="en"]) [data-report-lang="en"] { display: none; }</style>
@@ -28,70 +29,68 @@
   <main id="top">
     <section class="eu-hero" id="overview">
       <div class="eu-hero-copy">
-        
-        <h1><span data-eu-copy="titleLead">Toky</span> <em id="hero-country-name">Česko</em> <span data-eu-copy="titleTail">↔ EU</span></h1>
-        <p data-eu-copy="intro">Kolik výdajů Evropské unie je přiřazeno zemi, kolik země odvádí a kde se tyto toky potkávají se státním rozpočtem.</p>
+        <h1 id="eu-finding" data-eu-copy="reportTitle">Peníze mezi zeměmi a EU</h1>
         <div class="eu-hero-controls"><label><span data-eu-copy="country">Země</span><select id="eu-country"></select></label><label><span data-eu-copy="year">Rok</span><select id="eu-year"></select></label></div>
       </div>
-      <aside class="eu-hero-ledger" aria-live="polite">
-        <header><span data-eu-copy="ledger">Účetní pohled</span><b id="hero-year">2024</b></header>
-        <div class="eu-ledger-row incoming"><span><i>↓</i><b data-eu-copy="moneyIn">Výdaje EU přiřazené zemi</b></span><strong id="hero-in">—</strong></div>
-        <div class="eu-ledger-row outgoing"><span><i>↑</i><b data-eu-copy="moneyOut">Národní příspěvek do EU</b></span><strong id="hero-out">—</strong></div>
-        <div class="eu-ledger-net"><span data-eu-copy="difference">Rozdíl</span><strong id="hero-net">—</strong><small data-eu-copy="differenceNote">Přiřazené výdaje minus národní příspěvek</small></div>
-      </aside>
+      <figure class="eu-flows" id="flow" aria-live="polite">
+        <div id="eu-flow-bars"></div>
+        <p class="eu-flow-scale" id="eu-flow-scale"></p>
+        <p class="eu-flow-meaning"><span data-eu-copy="flowMeaning">Jde jen o peníze tam a zpět. Přínos členství to neměří.</span> <a href="#left-out" data-eu-copy="flowMethod">Jak se rozdíl počítá</a></p>
+        <figcaption id="eu-flow-scope"></figcaption>
+      </figure>
     </section>
 
     <nav class="deep-topic-rail eu-rail" aria-label="EU budget sections" data-sticky-filter="#eu-country" data-sticky-filter-kind="country">
-      <a href="#flow" data-eu-copy="navFlow">Tok peněz</a><a href="#state-budget" data-eu-copy="navState">Státní rozpočet</a><a href="#history" data-eu-copy="navHistory">Vývoj</a><a href="#breakdown" data-eu-copy="navBreakdown">Kam peníze míří</a><a href="#comparison" data-eu-copy="navComparison">EU-27</a><a href="#reconciliation" data-eu-copy="navBalance">Vyrovnání</a><a href="#method" data-eu-copy="navMethod">Metodika</a>
+      <a href="#comparison" data-eu-copy="navComparison">27 zemí</a><a href="#history" data-eu-copy="navHistory">Vývoj</a><a href="#breakdown" data-eu-copy="navBreakdown">Kam peníze míří</a><a href="#left-out" data-eu-copy="navLeftOut">Jak se to počítá</a><a href="#method" data-eu-copy="navMethod">Definice a zdroje</a>
     </nav>
 
-    <section class="eu-definition-strip" id="flow">
-      <article><b data-eu-copy="inLabel">DOVNITŘ</b><strong id="definition-in">—</strong><p data-eu-copy="inDefinition">Výdaje rozpočtu EU přiřazené zemi, včetně samostatně vykázaného NextGenerationEU.</p></article>
-      <article><b data-eu-copy="outLabel">VEN</b><strong id="definition-out">—</strong><p data-eu-copy="outDefinition">Příspěvek založený na DPH, HND a nerecyklovaných plastech, včetně vyrovnání.</p></article>
-      <article><b data-eu-copy="customsLabel">CELNÍ ZDROJE</b><strong id="definition-customs">—</strong><p data-eu-copy="customsDefinition">Cla a odvody z cukru vykázané pro zemi; nejsou součástí našeho hlavního „ven“.</p></article>
+    <section class="eu-section" id="comparison">
+      <div class="eu-section-head"><h2 id="comparison-title" data-eu-copy="comparisonTitle">Výdaje EU a platby podle zemí</h2><div class="eu-units" id="eu-units" role="group" data-eu-label="unitsLabel"></div></div>
+      <div class="eu-chart-intro"><p data-eu-copy="comparisonIntro">Zeleně: EU v zemi utratila víc, než kolik země zaplatila. Červeně: země zaplatila víc. Kliknutím na zemi zobrazíte její čísla na celé stránce.</p><label><input type="checkbox" id="eu-recovery-toggle" checked> <span data-eu-copy="includeRecovery">Započítat peníze na obnovu (NextGenerationEU)</span></label></div>
+      <ol class="eu-ranking" id="eu-ranking"></ol>
+      <p class="eu-note" id="comparison-note"></p>
+      <details class="eu-figures"><summary data-eu-copy="showFigures">Zobrazit všechna čísla</summary>
+        <div class="eu-table-wrap" tabindex="0" role="region" aria-label="EU budget country comparison"><table id="eu-comparison-table"><thead><tr><th data-sort="name" data-eu-copy="country">Země</th><th data-sort="net" data-eu-copy="difference">Rozdíl</th><th data-sort="person" data-eu-copy="personShort">Na osobu</th><th data-sort="share" data-eu-copy="shareShort">% národního důchodu</th><th data-sort="regular" data-eu-copy="differenceRegular">Rozdíl bez peněz na obnovu</th><th data-sort="in" data-eu-copy="spentShort">Utraceno v zemi</th><th data-sort="recovery" data-eu-copy="recoveryShort">Z toho na obnovu</th><th data-sort="out" data-eu-copy="paidShort">Zaplaceno do EU</th><th data-sort="own" data-eu-copy="ownResources">Zaplaceno včetně cel, před vyrovnáním</th></tr></thead><tbody id="eu-comparison-body"></tbody></table></div>
+      </details>
+      <button type="button" class="eu-download" id="eu-country-download" data-eu-copy="downloadAll">Stáhnout všechny země a roky (CSV)</button>
     </section>
 
-    <section class="eu-section eu-boundary" id="state-budget">
-      <div class="eu-heading"><div><span class="kicker" data-eu-copy="stateKicker">Kde to je ve státním rozpočtu?</span><h2 data-eu-copy="stateTitle">Není to jeden příjmový a jeden výdajový řádek</h2></div><p data-eu-copy="stateIntro">Rozpočet EU a národní státní rozpočet jsou dva různé účetní celky. Část toků státní pokladnou projde, část jde přímo jiným veřejným nebo soukromým příjemcům.</p></div>
-      <div class="boundary-map">
-        <article class="boundary-node eu-node"><span>EU</span><strong data-eu-copy="euBudget">Rozpočet Evropské unie</strong><small data-eu-copy="euBudgetNote">vlastní příjmy a výdajové programy</small></article>
-        <div class="boundary-paths">
-          <article><b>01</b><span data-eu-copy="pathContribution">Národní příspěvek</span><p data-eu-copy="pathContributionCopy">V národním rozpočtu je výdajem; v rozpočtu EU příjmem.</p></article>
-          <article><b>02</b><span data-eu-copy="pathManaged">Sdílené řízení</span><p data-eu-copy="pathManagedCopy">Kohezní a zemědělské fondy administrují národní orgány a mohou procházet veřejnými rozpočty.</p></article>
-          <article><b>03</b><span data-eu-copy="pathDirect">Přímí příjemci</span><p data-eu-copy="pathDirectCopy">Univerzita, firma nebo obec může dostat platbu přímo z programu EU; ve státním rozpočtu ji proto neuvidíte.</p></article>
-          <article><b>04</b><span data-eu-copy="pathCustoms">Cla</span><p data-eu-copy="pathCustomsCopy">Celní správa je vybírá jako tradiční vlastní zdroj EU. Vedeme je odděleně od národního příspěvku.</p></article>
-        </div>
-        <article class="boundary-node state-node"><span id="boundary-country-code">CZ</span><strong data-eu-copy="nationalBudgets">Národní a další rozpočty</strong><small data-eu-copy="nationalBudgetsNote">stát · fondy · kraje · obce · přímí příjemci</small></article>
-      </div>
-      <aside class="boundary-answer"><b data-eu-copy="shortAnswer">Krátká odpověď</b><p data-eu-copy="shortAnswerCopy">Na stránce státního rozpočtu hledáte jen tu část, kterou skutečně účtuje stát. Číslo „výdaje EU přiřazené zemi“ je širší a nesmí se do státního rozpočtu přičítat jako další příjem.</p></aside>
-    </section>
-
-    <section class="eu-section" id="history">
-      <div class="eu-heading"><div><span class="kicker" data-eu-copy="historyKicker">2000–2024</span><h2 data-eu-copy="historyTitle">Dvě strany toku v čase</h2></div><p data-eu-copy="historyIntro">Před vstupem země do EU může zdroj vykazovat předvstupní výdaje. Graf členského vztahu proto začíná rokem vstupu.</p></div>
-      <figure class="eu-chart-card"><div class="eu-chart-legend"><span><i class="in"></i><b data-eu-copy="moneyInShort">Přiřazené výdaje</b></span><span><i class="out"></i><b data-eu-copy="moneyOutShort">Národní příspěvek</b></span><span><i class="net"></i><b data-eu-copy="difference">Rozdíl</b></span></div><div id="eu-history-chart"></div><figcaption id="history-caption">—</figcaption></figure>
+    <section class="eu-section eu-history" id="history">
+      <div class="eu-section-head"><h2 id="history-title" data-eu-copy="historyTitle">Vývoj od vstupu do EU</h2><div class="eu-units" id="eu-history-units" role="group" data-eu-label="unitsLabel"></div></div>
+      <div class="eu-chart-intro"><p data-eu-copy="historyIntro">Přerušovaná čára ukazuje rozdíl mezi tím, co EU utratila, a tím, co země zaplatila.</p></div>
+      <div id="eu-history-chart"></div>
+      <p class="eu-note" id="history-caption"></p>
+      <details class="eu-figures"><summary data-eu-copy="showYears">Zobrazit všechny roky</summary>
+        <div class="eu-table-wrap" tabindex="0" role="region" aria-label="EU budget flows by year"><table class="eu-years"><thead><tr><th data-eu-copy="year">Rok</th><th data-eu-copy="difference">Rozdíl</th><th data-eu-copy="spentShort">Utraceno v zemi</th><th data-eu-copy="paidShort">Zaplaceno do EU</th><th data-eu-copy="shareShort">% národního důchodu</th></tr></thead><tbody id="eu-history-body"></tbody></table></div>
+      </details>
     </section>
 
     <section class="eu-section eu-breakdown" id="breakdown">
-      <div class="eu-heading"><div><span class="kicker" data-eu-copy="breakdownKicker">Výdajové okruhy</span><h2 data-eu-copy="breakdownTitle">Kam přiřazené výdaje míří</h2></div><p data-eu-copy="breakdownIntro">Hlavní okruhy dlouhodobého rozpočtu. Částky kombinují standardní výdaje a samostatně zveřejněnou složku NextGenerationEU.</p></div>
-      <div class="breakdown-layout"><div id="eu-breakdown-bars"></div><aside><span data-eu-copy="ngeu">z toho NextGenerationEU</span><strong id="ngeu-value">—</strong><p data-eu-copy="ngeuNote">Dočasný nástroj obnovy je ve zdroji vykázán odděleně. Na této stránce jej zahrnujeme do „peněz dovnitř“.</p></aside></div>
-      <div class="eu-programme-source"><p id="eu-programme-provenance"></p><p data-eu-copy="detailMethod"></p><div><a id="eu-programme-source" target="_blank" rel="noreferrer" data-eu-copy="workbook">Zdrojový Excel ↗</a><button type="button" id="eu-programme-download" data-eu-copy="downloadDetail">Stáhnout programy CSV</button></div></div>
+      <div class="eu-section-head"><h2 id="breakdown-title" data-eu-copy="breakdownTitle">Kam peníze z EU míří</h2></div>
+      <div id="eu-breakdown-bars"></div>
+      <p class="eu-note" id="breakdown-note"></p>
+      <div class="eu-programme-source"><p id="eu-programme-provenance"></p><p data-eu-copy="detailMethod"></p><div><a id="eu-programme-source" target="_blank" rel="noreferrer" data-eu-copy="workbook">Zdrojová tabulka ↗</a><button type="button" id="eu-programme-download" data-eu-copy="downloadDetail">Stáhnout programy CSV</button></div></div>
     </section>
 
-    <section class="eu-section" id="comparison">
-      <div class="eu-heading"><div><span class="kicker" data-eu-copy="comparisonKicker">Všech 27 členů</span><h2 data-eu-copy="comparisonTitle">Kdo dostává a kdo přispívá</h2></div><p data-eu-copy="comparisonIntro">Absolutní částky ukazují velikost toku, ne ekonomický přínos členství. Tabulku lze seřadit kliknutím na záhlaví.</p></div>
-      <div class="comparison-summary" id="comparison-summary"></div>
-      <div class="eu-table-wrap" tabindex="0" role="region" aria-label="EU budget country comparison"><table id="eu-comparison-table"><thead><tr><th data-sort="name" data-eu-copy="country">Země</th><th data-sort="in" data-eu-copy="moneyInShort">Přiřazené výdaje</th><th data-sort="out" data-eu-copy="moneyOutShort">Národní příspěvek</th><th data-sort="net" data-eu-copy="difference">Rozdíl</th><th data-sort="own" data-eu-copy="ownResources">Vlastní zdroje celkem</th></tr></thead><tbody id="eu-comparison-body"></tbody></table></div>
-    </section>
+    <section class="eu-section eu-left-out" id="left-out">
+      <div class="eu-section-head"><h2 data-eu-copy="leftOutTitle">Jak se rozdíl počítá</h2></div>
+      <div class="eu-left-out-grid">
+        <article><h3 data-eu-copy="benefitsTitle">Přínos členství: nezapočítán</h3><p data-eu-copy="benefitsCopy">Obchod na jednotném trhu ani užitek z projektů v jiných zemích nejsou platby, proto v těchto číslech chybí. Mínus neznamená, že země na členství tratí, a plus neznamená, že na něm vydělává.</p></article>
+        <article><h3 data-eu-copy="recoveryTitle">Peníze na obnovu: započítány jako utracené</h3><p id="eu-recovery-copy"></p></article>
+        <article><h3 data-eu-copy="administrationTitle">Správa EU: započítána tam, kde se platí</h3><p id="eu-administration-copy"></p></article>
+        <article><h3 data-eu-copy="customsTitle">Cla: nezapočítána</h3><p id="eu-customs-copy"></p></article>
+        <article><h3 data-eu-copy="officialTitle">Oficiální saldo: počítá se jinak</h3><p><span data-eu-copy="officialCopy">Provozní rozpočtové saldo Komise vynechává správu i cla a upravuje platby tak, aby součet všech zemí byl nula. Součet našich rozdílů nula není, proto obě čísla přímo nesrovnávejte.</span><a class="eu-source-marker" href="#eu-reference-4" aria-label="Source 4">[4]</a></p></article>
+        <article id="state-budget"><h3 data-eu-copy="bypassTitle">Státní rozpočet: samostatný účet</h3><p data-eu-copy="bypassCopy">Kohezní a zemědělské fondy spravují národní úřady a mohou procházet veřejnými rozpočty. Univerzita, firma nebo obec může dostat platbu přímo. Částku utracenou v zemi proto nepřičítejte k příjmům státu.</p></article>
+      </div>
 
-    <section class="eu-section eu-reconciliation" id="reconciliation">
-      <div class="eu-heading"><div><span class="kicker"><span data-eu-copy="balanceKicker">Kontrola součtu</span> · <span id="eu-balance-year">2024</span></span><h2 data-eu-copy="balanceTitle">Proč rozdíly zemí nedávají rozpočet EU</h2></div><p data-eu-copy="balanceIntro">Tabulka zemí kombinuje výdaje přiřazené příjemcům s užší definicí národního příspěvku. Tady jsou obě chybějící části vidět.</p></div>
+      <details class="eu-accounts eu-reconciliation" id="reconciliation">
+        <summary><span data-eu-copy="balanceTitle">Jak to souvisí s celým rozpočtem EU</span> · <span id="eu-balance-year">2024</span></summary>
+        <div class="eu-balance-equation" id="eu-balance-equation"></div>
+        <div class="eu-balance-split" id="eu-balance-split"></div>
+        <p class="eu-balance-warning" data-eu-copy="balanceWarning">Součet rozdílů všech 27 zemí není přebytek rozpočtu EU. Peníze na obnovu jsou ve výdajích započítané, ale půjčky EU na ně nejsou platbou žádné země.</p>
 
-      <div class="eu-balance-equation" id="eu-balance-equation" aria-live="polite"></div>
-      <div class="eu-balance-split" id="eu-balance-split"></div>
-      <p class="eu-balance-warning" data-eu-copy="balanceWarning">Tento kladný rozdíl není přebytek rozpočtu EU. Téměř celý vzniká tím, že výdaje NextGenerationEU jsou zahrnuté, ale odpovídající výnosy z dluhopisů nejsou národním příspěvkem.</p>
-
-      <div class="eu-audited-account">
-        <div class="eu-audited-heading"><div><span data-eu-copy="auditedKicker">Úplný auditovaný účet</span><h3><span data-eu-copy="auditedTitle">Z čeho byl financován rozpočet EU</span> · <span id="eu-audited-year">2024</span><a class="eu-source-marker" href="#eu-reference-2" aria-label="Source 2">[2]</a></h3></div><p data-eu-copy="auditedIntro">Konsolidovaná účetní závěrka doplňuje zdroje, které v porovnání zemí chybí.</p></div>
+        <div class="eu-audited-account">
+        <div class="eu-audited-heading"><div><h3><span data-eu-copy="auditedTitle">Z čeho byl financován rozpočet EU</span> · <span id="eu-audited-year">2024</span><a class="eu-source-marker" href="#eu-reference-2" aria-label="Source 2">[2]</a></h3></div><p data-eu-copy="auditedIntro">Konsolidovaná účetní závěrka doplňuje zdroje, které v porovnání zemí chybí.</p></div>
         <p id="eu-account-coverage" class="eu-budget-result-note"><span data-report-lang="cs">Rozpis níže je příklad z auditovaných účtů za rok 2024. Na výběru roku závisí výpočet výše, který vychází z tabulky výdajů přiřazených členským zemím a jejich příspěvků.</span><span data-report-lang="en">The breakdown below uses the audited 2024 accounts as an example. The selected year controls the calculation above, which uses the table of spending attributed to member states and their contributions.</span></p>
         <div class="eu-revenue-stack" id="eu-revenue-stack" aria-hidden="true"></div>
         <div class="eu-revenue-legend" id="eu-revenue-legend"></div>
@@ -104,18 +103,25 @@
         <summary data-eu-copy="scopeTitle">Co ještě není v součtu přiřazeném zemím</summary>
         <div id="eu-scope-breakdown"></div>
       </details>
+      </details>
 
-      <ol class="eu-references" aria-label="Sources">
+      <div class="eu-method" id="method">
+        <h2 data-eu-copy="methodTitle">Definice a zdroje</h2>
+        <dl>
+          <div><dt data-eu-copy="spentShort">Utraceno v zemi</dt><dd data-eu-copy="spentDefinition">Výdaje rozpočtu EU, které Komise přiřadila příjemcům v zemi, včetně samostatně vykázaného NextGenerationEU.</dd></div>
+          <div><dt data-eu-copy="paidShort">Zaplaceno do EU</dt><dd data-eu-copy="paidDefinition">Národní příspěvek podle DPH, hrubého národního důchodu a nerecyklovaných plastů, včetně vyrovnání. Bez cel.</dd></div>
+          <div><dt data-eu-copy="difference">Rozdíl</dt><dd data-eu-copy="differenceDefinition">Náš výpočet: utraceno minus zaplaceno. Není to oficiální provozní rozpočtové saldo Komise ani ocenění členství.</dd></div>
+          <div><dt data-eu-copy="personShort">Na osobu</dt><dd data-eu-copy="personDefinition">Rozdíl dělený počtem obyvatel. Počet obyvatel je náš výpočet: nominální HDP děleno HDP na osobu, obojí v amerických dolarech, MMF, World Economic Outlook, říjen 2026.</dd></div>
+          <div><dt data-eu-copy="shareShort">% národního důchodu</dt><dd data-eu-copy="incomeDefinition">Rozdíl dělený hrubým národním důchodem (HND) z tabulky Komise. Podle HND EU určuje většinu platby každé země.</dd></div>
+          <div><dt data-eu-copy="pricesTitle">Ceny a období</dt><dd data-eu-copy="pricesDefinition">Skutečnost za kalendářní rok v běžných cenách, bez očištění o inflaci. Nejde o plán ani přislíbené peníze.</dd></div>
+        </dl>
+        <div class="eu-source-card"><div><span data-eu-copy="primarySource">Primární zdroj</span><strong data-eu-copy="sourcePublisher">Evropská komise, GŘ pro rozpočet</strong><p data-eu-copy="sourceName">EU spending and revenue — Data 2000–2024</p></div><a id="eu-source-link" target="_blank" rel="noreferrer" data-eu-copy="openSource">Otevřít zdroj a XLSX ↗</a></div>
+        <ol class="eu-references" aria-label="Sources">
         <li id="eu-reference-1"><a id="eu-balance-workbook-source" target="_blank" rel="noreferrer">European Commission, EU spending and revenue — Data 2000–2024</a> <span data-eu-copy="referenceWorkbook">— zdroj přiřazení zemím a národních příspěvků.</span></li>
         <li id="eu-reference-2"><a id="eu-annual-accounts-source" target="_blank" rel="noreferrer">European Commission, Consolidated annual accounts of the European Union 2024</a> <span data-eu-copy="referenceAccounts">— tabulky rozpočtových příjmů, plateb a výsledku.</span></li>
         <li id="eu-reference-3"><a id="eu-eca-source" target="_blank" rel="noreferrer">European Court of Auditors, Annual report 2024, Figure 4.1</a> <span data-eu-copy="referenceEca">— nezávislé potvrzení skladby příjmů.</span></li>
-      </ol>
-    </section>
-
-    <section class="eu-section eu-method" id="method">
-      <div class="eu-heading"><div><span class="kicker" data-eu-copy="methodKicker">Jak čísla číst</span><h2 data-eu-copy="methodTitle">Účetní mapa, ne účet členství</h2></div><p data-eu-copy="methodIntro">Rozdíl na této stránce je průhledný výpočet přiřazené výdaje minus národní příspěvek. Není to oficiální provozní rozpočtové saldo ani ocenění jednotného trhu.</p></div>
-      <div class="method-grid"><article><b>01</b><h3 data-eu-copy="methodAllocatedTitle">Přiřazení</h3><p data-eu-copy="methodAllocated">Komise přiřazuje výdaje zemi příjemce, kde je to možné. Přeshraniční přínosy tím zachytit nelze.</p></article><article><b>02</b><h3 data-eu-copy="methodOutTitle">Co znamená „ven“</h3><p data-eu-copy="methodOut">Používáme národní příspěvek. Cla zobrazujeme zvlášť, protože jsou tradičním vlastním zdrojem EU.</p></article><article><b>03</b><h3 data-eu-copy="methodPriceTitle">Běžné ceny</h3><p data-eu-copy="methodPrice">Částky jsou nominální miliony eur daného roku. Historie není očištěna o inflaci.</p></article><article><b>04</b><h3 data-eu-copy="methodTimingTitle">Časování</h3><p data-eu-copy="methodTiming">Výdaje a příspěvky jsou skutečnost za kalendářní rozpočtový rok, nikoli plán nebo přislíbená alokace.</p></article></div>
-      <div class="eu-source-card"><div><span data-eu-copy="primarySource">Primární zdroj</span><strong>European Commission · DG Budget</strong><p data-eu-copy="sourceName">EU spending and revenue — Data 2000–2024</p></div><a id="eu-source-link" target="_blank" rel="noreferrer" data-eu-copy="openSource">Otevřít zdroj a XLSX ↗</a></div>
+      <li id="eu-reference-4"><a href="https://www.europarl.europa.eu/RegData/bibliotheque/briefing/2014/140805/LDM_BRI(2014)140805_REV2_EN.pdf" target="_blank" rel="noopener noreferrer">European Parliamentary Research Service, How the EU budget is financed (2014)</a> <span data-eu-copy="referenceOfficial">— definice oficiálního provozního rozpočtového salda.</span></li><li id="eu-reference-5"><a href="https://data.imf.org/en/Datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook, October 2026</a> <span data-eu-copy="referencePopulation">— HDP a HDP na osobu, ze kterých počítáme obyvatele.</span></li></ol>
+      </div>
     </section>
   </main>
   <footer><div><span>Public Spending Data</span><small data-eu-copy="footer">EU budget flows · European Commission</small></div><a href="#top">↑</a></footer>

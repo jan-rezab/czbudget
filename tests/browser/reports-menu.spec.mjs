@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 const catalogue = JSON.parse(readFileSync(new URL("../../deep-dives/reports.json", import.meta.url), "utf8"));
 
 const listedReports = catalogue.reports.filter(report => !report.listing || report.listing === "reports");
-const listedClusters = catalogue.shelves.flatMap(s => s.clusters.filter(c => listedReports.some(r => r.shelf === s.id && r.cluster === c.id)));
+const listedTopics = catalogue.topics.filter(topic => listedReports.some(report => report.topic === topic.id));
+const czechReports = listedReports.filter(report => report.country === "CZE");
 
 for (const lang of ["en", "cs"]) test(`${lang} report cards show their own lightweight chart previews`, async ({ page }) => {
   await page.goto(`/deep-dives/?lang=${lang}`, { waitUntil: "networkidle" });
@@ -34,11 +35,11 @@ test("Reports opens generated topic submenus and links to the complete catalogue
   await reports.locator(":scope > summary").click();
   await expect(reports).toHaveAttribute("open", "");
   await expect(page).toHaveURL(/about\.html\?lang=en$/);
-  await expect(reports.locator(".report-menu-group")).toHaveCount(listedClusters.length);
+  await expect(reports.locator(".report-menu-group")).toHaveCount(listedTopics.length);
   await expect(reports.locator("a[data-report-slug]")).toHaveCount(listedReports.length);
   for (const report of listedReports) {
     const link = reports.locator(`[data-report-slug="${report.slug}"]`);
-    await expect(link).toHaveText(report.title.en);
+    await expect(link).toHaveText(report.country ? `${report.title.en} CZ` : report.title.en);
     const expected = new URL(report.navPath, "https://publicspendingdata.org/");
     expected.searchParams.set("lang", "en");
     expect(new URL(await link.getAttribute("href"), page.url()).pathname + new URL(await link.getAttribute("href"), page.url()).search).toBe(expected.pathname + expected.search);
@@ -58,7 +59,7 @@ test("Reports topics work on mobile, preserve Czech and close with Escape or ano
   await summary.press("Enter");
   await expect(reports).toHaveAttribute("open", "");
   await expect(reports.locator(".report-menu-group[open]")).toHaveCount(0);
-  const group = reports.locator('[data-report-topic="spend"]');
+  const group = reports.locator('[data-report-topic="services"]');
   await group.locator("summary").click();
   await expect(group.locator('[data-report-slug="education"]')).toBeVisible();
   await expect(group.locator('[data-report-slug="education"]')).toHaveAttribute("href", /lang=cs/);
@@ -83,10 +84,10 @@ test("report search filters the catalogue and restores every topic when cleared"
   const search = page.getByRole("searchbox", { name: "Find a report" });
   await expect(search).toBeVisible();
   await expect(page.locator(".deep-card:visible")).toHaveCount(listedReports.length);
-  await search.fill("hospital");
+  await search.fill("workforce");
   await expect(page.locator(".deep-card:visible")).toHaveCount(1);
   await expect(page.locator("#health")).toBeVisible();
-  await expect(page.locator("#regional")).toBeHidden();
+  await expect(page.locator("#topic-trade")).toBeHidden();
   await expect(page.getByRole("status")).toHaveText("Reports found: 1");
   await search.fill("no-matching-report");
   await expect(page.locator(".reports-empty")).toBeVisible();
@@ -95,9 +96,9 @@ test("report search filters the catalogue and restores every topic when cleared"
   await expect(page.locator(".deep-card:visible")).toHaveCount(listedReports.length);
   await expect(page.locator(".reports-empty")).toBeHidden();
   await expect(page.locator(".reports-topics")).toBeVisible();
-  await page.locator('.reports-topics a[href="#topic-cz"]').click();
-  await expect(page).toHaveURL(/#topic-cz$/);
-  await expect(page.locator("#topic-cz")).toBeInViewport();
+  await page.locator('.reports-topics a[href="#topic-trade"]').click();
+  await expect(page).toHaveURL(/#topic-trade$/);
+  await expect(page.locator("#topic-trade")).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -107,7 +108,8 @@ test("Czech catalogue supports accent-insensitive search and keeps report langua
   await page.getByRole("searchbox", { name: "Najít report" }).fill("skolstvi");
   await expect(page.locator(".deep-card:visible")).toHaveCount(1);
   await expect(page.locator("#education")).toHaveAttribute("href", /lang=cs/);
-  await expect(page.locator(".reports-feature")).toHaveAttribute("href", /lang=cs/);
+  await expect(page.locator(".reports-feature a")).toHaveCount(3);
+  for (const link of await page.locator(".reports-feature a").all()) await expect(link).toHaveAttribute("href", /lang=cs/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -116,7 +118,9 @@ for (const lang of ["cs","en"]) test("report types and PSD icons match the menu 
   const menu=page.locator('psd-site-header .reports-menu');
   await menu.locator(":scope > summary").click();
   await expect(menu.locator("[data-report-slug] img")).toHaveCount(listedReports.length);
-  await menu.locator('[data-report-kind="comparison"]').click();
+  await expect(menu.locator("[data-report-start]")).toHaveCount(3);
+  await menu.locator(":scope > summary").click();
+  await page.locator('.report-types [data-type="comparison"]').click();
   const matches=listedReports.filter(r=>r.type==="comparison");
   await expect(page.locator(".deep-card:visible")).toHaveCount(matches.length);
   await expect(page.locator(".report-types [data-type=comparison]")).toHaveAttribute("aria-pressed","true");
@@ -127,4 +131,41 @@ for (const lang of ["cs","en"]) test("report types and PSD icons match the menu 
   await page.locator("#report-search").fill("");
   await page.locator('.report-types [data-type=""]').click();
   await expect(page.locator(".deep-card:visible")).toHaveCount(listedReports.length);
+});
+
+test("Czech reports can be shown on their own and combine with type and search", async ({page})=>{
+  await page.goto("/deep-dives/?lang=en",{waitUntil:"networkidle"});
+  const czech=page.locator(".report-types [data-country=CZE]");
+  await czech.click();
+  await expect(czech).toHaveAttribute("aria-pressed","true");
+  await expect(page).toHaveURL(/country=CZE/);
+  await expect(page.locator(".deep-card:visible")).toHaveCount(czechReports.length);
+  await expect(page.locator(".deep-card:visible .deep-card-place")).toHaveCount(czechReports.length);
+  await page.locator('.report-types [data-type="model"]').click();
+  await expect(page.locator(".deep-card:visible")).toHaveCount(czechReports.filter(r=>r.type==="model").length);
+  await page.reload({waitUntil:"networkidle"});
+  await expect(czech).toHaveAttribute("aria-pressed","true");
+  await page.locator('.report-types [data-type=""]').click();
+  await czech.click();
+  await expect(page.locator(".deep-card:visible")).toHaveCount(listedReports.length);
+});
+
+test("links to the previous topics open the new ones", async ({page})=>{
+  await page.goto("/deep-dives/?lang=en#topic-raise",{waitUntil:"networkidle"});
+  await expect(page).toHaveURL(/#topic-budgets$/);
+  await expect(page.locator("#topic-budgets")).toBeInViewport();
+  await page.goto("/about.html?lang=en");
+  await page.goto("/deep-dives/?lang=en#topic-cz",{waitUntil:"networkidle"});
+  await expect(page).toHaveURL(/country=CZE/);
+  await expect(page.locator(".deep-card:visible")).toHaveCount(czechReports.length);
+});
+
+for (const [width,height] of [[1440,800],[1211,760],[1024,700]]) for (const lang of ["en","cs"]) test(`every report fits in the open menu at ${width}x${height} · ${lang}`, async ({page})=>{
+  await page.setViewportSize({width,height});
+  await page.goto("/about.html?lang="+lang,{waitUntil:"networkidle"});
+  await page.locator(".reports-menu > summary").click();
+  const panel=page.locator(".reports-menu-panel");
+  expect(await panel.evaluate(node=>node.scrollHeight-node.clientHeight)).toBeLessThanOrEqual(1);
+  const tops=await panel.locator(".report-menu-group").evaluateAll(groups=>groups.map(group=>Math.round(group.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
 });

@@ -1,125 +1,73 @@
+/* How the chosen country's health system differs from the median country: one sentence, four cards
+ * and the chart of spending against hospital beds. All figures are OECD System of Health Accounts. */
 (() => {
-  const ROOT = document.querySelector("#health-insights");
+  const ROOT = document.querySelector('#health-insights');
   if (!ROOT) return;
-
-  const assetRoot = document.currentScript?.src ? new URL(".", document.currentScript.src).href : "";
-  const COPY = {
-    cs: {
-      kicker:"03 / Co čísla odhalují", title:"Profil systému, ne jen součet.",
-      intro:"Čtyři srovnatelné signály ukazují, jak se vybraná země liší od mediánu {n} zemí. Pořadí popisuje velikost ukazatele — není hodnocením kvality péče.",
-      fiscal:"Fiskální intenzita", protection:"Finanční ochrana", setting:"Model poskytování", capacity:"Lůžková kapacita",
-      gdpSpend:"výdajů na zdraví vůči HDP", perPerson:"na obyvatele v paritě kupní síly", publicFunding:"veřejné a povinné financování", household:"přímé platby domácností", hospitalCare:"výdajů míří k nemocnicím", ambulatoryCare:"míří k ambulantním poskytovatelům", beds:"lůžka na 1 000 obyvatel", estimatedBed:"odhad běžných výdajů nemocnic na lůžko",
-      missing:"údaj není k dispozici", shownOnMap:"V grafu je {n} zemí, které mají oba údaje.", rank:"pořadí", of:"z", median:"medián", above:"nad", below:"pod", near:"na úrovni", pp:"p. b.", intl:"intl$",
-      mapKicker:"05 / Mapa systémů", mapTitle:"Výdaje a lůžková kapacita podle zemí",
-      mapCopy:"Vodorovně jsou celkové běžné výdaje na zdraví vůči HDP, svisle nemocniční lůžka na 1 000 obyvatel. Čáry označují medián sledované skupiny. {n}",
-      spendAxis:"Výdaje na zdraví / HDP", bedsAxis:"Lůžka / 1 000", takeaway:"Čtení vybrané země", and:"a",
-      caveat:"Kapacita, financování a struktura poskytovatelů neříkají samy o sobě nic o kvalitě, dostupnosti ani výsledcích péče. Odhad na lůžko dělí výdaje připadající nemocnicím vykázanou hustotou lůžek; nejde o rozpočet konkrétní nemocnice.",
-      fiscalHigh:"patří k výdajově intenzivnějším systémům", fiscalLow:"vydává vůči ekonomice méně než typická země skupiny", protectionHigh:"přenáší na domácnosti vyšší přímou zátěž", protectionLow:"drží přímé platby domácností pod mediánem", hospitalLed:"směřuje relativně více peněz do nemocnic než do ambulantní péče", ambulatoryLed:"má vyrovnanější nebo ambulantněji orientovaný mix poskytovatelů", bedHigh:"kombinuje nadmediánovou lůžkovou kapacitu", bedLow:"funguje s podmediánovou lůžkovou kapacitou"
-    },
-    en: {
-      kicker:"03 / What the numbers reveal", title:"A system profile, not just a total.",
-      intro:"Four comparable signals show how the selected country differs from the median of {n} countries. Ranks describe the level of each metric — they are not quality scores.",
-      fiscal:"Fiscal intensity", protection:"Financial protection", setting:"Delivery model", capacity:"Bed capacity",
-      gdpSpend:"of GDP spent on health", perPerson:"per person at purchasing-power parity", publicFunding:"public and compulsory financing", household:"household out-of-pocket payments", hospitalCare:"of spending goes to hospitals", ambulatoryCare:"goes to ambulatory providers", beds:"beds per 1,000 people", estimatedBed:"estimated current hospital spending per bed",
-      missing:"not available", shownOnMap:"The chart shows the {n} countries that have both figures.", rank:"rank", of:"of", median:"median", above:"above", below:"below", near:"at", pp:"pp", intl:"intl$",
-      mapKicker:"05 / System map", mapTitle:"Spending and bed capacity by country",
-      mapCopy:"Total current health spending as a share of GDP runs horizontally; hospital beds per 1,000 people run vertically. The rules mark the cohort medians. {n}",
-      spendAxis:"Health spending / GDP", bedsAxis:"Beds / 1,000", takeaway:"Reading the selected country", and:"and",
-      caveat:"Capacity, financing and provider mix do not by themselves measure quality, access or outcomes. Spending per bed is an estimate that divides the hospital share of current spending by reported bed density; it is not an individual hospital budget.",
-      fiscalHigh:"is among the more spending-intensive systems", fiscalLow:"spends less relative to its economy than the typical country in the cohort", protectionHigh:"places a higher direct payment burden on households", protectionLow:"keeps household out-of-pocket payments below the median", hospitalLed:"directs relatively more money to hospitals than to ambulatory care", ambulatoryLed:"has a more balanced or ambulatory-oriented provider mix", bedHigh:"combines this with above-median bed capacity", bedLow:"operates with below-median bed capacity"
-    }
-  };
-
-  const state = {data:null, code:new URLSearchParams(location.search).get("code") || "CZE", lang:document.documentElement.lang === "en" ? "en" : "cs"};
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const t = (key, n="") => COPY[state.lang][key].replace("{n}", n);
-  // Dots with a printed code: the countries that have a full profile. The others show theirs on hover.
-  const core = new Set(Object.keys(window.PSDCountryRoutes?.slugs || {}));
+  const state = { data: null, code: (new URLSearchParams(location.search).get('code') || 'CZE').toUpperCase(), lang: document.documentElement.lang === 'en' ? 'en' : 'cs' };
+  const tr = (en, cs) => state.lang === 'en' ? en : cs;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const nameOf = code => window.PSDCountryNames?.name(code, state.lang) || state.data?.countries?.[code]?.[`name_${state.lang}`] || code;
-  const known = value => typeof value === "number" && Number.isFinite(value);
-  const locale = () => state.lang === "en" ? "en-GB" : "cs-CZ";
-  const number = (value, digits=1) => known(value) ? value.toLocaleString(locale(), {minimumFractionDigits:digits, maximumFractionDigits:digits}) : "—";
-  const median = values => { const sorted=values.filter(known).sort((a,b)=>a-b), mid=Math.floor(sorted.length/2); return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2; };
-  const rank = (rows, getter, code) => rows.filter(row=>known(getter(row))).sort((a,b)=>getter(b)-getter(a)).findIndex(row=>row.code===code)+1;
-  const deltaText = (value, middle, suffix=t("pp")) => {
-    const delta=value-middle;
-    if (Math.abs(delta)<0.05) return `${t("near")} ${t("median")}`;
-    return `${number(Math.abs(delta))} ${suffix} ${t(delta>0?"above":"below")} ${t("median")}`;
-  };
-  const metric = (label, value, note, width) => `<div class="health-insight-metric"><div><span>${esc(label)}</span><strong>${value}</strong></div><div class="health-insight-track">${known(width)?`<i style="width:${Math.max(2,Math.min(100,width))}%"></i>`:""}</div><small>${esc(note)}</small></div>`;
+  const known = value => typeof value === 'number' && Number.isFinite(value);
+  const number = (value, digits = 1) => value.toLocaleString(tr('en-GB', 'cs-CZ'), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const percent = value => `${number(value)}${tr('%', ' %')}`, dollars = value => `intl$ ${number(value, 0)}`, beds = value => number(value, 2);
+  const median = values => { const sorted = values.filter(known).sort((a, b) => a - b), mid = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2; };
+  const GDP = row => row.health_gdp_pct, PERSON = row => row.per_capita_ppp, PUBLIC = row => row.financing?.public_compulsory, HOUSEHOLD = row => row.financing?.out_of_pocket;
+  const HOSPITAL = row => row.providers?.hospitals, AMBULATORY = row => row.providers?.ambulatory, BEDS = row => row.beds_per_1000;
+  const PER_BED = row => known(PERSON(row)) && known(HOSPITAL(row)) && known(BEDS(row)) && BEDS(row) > 0 ? PERSON(row) * (HOSPITAL(row) / 100) * 1000 / BEDS(row) : null;
 
   function render() {
-    const profiles=state.data?.countries;
-    const profile=profiles?.[state.code];
-    if (!profile) { ROOT.hidden=true; return; }
-    ROOT.hidden=false;
-    const rows=Object.entries(profiles).map(([code,value])=>({code,...value}));
-    const max=getter=>Math.max(...rows.map(getter).filter(known));
-    const med={
-      gdp:median(rows.map(row=>row.health_gdp_pct)), ppp:median(rows.map(row=>row.per_capita_ppp)),
-      public:median(rows.map(row=>row.financing.public_compulsory)), oop:median(rows.map(row=>row.financing.out_of_pocket)),
-      hospital:median(rows.map(row=>row.providers.hospitals)), ambulatory:median(rows.map(row=>row.providers.ambulatory)),
-      beds:median(rows.map(row=>row.beds_per_1000))
+    const profiles = state.data?.countries, profile = profiles?.[state.code];
+    if (!profile || ![GDP, PERSON, PUBLIC, HOSPITAL, BEDS].some(get => known(get(profile)))) { ROOT.hidden = true; ROOT.innerHTML = ''; return; }
+    ROOT.hidden = false;
+    const rows = Object.entries(profiles).map(([code, value]) => ({ code, ...value })), country = nameOf(state.code);
+    const group = get => rows.map(get).filter(known), middle = get => median(group(get));
+    // Two figures that print the same are called the same: the words never contradict the numbers beside them.
+    const side = (get, format) => { const own = format(get(profile)), mid = format(middle(get)); return own === mid ? 0 : get(profile) > middle(get) ? 1 : -1; };
+
+    const line = (label, get, format, scale) => {
+      const value = get(profile);
+      if (!known(value)) return `<div class="health-insight-metric"><div><span>${esc(label)}</span><strong>—</strong></div><small>${tr('no figure for this country', 'pro tuto zemi údaj chybí')}</small></div>`;
+      const values = group(get), top = scale || Math.max(...values), mid = middle(get), rank = values.filter(other => other > value).length + 1, where = side(get, format);
+      const words = where === 0 ? tr('same as the median country', 'stejně jako mediánová země') : where > 0 ? tr(`above the median of ${format(mid)}`, `nad mediánem ${format(mid)}`) : tr(`below the median of ${format(mid)}`, `pod mediánem ${format(mid)}`);
+      return `<div class="health-insight-metric"><div><span>${esc(label)}</span><strong>${format(value)}</strong></div><div class="health-insight-track"><i style="width:${Math.min(100, value / top * 100)}%"></i><b style="left:${Math.min(100, mid / top * 100)}%"></b></div><small>${words} · ${tr(`${rank} of ${values.length}`, `${rank}. z ${values.length}`)}</small></div>`;
     };
-    const spendPerBed=row=>known(row.per_capita_ppp)&&known(row.providers.hospitals)&&known(row.beds_per_1000)&&row.beds_per_1000>0?row.per_capita_ppp*(row.providers.hospitals/100)*1000/row.beds_per_1000:null;
-    med.perBed=median(rows.map(spendPerBed));
-    const countryName=nameOf(state.code);
-    const rankLabel=getter=>`${t("rank")} ${rank(rows,getter,state.code)} ${t("of")} ${rows.filter(row=>known(getter(row))).length}`;
-    // One line of a card: a value with its rank and distance from the median, or a dash with no bar.
-    const line=(label,getter,format,compare,share)=>{const value=getter(profile);return known(value)?metric(label,format(value),`${rankLabel(getter)} · ${compare(value)}`,share?share(value):value/max(getter)*100):metric(label,"—",t("missing"),null);};
-    const signals=[
-      known(profile.health_gdp_pct)&&t(profile.health_gdp_pct>=med.gdp?"fiscalHigh":"fiscalLow"),
-      known(profile.financing.out_of_pocket)&&t(profile.financing.out_of_pocket>=med.oop?"protectionHigh":"protectionLow"),
-      known(profile.providers.hospitals)&&known(profile.providers.ambulatory)&&t((profile.providers.hospitals-profile.providers.ambulatory)>=(med.hospital-med.ambulatory)?"hospitalLed":"ambulatoryLed"),
-      known(profile.beds_per_1000)&&t(profile.beds_per_1000>=med.beds?"bedHigh":"bedLow")
-    ].filter(Boolean);
-    const summary=signals.length>1?`${signals.slice(0,-1).join(", ")} ${t("and")} ${signals.at(-1)}`:signals[0]||t("missing");
-    const mapped=rows.filter(row=>known(row.health_gdp_pct)&&known(row.beds_per_1000));
-    const xMin=Math.min(...mapped.map(row=>row.health_gdp_pct))-0.6, xMax=Math.max(...mapped.map(row=>row.health_gdp_pct))+0.6;
-    const yMin=Math.max(0,Math.min(...mapped.map(row=>row.beds_per_1000))-0.7), yMax=Math.max(...mapped.map(row=>row.beds_per_1000))+0.7;
-    const x=value=>(value-xMin)/(xMax-xMin)*100;
-    const y=value=>(value-yMin)/(yMax-yMin)*100;
-    const percent=value=>`${number(value)} %`, intl=value=>`${t("intl")} ${number(value,0)}`;
-    const card=(index,title,...lines)=>`<article><header><span>0${index}</span><h3>${t(title)}</h3></header>${lines.join("")}</article>`;
-    const insightCards=[
-      card(1,"fiscal",
-        line(t("gdpSpend"),row=>row.health_gdp_pct,percent,value=>deltaText(value,med.gdp)),
-        line(t("perPerson"),row=>row.per_capita_ppp,intl,()=>`${number(med.ppp,0)} ${t("median")}`)),
-      card(2,"protection",
-        line(t("publicFunding"),row=>row.financing.public_compulsory,percent,value=>deltaText(value,med.public),value=>value),
-        line(t("household"),row=>row.financing.out_of_pocket,percent,value=>deltaText(value,med.oop))),
-      card(3,"setting",
-        line(t("hospitalCare"),row=>row.providers.hospitals,percent,value=>deltaText(value,med.hospital)),
-        line(t("ambulatoryCare"),row=>row.providers.ambulatory,percent,()=>`${number(med.ambulatory)} % ${t("median")}`)),
-      card(4,"capacity",
-        line(t("beds"),row=>row.beds_per_1000,value=>number(value,2),value=>deltaText(value,med.beds,"/ 1 000")),
-        line(t("estimatedBed"),spendPerBed,intl,()=>`${t("median")} ${number(med.perBed,0)}`))
-    ];
-    ROOT.innerHTML=`
-      <div class="detail-heading"><div><span class="kicker">${t("kicker")}</span><h2>${t("title")}</h2></div><p>${t("intro",rows.length)}</p></div>
-      <div class="health-insight-summary"><span>${esc(countryName)}</span><p><strong>${esc(countryName)}</strong> ${summary}.</p></div>
-      <div class="health-insight-grid">${insightCards.join("")}</div>
-      <div class="health-map-heading"><div><span>${t("mapKicker")}</span><h3>${t("mapTitle")}</h3></div><p>${t("mapCopy",t("shownOnMap",mapped.length))}</p></div>
-      <div class="health-system-map-wrap">
-        <div class="health-system-map" role="group" aria-label="${esc(t("mapTitle"))}">
-          <i class="health-map-median vertical" style="left:${x(med.gdp)}%"><span>${number(med.gdp)}% ${t("median")}</span></i>
-          <i class="health-map-median horizontal" style="bottom:${y(med.beds)}%"><span>${number(med.beds,2)} ${t("median")}</span></i>
-          ${mapped.map(row=>`<button type="button" class="health-map-dot${row.code===state.code?" selected":core.has(row.code)?"":" minor"}" data-code="${row.code}" style="left:${x(row.health_gdp_pct)}%;bottom:${y(row.beds_per_1000)}%" title="${esc(nameOf(row.code))}" aria-label="${esc(nameOf(row.code))}: ${number(row.health_gdp_pct)}%, ${number(row.beds_per_1000,2)} ${t("bedsAxis")}"><i></i><b>${row.code}</b></button>`).join("")}
-          <span class="health-map-y">${t("bedsAxis")} ↑</span><span class="health-map-x">${t("spendAxis")} →</span>
-        </div>
-        <aside><span>${t("takeaway")}</span><strong>${esc(countryName)}</strong><p>${number(profile.health_gdp_pct)} % · ${number(profile.beds_per_1000,2)} ${t("bedsAxis").toLocaleLowerCase(locale())}</p><small>${t("caveat")}</small></aside>
-      </div>`;
-    ROOT.querySelectorAll(".health-map-dot").forEach(button=>button.addEventListener("click",()=>{
-      const selector=document.querySelector("#deep-dive-country");
-      if (!selector || selector.value===button.dataset.code) return;
-      selector.value=button.dataset.code;
-      selector.dispatchEvent(new Event("change",{bubbles:true}));
-    }));
+
+    const parts = [];
+    const say = (get, format, words) => { if (known(get(profile))) { const where = side(get, format); parts.push(`${words[where + 1]} (${format(get(profile))}${where ? tr(`, median ${format(middle(get))}`, `, medián ${format(middle(get))}`) : ''})`); } };
+    say(GDP, percent, tr(['it spends a smaller share of GDP on health than the median country', 'it spends the same share of GDP on health as the median country', 'it spends a larger share of GDP on health than the median country'], ['na zdravotnictví jde menší část HDP než v mediánové zemi', 'na zdravotnictví jde stejná část HDP jako v mediánové zemi', 'na zdravotnictví jde větší část HDP než v mediánové zemi']));
+    say(HOUSEHOLD, percent, tr(['households pay a smaller part directly', 'households pay the same part directly', 'households pay a larger part directly'], ['domácnosti platí přímo menší díl', 'domácnosti platí přímo stejný díl', 'domácnosti platí přímo větší díl']));
+    say(HOSPITAL, percent, tr(['a smaller part of the money goes to hospitals', 'the same part of the money goes to hospitals', 'a larger part of the money goes to hospitals'], ['do nemocnic míří menší díl peněz', 'do nemocnic míří stejný díl peněz', 'do nemocnic míří větší díl peněz']));
+    say(BEDS, beds, tr(['there are fewer hospital beds per 1,000 people', 'there are as many hospital beds per 1,000 people', 'there are more hospital beds per 1,000 people'], ['nemocničních lůžek na 1 000 obyvatel je méně', 'nemocničních lůžek na 1 000 obyvatel je stejně', 'nemocničních lůžek na 1 000 obyvatel je více']));
+    const story = parts.length > 1 ? `${parts.slice(0, -1).join('; ')}; ${tr('and', 'a')} ${parts.at(-1)}` : parts[0] || '';
+    const card = (title, ...lines) => `<article><header><h3>${title}</h3></header>${lines.join('')}</article>`;
+
+    const mapped = rows.filter(row => known(GDP(row)) && known(BEDS(row))).map(row => ({ code: row.code, x: GDP(row), y: BEDS(row), xYear: row.year, yYear: row.bed_year }));
+    // Half of the countries spend a larger share of GDP, half a smaller one: what each half's middle country has.
+    const sorted = [...mapped].sort((a, b) => a.x - b.x), half = Math.floor(sorted.length / 2), low = median(sorted.slice(0, half).map(row => row.y)), high = median(sorted.slice(-half).map(row => row.y));
+    const chartTitle = low > high ? tr('Spending more does not mean having more hospital beds', 'Vyšší výdaje neznamenají více nemocničních lůžek') : tr('Health spending and hospital beds by country', 'Výdaje na zdravotnictví a nemocniční lůžka podle zemí');
+    const maxX = Math.ceil(Math.max(...mapped.map(row => row.x)) / 2) * 2, maxY = Math.ceil(Math.max(...mapped.map(row => row.y)) + 0.5), missing = !mapped.some(row => row.code === state.code);
+
+    ROOT.innerHTML = `<div class="detail-heading"><h2>${tr(`${esc(country)} and the median country`, `${esc(country)} a mediánová země`)}</h2><p>${tr(`The median is the middle: half of the ${rows.length} countries are above it and half below.`, `Medián je prostředek: polovina z ${rows.length} zemí je nad ním a polovina pod ním.`)}</p></div>
+      <p class="health-insight-summary"><strong>${esc(country)}:</strong> ${esc(story)}.</p>
+      <div class="health-insight-grid">
+        ${card(tr('How much is spent', 'Kolik se vydává'), line(tr('Share of GDP', 'Podíl na HDP'), GDP, percent), line(tr('Per person, international dollars (price differences evened out)', 'Na osobu, mezinárodní dolary (vyrovnané rozdíly v cenách)'), PERSON, dollars))}
+        ${card(tr('Who pays', 'Kdo platí'), line(tr('Public budgets and compulsory insurance', 'Veřejné rozpočty a povinné pojištění'), PUBLIC, percent, 100), line(tr('Households, directly', 'Domácnosti přímo'), HOUSEHOLD, percent, 100))}
+        ${card(tr('Where the money goes', 'Kam peníze míří'), line(tr('Hospitals', 'Nemocnice'), HOSPITAL, percent, 100), line(tr('Doctors’ practices and other outpatient care', 'Ordinace a další ambulantní péče'), AMBULATORY, percent, 100))}
+        ${card(tr('Hospital beds', 'Nemocniční lůžka'), line(tr('Beds per 1,000 people', 'Lůžka na 1 000 obyvatel'), BEDS, beds), line(tr('Hospital spending per bed, our estimate', 'Výdaje nemocnic na lůžko, náš odhad'), PER_BED, dollars))}
+      </div>
+      <p class="health-note">${tr('The dark mark is the median. Bars start at zero; amounts and beds run to the highest country, shares to 100%. First place means the highest value, not the best result. Spending per bed divides the hospital part of current spending by the number of beds; it is not the budget of any one hospital.', 'Tmavá značka je medián. Pruhy začínají na nule; částky a lůžka končí u nejvyšší země, podíly u 100 %. První místo znamená nejvyšší hodnotu, ne nejlepší výsledek. Výdaje na lůžko dělí nemocniční část běžných výdajů počtem lůžek; nejde o rozpočet žádné konkrétní nemocnice.')} OECD System of Health Accounts, ${profile.year}${known(BEDS(profile)) && profile.bed_year !== profile.year ? tr(`; beds ${profile.bed_year}`, `; lůžka ${profile.bed_year}`) : ''}.</p>
+      <figure class="health-opening-figure health-lower-figure"><h3>${chartTitle}</h3><p>${tr(`Of ${mapped.length} countries, the half that spends less of its GDP on health has a median of ${beds(low)} beds per 1,000 people; the half that spends more has ${beds(high)}.`, `Ze ${mapped.length} zemí má polovina, která dává na zdravotnictví menší část HDP, medián ${beds(low)} lůžka na 1 000 obyvatel; polovina s vyšším podílem má ${beds(high)}.`)}${missing ? ` ${tr(`Not on the chart: ${esc(country)}. One of the two figures is missing.`, `V grafu chybí ${esc(country)}: jeden z obou údajů nemáme.`)}` : ''}</p><div data-health-chart></div></figure>`;
+    window.PSDHealthScatter?.(ROOT.querySelector('.health-lower-figure'), {
+      slug: 'health-spending-hospital-beds', code: state.code, title: chartTitle, rows: mapped,
+      x: { label: tr('Health spending, % of GDP', 'Výdaje na zdravotnictví, % HDP'), axis: tr('Health spending from all payers, % of GDP', 'Výdaje na zdravotnictví ze všech zdrojů, % HDP'), short: tr('Health spending, % of GDP', 'Výdaje na zdravotnictví, % HDP'), format: percent, domain: { min: 0, max: maxX }, ticks: Array.from({ length: Math.floor(maxX / 4) + 1 }, (_, index) => index * 4) },
+      y: { label: tr('Hospital beds per 1,000 people', 'Nemocniční lůžka na 1 000 obyvatel'), axis: tr('Hospital beds per 1,000 people', 'Nemocniční lůžka na 1 000 obyvatel'), format: beds, domain: { min: 0, max: maxY, ticks: Array.from({ length: Math.floor(maxY / 3) + 1 }, (_, index) => index * 3) } },
+      source: { name: tr('OECD System of Health Accounts; OECD, hospital beds by function', 'OECD System of Health Accounts; OECD, nemocniční lůžka podle funkce'), definition: tr('Current health expenditure from all payers as a share of GDP; total hospital beds per 1,000 people. Latest year for each country. The halves are split by spending; with an odd number of countries the middle one is left out.', 'Běžné výdaje na zdravotnictví ze všech zdrojů jako podíl HDP; nemocniční lůžka celkem na 1 000 obyvatel. Poslední rok každé země. Poloviny jsou rozdělené podle výdajů; při lichém počtu zemí je prostřední vynechaná.'), caveat: tr('Neither figure says anything about the quality or availability of care.', 'Ani jeden údaj nevypovídá o kvalitě nebo dostupnosti péče.') }
+    });
   }
 
-  addEventListener("countryprofilechange", event=>{state.code=event.detail.code;state.lang=event.detail.lang==="en"?"en":"cs";render();});
-  fetch(`${assetRoot}data/countries/profiles/country-health.v2.json`)
-    .then(response=>{if(!response.ok)throw new Error(response.status);return response.json();})
-    .then(data=>{state.data=data;render();})
-    .catch(error=>{console.error("health insights",error);ROOT.hidden=true;});
+  addEventListener('countryprofilechange', event => { state.code = event.detail.code; state.lang = event.detail.lang === 'en' ? 'en' : 'cs'; render(); });
+  fetch('/data/countries/profiles/country-health.v2.json')
+    .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
+    .then(data => { state.data = data; render(); })
+    .catch(error => { console.error('health insights', error); ROOT.hidden = true; });
 })();

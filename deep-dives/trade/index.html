@@ -7,88 +7,88 @@
   <meta name="description" content="Interaktivní vývoj dovozu, vývozu a obchodní bilance podle země, partnera a zboží z UN Comtrade.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/trade/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/trade/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/trade/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../trade-deep-dive.css?v=20260901-country-markets"><link rel="stylesheet" href="../../trade-services.css?v=ec44a0834786">
-  <script src="../../trade-deep-dive.js?v=20260901-trade-i18n" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../trade-deep-dive.css?v=e7f2e11c86fbb69f38edca6bfc0424c63cf26472b6dfd70b1c272ed263eddbcc"><link rel="stylesheet" href="../../trade-services.css?v=4995a577c34933b80012d3e32e38119bf7bf296c52bf4ba634ce224dc7686291">
+  <script src="/country-names.js?v=20261226-weo-2025" defer></script>
+  <script src="../../trade-deep-dive.js?v=c4e4adc147f9319ebc8a076ebafef70729da87e6ce6d5e8f2d86f14ac6428355" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/psd-chart.css"><link rel="stylesheet" href="/chart-explorer.css"><script src="/country-names.js?v=20261226-weo-2025" defer></script><script src="/chart-runtime.js" defer></script><script src="/psd-chart.js" defer></script><script src="/lib/chart-explorer-model.js" defer></script><script src="/chart-explorer.js" defer></script><script src="../../trade-services.js?v=48d6a8ffa79d" defer></script></head>
+<link rel="stylesheet" href="/psd-chart.css"><script src="/chart-runtime.js" defer></script><script src="/psd-chart.js" defer></script><script src="../../trade-services.js?v=4654b1cd266a7a26bf9a8aba581a3f5ef06b6f424fed2b97b876d4eebd807300" defer></script></head>
   <body class="deep-dives-page trade-page">
   <psd-site-header></psd-site-header>
   <main id="top">
-    <section class="deep-hero deep-topic-hero trade-hero" id="overview"><div><h1><span data-trade-copy="titleLead">Obchodní trh</span> <em data-trade-copy="titleEm">na jednom plátně</em></h1><p data-trade-copy="intro">Velikost ukazuje hodnotu obchodu, barva přebytek nebo deficit. Klikněte na sektor, zboží a potom partnera.</p></div><div class="deep-hero-aside deep-filter-panel"><label><span data-trade-copy="countryLabel">Země</span><select id="trade-country" aria-label="Země"></select></label><div class="deep-country-readout"><b id="trade-country-code">DEU</b><strong id="trade-country-name">Německo</strong><small id="trade-data-vintage">UN Comtrade · —</small></div></div></section>
-
-    <nav class="deep-topic-rail" aria-label="Trade sections" data-sticky-filter="#trade-country" data-sticky-filter-kind="country"><a href="#pulse" data-trade-copy="pulseNav">Bilance</a><a href="#matrix" data-trade-copy="matrixNav">Mapa trhu</a><a href="#routes" data-trade-copy="routesNav">Směry obchodu</a><a href="#trend" data-trade-copy="trendNav">Vývoj</a><a href="#composition" data-trade-copy="compositionNav">Žebříčky</a><a href="#services" id="trade-services-nav">Služby</a><a href="#method" data-trade-copy="methodNav">Metodika</a></nav>
-
-    <section class="trade-section trade-pulse" id="pulse">
-      <header class="trade-heading"><div><span data-trade-copy="pulseKicker">Poslední období</span><h2 data-trade-copy="pulseTitle">Obchodní bilance na první pohled</h2></div><p id="trade-period-context" data-trade-copy="pulseIntro">Vývoz minus dovoz. Červená znamená deficit, zelená přebytek.</p></header>
-      <div class="trade-kpis" id="trade-kpis" aria-live="polite"></div>
+    <section class="trade-hero" id="overview">
+      <label class="trade-country-picker"><span data-trade-copy="countryLabel">Země</span><select id="trade-country" aria-label="Země"></select></label>
+      <h1 id="trade-title" data-trade-copy="title" aria-live="polite">Zahraniční obchod se zbožím</h1>
+      <div class="trade-totals" id="trade-kpis"></div>
+      <p class="trade-lead" id="trade-lead" hidden></p>
+      <p class="trade-note"><span data-trade-copy="goodsOnly">Jen zboží, bez služeb. Běžné USD, bez očištění o inflaci. Hlásí sama země. Dovoz obvykle zahrnuje dopravu a pojištění, vývoz ne.</span> <span id="trade-released"></span> <a href="#services" id="trade-services-headline" hidden></a></p>
+      <details class="trade-fold" id="trade-meaning" hidden><summary data-trade-copy="meaningTitle">Co přebytek a schodek říká a co ne</summary><ul><li data-trade-copy="meaningDeficit">Schodek znamená, že lidé a firmy koupili v zahraničí víc zboží, než tam země prodala. Není to ztráta ani dluh sám o sobě. Rozdíl se platí třeba z příjmů za služby a z investic, půjčkou nebo prodejem majetku.</li><li data-trade-copy="meaningSurplus">Přebytek znamená, že země prodala do zahraničí víc zboží, než tam koupila. Může za ním být silný vývoz, ale i slabá poptávka doma.</li><li data-trade-copy="meaningPartner">Schodek s jednou zemí je běžný: od někoho země hlavně nakupuje, jinému hlavně prodává.</li><li data-trade-copy="meaningServices">Služby, třeba cestovní ruch nebo software, tu započtené nejsou. Mají vlastní část níže.</li></ul></details>
       <div class="trade-status" id="trade-status" role="status" hidden></div>
     </section>
 
-    <section class="trade-section trade-market-section" id="matrix">
-      <header class="trade-heading trade-market-heading"><div><span data-trade-copy="matrixKicker">Struktura posledního roku</span><h2 data-trade-copy="matrixTitle">Trh zboží jako portfolio</h2></div><p data-trade-copy="matrixIntro">Každá dlaždice je kapitola HS. Plocha ukazuje hodnotu, barva obchodní bilanci. Kliknutím otevřete sektor a partnery.</p></header>
-      <div class="trade-market-shell">
-        <div class="trade-market-toolbar">
-          <div class="trade-market-context"><button type="button" id="trade-matrix-back" hidden aria-label="Zpět na všechny sektory">←</button><div><b id="trade-matrix-title">Všechny sektory</b><span id="trade-matrix-meta">—</span></div></div>
-          <div class="trade-market-controls" id="trade-size-metric" aria-label="Velikost dlaždice"><span data-trade-copy="sizeBy">Velikost podle</span><button type="button" data-size="turnover" aria-pressed="true" data-trade-copy="turnover">Obrat</button><button type="button" data-size="export" aria-pressed="false" data-trade-copy="exports">Vývoz</button><button type="button" data-size="import" aria-pressed="false" data-trade-copy="imports">Dovoz</button></div>
-        </div>
-        <div class="trade-market-legend" aria-label="Legenda obchodní bilance"><span data-trade-copy="deepDeficit">Silný deficit</span><i></i><span data-trade-copy="balanced">Vyrovnané</span><i></i><span data-trade-copy="deepSurplus">Silný přebytek</span></div>
-        <div class="trade-market-viewport"><div id="trade-matrix" class="trade-matrix" aria-live="polite"></div></div>
-        <div class="trade-market-tooltip" id="trade-market-tooltip" role="tooltip" hidden></div>
-        <aside class="trade-market-drawer" id="trade-market-drawer" aria-live="polite" aria-label="Detail kapitoly zboží" hidden></aside>
+    <section class="trade-section trade-pulse" id="pulse">
+      <h2 data-trade-copy="pulseHeading">Kde vzniká přebytek a schodek</h2>
+      <div class="trade-balance-grid">
+        <article class="trade-card"><h3 data-trade-copy="partnersBalance">Bilance podle partnerů</h3><p class="trade-finding" id="trade-partners-finding"></p><div id="trade-balance-partners"></div></article>
+        <article class="trade-card"><h3 data-trade-copy="goodsBalance">Bilance podle zboží</h3><p class="trade-finding" id="trade-products-finding"></p><div id="trade-balance-products"></div></article>
       </div>
+      <p class="trade-note"><span data-trade-source></span><span data-trade-copy="balanceNote">Částky jsou v USD. Zelená: země tam víc prodává, než kupuje. Červená: víc kupuje. Oba grafy mají stejné měřítko. Výběrem řádku otevřete detail.</span> <span id="trade-minimum-note" data-trade-copy="minimumNote" hidden>„min.“ znamená, že jeden směr není mezi 20 největšími, takže skutečný rozdíl je nejméně takový.</span> <span id="trade-coverage" hidden></span></p>
     </section>
 
-    <section class="trade-section trade-routes-section" id="routes">
-      <header class="trade-heading trade-routes-heading"><div><span data-trade-copy="routesKicker">Obchodní geografie</span><h2 data-trade-copy="routesTitle">Kam vývoz míří. Odkud dovoz přichází.</h2></div><p data-trade-copy="routesIntro">Dva trhy zemí vedle sebe. Plocha ukazuje hodnotu toku a barva bilaterální přebytek nebo deficit. Klikněte na zemi pro přesná čísla.</p></header>
-      <div class="trade-route-grid">
-        <article class="trade-route-card export">
-          <header><span data-trade-copy="exportRouteKicker">Trh vývozu</span><h3 data-trade-copy="exportRouteTitle">Kam směřuje vývoz</h3><p id="trade-export-route-meta">—</p></header>
-          <div class="trade-route-viewport"><div id="trade-export-routes" class="trade-route-map" aria-live="polite"></div></div>
-        </article>
-        <article class="trade-route-card import">
-          <header><span data-trade-copy="importRouteKicker">Trh dovozu</span><h3 data-trade-copy="importRouteTitle">Odkud přichází dovoz</h3><p id="trade-import-route-meta">—</p></header>
-          <div class="trade-route-viewport"><div id="trade-import-routes" class="trade-route-map" aria-live="polite"></div></div>
-        </article>
+    <nav class="deep-topic-rail" aria-label="Trade sections" data-sticky-filter="#trade-country" data-sticky-filter-kind="country"><a href="#pulse" data-trade-copy="pulseNav">Bilance</a><a href="#composition" data-trade-copy="compositionNav">Partneři a zboží</a><a href="#trend" data-trade-copy="trendNav">Vývoj</a><a href="#matrix" data-trade-copy="matrixNav">Mapa zboží</a><a href="#services" id="trade-services-nav">Služby</a><a href="#method" data-trade-copy="methodNav">Metodika</a></nav>
+
+    <section class="trade-section trade-composition" id="composition">
+      <h2 data-trade-copy="compositionTitle">Partneři a zboží</h2>
+      <div class="trade-table-grid">
+        <article class="trade-card" id="routes"><h3 data-trade-copy="partnersTitle">Partneři</h3><div id="trade-partners" class="trade-table"></div></article>
+        <article class="trade-card"><h3 data-trade-copy="productsTitle">Zboží</h3><div id="trade-products" class="trade-table"></div></article>
       </div>
-      <div class="trade-route-legend"><span data-trade-copy="routeArea">Plocha = hodnota toku</span><span><i class="deficit"></i><span data-trade-copy="deficit">Deficit</span></span><span><i class="balanced"></i><span data-trade-copy="balanced">Vyrovnané</span></span><span><i class="surplus"></i><span data-trade-copy="surplus">Přebytek</span></span></div>
-      <aside class="trade-route-detail" id="trade-route-detail" aria-live="polite" hidden></aside>
+      <p class="trade-note"><span data-trade-source></span><span data-trade-copy="tableNote">Výběrem záhlaví sloupce tabulku seřadíte, výběrem řádku otevřete detail. Partneři jsou země, které patří mezi 20 největších aspoň v jednom směru. Pomlčka znamená, že druhý směr mezi 20 největších nepatří nebo není hlášen.</span> <a href="#mirror" data-trade-copy="mirrorLink">Proč partner hlásí jiné číslo</a> · <a id="trade-country-api" href="#composition" data-trade-copy="apiLink">Všechny údaje této země (JSON) ↗</a></p>
     </section>
 
     <section class="trade-section trade-trend-section" id="trend">
-      <header class="trade-heading"><div><span data-trade-copy="trendKicker">Vývoj v čase</span><h2 data-trade-copy="trendTitle">Dovoz a vývoz jako burzovní graf</h2></div><p data-trade-copy="trendIntro">Roční srovnání a měsíční vývoj obchodu v běžných amerických dolarech.</p></header>
-      <div class="trade-chart-card">
-        <div class="trade-chart-toolbar"><div class="trade-segmented" id="trade-frequency"><button type="button" data-frequency="A" aria-pressed="true" data-trade-copy="annual">Ročně</button><button type="button" data-frequency="M" aria-pressed="false" data-trade-copy="monthly">Měsíčně</button></div><div class="trade-legend"><span class="export"><i></i><b data-trade-copy="exports">Vývoz</b></span><span class="import"><i></i><b data-trade-copy="imports">Dovoz</b></span></div></div>
-        <a id="trade-explore-link" href="/explore/trade/?countries=DEU" data-trade-copy="exploreChart">Explore chart ↗</a><div id="trade-annual-explorer" class="explorer-page explorer-embedded"><section class="explorer-workspace" data-dataset="trade" data-embedded="true" aria-label="Annual trade explorer" aria-busy="true"><div class="explorer-loading">Loading annual history…</div></section><p class="explorer-footnote"></p></div>
-        <div id="trade-chart" class="trade-stock-chart" aria-live="polite"></div>
+      <h2 id="trade-trend-title" data-trade-copy="trendTitle">Vývoj vývozu a dovozu</h2>
+      <div class="trade-chart-card" id="trade-annual-explorer">
+        <div class="trade-chart-toolbar"><div class="trade-segmented" id="trade-frequency"><button type="button" data-frequency="A" aria-pressed="true" data-trade-copy="annual">Ročně</button><button type="button" data-frequency="M" aria-pressed="false" data-trade-copy="monthly">Měsíčně</button></div><a id="trade-explore-link" href="/explore/trade/?countries=DEU" data-trade-copy="exploreChart">Prozkoumat graf ↗</a></div>
+        <p class="trade-finding" id="trade-trend-finding"></p>
+        <div id="trade-chart" class="trade-stock-chart"></div>
         <div class="trade-selected-period" id="trade-selected-period"></div>
-        <p class="trade-chart-note" data-trade-copy="chartNote">Hodnoty jsou v běžných USD. Mezery v řadě jsou chybějící data, nikoli nuly.</p>
       </div>
+      <p class="trade-note"><span data-trade-copy="sourceLine">Zdroj: UN Comtrade</span>. <span data-trade-copy="chartNote">Plocha mezi čarami je bilance: zelená přebytek, červená schodek. Běžné USD: část změny může být inflace nebo kurz, ne větší obchod. Mezera v čáře znamená chybějící údaj, ne nulu.</span> <span data-trade-copy="chartKeys">Rok nebo měsíc vyberete v grafu nebo šipkami vlevo a vpravo.</span></p>
     </section>
 
-    <section class="trade-section trade-composition" id="composition">
-      <header class="trade-heading"><div><span data-trade-copy="compositionKicker">Struktura posledního ročního období</span><h2 data-trade-copy="compositionTitle">Kdo obchoduje a co se převáží</h2></div><p data-trade-copy="compositionIntro">Přepněte dovoz nebo vývoz a klikněte na řádek. Délka pruhu ukazuje hodnotu, detail pod ním podíl a protisměrný tok.</p></header>
-      <div class="trade-flow-tabs" id="trade-flow-tabs"><button type="button" data-flow="export" aria-pressed="true" data-trade-copy="exports">Vývoz</button><button type="button" data-flow="import" aria-pressed="false" data-trade-copy="imports">Dovoz</button></div>
-      <div class="trade-composition-grid"><article><header><span>01</span><h3 data-trade-copy="partnersTitle">Největší obchodní partneři</h3></header><div id="trade-partners" class="trade-ranking"></div></article><article><header><span>02</span><h3 data-trade-copy="productsTitle">Největší kapitoly zboží</h3></header><div id="trade-products" class="trade-ranking"></div></article></div>
-      <aside class="trade-detail" id="trade-detail" aria-live="polite"></aside>
+    <section class="trade-section trade-market-section" id="matrix">
+      <h2 id="trade-matrix-heading" data-trade-copy="matrixTitle">S čím země obchoduje</h2>
+      <div class="trade-market-shell">
+        <div class="trade-market-toolbar">
+          <div class="trade-market-context"><button type="button" id="trade-matrix-back" hidden aria-label="Zpět na všechny skupiny">←</button><div><b id="trade-matrix-title">Všechny skupiny zboží</b><span id="trade-matrix-meta">—</span></div></div>
+          <div class="trade-market-controls" id="trade-size-metric"><span data-trade-copy="sizeBy">Velikost podle</span><button type="button" data-size="turnover" aria-pressed="true" data-trade-copy="turnover">Vývoz + dovoz</button><button type="button" data-size="export" aria-pressed="false" data-trade-copy="exports">Vývoz</button><button type="button" data-size="import" aria-pressed="false" data-trade-copy="imports">Dovoz</button></div>
+        </div>
+        <div class="trade-market-legend"><span data-trade-copy="deficit">Schodek</span><i></i><span data-trade-copy="balanced">Vyrovnané</span><i></i><span data-trade-copy="surplus">Přebytek</span></div>
+        <div class="trade-market-viewport"><div id="trade-matrix" class="trade-matrix"></div></div>
+        <div class="trade-market-tooltip" id="trade-market-tooltip" role="tooltip" hidden></div>
+      </div>
+      <p class="trade-note"><span data-trade-source></span><span data-trade-copy="matrixNote">Čím větší dlaždice, tím větší obchod. Zelená: země toho víc prodává do zahraničí, než kupuje. Červená: víc kupuje. Plná barva značí rozdíl aspoň 42 % obchodu s daným zbožím. Výběrem dlaždice otevřete detail.</span></p>
     </section>
 
     <section class="trade-section trade-services" id="services" aria-labelledby="trade-services-title">
-      <header class="trade-heading"><div><span id="trade-services-kicker">Roční obchod se službami</span><h2 id="trade-services-title">Služby mají vlastní mapu obchodu</h2></div><p id="trade-services-intro">Vývoz, dovoz, kategorie EBOPS a partnerské země. Roční údaje jsou oddělené od měsíčního obchodu se zbožím.</p></header>
+      <h2 id="trade-services-title">Obchod se službami</h2>
       <div id="trade-services-status" class="trade-status" role="status" aria-live="polite"></div>
       <div id="trade-services-content" hidden>
         <div class="trade-services-summary"><div id="trade-services-kpis" class="trade-services-kpis"></div><div class="trade-services-coverage"><strong id="trade-services-year">—</strong><span id="trade-services-coverage"></span></div></div>
-        <div class="trade-services-grid"><article class="trade-services-card trade-services-trend"><header><span>01 / EBOPS</span><h3 id="trade-services-trend-title">Roční vývoj služeb</h3></header><div id="trade-services-chart" class="trade-services-chart"></div><div class="trade-services-legend"><span class="export"><i></i><b id="trade-services-export-label">Vývoz</b></span><span class="import"><i></i><b id="trade-services-import-label">Dovoz</b></span></div><details class="trade-services-table"><summary id="trade-services-table-title">Roční hodnoty v tabulce</summary><table><thead><tr><th id="trade-services-table-year" scope="col">Rok</th><th id="trade-services-table-export" scope="col">Vývoz · USD</th><th id="trade-services-table-import" scope="col">Dovoz · USD</th></tr></thead><tbody id="trade-services-table-body"></tbody></table></details></article><article class="trade-services-card"><header><span>02 / EBOPS</span><h3 id="trade-services-categories-title">Největší skupiny služeb</h3></header><div class="trade-flow-tabs" id="trade-services-flow"><button type="button" data-flow="export" aria-pressed="true">Vývoz</button><button type="button" data-flow="import" aria-pressed="false">Dovoz</button></div><div id="trade-services-categories" class="trade-services-ranking"></div></article><article class="trade-services-card"><header><span>03 / GEO</span><h3 id="trade-services-partners-title">Největší partneři</h3></header><div id="trade-services-partners" class="trade-services-ranking"></div></article></div>
+        <div class="trade-services-grid"><article class="trade-services-card trade-services-trend"><header><h3 id="trade-services-trend-title">Roční vývoj služeb</h3></header><div id="trade-services-chart" class="trade-services-chart"></div><details class="trade-services-table"><summary id="trade-services-table-title">Roční hodnoty v tabulce</summary><table><thead><tr><th id="trade-services-table-year" scope="col">Rok</th><th id="trade-services-table-export" scope="col">Vývoz · USD</th><th id="trade-services-table-import" scope="col">Dovoz · USD</th></tr></thead><tbody id="trade-services-table-body"></tbody></table></details></article><article class="trade-services-card"><header><h3 id="trade-services-categories-title">Největší skupiny služeb</h3></header><div class="trade-flow-tabs" id="trade-services-flow"><button type="button" data-flow="export" aria-pressed="true">Vývoz</button><button type="button" data-flow="import" aria-pressed="false">Dovoz</button></div><div id="trade-services-categories" class="trade-services-ranking"></div></article><article class="trade-services-card"><header><h3 id="trade-services-partners-title">Největší partneři</h3></header><div id="trade-services-partners" class="trade-services-ranking"></div></article></div>
       </div>
-      <p class="trade-source-line"><span data-en="The services chart requires an official annual total for trade with the world. A country may report figures for individual partners or categories before it publishes that total.">Graf služeb vyžaduje oficiální roční součet za obchod s celým světem. Země může údaje za jednotlivé partnery nebo kategorie zveřejnit dříve než tento součet.</span> <a href="https://publicspendingdata.org/api/v1/trade/services?country=AUT">EBOPS · AUT ↗</a></p>
-      <p id="trade-services-note" class="trade-source-line"><span id="trade-services-note-copy">Zdroj: UN Comtrade. Bilance = hlášený vývoz do světa minus hlášený dovoz ze světa (výpočet). Světové součty nejsou součtem partnerů. Kategorie EBOPS tvoří hierarchii; chybějící rok není nula.</span> <a href="https://comtrade.un.org/" target="_blank" rel="noopener">UN Comtrade ↗</a></p>
+      <p class="trade-source-line"><span data-en="This section shows a country once it has published its yearly total for services.">Tahle část ukazuje zemi, jakmile zveřejní svůj roční součet za služby.</span> <a id="trade-services-api" href="#services">Údaje o službách (JSON) ↗</a></p>
+      <p id="trade-services-note" class="trade-source-line"><span id="trade-services-note-copy">Zdroj: UN Comtrade, hlášení vybrané země, běžné USD. Služby vycházejí z platební bilance, zboží z celních záznamů, proto obě bilance nesčítáme. Součet za celý svět je hlášený údaj, ne součet partnerů. Chybějící rok není nula.</span> <a href="https://comtrade.un.org/" target="_blank" rel="noopener">UN Comtrade ↗</a></p>
     </section>
 
     <section class="trade-section trade-method" id="method">
-      <header class="trade-heading"><div><span data-trade-copy="methodKicker">Jak číst data</span><h2 data-trade-copy="methodTitle">Jedna bilance, dvě oceňovací báze</h2></div><p data-trade-copy="methodIntro">UN Comtrade obvykle oceňuje dovoz včetně pojištění a dopravy (CIF), zatímco vývoz na hranici vývozce (FOB). Bilance je proto orientační analytický rozdíl, ne národní účet.</p></header>
-      <div class="trade-method-grid"><article><b>01</b><h3>UN Comtrade</h3><p data-trade-copy="sourceCopy">Zdrojové hlášení země, bez zrcadlového doplňování chybějících hodnot.</p></article><article><b>02</b><h3 data-trade-copy="grainTitle">Zachované dimenze</h3><p data-trade-copy="grainCopy">Období, reportér, tok, partner a šestimístný HS kód. Grafy sčítají pouze jednu nejjemnější dostupnou úroveň.</p></article><article><b>03</b><h3 data-trade-copy="coverageTitle">Pokrytí není nula</h3><p data-trade-copy="coverageCopy">Nezveřejněný měsíc nebo partner se nezobrazuje jako nulový obchod. Dostupnost se vede odděleně od faktů.</p></article></div>
+      <h2 data-trade-copy="methodTitle">Jak se bilance počítá</h2>
+      <p class="trade-method-intro" data-trade-copy="methodIntro">Bilance je vývoz minus dovoz. Země obvykle hlásí dovoz včetně dopravy a pojištění (CIF) a vývoz bez nich (FOB). Schodek proto vychází o něco větší a přebytek o něco menší než při stejném ocenění obou směrů.</p>
+      <div class="trade-method-grid"><article><h3 data-trade-copy="sourceTitle">Vlastní hlášení země</h3><p data-trade-copy="sourceCopy">Údaje jsou z hlášení vybrané země do databáze UN Comtrade. Chybějící hodnoty nedoplňujeme z hlášení partnerů.</p></article><article><h3 data-trade-copy="grainTitle">Součty bez dvojího započtení</h3><p data-trade-copy="grainCopy">Země hlásí období, směr, partnera a celní kód zboží. Součty používají vždy jen jednu úroveň podrobnosti. Celní kódy se každých pár let mění, proto rozdělení podle zboží ukazujeme jen za jeden rok.</p></article><article><h3 data-trade-copy="coverageTitle">Chybějící údaj není nula</h3><p data-trade-copy="coverageCopy">Nezveřejněný rok, měsíc nebo partner zůstává prázdný.</p></article><article id="mirror"><h3 data-trade-copy="mirrorTitle">Proč dvě země hlásí různá čísla</h3><p data-trade-copy="mirrorCopy">Vývoz jedné země se málokdy rovná dovozu, který hlásí její partner. Dovozce obvykle připočítá dopravu a pojištění a zapíše zemi původu. Vývozce zapíše poslední známý cíl. Zboží, které jen projíždí velkým přístavem, se tak může objevit u jiné země. Liší se i termíny a kurzy.</p></article></div>
       <p class="trade-source-line"><span data-en="Countries publish their figures at different times. Select a country to see its latest available month and year. When comparing countries, choose a period they all report.">Země zveřejňují údaje v různých termínech. Po výběru země uvidíte poslední dostupný měsíc a rok. Pro srovnání zvolte období, za které mají údaje všechny vybrané země.</span> <a href="https://publicspendingdata.org/api/v1/trade/countries" data-en="Country coverage (JSON) ↗">Pokrytí podle zemí (JSON) ↗</a></p>
       <p class="trade-source-line"><span data-trade-copy="sourceLabel">Zdroj</span>: <a href="https://comtrade.un.org/" target="_blank" rel="noopener">United Nations Comtrade Database ↗</a> · <code>budget_detail.trade_observations</code> + <code>annual-hs2-2024.v1.json</code></p>
     </section>
+    <aside class="trade-market-drawer" id="trade-market-drawer" hidden></aside>
   </main>
   <footer><div><span>Public Spending Data</span><small>Trade deep dive · United Nations Comtrade Database</small></div><a href="#top">↑</a></footer>
 </body>

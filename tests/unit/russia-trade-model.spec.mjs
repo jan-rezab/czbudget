@@ -131,3 +131,37 @@ test('audit export retains each missing endpoint, exact decimal and ingestion pr
   const result=await readRussiaAggregate('A','TOTAL',async url=>{requests++;assert.equal(url,'/api/v1/trade/russia-report?frequency=A&product=TOTAL');return Response.json({data:value});});
   assert.deepEqual(result,value);assert.equal(requests,1);
  });
+
+test('present-day names win over predecessors that share a Comtrade code',async()=>{
+ const {countryNamer}=await import('../../lib/russia-trade-model.mjs');
+ const list=[{iso3:'PAK',iso2:'pk',name:'East and West Pakistan (...1971)'},{iso3:'PAK',iso2:'pk',name:'Pakistan'},{iso3:'VNM',iso2:'vn',name:'Viet Nam'},{iso3:'VNM',iso2:'vn',name:'Rep. of Vietnam (...1974)'},{iso3:'SUN',iso2:'su',name:'USSR (...1990)'},{iso3:'ZZZ',iso2:'a0',name:'Supplier 0'}];
+ const en=countryNamer(list,{lang:'en'}),cs=countryNamer(list,{lang:'cs'});
+ assert.deepEqual(['PAK','VNM','SUN','_X ','ZZZ','QQQ'].map(en),['Pakistan','Vietnam','USSR (until 1990)','Unspecified areas','Supplier 0','QQQ']);
+ assert.equal(cs('PAK'),'Pákistán');
+});
+test('incomplete Kazakhstan years leave the ordinary series without losing their values',async()=>{
+ const {separateIncomplete,markIncomplete}=await import('../../lib/russia-trade-model.mjs');
+ const rows=[{period:'2019',label:'2019',KAZ:39},{period:'2021',label:'2021',KAZ:27},{period:'2023',label:'2023',KAZ:61}];
+ assert.deepEqual(separateIncomplete(rows,['KAZ']).map(r=>[r.KAZ,r.KAZ_PARTIAL]),[[39,null],[null,27],[61,null]]);
+ assert.deepEqual(markIncomplete(rows,'KAZ').map(r=>r.label),['2019','2021*','2023']);
+ assert.equal(markIncomplete(rows,'KGZ')[1].label,'2021');
+});
+test('the direct panel falls back to the latest complete annual year and counts the hub shift',async()=>{
+ const {latestPanelYear,hubShift}=await import('../../lib/russia-trade-model.mjs');
+ const suppliers=[['A',10,5,1,3],['B',10,12,1,3],['C',10,5,3,1]].flatMap(([reporter_iso3,r0,r1,h0,h1])=>[['RUS',r0,r1],['KAZ',h0,h1],['KGZ',1,1]].flatMap(([partner_iso3,a,b])=>[{reporter_iso3,partner_iso3,period:'2019',value_usd:a},{reporter_iso3,partner_iso3,period:'2025',value_usd:b}]));
+ suppliers.push({reporter_iso3:'A',partner_iso3:'RUS',period:'2026',value_usd:1});
+ assert.equal(latestPanelYear({suppliers},'202608'),'2025');assert.equal(latestPanelYear({suppliers},'2014'),'2014');
+ const shift=hubShift({suppliers},'2025');assert.equal(shift.panel,3);assert.deepEqual(shift.rows.map(r=>r.reporter),['A']);
+});
+test('the shift summary sets the gain against the loss and checks it with importers’ records',async()=>{
+ const {shiftSummary,marketShare,supplierDelta}=await import('../../lib/russia-trade-model.mjs');
+ const suppliers=[['A',100,40,2,8],['B',50,30,1,5],['C',50,130,1,9]].flatMap(([reporter_iso3,r0,r1,h0,h1])=>[['RUS',r0,r1],['KAZ',h0,h1],['KGZ',1,1]].flatMap(([partner_iso3,a,b])=>[{reporter_iso3,partner_iso3,period:'2019',value_usd:a},{reporter_iso3,partner_iso3,period:'2025',value_usd:b}]));
+ const seen=(hub,partner,period,value)=>({period,reporter_iso3:hub,partner_iso3:partner,partner_area_code:9,flow_code:'M',product_code:'TOTAL',value_usd:value});
+ // B has no Kyrgyz import record for 2025, so it is left out of the check rather than read as zero.
+ const observations=[seen('KAZ','A','2019',3),seen('KAZ','A','2025',6),seen('KGZ','A','2019',1),seen('KGZ','A','2025',2),seen('KAZ','B','2019',1),seen('KAZ','B','2025',3),seen('KGZ','B','2019',1)];
+ assert.deepEqual(shiftSummary({suppliers,observations},'2025'),{direct:-80,hubs:10,mirror:{count:1,exporters:6,importers:4},china:null});
+ const china=suppliers.filter(o=>o.reporter_iso3==='C').map(o=>({...o,reporter_iso3:'CHN'}));
+ assert.deepEqual(shiftSummary({suppliers:china,observations:[seen('KAZ','CHN','2019',1),seen('KAZ','CHN','2025',4),seen('KGZ','CHN','2019',1),seen('KGZ','CHN','2025',1)]},'2025').china,{exporters:8,importers:3});
+ assert.deepEqual(marketShare(supplierDelta({suppliers},'2019','2025'),'C'),{base:.25,value:.65});
+ assert.equal(marketShare(supplierDelta({suppliers},'2019','2025'),'CHN'),null);
+});

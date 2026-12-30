@@ -56,3 +56,27 @@ test('route filters preserve direction and reconcile region and country views', 
   assert.ok(collapsed.some(r=>r.market==='OTHER_MARKETS'));
   assert.equal(tradeRoutes(routesData,{period:'202501'}).length,0);
 });
+
+test('ranked origins keep unallocated trade in the total but never name it as a country', async () => {
+  const {rankOrigins,originSeries,marketSuppliers}=await import('../../lib/automotive.mjs');
+  const route=(market,origin,value,period='202501')=>({period,market,segment:'vehicles',origin,value});
+  const ranked={periods:['202501','202502'],panel:['USA','DEU'],eu27:['DEU','FRA'],
+    origins:[{code:'JPN',region:'ROW'},{code:'MEX',region:'ROW'},{code:'CHN',region:'CHN'},{code:'FRA',region:'EU27'},{code:'UNALLOCATED',region:'ROW'}],
+    rows:[row('202501','USA',{USA:0,EU27:0,CHN:10,ROW:90}),row('202501','DEU',{USA:0,EU27:0,CHN:20,ROW:80}),row('202502','USA',{USA:0,EU27:0,CHN:40,ROW:60})],
+    routes:[route('USA','MEX',50),route('USA','JPN',40),route('USA','CHN',10),route('DEU','UNALLOCATED',60),route('DEU','JPN',20),route('DEU','CHN',20),route('DEU','FRA',500),route('USA','CHN',40,'202502')]};
+  const result=rankOrigins(ranked,{period:'202501',limit:2});
+  assert.equal(result.total,200);
+  assert.deepEqual(result.top.map(r=>[r.origin,r.value,r.share]),[['JPN',60,30],['MEX',50,25]]);
+  assert.equal(result.other.value,30);assert.equal(result.unallocated.share,30);
+  assert.equal(result.top.reduce((s,r)=>s+r.value,0)+result.other.value+result.unallocated.value,result.total);
+  // The scope switch adds the intra-EU route; it is excluded by default.
+  assert.equal(rankOrigins(ranked,{period:'202501',scope:'all'}).top[0].origin,'FRA');
+  const points=originSeries(ranked,{origins:['CHN','MEX']});
+  assert.equal(points[0].displayed.CHN,15);
+  // DEU has no February return, so the fixed panel is incomplete and stays missing.
+  assert.equal(points[1].displayed.CHN,null);
+  assert.equal(originSeries(ranked,{market:'USA',origins:['CHN','MEX']})[1].displayed.MEX,0);
+  const suppliers=marketSuppliers(ranked,{period:'202501'});
+  assert.equal(suppliers.find(r=>r.market==='USA').supplier.origin,'MEX');
+  assert.equal(suppliers.find(r=>r.market==='DEU').unallocatedShare,60);
+});

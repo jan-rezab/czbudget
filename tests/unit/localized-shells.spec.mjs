@@ -45,7 +45,7 @@ test('first-response shells carry the requested country and language', () => {
     assert.equal((budget.match(/<section\b/g)||[]).length,(originalBudget.match(/<section\b/g)||[]).length);
     assert.match(readFileSync(path.join(output,'municipalities/germany/index.en.html'),'utf8'),/<h1 id="country-title">[^<]*German/);
     assert.match(readFileSync(path.join(output,'process/log/index.en.html'),'utf8'),/<h1>Data processing and release log<\/h1>/);
-    assert.match(readFileSync(path.join(output,'deep-dives/trade/index.en.html'),'utf8'),/Services have their own trade map/);
+    assert.match(readFileSync(path.join(output,'deep-dives/trade/index.en.html'),'utf8'),/Trade in services/);
     assert.doesNotMatch(budget,/Součty za všechny|Nejziskovější|Nový úplný rámec/);
     assert.ok(!readdirSync(path.join(output, 'country-shells')).includes('zzz.en.html'));
     for (const [slug, code, name] of [['germany', 'DEU', 'Germany'], ['chn', 'CHN', 'China']]) {

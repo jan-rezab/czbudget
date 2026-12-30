@@ -51,6 +51,17 @@ Object.assign(I.en,{
   plannedAltBasisLabel:"Planned result (different basis)",plannedAltBasisMarginLabel:"planned result / revenue (different basis)",perResidentBasedOn:"Based on population of",perResidentUnavailableCaption:"No perimeter-matched population available"
 });
 
+Object.assign(I.cs,{
+  consolidationTitle:"Co který rozpočet platí",consolidationCopy:"Města nemají stejné úkoly, proto výdaje srovnávejte jen uvnitř jednoho typu. Barva typu je i v tabulce.",
+  oldPopulation:(year)=>`rok ${year}, starší počet obyvatel`,exchangeRate:(rate,currency)=>`kurz ${rate} ${currency} za euro`,
+  methodPopulationCopy:"Kde známe počet obyvatel přesně pro území rozpočtu, používáme ho. Jinde jde o údaj Eurostatu, většinou za město s okolím. Osm počtů je z let 2013 až 2018 a jsou u hodnoty označené."
+});
+Object.assign(I.en,{
+  consolidationTitle:"What each budget pays for",consolidationCopy:"Cities do not have the same duties, so compare spending only within one type. The table uses the same colours.",
+  oldPopulation:(year)=>`${year}, older resident count`,exchangeRate:(rate,currency)=>`${rate} ${currency} per euro`,
+  methodPopulationCopy:"Where a resident count matches the area of the budget, we use it. Elsewhere it is Eurostat's figure, mostly for the city with its surroundings. Eight counts date from 2013 to 2018 and are marked beside the value."
+});
+
 const CZECH_CITY_NAMES = {
   "amsterdam-nl":"Amsterdam","athens-gr":"Athény","berlin-de":"Berlín","bratislava-sk":"Bratislava","brussels-be":"Brusel","bucharest-ro":"Bukurešť","budapest-hu":"Budapešť","copenhagen-dk":"Kodaň","dublin-ie":"Dublin","helsinki-fi":"Helsinky","lisbon-pt":"Lisabon","ljubljana-si":"Lublaň","luxembourg-lu":"Lucemburk","madrid-es":"Madrid","nicosia-cy":"Nikósie","paris-fr":"Paříž","prague-cz":"Praha","riga-lv":"Riga","rome-it":"Řím","sofia-bg":"Sofie","stockholm-se":"Stockholm","tallinn-ee":"Tallinn","valletta-mt":"Valletta","vienna-at":"Vídeň","vilnius-lt":"Vilnius","warsaw-pl":"Varšava","zagreb-hr":"Záhřeb","london-gb":"Londýn"
 };
@@ -80,10 +91,7 @@ const moneyPayload = (payload, signed = false) => {
   return moneyValues(amount, currency, signed);
 };
 const money = (city) => moneyPayload(city.budget);
-const residentPopulation = (city) => {
-  const core = city.benchmarks.core_municipality_population;
-  return core && Number.isFinite(core.value) && core.value > 0 ? core : null;
-};
+const residentPopulation = (city) => G.matched(city);
 const moneyPerResident = (city) => {
   const population = residentPopulation(city);
   if (!population) return "—";
@@ -126,14 +134,13 @@ const componentMoney = (component) => {
 const historyMoney = (value) => Number.isFinite(value) ? new Intl.NumberFormat(locale(), {style:"currency", currency:"CZK", notation:"compact", maximumFractionDigits:2}).format(value) : "—";
 const historyPercent = (value) => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${decimal(value)} %` : "—";
 const CITY_HISTORY_ENTITY = {"prague-cz":"CZ:00064581"};
-const isStalePopulation = (city) => city.benchmarks.population.reference_year < 2022 || city.benchmarks.population.quality_flags?.length > 0;
+// Budget types and resident counts are shared with the Capital cities report.
+const G = window.PSDCapitalGroups;
 const tourismIsLocal = (city) => !String(city.benchmarks.tourism.comparability_group).startsWith("eurostat");
-const consolidationKind = (city) => {
-  const scope = String(city.scope).toLowerCase();
-  if (/consolidat|including districts|organizational units|all 58/.test(scope)) return "consolidated";
-  if (/city-state|city and state|commune and department/.test(scope)) return "city-state";
-  return "municipality";
-};
+const scopeLabel = (city) => G.typeOf(city).short[state.lang];
+const populationYear = (city) => { const year = G.residents(city).reference_year; return G.isOldPopulation(city) ? I[state.lang].oldPopulation(year) : String(year); };
+const intensityNote = (city) => `${G.residents(city).geography_name}${G.isOldPopulation(city) ? ` · ${populationYear(city)}` : ""}`;
+const exchangeRate = (city) => city.budget.local_currency === "EUR" ? "" : ` · ${I[state.lang].exchangeRate(new Intl.NumberFormat(locale(), {maximumFractionDigits:5}).format(city.budget.eur_conversion_rate), city.budget.local_currency)}`;
 const spendingProfile = (city) => {
   const components = visibleComponents(city).filter((item) => item.component_kind !== "revenue");
   if (components.some((item) => item.component_kind === "functional")) return "functional";
@@ -156,7 +163,7 @@ function filteredCities() {
     if (!query) return true;
     return [city.city, cityName(city), city.country, countryName(city), city.country_code].some((value) => value.toLocaleLowerCase(locale()).includes(query));
   });
-  const extractors = {budget:(city)=>city.budget.eur_amount,balance:(city)=>city.fiscal_details.balance?.eur_amount,population:(city)=>city.benchmarks.population.value,nights:(city)=>city.benchmarks.tourism.nights_total,intensity:(city)=>city.benchmarks.tourism.nights_per_resident};
+  const extractors = {budget:(city)=>city.budget.eur_amount,balance:(city)=>city.fiscal_details.balance?.eur_amount,population:(city)=>G.residents(city).value,nights:(city)=>city.benchmarks.tourism.nights_total,intensity:G.nightsPerResident};
   return cities.sort((a,b) => state.sort === "city" ? cityName(a).localeCompare(cityName(b), locale()) : (extractors[state.sort](b) ?? -Infinity) - (extractors[state.sort](a) ?? -Infinity));
 }
 
@@ -166,16 +173,15 @@ function renderTable() {
   $("#capital-empty").hidden = cities.length > 0;
   $(".capital-table-wrap").hidden = cities.length === 0;
   $("#capital-table-body").innerHTML = cities.map((city) => {
-    const population = city.benchmarks.population, tourism = city.benchmarks.tourism, fiscal = city.fiscal_details, selected = city.city_id === state.selected;
+    const population = G.residents(city), tourism = city.benchmarks.tourism, fiscal = city.fiscal_details, selected = city.city_id === state.selected;
     const balanceClass = fiscal.balance_classification === "surplus" ? "positive" : fiscal.balance_classification === "deficit" ? "negative" : "";
-    const scopeKind = consolidationKind(city);
-    return `<tr data-city-id="${esc(city.city_id)}" class="scope-${scopeKind} ${selected ? "active" : ""}" tabindex="0" aria-selected="${selected}">
-      <td class="capital-city-cell"><div class="capital-city"><span class="capital-city-code">${esc(city.country_code)}</span><strong>${esc(cityName(city))}</strong><small>${esc(countryName(city))}${city.extra_city ? " · UK" : ""} · ${esc(I[state.lang][scopeKind === "city-state" ? "scopeCityState" : scopeKind === "consolidated" ? "scopeConsolidated" : "scopeMunicipality"])}</small></div></td>
+    return `<tr data-city-id="${esc(city.city_id)}" class="scope-${G.typeOf(city).id} ${selected ? "active" : ""}" tabindex="0" aria-selected="${selected}">
+      <td class="capital-city-cell"><div class="capital-city"><span class="capital-city-code">${esc(city.country_code)}</span><strong>${esc(cityName(city))}</strong><small>${esc(countryName(city))}${city.extra_city ? " · UK" : ""} · ${esc(scopeLabel(city))}</small></div></td>
       <td><strong class="capital-value">${esc(money(city))}</strong><small class="capital-period">${esc(I[state.lang].planBadge)} · ${esc(city.period)}</small></td>
       <td><strong class="capital-value ${balanceClass}">${esc(moneyPayload(fiscal.balance, true))}</strong><small class="capital-period">${esc(I[state.lang].planBadge)} · ${esc(balanceLabel(fiscal.balance_classification))}</small></td>
-      <td><strong class="capital-value">${esc(compactNumber(population.value))}</strong><small class="capital-period ${isStalePopulation(city) ? "data-warning" : ""}">${esc(population.reference_year)}${isStalePopulation(city) ? " · !" : ""}</small></td>
+      <td><strong class="capital-value">${esc(compactNumber(population.value))}</strong><small class="capital-period ${G.isOldPopulation(city) ? "data-warning" : ""}">${esc(populationYear(city))}</small></td>
       <td><strong class="capital-value">${esc(compactNumber(tourism.nights_total))}</strong><small class="capital-period ${tourismIsLocal(city) ? "data-warning" : ""}">${esc(tourism.reference_year)}${tourismIsLocal(city) ? " · *" : ""}</small></td>
-      <td><strong class="capital-value">${esc(decimal(tourism.nights_per_resident))}</strong><small class="capital-period">${esc(tourism.geography_name)}</small></td><td class="row-arrow" aria-hidden="true">→</td></tr>`;
+      <td><strong class="capital-value">${esc(decimal(G.nightsPerResident(city)))}</strong><small class="capital-period ${G.isOldPopulation(city) ? "data-warning" : ""}">${esc(intensityNote(city))}</small></td><td class="row-arrow" aria-hidden="true">→</td></tr>`;
   }).join("");
   $("#capital-table-body").querySelectorAll("tr").forEach((row) => {
     const select = () => selectCity(row.dataset.cityId, true);
@@ -191,20 +197,22 @@ function renderSpendingTable() {
     const profile = spendingProfile(city);
     const items = visibleComponents(city).filter((item) => item.component_kind !== "revenue");
     if (!items.length) {
-      rows.push(`<tr class="scope-${consolidationKind(city)}"><td class="capital-city-cell"><strong>${esc(cityName(city))}</strong><small>${esc(city.country_code)}</small></td><td>—</td><td>—</td><td>—</td><td>${esc(t.missingProfile)}</td><td data-sort-value="${esc(city.period)}">${esc(city.period)}</td></tr>`);
+      rows.push(`<tr class="scope-${G.typeOf(city).id}"><td class="capital-city-cell"><strong>${esc(cityName(city))}</strong><small>${esc(city.country_code)}</small></td><td>—</td><td>—</td><td>—</td><td>${esc(t.missingProfile)}</td><td data-sort-value="${esc(city.period)}">${esc(city.period)}</td></tr>`);
       return;
     }
     items.forEach((item) => {
       const amount = state.currency === "eur" ? item.eur_amount : item.local_amount;
-      rows.push(`<tr class="scope-${consolidationKind(city)}"><td class="capital-city-cell"><strong>${esc(cityName(city))}</strong><small>${esc(city.country_code)} · ${esc(I[state.lang][consolidationKind(city) === "city-state" ? "scopeCityState" : consolidationKind(city) === "consolidated" ? "scopeConsolidated" : "scopeMunicipality"])}</small></td><td><strong>${esc(componentLabel(item.component_code))}</strong><small>${esc(item.component_kind)}</small></td><td data-sort-value="${amount}">${esc(componentMoney(item))}</td><td data-sort-value="${item.share_of_headline_pct}">${esc(decimal(item.share_of_headline_pct))} %</td><td>${esc(t[profile === "functional" ? "functionalProfile" : "componentProfile"])}</td><td data-sort-value="${esc(city.period)}">${esc(city.period)}</td></tr>`);
+      rows.push(`<tr class="scope-${G.typeOf(city).id}"><td class="capital-city-cell"><strong>${esc(cityName(city))}</strong><small>${esc(city.country_code)} · ${esc(scopeLabel(city))}</small></td><td><strong>${esc(componentLabel(item.component_code))}</strong><small>${esc(item.component_kind)}</small></td><td data-sort-value="${amount}">${esc(componentMoney(item))}</td><td data-sort-value="${item.share_of_headline_pct}">${esc(decimal(item.share_of_headline_pct))} %</td><td>${esc(t[profile === "functional" ? "functionalProfile" : "componentProfile"])}</td><td data-sort-value="${esc(city.period)}">${esc(city.period)}</td></tr>`);
     });
   });
   $("#capital-spending-body").innerHTML = rows.join("");
 }
 
 function renderConsolidationOverview() {
-  const t = I[state.lang], definitions = [["consolidated","scopeConsolidated"],["city-state","scopeCityState"],["municipality","scopeMunicipality"]];
-  $("#consolidation-cards").innerHTML = definitions.map(([kind,label]) => `<article class="scope-${kind}"><span>${esc(t[label])}</span><strong>${state.data.cities.filter((city) => consolidationKind(city) === kind).length}</strong><small>${esc(I[state.lang].citiesCount(state.data.cities.filter((city) => consolidationKind(city) === kind).length))}</small></article>`).join("");
+  $("#consolidation-cards").innerHTML = G.types.map((type) => {
+    const cities = state.data.cities.filter((city) => G.typeOf(city) === type);
+    return `<article class="scope-${type.id}"><span>${esc(type.label[state.lang])}</span><strong>${cities.length}</strong><small>${esc(cities.map(cityName).join(", "))}</small></article>`;
+  }).join("");
 }
 
 function selectCity(cityId, scroll = false) {
@@ -234,9 +242,9 @@ function renderHistory(city) {
 }
 
 function renderDetail(city) {
-  const t = I[state.lang], population = city.benchmarks.population, tourism = city.benchmarks.tourism, fiscal = city.fiscal_details;
+  const t = I[state.lang], population = G.residents(city), tourism = city.benchmarks.tourism, fiscal = city.fiscal_details;
   const flags = [city.eu_capital ? t.euCapital : t.extraLondon];
-  if (isStalePopulation(city)) flags.push(t.stalePopulation);
+  if (G.isOldPopulation(city)) flags.push(t.oldPopulation(population.reference_year));
   if (tourismIsLocal(city)) flags.push(t.broaderSource);
   const foreignShare = Number.isFinite(tourism.nights_nonresident_share_pct) ? `${decimal(tourism.nights_nonresident_share_pct)} %` : t.unavailable;
   const balanceClass = fiscal.balance_classification === "surplus" ? "positive" : fiscal.balance_classification === "deficit" ? "negative" : "";
@@ -257,14 +265,14 @@ function renderDetail(city) {
     : esc(t.perResidentUnavailableCaption);
   $("#city-detail").innerHTML = `<div class="capital-detail-head"><div><span class="kicker">${esc(t.detailKicker)} · ${esc(city.country_code)}</span><h2>${esc(cityName(city))}</h2><p>${esc(countryName(city))} · ${esc(flags.join(" · "))}</p></div><div class="capital-detail-actions"><a href="${esc(city.landing_page_url)}" target="_blank" rel="noopener">${esc(t.officialSource)}</a><a href="${esc(city.download_url)}" target="_blank" rel="noopener">${esc(t.budgetDocument)}</a></div></div>
     <div class="capital-detail-label stage-plan"><span><b class="capital-data-stage plan">${esc(t.planBadge)}</b>${esc(t.fiscalOverview)}</span><small>${esc(city.period)} · ${esc(planStatus(city))}</small></div>
-    <div class="capital-detail-grid fiscal-kpis"><article><span>${esc(t.plannedRevenueLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPayload(fiscal.revenue))}</strong><small>${fiscal.revenue ? esc(t.planBadge + " · " + city.period) : esc(t.unavailable)}</small></article><article><span>${esc(t.plannedExpenditureLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPayload(fiscal.expenditure))}</strong><small>${esc(componentLabel(city.measure))} · ${esc(t.planBadge)}</small></article><article><span>${esc(plannedBalanceLabel(city))} · ${esc(city.period)}</span><strong class="${balanceClass}">${esc(moneyPayload(fiscal.balance, true))}</strong><small>${esc(balanceSmall)}</small></article><article><span>${esc(t.plannedPerResidentLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPerResident(city))}</strong><small>${perResidentSmall}</small></article></div>
+    <div class="capital-detail-grid fiscal-kpis"><article><span>${esc(t.plannedRevenueLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPayload(fiscal.revenue))}</strong><small>${fiscal.revenue ? esc(t.planBadge + " · " + city.period) : esc(t.unavailable)}</small></article><article><span>${esc(t.plannedExpenditureLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPayload(fiscal.expenditure))}</strong><small>${esc(componentLabel(city.measure))} · ${esc(t.planBadge)}${esc(exchangeRate(city))}</small></article><article><span>${esc(plannedBalanceLabel(city))} · ${esc(city.period)}</span><strong class="${balanceClass}">${esc(moneyPayload(fiscal.balance, true))}</strong><small>${esc(balanceSmall)}</small></article><article><span>${esc(t.plannedPerResidentLabel)} · ${esc(city.period)}</span><strong>${esc(moneyPerResident(city))}</strong><small>${perResidentSmall}</small></article></div>
     <div class="capital-balance-story ${balanceClass || "unavailable"}"><span>${esc(balanceLabel(fiscal.balance_classification))}</span><p>${esc(balanceNote)}</p></div>
     ${renderHistory(city)}
     <div class="capital-detail-label stage-plan"><span><b class="capital-data-stage plan">${esc(t.planBadge)}</b>${esc(t.spendingStructure)}</span><small>${esc(t.sourceCoverage)} · ${esc(completeness)}</small></div>
     <div class="capital-mix-grid">${mix(t.plannedExpenditureLabel, expenseComponents)}${mix(t.plannedRevenueLabel, revenueComponents)}</div>
     <div class="capital-detail-label stage-context"><span><b class="capital-data-stage context">${esc(t.observedContext)}</b>${esc(t.cityContext)}</span><small>${esc(t.referenceYear)} ${esc(tourism.reference_year)}</small></div>
-    <div class="capital-detail-grid context-kpis"><article><span>${esc(t.populationLabel)}</span><strong>${esc(compactNumber(population.value))}</strong><small>${esc(t.referenceYear)} ${esc(population.reference_year)} · ${esc(population.geography_name)}</small></article><article><span>${esc(t.nightsLabel)}</span><strong>${esc(compactNumber(tourism.nights_total))}</strong><small>${esc(t.referenceYear)} ${esc(tourism.reference_year)} · ${esc(tourism.geography_name)}</small></article><article><span>${esc(t.thIntensity)}</span><strong>${esc(decimal(tourism.nights_per_resident))}</strong><small>${esc(tourism.geography_name)}</small></article><article><span>${esc(t.foreignShareLabel)}</span><strong>${esc(foreignShare)}</strong><small>${esc(tourism.geography_scope.replaceAll("_", " "))}</small></article></div>
-    <div class="capital-lineage"><div><h3>${esc(t.exactScope)}</h3></div><div><p>${esc(city.scope)}</p><hr><p>${esc(city.notes)}</p></div><div><h3>${esc(t.lineage)}</h3></div><div><p><strong>${esc(city.source_name)}</strong><br><code>${esc(city.measure)} · ${esc(city.amount_precision)} · ${esc(fiscal.balance_basis)}</code></p></div></div>`;
+    <div class="capital-detail-grid context-kpis"><article><span>${esc(t.populationLabel)}</span><strong>${esc(compactNumber(population.value))}</strong><small>${esc(populationYear(city))} · ${esc(population.geography_name)}</small></article><article><span>${esc(t.nightsLabel)}</span><strong>${esc(compactNumber(tourism.nights_total))}</strong><small>${esc(t.referenceYear)} ${esc(tourism.reference_year)} · ${esc(tourism.geography_name)}</small></article><article><span>${esc(t.thIntensity)}</span><strong>${esc(decimal(G.nightsPerResident(city)))}</strong><small>${esc(intensityNote(city))}</small></article><article><span>${esc(t.foreignShareLabel)}</span><strong>${esc(foreignShare)}</strong><small>${esc(tourism.geography_scope.replaceAll("_", " "))}</small></article></div>
+    <div class="capital-lineage"><div><h3>${esc(t.exactScope)}</h3></div><div><p>${esc(G.typeOf(city).why[state.lang])}</p><hr><p>${esc(city.scope)}</p><hr><p>${esc(city.notes)}</p></div><div><h3>${esc(t.lineage)}</h3></div><div><p><strong>${esc(city.source_name)}</strong><br><code>${esc(city.measure)} · ${esc(city.amount_precision)} · ${esc(fiscal.balance_basis)}</code></p></div></div>`;
 }
 
 function render() {

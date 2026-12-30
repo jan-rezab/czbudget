@@ -16,118 +16,142 @@
   <link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand">
   <link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives">
   <link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional">
-  <link rel="stylesheet" href="../../migration-deep-dive.css?v=20260902-protection-33">
-  <script src="../../deep-dives.js?v=92bc8030acf7dc4044b04ee31269ebab656dc631cd04ea4bcc9701c01640971c" defer></script>
-  <script src="../../migration-deep-dive.js?v=20260902-protection-33" defer></script>
+  <link rel="stylesheet" href="../../migration-deep-dive.css?v=e0d00c4c75fa21a6a64573ed780ee6d2b5044f7fdfa8ce235d63c410a61db23b">
+  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script>
+  <script src="../../migration-deep-dive.js?v=00daf45fd6be5005718e81d4a8bbb75ecc6642621f90037968c7d30eef8b49e2" defer></script>
   <script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
 
-  <style>html[lang="en"] [data-report-lang="cs"], html:not([lang="en"]) [data-report-lang="en"] { display: none; }</style>
 </head>
 <body class="deep-dives-page migration-page">
   <psd-site-header></psd-site-header>
   <main id="top">
     <section class="migration-hero" id="overview">
-      <div class="migration-hero-copy">
-        
-        <h1><span data-migration-copy="titleLead">Evropská migrace</span> <em data-migration-copy="titleEm">2000–2024</em></h1>
-        <p data-migration-copy="intro">Přistěhování, vystěhování a výsledné saldo 33 evropských zemí v jedné srovnatelné časové řadě.</p>
-        <a href="#map" data-migration-copy="heroCta">Otevřít migrační mapu ↓</a>
+      <h1 id="migration-title" data-migration-copy="title">Evropská migrace: v EU bylo v roce 2024 o 2,5 milionu více příchodů než odchodů</h1>
+    </section>
+
+    <div class="migration-bar">
+      <label><span data-migration-copy="country">Země</span><select id="migration-country"></select></label>
+      <label><span data-migration-copy="year">Rok</span><select id="migration-year"></select></label>
+      <fieldset><legend data-migration-copy="unit">Jednotka</legend><button type="button" class="active" data-unit="absolute" aria-pressed="true" data-migration-copy="people">Osoby</button><button type="button" data-unit="rate" aria-pressed="false" data-migration-copy="perThousand">Na 1 000 obyvatel</button></fieldset>
+      <nav aria-label="Části stránky">
+        <a href="#counts" data-migration-copy="navCounts">Co se počítá</a>
+        <a href="#map" data-migration-copy="navMap">Země</a>
+        <a href="#trend" data-migration-copy="navTrend">Vývoj</a>
+        <a href="#protection" data-migration-copy="navProtection">Ochrana</a>
+        <a href="#method" data-migration-copy="navMethod">Metodika</a>
+      </nav>
+    </div>
+
+    <section class="migration-balance" aria-labelledby="migration-title">
+      <p class="migration-block-key"><b data-migration-copy="blocksTitle">Příchody minus odchody v jednotlivých letech</b><span id="migration-block-scale"></span></p>
+      <p class="migration-year-note" id="migration-year-note" role="status" hidden></p>
+      <div id="migration-towers" class="migration-towers" role="group"></div>
+      <p class="migration-plain" id="migration-plain" data-migration-copy="whoCounts">Počítají se přesuny nejméně na rok, včetně návratů vlastních občanů a stěhování mezi zeměmi EU.</p>
+      <p class="migration-source" id="migration-hero-source" data-migration-copy="heroSource">Součet EU zveřejňuje přímo Eurostat, u všech let jde o odhad nebo předběžný údaj. Zdroj: Eurostat migr_imm8, migr_emi2 a demo_gind.</p>
+    </section>
+
+    <section class="migration-strip" id="migration-strip" aria-live="polite"></section>
+
+    <section class="migration-section migration-counts-section" id="counts">
+      <h2 data-migration-copy="countsTitle">Čtyři počty, které se snadno pletou</h2>
+      <div class="migration-counts">
+        <div>
+          <h3 data-migration-copy="countsYear">Za celý rok</h3>
+          <article>
+            <h4 id="arrived-country-name">Evropská unie</h4>
+            <strong id="arrived-total">—</strong>
+            <p><span data-migration-copy="arrivedLabel">lidí se přistěhovalo v roce</span> <span id="arrived-year">2024</span></p>
+            <b id="arrived-rate"></b>
+            <small><span id="arrived-note"></span> <a href="https://ec.europa.eu/eurostat/databrowser/view/migr_imm8/default/table?lang=en">Eurostat · migr_imm8 ↗</a> <a href="https://ec.europa.eu/eurostat/databrowser/view/migr_imm5prv/default/table?lang=en" id="arrived-split-source">Eurostat · migr_imm5prv ↗</a></small>
+          </article>
+          <article>
+            <h4 id="protection-country-name">Evropská unie</h4>
+            <strong id="protection-total">—</strong>
+            <p><span data-migration-copy="protectionGranted">lidí získalo rozhodnutím azyl nebo jinou ochranu během roku</span> <span id="protection-year">2025</span></p>
+            <b id="protection-rate"></b>
+            <small><span data-migration-copy="protectionFlow">Úspěšné žádosti za celý rok. Počet žadatelů to není a dočasná ochrana lidí z Ukrajiny v tom není.</span> <a href="https://ec.europa.eu/eurostat/databrowser/view/migr_asydcfsta/default/table?lang=en">Eurostat · migr_asydcfsta ↗</a></small>
+          </article>
+        </div>
+        <div>
+          <h3 data-migration-copy="countsDay">K jednomu dni</h3>
+          <article>
+            <h4 id="resident-country-name">Evropská unie</h4>
+            <strong id="resident-total">—</strong>
+            <p><span data-migration-copy="residentLabel">lidí s cizím občanstvím tu žilo 1. ledna 2025</span></p>
+            <b id="resident-rate"></b>
+            <small><span id="resident-note"></span> <a href="https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table?lang=en">Eurostat · migr_pop1ctz ↗</a></small>
+          </article>
+          <article id="temporary-protection">
+            <h4 id="temporary-country-name">Evropská unie</h4>
+            <strong id="temporary-total">4,37 milionu</strong>
+            <p><span data-migration-copy="temporaryLabel">lidí, kteří uprchli z Ukrajiny, mělo 30. září 2026 dočasnou ochranu</span></p>
+            <b id="temporary-rate"></b>
+            <small><span data-migration-copy="temporaryStock">Uděluje se celé skupině bez posuzování jednotlivých žádostí o azyl.</span> <span id="temporary-others"></span> <a href="https://ec.europa.eu/eurostat/databrowser/view/migr_asytpsm/default/table?lang=en">Eurostat · migr_asytpsm ↗</a></small>
+          </article>
+        </div>
       </div>
-      <aside class="migration-ledger" aria-label="Datový přehled">
-        <span data-migration-copy="dataset">Nejnovější úplný součet EU-27</span>
-        <strong id="hero-year">2024</strong>
-        <dl>
-          <div><dt data-migration-copy="arrivals">Přistěhování</dt><dd id="hero-immigration">—</dd></div>
-          <div><dt data-migration-copy="departures">Vystěhování</dt><dd id="hero-emigration">—</dd></div>
-          <div><dt data-migration-copy="balance">Saldo</dt><dd id="hero-net">—</dd></div>
-          <div><dt data-migration-copy="coverage">Pokrytí</dt><dd>27 / 27</dd></div>
-        </dl>
-        <small data-migration-copy="heroNote">Počet migračních událostí; předběžné a odhadované hodnoty zůstávají označené.</small>
-      </aside>
+      <p class="migration-lead" data-migration-copy="countsOverlap">Počty se překrývají, proto je nelze sčítat. Kdo získal ochranu, může být zároveň mezi příchozími i mezi obyvateli.</p>
     </section>
 
-    <nav class="deep-topic-rail migration-rail" aria-label="Migration sections" data-sticky-filter="#migration-country" data-sticky-filter-kind="country">
-      <a href="#map" data-migration-copy="navMap">Mapa</a>
-      <a href="#trend" data-migration-copy="navTrend">Vývoj</a>
-      <a href="#protection" data-migration-copy="navProtection">Ochrana</a>
-      <a href="#ranking" data-migration-copy="navRanking">Srovnání</a>
-      <a href="#atlas" data-migration-copy="navAtlas">Atlas zemí</a>
-      <a href="#method" data-migration-copy="navMethod">Metodika</a>
-    </nav>
-
-    <section class="migration-definition-strip" aria-label="Definitions">
-      <article><b data-migration-copy="arrivalLabel">PŘISTĚHOVÁNÍ</b><p data-migration-copy="arrivalDefinition">Nové obvyklé bydliště alespoň na 12 měsíců.</p></article>
-      <article><b data-migration-copy="departureLabel">VYSTĚHOVÁNÍ</b><p data-migration-copy="departureDefinition">Ukončení obvyklého bydliště alespoň na 12 měsíců.</p></article>
-      <article><b data-migration-copy="netLabel">SALDO</b><p data-migration-copy="netDefinition">Přistěhování minus vystěhování; ne totéž co statisticky dopočtená čistá migrace.</p></article>
-    </section>
-
-    <section class="migration-section migration-map-section" id="map">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="mapKicker">Mapa Evropy / 33 zemí</span><h2 data-migration-copy="mapTitle">Intenzita migrace podle zemí</h2></div><p data-migration-copy="mapIntro">Mapa přepočítává migrační toky na 1 000 obyvatel, aby malé a velké státy šlo číst na stejné stupnici.</p></div>
+    <section class="migration-section" id="map">
+      <h2 id="migration-map-title" data-migration-copy="mapTitle">Příchody minus odchody podle zemí, 2024</h2>
+      <p class="migration-lead" data-migration-copy="mapLead">Barva ukazuje počet na 1 000 obyvatel, aby šly porovnat malé i velké země. Kliknutím na zemi otevřete její čísla na celé stránce.</p>
       <div class="migration-controls">
-        <label><span data-migration-copy="year">Rok</span><output id="migration-year-output" for="migration-year">2024</output><input id="migration-year" type="range" min="2000" max="2024" value="2024" step="1"></label>
-        <fieldset><legend data-migration-copy="metric">Ukazatel</legend><button type="button" data-map-metric="immigration" data-migration-copy="arrivals">Přistěhování</button><button type="button" data-map-metric="emigration" data-migration-copy="departures">Vystěhování</button><button type="button" class="active" data-map-metric="net" data-migration-copy="balance">Saldo</button></fieldset>
+        <fieldset><legend data-migration-copy="metric">Ukazatel</legend><button type="button" class="active" data-map-metric="net" aria-pressed="true" data-migration-copy="balance">Saldo</button><button type="button" data-map-metric="immigration" aria-pressed="false" data-migration-copy="arrivals">Příchody</button><button type="button" data-map-metric="emigration" aria-pressed="false" data-migration-copy="departures">Odchody</button></fieldset>
+        <p id="ranking-coverage"></p>
       </div>
       <div class="migration-map-layout">
-        <figure class="migration-map-figure"><div id="migration-map" aria-live="polite"></div><figcaption><span id="map-scale-low">—</span><i></i><span id="map-scale-high">—</span><small data-migration-copy="perThousand">na 1 000 obyvatel</small></figcaption><p class="migration-source" data-migration-copy="mapSource">Zdroj: Eurostat migr_imm8, migr_emi2 a demo_gind.</p></figure>
-        <aside class="migration-map-readout" id="migration-map-readout" aria-live="polite"></aside>
+        <figure class="migration-map-figure">
+          <div id="migration-map"></div>
+          <figcaption><span id="map-scale-low">—</span><i></i><span id="map-scale-high">—</span><small data-migration-copy="mapUnit">barva: na 1 000 obyvatel</small></figcaption>
+          <div class="migration-map-readout" id="migration-map-readout" aria-live="polite"></div>
+        </figure>
+        <div id="migration-ranking" class="migration-ranking"></div>
       </div>
+      <div class="migration-table-tools"><details class="migration-table">
+        <summary data-migration-copy="tableOpen">Zobrazit všech 33 zemí v tabulce</summary>
+        <div class="migration-table-wrap" tabindex="0" role="region" aria-label="European migration table"><table><thead><tr><th data-migration-copy="country">Země</th><th data-migration-copy="arrivals">Příchody</th><th data-migration-copy="departures">Odchody</th><th data-migration-copy="balance">Saldo</th><th data-migration-copy="netRate">Saldo / 1 000</th><th data-migration-copy="quality">Poznámka Eurostatu</th></tr></thead><tbody id="migration-table-body"></tbody></table></div>
+      </details><button type="button" id="migration-csv" data-migration-copy="csv">Stáhnout všechny země a roky (CSV)</button></div>
+      <p class="migration-source" id="ranking-note"></p>
     </section>
 
     <section class="migration-section migration-trend-section" id="trend">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="trendKicker">Vývoj v čase</span><h2 data-migration-copy="trendTitle">Přistěhování, vystěhování a saldo</h2></div><p data-migration-copy="trendIntro">Stejné saldo může vzniknout z malých i velmi velkých protisměrných toků. Proto zobrazujeme obě strany vedle výsledku.</p></div>
-      <div class="migration-trend-controls">
-        <label><span data-migration-copy="country">Země</span><select id="migration-country"></select></label>
-        <fieldset><legend data-migration-copy="unit">Jednotka</legend><button type="button" class="active" data-unit="absolute" data-migration-copy="people">Osoby</button><button type="button" data-unit="rate" data-migration-copy="perThousand">Na 1 000 obyvatel</button></fieldset>
-      </div>
+      <h2 id="migration-trend-title" data-migration-copy="trendTitle">Příchody a odchody od roku 2013</h2>
+      <p class="migration-lead" data-migration-copy="trendLead">Černá čára jsou lidé, kteří se přistěhovali, šedá ti, kteří se vystěhovali. Sloupce ukazují rozdíl. Přesná čísla se objeví po najetí nebo klepnutí na rok.</p>
       <figure class="migration-line-figure">
-        <div class="migration-legend"><span><i class="immigration"></i><b data-migration-copy="arrivals">Přistěhování</b></span><span><i class="emigration"></i><b data-migration-copy="departures">Vystěhování</b></span><span><i class="net"></i><b data-migration-copy="balance">Saldo</b></span></div>
         <div id="migration-line-chart"></div>
         <div id="migration-line-detail" class="migration-line-detail" aria-live="polite"></div>
-        <p class="migration-source" data-migration-copy="trendSource">Roční migrační události. Mezery znamenají chybějící data, nikoli nulu.</p>
+        <p class="migration-source" id="migration-trend-quality"></p>
+        <p class="migration-source" data-migration-copy="trendSource">Mezery znamenají chybějící data, ne nulu. Zdroj: Eurostat migr_imm8, migr_emi2.</p>
       </figure>
     </section>
 
     <section class="migration-section migration-protection-section" id="protection">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="protectionKicker">Azyl a ochrana</span><h2 data-migration-copy="protectionTitle">Udělená ochrana podle právního statusu</h2></div><p data-migration-copy="protectionIntro">Počet osob s kladným rozhodnutím v prvním stupni nebo po odvolání. Jde o rozhodnutí vydaná v daném roce, nikoli o počet lidí žijících v zemi se statusem ochrany.</p></div>
-      <div class="migration-protection-overview">
-        <aside class="migration-protection-total">
-          <span data-migration-copy="protectionLatest">Nejnovější úplný rok</span>
-          <strong id="protection-total">—</strong>
-          <p><b id="protection-year">2025</b> · <span id="protection-country-name">EU-27</span></p>
-        </aside>
-        <div class="migration-protection-types" id="protection-types" aria-live="polite"></div>
-      </div>
+      <h2 data-migration-copy="protectionTitle">Kolik lidí získalo azyl nebo jinou ochranu</h2>
+      <p class="migration-lead" data-migration-copy="protectionLead">Žádost o azyl může skončit třemi druhy ochrany. Sloupce počítají lidi, jejichž žádost v daném roce uspěla. Zamítnuté žádosti v grafu nejsou. Přesná čísla roku se objeví po najetí nebo klepnutí na sloupec.</p>
       <figure class="migration-protection-figure">
-        <div class="migration-protection-chart-head"><h3 data-migration-copy="protectionTrend">Vývoj kladných rozhodnutí</h3><div class="migration-protection-legend"><span><i class="refugee"></i><b data-migration-copy="refugeeStatus">Status uprchlíka</b></span><span><i class="subsidiary"></i><b data-migration-copy="subsidiaryStatus">Doplňková ochrana</b></span><span><i class="humanitarian"></i><b data-migration-copy="humanitarianStatus">Humanitární status</b></span></div></div>
+        <h3 data-migration-copy="protectionTrend">Lidé, jejichž žádost uspěla, podle druhu ochrany</h3>
+        <div class="migration-protection-types" id="protection-types" aria-live="polite"></div>
         <div id="migration-protection-chart"></div>
-        <p class="migration-source"><span data-migration-copy="protectionSource">Zdroj: Eurostat migr_asydcfsta a migr_asydcfina. První a konečná kladná rozhodnutí jsou sečtena; dočasná ochrana není zahrnuta.</span> <a id="source-protection-first" target="_blank" rel="noreferrer" data-migration-copy="openProtection">Otevřít data ↗</a></p>
+        <p class="migration-source"><span data-migration-copy="protectionSource">Kladná rozhodnutí v prvním stupni a po odvolání, bez dočasné ochrany. Zdroj: Eurostat migr_asydcfsta a migr_asydcfina.</span> <a id="source-protection-first" target="_blank" rel="noreferrer" data-migration-copy="openProtection">Otevřít data ↗</a></p>
       </figure>
-      <p id="temporary-protection"><span data-report-lang="cs"><strong>Dočasná ochrana k 30. září 2026.</strong> V EU mělo tento status 4,37 milionu občanů zemí mimo EU, kteří uprchli z Ukrajiny. V Německu jich bylo 1 300 070, v Polsku 858 545 a v Česku 391 720. Jde o stav ke konci měsíce. Graf výše počítá kladná rozhodnutí o azylu a dalších formách ochrany za celý rok.</span><span data-report-lang="en"><strong>Temporary protection on 30 September 2026.</strong> In the EU, 4.37 million non-EU citizens who fled Ukraine held this status. Germany hosted 1,300,070, Poland 858,545 and Czechia 391,720. This is a month-end count. The chart above counts positive asylum and other protection decisions over each year.</span> <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261110-1">Eurostat · migr_asytpsm ↗</a></p>
-    </section>
-
-    <section class="migration-section migration-ranking-section" id="ranking">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="rankingKicker">Srovnání zemí</span><h2 data-migration-copy="rankingTitle">Absolutní počty a přepočet na obyvatele</h2></div><p data-migration-copy="rankingIntro">Přepínač odděluje absolutní počet lidí od intenzity vzhledem k velikosti populace.</p></div>
-      <div class="ranking-toolbar"><fieldset><legend data-migration-copy="rankingMeasure">Zobrazení</legend><button type="button" class="active" data-ranking-unit="rate" data-migration-copy="perThousand">Na 1 000 obyvatel</button><button type="button" data-ranking-unit="absolute" data-migration-copy="people">Osoby</button></fieldset><p id="ranking-coverage"></p></div>
-      <div id="migration-ranking" class="migration-ranking"></div>
-    </section>
-
-    <section class="migration-section migration-atlas-section" id="atlas">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="atlasKicker">Atlas Evropy</span><h2 data-migration-copy="atlasTitle">Všech 33 zemí ve zvoleném roce</h2></div><p data-migration-copy="atlasIntro">Tabulka používá rok zvolený na mapě; chybějící nebo označené hodnoty nechává viditelné.</p></div>
-      <div class="migration-table-wrap" tabindex="0" role="region" aria-label="European migration table"><table><thead><tr><th data-migration-copy="country">Země</th><th data-migration-copy="arrivals">Přistěhování</th><th data-migration-copy="departures">Vystěhování</th><th data-migration-copy="balance">Saldo</th><th data-migration-copy="netRate">Saldo / 1 000</th><th data-migration-copy="quality">Kvalita</th></tr></thead><tbody id="migration-table-body"></tbody></table></div>
     </section>
 
     <section class="migration-section migration-method-section" id="method">
-      <div class="migration-heading"><div><span class="kicker" data-migration-copy="methodKicker">Jak data číst</span><h2 data-migration-copy="methodTitle">Co přesně čísla měří</h2></div><p data-migration-copy="methodIntro">Jedna osoba může během delšího období vytvořit více migračních událostí. Migrační toky v první části neříkají státní občanství, důvod přesunu ani právní status; modul ochrany proto stojí samostatně.</p></div>
+      <h2 data-migration-copy="methodTitle">Co přesně čísla měří</h2>
       <div class="migration-method-grid">
-        <article><b>01</b><h3 data-migration-copy="methodFlowTitle">Událost</h3><p data-migration-copy="methodFlow">Roční počet přistěhování a vystěhování podle obvyklého bydliště a dvanáctiměsíčního pravidla.</p></article>
-        <article><b>02</b><h3 data-migration-copy="methodAggregateTitle">Součet EU</h3><p data-migration-copy="methodAggregate">Pohyb mezi dvěma státy EU vstupuje do přistěhování jedné země a vystěhování druhé. Součet není počet překročení vnější hranice.</p></article>
-        <article><b>03</b><h3 data-migration-copy="methodRateTitle">Intenzita</h3><p data-migration-copy="methodRate">Sazba dělí tok průměrnou roční populací z demo_gind a násobí jej 1 000.</p></article>
-        <article><b>04</b><h3 data-migration-copy="methodQualityTitle">Revize</h3><p data-migration-copy="methodQuality">Eurostat označuje zlomy, odhady, předběžná čísla a hodnoty s metodickou poznámkou. Zdroj se může revidovat.</p></article>
+        <article><h3 data-migration-copy="methodFlowTitle">Příchody a odchody</h3><p data-migration-copy="methodFlow">Příchod znamená, že si člověk v zemi zřídí obvyklé bydliště nejméně na 12 měsíců, skutečně nebo podle záměru. Odchod je opak. Norsko počítá od 6 měsíců, Finsko a Švédsko používají jinou hranici u části odchodů. Jeden člověk se může za roky započítat vícekrát.</p></article>
+        <article><h3 data-migration-copy="methodNetTitle">Saldo</h3><p data-migration-copy="methodNet">Příchody minus odchody. Může se lišit od čisté migrace dopočtené ze změny počtu obyvatel. Nevypovídá o občanství ani o důvodu přesunu.</p></article>
+        <article><h3 data-migration-copy="methodAggregateTitle">Součet EU</h3><p data-migration-copy="methodAggregate">Přesun mezi dvěma státy EU je příchodem do jedné země a odchodem z druhé. V saldu EU by se měl vyrušit, evidence obou zemí se ale neshodují úplně. Nejde o počet překročení vnější hranice.</p></article>
+        <article><h3 data-migration-copy="methodRateTitle">Na 1 000 obyvatel</h3><p data-migration-copy="methodRate">Příchody, odchody nebo saldo dělené průměrnou roční populací z demo_gind a násobené 1 000.</p><p data-migration-copy="methodPer">U ochrany dělíme počet lidí průměrným počtem obyvatel ve stejném roce, u novějších let posledním dostupným rokem. Je to náš výpočet.</p></article>
+        <article><h3 data-migration-copy="methodProtectionTitle">Uprchlíci v číslech o příchodech</h3><p data-migration-copy="methodProtection">Lidi z Ukrajiny s dočasnou ochranou započítávají mezi příchody všechny země EU kromě Polska a Slovenska, Finsko jen zčásti. Slovensko vynechává i ostatní uprchlíky. Žadatele o azyl nezapočítává 12 zemí EU, mimo jiné Česko, Polsko, Maďarsko a Švédsko.</p></article>
+        <article><h3 data-migration-copy="methodSplitTitle">Odkud lidé přicházejí</h3><p data-migration-copy="methodSplit">Rozdělení příchodů do EU za rok 2024 podle předchozího bydliště je z tabulky migr_imm5prv (vydání z 28. 11. 2026) a součtem odpovídá 5,68 milionu na této stránce. Údaj o občanech vlastní země (1 079 995) je z migr_imm1ctz, kde je celkový součet po zpřesnění 5,89 milionu. Počty obyvatel s cizím občanstvím jsou z migr_pop1ctz.</p></article>
+        <article><h3 data-migration-copy="methodQualityTitle">Revize</h3><p data-migration-copy="methodQuality">Eurostat označuje zlomy v řadě, odhady, předběžná čísla a hodnoty s metodickou poznámkou. Údaje může zpětně upravit.</p></article>
       </div>
       <div class="migration-source-links"><a id="source-immigration" target="_blank" rel="noreferrer" data-migration-copy="openImmigration">Otevřít přistěhování v Eurostatu ↗</a><a id="source-emigration" target="_blank" rel="noreferrer" data-migration-copy="openEmigration">Otevřít vystěhování v Eurostatu ↗</a><a id="source-protection-final" target="_blank" rel="noreferrer" data-migration-copy="openProtectionFinal">Konečná rozhodnutí o ochraně ↗</a><a id="source-metadata" target="_blank" rel="noreferrer" data-migration-copy="openMetadata">Metodika Eurostatu ↗</a></div>
     </section>
   </main>
-  <footer><div><span>Public Spending Data</span><small data-migration-copy="footer">European migration · Eurostat</small></div><a href="#top">↑</a></footer>
+  <footer><div><span>Public Spending Data</span><small data-migration-copy="footer">Evropská migrace · Eurostat</small></div><a href="#top">↑</a></footer>
   <noscript>This page needs JavaScript to load the EU migration dataset.</noscript>
 </body>
 </html>

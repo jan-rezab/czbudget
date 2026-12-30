@@ -97,8 +97,7 @@
       "routes": [
         "/chart-explorer.html",
         "/explore/trade/",
-        "/explore/government-finances/",
-        "/deep-dives/trade/"
+        "/explore/government-finances/"
       ],
       "change_paths": [
         "chart-explorer.js",
@@ -147,9 +146,16 @@
     {
       "id": "english-council-spending",
       "adapter": "uk-councils.js",
-      "families": ["bar","line"],
-      "tests": ["tests/browser/england-councils.spec.mjs"],
-      "routes": ["/municipalities/england/"],
+      "families": [
+        "bar",
+        "line"
+      ],
+      "tests": [
+        "tests/browser/england-councils.spec.mjs"
+      ],
+      "routes": [
+        "/municipalities/england/"
+      ],
       "change_paths": [
         "uk-councils.js",
         "uk-councils.css",
@@ -197,7 +203,8 @@
       "id": "ageing-index",
       "adapter": "ageing-bill.js",
       "families": [
-        "line"
+        "line",
+        "bar"
       ],
       "tests": [
         "tests/browser/shared-charts.spec.mjs"
@@ -214,10 +221,12 @@
       "id": "automotive-trends",
       "adapter": "automotive-deep-dive.js",
       "families": [
-        "line"
+        "line",
+        "bar"
       ],
       "tests": [
-        "tests/browser/shared-charts.spec.mjs"
+        "tests/browser/shared-charts.spec.mjs",
+        "tests/browser/automotive.spec.mjs"
       ],
       "routes": [
         "/deep-dives/automotive/"
@@ -242,6 +251,30 @@
       "change_paths": [
         "country-health-performance.js",
         "country.html"
+      ]
+    },
+    {
+      "id": "health-opening",
+      "adapter": "health-opening.js",
+      "families": [
+        "scatter"
+      ],
+      "tests": [
+        "tests/browser/health-opening.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/health/"
+      ],
+      "change_paths": [
+        "health-opening.js",
+        "health-opening.css",
+        "health-spending.js",
+        "health-insights.js",
+        "health-performance.js",
+        "lib/health-opening-model.js",
+        "deep-dives/health/index.html",
+        "tests/browser/health-opening.spec.mjs",
+        "tests/unit/health-opening-model.spec.mjs"
       ]
     },
     {
@@ -286,24 +319,28 @@
       "id": "economy-trends",
       "adapter": "economy-deep-dive.js",
       "families": [
-        "line"
+        "line",
+        "column"
       ],
       "tests": [
-        "tests/browser/shared-charts.spec.mjs"
+        "tests/browser/economy-report.spec.mjs"
       ],
       "routes": [
         "/deep-dives/economy/"
       ],
       "change_paths": [
         "economy-deep-dive.js",
-        "deep-dives/economy/index.html"
+        "economy-deep-dive.css",
+        "deep-dives/economy/index.html",
+        "tests/browser/economy-report.spec.mjs",
+        "tests/fixtures/economy-report.mjs"
       ]
     },
     {
       "id": "energy-trade-history",
       "adapter": "energy-trade-deep-dive.js",
       "families": [
-        "column"
+        "line"
       ],
       "tests": [
         "tests/browser/energy-trade.spec.mjs"
@@ -330,14 +367,13 @@
       ],
       "routes": [
         "/countries/:country",
-        "/deep-dives/redistribution/",
-        "/deep-dives/tax-burden/"
+        "/deep-dives/redistribution/"
       ],
       "change_paths": [
         "oecd-charts.js",
+        "redistribution-report.js",
+        "redistribution-report.css",
         "deep-dives/redistribution/index.html",
-        "deep-dives/tax-burden/index.html",
-        "deep-dives/revenue/index.html",
         "country.html",
         "tests/browser/redistribution.spec.mjs"
       ]
@@ -409,7 +445,8 @@
       "id": "revenue-funding-flow",
       "adapter": "revenue-deep-dive.js",
       "families": [
-        "funding-flow"
+        "funding-flow",
+        "line"
       ],
       "tests": [
         "tests/browser/revenue-flows.spec.mjs"
@@ -541,6 +578,85 @@
         "tests/unit/municipal-comparison.spec.mjs",
         "tests/browser/municipal-comparison.spec.mjs"
       ]
+    },
+    {
+      "id": "education-money-flow",
+      "adapter": "education-deep-dive.js",
+      "families": [
+        "funding-flow"
+      ],
+      "tests": [
+        "tests/browser/education-capacity.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/education/"
+      ],
+      "change_paths": [
+        "education-deep-dive.js",
+        "education-deep-dive.css",
+        "deep-dives/education/index.html",
+        "tests/browser/education-capacity.spec.mjs"
+      ]
+    },
+    {
+      "id": "eu-budget-history",
+      "adapter": "eu-budget-deep-dive.js",
+      "families": [
+        "line"
+      ],
+      "tests": [
+        "tests/browser/eu-budget.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/eu-budget/"
+      ],
+      "change_paths": [
+        "eu-budget-deep-dive.js",
+        "eu-budget-deep-dive.css",
+        "deep-dives/eu-budget/index.html",
+        "tests/unit/eu-budget-export.spec.mjs",
+        "tests/browser/eu-budget.spec.mjs"
+      ]
+    },
+    {
+      "id": "industry-explorer",
+      "adapter": "industry-explorer.js",
+      "families": [
+        "line"
+      ],
+      "tests": [
+        "tests/browser/industry.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/industry/"
+      ],
+      "change_paths": [
+        "industry-explorer.js",
+        "industry-explorer.css",
+        "industry-compare-worker.js",
+        "deep-dives/industry/index.html",
+        "tests/browser/industry.spec.mjs",
+        "tests/fixtures/industry.mjs"
+      ]
+    },
+    {
+      "id": "transport-report",
+      "adapter": "transport-report.js",
+      "families": [
+        "column"
+      ],
+      "tests": [
+        "tests/browser/transport-report.spec.mjs"
+      ],
+      "routes": [
+        "/deep-dives/transportation/"
+      ],
+      "change_paths": [
+        "transport-report.js",
+        "transport-report.css",
+        "deep-dives/transportation/index.html",
+        "tests/browser/transport-report.spec.mjs"
+      ]
     }
   ],
   "legacy": {
@@ -549,7 +665,6 @@
     "classifications": {
       "automotive-deep-dive.js": "specialized-flow-plus-shared-line",
       "budget-planner.js": "specialized-treemap",
-      "capital-cities-deep-dive.js": "specialized-bubble",
       "compare-contract.js": "specialized-comparison",
       "country.js": "specialized-country-summary",
       "coverage-map.js": "specialized-map",
@@ -559,7 +674,6 @@
       "defense-deep-dive.js": "specialized-editorial",
       "digital-spillover.js": "specialized-network",
       "energy-trade-deep-dive.js": "specialized-map-plus-shared-column",
-      "eu-budget-deep-dive.js": "specialized-flow",
       "eu-capitals.js": "specialized-map",
       "european-politics.js": "specialized-editorial",
       "funding-deep-dive.js": "specialized-flow",
@@ -567,7 +681,7 @@
       "funding-systems.js": "specialized-network",
       "global-footer.js": "decorative-icon",
       "industrial-diagnostics.js": "specialized-diagnostic",
-      "industry-explorer.js": "specialized-treemap",
+      "industry-explorer.js": "specialized-ranking-plus-shared",
       "map-view.js": "specialized-map",
       "migration-deep-dive.js": "specialized-editorial",
       "money-flow.js": "specialized-flow",
@@ -577,7 +691,6 @@
       "oecd-charts.js": "specialized-scatter-plus-shared-line",
       "plzen-contract-timeline.js": "specialized-timeline",
       "public-employment.js": "specialized-editorial",
-      "revenue-deep-dive.js": "specialized-stability-plus-shared",
       "tax-detail-chart.js": "specialized-donut",
       "trade-deep-dive.js": "specialized-treemap-plus-line"
     }
@@ -665,8 +778,17 @@
       "trust-pages.css",
       "deficits-report.js",
       "deficits-report.css",
+      "redistribution-report.js",
+      "redistribution-report.css",
       "municipal-compare.js",
-      "municipal-compare.css"
+      "municipal-compare.css",
+      "industry-explorer.js",
+      "industry-explorer.css",
+      "industry-compare-worker.js",
+      "tax-burden.js",
+      "tax-burden.css",
+      "transport-report.js",
+      "transport-report.css"
     ]
   }
 }

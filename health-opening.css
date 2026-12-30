@@ -1,0 +1,180 @@
+/* First screen of the Health report: finding, country picker, chart, four figures. */
+.health-opening{padding:34px 5vw 38px;border-bottom:1px solid var(--line)}
+.health-opening-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:28px 5vw;align-items:end;margin-bottom:22px}
+.health-opening h1{max-width:900px;min-height:2.16em;margin:0;font:500 clamp(30px,3.1vw,44px)/1.08 Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+.health-opening h1[data-pending]{color:var(--muted)}
+.health-opening-picker label{display:grid;gap:7px;font:700 13px Arial,sans-serif}
+.health-opening-picker select{width:100%;padding:12px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:700 15px Arial,sans-serif}
+.health-opening-picker>a{display:inline-block;margin-top:9px;color:var(--ink);font:13px Arial,sans-serif;text-underline-offset:3px}
+.health-opening-figure{margin:0;padding:16px 18px 12px;border:1px solid var(--ink);background:#faf7ef}
+.health-opening-figure h2{margin:0 0 4px;font:700 15px/1.35 Arial,sans-serif;letter-spacing:0}
+.health-opening-figure .psd-shared-plot{border:0;padding:0}
+#health-opening-chart{min-height:390px}
+.health-opening-figure>p{margin:6px 0 0;color:#57594f;font:13px/1.5 Arial,sans-serif}
+.health-opening-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--ink);border-top:0;background:#faf7ef}
+.health-opening-facts[hidden]{display:none}
+.health-opening-facts article{padding:13px 18px 14px;box-shadow:-1px 0 0 var(--line)}
+.health-opening-facts span{display:block;font:700 13px/1.35 Arial,sans-serif}
+.health-opening-facts strong{display:block;margin:5px 0 4px;font:500 27px/1.1 Georgia,serif}
+.health-opening-facts small{display:block;color:#57594f;font:12px/1.4 Arial,sans-serif}
+@media(max-width:700px){
+  .health-opening{padding:22px 5vw 28px}
+  .health-opening-head{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
+  .health-opening h1{font-size:28px}
+  .health-opening-figure{padding:12px 8px}
+  #health-opening-chart{min-height:400px}
+  .health-opening-facts{grid-template-columns:1fr 1fr}
+  .health-opening-facts article{padding:11px 12px;box-shadow:-1px -1px 0 var(--line)}
+  .health-opening-facts strong{font-size:22px}
+}
+#health-opening-missing{margin:0 0 6px;color:var(--ink)}
+#health-opening-missing[hidden]{display:none}
+
+/* Below the first screen: the same paper, ink and green as above, one heading per section, plain text sizes. */
+.deep-health-page .deep-topic-rail a[hidden]{display:none}
+.deep-health-page .country-section{padding:52px 5vw 56px;background:#f4f0e6}
+.deep-health-page .country-section[hidden]{display:none}
+.deep-health-page #health-performance,.deep-health-page #hospital-benchmark{background:#ece7da}
+.deep-health-page .country-section{scroll-margin-top:112px}
+.deep-health-page .detail-heading{display:block;margin-bottom:24px}
+.deep-health-page .detail-heading h2{max-width:900px;margin:0;color:var(--ink);font:500 clamp(29px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.025em}
+.deep-health-page .detail-heading p{max-width:820px;margin:12px 0 0;color:#3f433d;font:16px/1.55 Arial,sans-serif}
+.deep-health-page .health-note{max-width:980px;margin:16px 0 0;color:#57594f;font:13px/1.55 Arial,sans-serif}
+.deep-health-page .health-note a{color:var(--ink)}
+.deep-health-page h3{margin:0;font:700 17px/1.3 Arial,sans-serif;letter-spacing:0}
+.deep-health-page .health-insight-summary{display:block;max-width:980px;margin:0 0 22px;padding:0;border:0;background:none;color:var(--ink);font:18px/1.55 Georgia,serif}
+.deep-health-page .function-kpis,.deep-health-page .health-performance-kpis,.deep-health-page .country-health-kpis{margin:0 0 22px;border:1px solid var(--ink);background:var(--line)}
+.deep-health-page .function-kpis article,.deep-health-page .health-performance-kpis article,.deep-health-page .country-health-kpis article,.deep-health-page .hospital-system-facts article{min-height:0;padding:14px 18px;background:#faf7ef}
+.deep-health-page .function-kpis span,.deep-health-page .health-performance-kpis span,.deep-health-page .country-health-kpis span,.deep-health-page .hospital-system-facts span{min-height:0;color:var(--ink);font:700 13px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .function-kpis small,.deep-health-page .health-performance-kpis small,.deep-health-page .country-health-kpis small,.deep-health-page .hospital-system-facts small{color:#57594f;font:12px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .function-kpis article strong,.deep-health-page .health-performance-kpis strong,.deep-health-page .country-health-kpis strong,.deep-health-page .hospital-system-facts strong{margin:6px 0 4px;color:var(--ink);font:500 27px/1.1 Georgia,serif;letter-spacing:-.02em}
+
+.health-warning{max-width:980px;margin:0 0 22px;padding:2px 0 2px 14px;border-left:3px solid #a8b63f;font:15px/1.5 Arial,sans-serif}
+.health-two-counts{margin:0 0 22px;padding:18px 20px;border:1px solid var(--ink);background:#faf7ef}
+.health-two-counts>p{max-width:900px;margin:8px 0 0;font:15px/1.5 Arial,sans-serif}
+.health-two-counts ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 30px;margin:18px 0 0;padding:0;list-style:none}
+.health-two-counts li div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:700 14px/1.3 Arial,sans-serif}
+.health-two-counts li strong{font:500 27px/1 Georgia,serif}
+.health-two-counts li i{display:block;height:10px;margin:8px 0;background:#e4dfd2}
+.health-two-counts li b{display:block;height:100%;background:#171918}
+.health-two-counts li:first-child b{background:var(--acid)}
+.health-two-counts li p{margin:0;color:#57594f;font:13px/1.5 Arial,sans-serif}
+.health-two-counts .health-two-counts-source{color:#57594f;font-size:13px}
+.health-two-counts a{color:var(--ink)}
+
+.deep-health-page .function-grid>article{border-color:var(--ink);background:#faf7ef}
+.deep-health-page .function-grid article>header{min-height:0;padding:14px 18px}
+.deep-health-page .function-grid header h3{font-size:15px}
+.deep-health-page .function-kpis article:last-child strong{font-size:27px}
+.deep-health-page .function-bar-column{grid-template-rows:22px minmax(0,1fr) 20px}
+.deep-health-page .function-bar-column i{background:#8b8d83}
+.deep-health-page .function-bar-column:last-child i{background:var(--acid)}
+.deep-health-page .function-bar-value{display:block;overflow:visible;color:var(--ink);font:700 12px/1.3 Arial,sans-serif}
+.deep-health-page .function-bar-column b{font:12px/1.3 Arial,sans-serif}
+.deep-health-page .function-ranking table{min-width:0}
+.deep-health-page .function-ranking thead{background:#e9e4d6}
+.deep-health-page .function-ranking th{color:var(--ink);font:700 12px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .function-ranking td{font:14px/1.35 Arial,sans-serif}
+.deep-health-page .function-ranking td small{display:block;color:#57594f;font:12px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .function-ranking tr.selected td{background:#e6e9c9}
+.deep-health-page .function-method,.deep-health-page .health-performance-sources,.deep-health-page .health-scorecard{margin-top:18px;padding:14px 18px;border:1px solid var(--line);background:#faf7ef}
+.deep-health-page .health-scorecard{border-color:var(--ink)}
+.deep-health-page details>summary{cursor:pointer;font:700 15px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page details p{max-width:900px;color:#57594f;font:14px/1.55 Arial,sans-serif}
+.deep-health-page details div a{color:var(--ink);font:13px/1.5 Arial,sans-serif;letter-spacing:0;text-decoration:underline;text-transform:none}
+
+.deep-health-page .health-insight-grid{gap:14px}
+.deep-health-page .health-insight-grid>article{min-height:0;padding:16px 20px 18px;box-shadow:none}
+.deep-health-page .health-insight-grid header{padding-bottom:0;border:0}
+.deep-health-page .health-insight-metric{margin-top:16px}
+.deep-health-page .health-insight-metric span{max-width:68%;color:var(--ink);font:14px/1.35 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-insight-metric small{color:#57594f;font:13px/1.4 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-insight-track{position:relative;height:10px;background:#e4dfd2}
+.deep-health-page .health-insight-track i{background:var(--acid)}
+.deep-health-page .health-insight-track b{position:absolute;top:-4px;width:3px;height:18px;margin-left:-1.5px;background:#171918}
+.health-lower-figure{margin:26px 0 0}
+.health-lower-figure>p{max-width:980px;margin:6px 0 10px}
+.health-lower-figure>[data-health-chart]{min-height:420px}
+.health-lower-figure .psd-shared-plot{padding:0;border:0}
+
+.deep-health-page .health-performance-compare{box-shadow:none}
+.deep-health-page .health-performance-compare>header{display:block;padding:18px 20px 14px;border:0}
+.deep-health-page .health-performance-compare>header p{margin-top:6px;font:14px/1.5 Arial,sans-serif}
+.deep-health-page .health-performance-modes{flex-wrap:wrap;gap:8px;overflow:visible;padding:0 20px 14px;background:none}
+.deep-health-page .health-performance-modes button{min-height:40px;padding:8px 13px;border:1px solid var(--ink);background:#faf7ef;color:var(--ink);font:700 13px/1.25 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-performance-modes button[aria-pressed=true]{background:#171918;color:#fff}
+.deep-health-page .health-performance-ranking{padding:14px 20px 20px}
+.deep-health-page .health-performance-ranking p{color:#57594f;font:14px/1.5 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-performance-ranking .health-ranking-note{margin:0 0 8px}
+.deep-health-page .health-performance-ranking button{min-height:40px;grid-template-columns:minmax(150px,.6fr) minmax(140px,2fr) 170px 40px}
+.deep-health-page .health-performance-ranking button>span{font-size:14px}
+.deep-health-page .health-performance-ranking button>strong{font:700 13px/1.3 Arial,sans-serif}
+.deep-health-page .health-performance-ranking button>small{font:12px/1.3 Arial,sans-serif}
+.deep-health-page .health-performance-ranking button.selected>small{color:#d6d7d0}
+.deep-health-page .health-performance-ranking .health-peer-more button{display:inline-block;width:auto;font:700 13px Arial,sans-serif}
+
+.deep-health-page .health-outcome-layout{margin-top:26px;border:0;background:none;box-shadow:none;gap:0}
+.deep-health-page .health-outcome-layout .health-lower-figure{margin:0;min-width:0}
+.deep-health-page .health-outcome-layout>aside{border:1px solid var(--ink);border-left:0;background:#faf7ef;color:var(--ink);padding:18px 20px}
+.deep-health-page .health-outcome-layout>aside h3{margin-bottom:12px}
+.deep-health-page .health-outcome-layout>aside>div{border-color:var(--line)}
+.deep-health-page .health-outcome-layout>aside div span{color:var(--ink);font:14px/1.35 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-outcome-layout>aside div b{font:700 14px/1.35 Arial,sans-serif;text-align:right}
+.deep-health-page .health-outcome-layout>aside div small{grid-column:1/-1;color:#57594f;font:12px/1.35 Arial,sans-serif}
+.deep-health-page .health-scorecard-table{margin-top:12px}
+.deep-health-page .health-scorecard-table th{font:700 12px/1.3 Arial,sans-serif;text-transform:none}
+.deep-health-page .health-scorecard-table td{padding:9px 13px;font:700 13px/1.3 Arial,sans-serif}
+.deep-health-page .health-scorecard-table td small{font:12px/1.3 Arial,sans-serif}
+.deep-health-page .health-scorecard-table tr.selected td{top:52px}
+
+.deep-health-page .country-health-architecture{grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;margin-bottom:22px;padding:14px 18px;border:1px solid var(--line)}
+.deep-health-page .country-health-architecture>span{grid-column:1/-1;font:700 14px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .country-health-architecture a,.deep-health-page .country-health-sources a{color:var(--ink);font:13px/1.5 Arial,sans-serif;text-decoration:underline;text-transform:none}
+.deep-health-page .country-health-mode button{font:700 14px Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .country-health-mode button[aria-selected=true]{background:#171918;color:#fff}
+.deep-health-page .country-health-flow{box-shadow:none}
+.deep-health-page .country-health-flow-row:after{height:8px;background:var(--acid)}
+.deep-health-page .country-health-flow-row input{font:700 16px Arial,sans-serif}
+.deep-health-page .country-health-pool{min-height:0;background:#faf7ef;color:var(--ink)}
+.deep-health-page .country-health-pool span{color:#57594f;font:700 13px/1.5 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .country-health-pool strong{margin:10px 0;color:var(--ink);font-size:44px}
+.deep-health-page .country-health-pool b{border-color:var(--line);font:700 13px Arial,sans-serif;text-transform:none}
+.deep-health-page .country-health-pool b.balanced{color:var(--ink)}.deep-health-page .country-health-pool b.over{color:#b3382c}.deep-health-page .country-health-pool b.under{color:#7a5c00}
+.deep-health-page .country-health-flow-footer{font:13px/1.5 Arial,sans-serif}
+.deep-health-page .country-health-flow-footer button{min-height:40px;font:700 13px Arial,sans-serif;text-transform:none}
+
+.deep-health-page .country-hospital-controls label>span,.deep-health-page .country-hospital-controls label b{color:var(--ink);font:700 14px Arial,sans-serif;letter-spacing:0;text-transform:none}
+.deep-health-page .country-hospital-profile{box-shadow:none}
+.deep-health-page .hospital-benchmark-result{min-height:0;padding:24px;background:#171918}
+.deep-health-page .hospital-benchmark-result span,.deep-health-page .hospital-benchmark-result small{font:700 14px/1.4 Arial,sans-serif;text-transform:none}
+.deep-health-page .hospital-benchmark-result strong{margin:12px 0;font-size:clamp(34px,4vw,50px)}
+.deep-health-page .hospital-benchmark-scale{padding:20px 24px 24px;background:#faf7ef}
+.deep-health-page .hospital-benchmark-track{background:#e4dfd2}
+/* The scale runs from half to twice the average, so the average sits a third of the way along: its label starts there. */
+.deep-health-page .hospital-benchmark-scale>div:last-child{grid-template-columns:1fr 1fr;color:#57594f;font:13px/1.4 Arial,sans-serif;text-transform:none}
+.deep-health-page .hospital-benchmark-scale>div:last-child strong{grid-area:1/1/2/3;margin:0 0 8px 33.333%;text-align:left;font:700 14px/1.4 Arial,sans-serif}
+.deep-health-page .country-hospital-method{margin-top:16px;padding:0;border:0;background:none;color:#57594f;font:13px/1.55 Arial,sans-serif}
+
+@media(max-width:980px){.deep-health-page .health-outcome-layout>aside{border-left:1px solid var(--ink);border-top:0}}
+@media(max-width:700px){
+  .deep-health-page .country-section{padding:34px 5vw 38px}
+  .deep-health-page .health-insight-summary{font-size:17px}
+  .deep-health-page .function-kpis,.deep-health-page .health-performance-kpis,.deep-health-page .country-health-kpis,.deep-health-page .hospital-system-facts{grid-template-columns:1fr 1fr}
+  .deep-health-page .function-kpis article,.deep-health-page .health-performance-kpis article,.deep-health-page .country-health-kpis article,.deep-health-page .hospital-system-facts article{padding:11px 12px}
+  .deep-health-page .function-kpis article strong,.deep-health-page .health-performance-kpis strong,.deep-health-page .country-health-kpis strong,.deep-health-page .hospital-system-facts strong{font-size:22px}
+  .deep-health-page .function-kpis article:last-child strong{font-size:22px}
+  .deep-health-page .health-two-counts{padding:14px}
+  .deep-health-page .function-bars{padding:16px 8px 12px;gap:3px}
+  .deep-health-page .function-bar-value,.deep-health-page .function-bar-column b{font-size:11px;letter-spacing:-.02em}
+  .deep-health-page .function-ranking th,.deep-health-page .function-ranking td{padding:9px 8px}
+  .deep-health-page .health-insight-grid>article{padding:14px}
+  .health-lower-figure>[data-health-chart]{min-height:380px}
+  .deep-health-page .health-performance-modes{padding:0 12px 12px}
+  .deep-health-page .health-performance-ranking{padding:12px}
+  .deep-health-page .health-performance-ranking button{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 6px}
+  .deep-health-page .health-performance-ranking button>small{display:block}
+  .deep-health-page .health-performance-ranking button>i{grid-area:2/1/3/4}
+  .deep-health-page .country-health-architecture{grid-template-columns:1fr}
+  .deep-health-page .country-health-mode{grid-template-columns:1fr 1fr}
+  .deep-health-page .country-health-flow-row{grid-template-columns:minmax(0,1fr) auto}
+}

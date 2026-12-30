@@ -201,6 +201,21 @@ test('measured flow bands share an absolute scale across unequal sides and retai
   assert.equal(layout.sources[1].thickness,0);assert.equal(layout.sources[2].thickness,null);assert.equal(layout.sources[3].thickness,null);
   assert.equal(charts.flowBandLayout([{amount:0}],[{amount:null}]).scale,0);
 });
+test('staged flow draws every stage and band on one scale and reports missing amounts as missing',()=>{
+  const layout=charts.stagedFlowLayout([
+    {nodes:[{id:'payer',amount:80},{id:'rest',amount:20}]},
+    {nodes:[{id:'local',amount:100}]},
+    {nodes:[{id:'a',amount:82},{id:'b',amount:20},{id:'gap',amount:null}]}
+  ],[{from:'payer',to:'local',value:80},{from:'rest',to:'local',value:20},{from:'local',to:'a',value:82,fromValue:80},{from:'local',to:'b',value:20},{from:'local',to:'gap',value:null}]);
+  const node=id=>layout.nodes.find(n=>n.id===id),band=(from,to)=>layout.bands.find(b=>b.from.id===from&&b.to.id===to);
+  assert.equal(node('payer').thickness,4*node('rest').thickness);
+  assert.ok(Math.abs(node('local').thickness-node('payer').thickness-node('rest').thickness)<1e-9);
+  // A documented net/gross difference narrows the origin, never the recipient.
+  assert.ok(Math.abs(band('local','a').h1+band('local','b').h1-node('local').thickness)<1e-9);
+  assert.ok(Math.abs(band('local','a').h2-node('a').thickness)<1e-9);
+  assert.equal(node('gap').thickness,null);assert.equal(band('local','gap'),undefined);
+  assert.equal(charts.stagedFlowLayout([{nodes:[{id:'x',amount:null}]}],[]).scale,0);
+});
 test('floating column domains include opening levels and signed changes without substituting absent bases',()=>{
   const spec=charts.model({type:'column',baseKey:'start',rows:[{start:100,value:20},{start:120,value:-150},{start:null,value:9999}],fields:[{key:'value'}]});
   assert.ok(spec.axis.min<=-30&&spec.axis.max>=120);assert.ok(spec.axis.max<9999);
@@ -220,4 +235,24 @@ test('choropleth bins keep missing values apart from zero and respect thresholds
   const bins=[-.1,0,.1];
   assert.deepEqual([-.2,-.1,0,.05,.1,.5,0].map(value=>charts.choroplethBin(value,bins)),[0,1,2,2,3,3,2]);
   for(const value of [null,undefined,NaN,'0.1']) assert.equal(charts.choroplethBin(value,bins),'x');
+});
+
+test('diverging bars share one scale and keep names and values inside the width', () => {
+  const items = [{ value: 54, nameWidth: 40, valueWidth: 45 }, { value: -22, nameWidth: 90, valueWidth: 45 }, { value: 2, nameWidth: 130, valueWidth: 40 }];
+  for (const width of [300, 700, 1100]) {
+    const { zero, scale } = charts.divergingLayout(items, width);
+    assert.ok(scale > 0);
+    for (const { value, nameWidth, valueWidth } of items) {
+      const left = value < 0 ? Math.abs(value) * scale + valueWidth : nameWidth, right = value < 0 ? nameWidth : value * scale + valueWidth;
+      assert.ok(zero - left >= 0, 'left side fits'); assert.ok(zero + right <= width + 1e-6, 'right side fits');
+    }
+  }
+  assert.equal(charts.divergingLayout([], 300).scale, 0);
+});
+test('unit blocks draw whole units and one narrower remainder, never a block for zero', () => {
+  const blocks = charts.unitBlocks(-2.5e9, 1e9, 10e-9);
+  assert.equal(blocks.length, 3);
+  assert.deepEqual(blocks.map(block => block.width), [8, 8, 3]);
+  assert.equal(charts.unitBlocks(5e9, 1e9, 1e-9).length, 1, 'too narrow for blocks: one solid bar');
+  assert.deepEqual(charts.unitBlocks(0, 1e9, 10e-9), []);
 });

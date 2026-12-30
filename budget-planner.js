@@ -43,35 +43,92 @@ export function decodeScenario(value) {
   return result;
 }
 
-export function binaryTreemap(items, rectangle) {
+export const REVENUE_LIMIT = 400;
+
+// Residents on 31 December 2025, Czech Statistical Office.
+export const POPULATION = 10915839;
+
+// CZK bn, Chamber vote of 2 December 2026 (Act No. 295/2026).
+export const APPROVED_2027 = { revenue: 2198.649791455, expenditure: 2584.649791455, deficit: 386 };
+
+// CZK bn, annex 1 "Mandatorní výdaje" of the 2027 proposal; spending without EU funds.
+// A unit test checks every amount against data/czech-mf-budget-detail.v1.json.
+export const FIXED_2027 = {
+  total: 2470.362685512,
+  items: [
+    { key: "itemPensions", group: "law", amount: 758.783873534 },
+    { key: "itemBenefits", group: "law", amount: 239.460576565 },
+    { key: "itemDefence", group: "law", amount: 184.623824659 },
+    { key: "itemHealth", group: "law", amount: 175.67 },
+    { key: "itemDebt", group: "law", amount: 129.966880286 },
+    { key: "itemOtherLaw", group: "law", amount: 56.835065469 },
+    { key: "itemPay", group: "committed", amount: 369.368490262 },
+    { key: "itemEu", group: "committed", amount: 84.6493 },
+    { key: "itemSchools", group: "committed", amount: 18.915756181 },
+    { key: "itemOther", group: "other", amount: 452.088918556 },
+  ],
+};
+
+export function fixedShare(group) {
+  return FIXED_2027.items.reduce((sum, item) => sum + (item.group === group ? item.amount : 0), 0) / FIXED_2027.total;
+}
+
+export function perPerson(billions) {
+  return billions * 1e9 / POPULATION;
+}
+
+// A function can be cut to zero, or raised by its own size (at least CZK 50bn).
+export function clampAdjustment(amount, value) {
+  return Math.min(Math.max(50, amount), Math.max(-amount, Number(value) || 0));
+}
+
+export function clampRevenue(value) {
+  return Math.min(REVENUE_LIMIT, Math.max(-REVENUE_LIMIT, Number(value) || 0));
+}
+
+// One block = CZK 1bn. Blocks the scenario closes stay in place, so a change can be counted.
+export function deficitBlocks(proposal, deficit, limit = 800) {
+  const base = Math.round(proposal);
+  const current = Math.round(deficit);
+  const total = Math.max(base, current, base - Math.min(0, current));
+  const blocks = Array.from({ length: Math.min(total, limit) }, (_, index) => {
+    const position = index + 1;
+    if (position > base) return current < 0 ? "surplus" : "added";
+    return position <= current ? "borrowed" : "closed";
+  });
+  return { blocks, hidden: total - blocks.length };
+}
+
+// Order, splits and direction come from the proposal (`base`), so tiles resize but never swap places.
+export function binaryTreemap(items, rectangle, baseRectangle = rectangle) {
   const output = [];
-  const place = (nodes, rect) => {
+  const baseOf = (item) => Math.max(item.base ?? item.weight, 0.0001);
+  const weightOf = (item) => Math.max(item.weight, 0.0001);
+  const sum = (nodes, value) => nodes.reduce((total, item) => total + value(item), 0);
+  const divide = (rect, ratio, horizontal) => horizontal
+    ? [{ ...rect, w: rect.w * ratio }, { ...rect, x: rect.x + rect.w * ratio, w: rect.w * (1 - ratio) }]
+    : [{ ...rect, h: rect.h * ratio }, { ...rect, y: rect.y + rect.h * ratio, h: rect.h * (1 - ratio) }];
+  const place = (nodes, rect, baseRect) => {
     if (!nodes.length || rect.w <= 0 || rect.h <= 0) return;
-    if (nodes.length === 1) { output.push({ ...nodes[0], rect }); return; }
-    const total = nodes.reduce((sum, item) => sum + Math.max(item.weight, 0.0001), 0);
+    if (nodes.length === 1) { output.push({ ...nodes[0], rect, baseRect }); return; }
+    const total = sum(nodes, baseOf);
     let split = 1;
-    let running = Math.max(nodes[0].weight, 0.0001);
+    let running = baseOf(nodes[0]);
     let best = Math.abs(total / 2 - running);
     for (let index = 2; index < nodes.length; index += 1) {
-      running += Math.max(nodes[index - 1].weight, 0.0001);
+      running += baseOf(nodes[index - 1]);
       const distance = Math.abs(total / 2 - running);
       if (distance < best) { best = distance; split = index; }
     }
     const first = nodes.slice(0, split);
     const second = nodes.slice(split);
-    const firstWeight = first.reduce((sum, item) => sum + Math.max(item.weight, 0.0001), 0);
-    const ratio = firstWeight / total;
-    if (rect.w >= rect.h) {
-      const firstWidth = rect.w * ratio;
-      place(first, { x: rect.x, y: rect.y, w: firstWidth, h: rect.h });
-      place(second, { x: rect.x + firstWidth, y: rect.y, w: rect.w - firstWidth, h: rect.h });
-    } else {
-      const firstHeight = rect.h * ratio;
-      place(first, { x: rect.x, y: rect.y, w: rect.w, h: firstHeight });
-      place(second, { x: rect.x, y: rect.y + firstHeight, w: rect.w, h: rect.h - firstHeight });
-    }
+    const horizontal = baseRect.w >= baseRect.h;
+    const [firstRect, secondRect] = divide(rect, sum(first, weightOf) / sum(nodes, weightOf), horizontal);
+    const [firstBase, secondBase] = divide(baseRect, sum(first, baseOf) / total, horizontal);
+    place(first, firstRect, firstBase);
+    place(second, secondRect, secondBase);
   };
-  place([...items].sort((a, b) => b.weight - a.weight), rectangle);
+  place([...items].sort((a, b) => baseOf(b) - baseOf(a)), rectangle, baseRectangle);
   return output;
 }
 
@@ -80,22 +137,40 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
   const params = new URLSearchParams(location.search);
   const copy = {
     cs: {
-      eyebrow:"Report / Plánovač rozpočtu",titleLead:"Rozpočet není tabulka.",titleEm:"Je to rozhodnutí.",intro:"Projděte návrh státního rozpočtu na rok 2027, změňte jednotlivé oblasti a sledujte, co vaše volby udělají s celkovými výdaji a schodkem.",stageLabel:"Stav dokumentu",stageValue:"Návrh MF",published:"Publikováno",release:"Verze",stageWarning:"Není to schválený rozpočet. Vláda a Poslanecká sněmovna mohou částky změnit.",
-      snapshotNav:"Bilance",mapNav:"Kam peníze jdou",plannerNav:"Plánovač",impactNav:"Dopad",methodNav:"Metodika",snapshotKicker:"Oficiální návrh",snapshotTitle:"Výchozí bilance",snapshotIntro:"Příjmy a výdaje jsou hotovostní státní rozpočet. Schodek je jejich rozdíl; nejde o saldo celého sektoru vládních institucí.",proposal:"Návrh 2027",proposalNote:"Ministerstvo financí · zveřejněno 31. 8. 2026",futureStages:"Další fáze",futureNote:"Vláda · Poslanecká sněmovna · schválený zákon",revenue:"Příjmy",expenditure:"Výdaje",deficit:"Schodek",
-      mapKicker:"Odvětvové třídění",mapTitle:"Kam rozpočet míří",mapIntro:"Plocha dlaždice odpovídá částce. Barva ukazuje změnu proti schválenému rozpočtu 2026. Vyberte oblast a upravte ji v plánovači.",mapContext:"Výdaje podle funkce",lower:"Nižší",flat:"Beze změny",higher:"Vyšší",proposal2027:"Návrh 2027",share:"Podíl výdajů",yearChange:"Změna 2027/26",editSelection:"Upravit tuto oblast ↓",
-      plannerKicker:"Váš scénář",plannerTitle:"Změňte jednu věc. Uvidíte všechno.",plannerIntro:"Každá úprava se zapisuje pouze do jedné funkční oblasti. Souhrny se přepočítávají automaticky, takže stejná koruna nemůže být započtena dvakrát.",adjustment:"Úprava proti návrhu",exactAdjustment:"Přesná úprava v mld. Kč",billions:"mld. Kč",match2026:"Nastavit na úroveň 2026",clearItem:"Zrušit úpravu",liveIdentity:"Živá rozpočtová identita",scenarioResult:"Výsledek scénáře",revenueAssumption:"Úprava příjmového předpokladu",exactRevenue:"Přesná úprava příjmů",
-      impactKicker:"Co se změnilo",impactTitle:"Váš rozpočet vedle návrhu",impactIntro:"Černá značka ukazuje návrh ministerstva. Barevný pruh je váš scénář. Seznam pod grafem drží přesnou stopu všech zásahů.",changeLog:"Provedené změny",resetAll:"Obnovit návrh MF",copyScenario:"Kopírovat odkaz na scénář",downloadCsv:"Stáhnout CSV",showTable:"Zobrazit úplnou tabulku scénáře",function:"Funkce",yourScenario:"Váš scénář",difference:"Rozdíl",
-      methodKicker:"Jak plánovač počítá",methodTitle:"Jedna klasifikace. Žádné dvojí započtení.",methodIntro:"Plánovač mění oddíly odvětvového třídění státního rozpočtu. Kapitoly ministerstev a ekonomické druhy výdajů jsou jiné řezy stejných peněz, proto je v této verzi neupravujeme současně.",methodStageTitle:"Fáze rozpočtu",methodStageCopy:"Výchozím bodem je návrh Ministerstva financí z 31. srpna 2026, nikoli schválený zákon.",methodIdentityTitle:"Rozpočtová identita",methodIdentityCopy:"Příjmy minus výdaje se vždy rovnají saldu. Vyšší výdaj bez nového příjmu automaticky zvyšuje schodek.",methodScopeTitle:"Fiskální rozsah",methodScopeCopy:"Jde o hotovostní státní rozpočet. Poměr salda sektoru vládních institucí k HDP proto neodvozujeme prostým dělením.",source:"Zdroj",retrieved:"staženo 1. 9. 2026",
-      compared2026:"oproti schválenému rozpočtu 2026",editedAreas:"upravených oblastí",openPlanner:"Otevřít v plánovači",scenario:"Scénář",official:"Návrh MF",scenarioVsProposal:"proti návrhu MF",deficitBetter:"schodek je nižší",deficitWorse:"schodek je vyšší",unchanged:"beze změny",identity:"Příjmy − výdaje = saldo",baselineDeficit:"Návrh MF",spendingChoices:"Výdajové změny",revenueChoice:"Příjmová změna",yourResult:"Váš výsledek",noChanges:"Scénář zatím odpovídá návrhu MF. Vyberte dlaždici a změňte částku.",remove:"Odstranit",linkCopied:"Odkaz na scénář byl zkopírován.",copyFailed:"Odkaz se nepodařilo zkopírovat. Zkopírujte adresu z prohlížeče.",csvName:"rozpocet-2027-scenar.csv",setTo:"Ve vašem scénáři",newArea:"nová položka",surplus:"Přebytek",total:"Celkem"
+      title:"Plánovač rozpočtu 2027: zmenšete schodek 389 mld. Kč",startsFrom:"Vychází z návrhu Ministerstva financí z 31. srpna 2026. Schválený rozpočet, který platí od 1. ledna 2027, má schodek 386,0 mld. Kč.",labDeficit:"Schodek státního rozpočtu ČR 2027",labSurplus:"Přebytek státního rozpočtu ČR 2027",labControls:"Změňte příjmy nebo výdaje, mld. Kč",blockBorrowed:"Půjčeno, 1 čtverec = 1 mld. Kč",blockClosed:"Ušetřeno proti návrhu",blockAdded:"Přidáno k návrhu",
+      blockTarget:"Schodek 2026",blockSurplus:"Přebytek",blocksHidden:"dalších čtverců se nezobrazuje",blocksLabel:"čtverců schodku, každý 1 mld. Kč; návrh jich má",sameAsProposal:"stejné jako návrh",againstProposal:"proti návrhu",against2026:"proti 2026",less:"ubrat 5 mld. Kč",
+      more:"přidat 5 mld. Kč",startAgain:"Začít znovu",showAllFunctions:"Zobrazit všechny oblasti",showFewer:"Zobrazit méně",exactAmounts:"Přesné částky ↓",identityDeficit:"schodek",perPerson:"na osobu",billionPerPerson:"1 mld. Kč = 92 Kč na osobu",
+      morePerPerson:"více než návrh",lessPerPerson:"méně než návrh",arithmeticNote:"Prosté sčítání a odčítání, bez dopadů na růst ekonomiky nebo chování lidí.",arithmeticLink:"Co plánovač nepočítá",fixedNav:"Co určuje zákon",mapHint:"Některé oblasti nemají v mapě název. Najeďte na ně myší, nebo si otevřete tabulku níže.",mapNav:"Kam peníze jdou",impactNav:"Vaše změny",methodNav:"Metodika",
+      revenue:"Příjmy",expenditure:"Výdaje",deficit:"Schodek",fixedTitle:"63 % výdajů předem určuje zákon",fixedIntro:"Důchody, dávky nebo úroky z dluhu musí stát zaplatit, dokud se nezmění zákon. Dalších 19 % vede ministerstvo jako téměř stejně pevné, hlavně platy. Zbývajících 18 % na jeho seznamu není.",fixedCaption:"Největší položky, návrh na rok 2027, bez peněz z EU",fixedItem:"Položka",billions:"mld. Kč",
+      fixedShare:"Podíl",fixedNote:"Podíly jsou z výdajů 2 470,4 mld. Kč bez peněz z EU; plánovač výše počítá s celkovými 2 578,2 mld. Kč. Seznam je členěný jinak než oblasti v plánovači, proto u nich pevnou část neukazujeme. Obranu vede ministerstvo jako výdaj podle zákona od roku 2024.",source:"Zdroj",ministry:"Ministerstvo financí ČR ↗",fixedFile:"dokumentace k návrhu, příloha 1 Mandatorní výdaje",fixedLaw:"Podle zákona",fixedCommitted:"Ostatní téměř pevné",fixedOther:"Mimo seznam",
+      itemPensions:"Důchody",itemBenefits:"Ostatní dávky a sociální výdaje",itemDefence:"Obrana bez sociálních dávek",itemHealth:"Zdravotní pojištění placené státem",itemDebt:"Úroky a poplatky z dluhu",itemOtherLaw:"Ostatní podle zákona",itemPay:"Platy ve státních úřadech a organizacích, bez obrany",itemEu:"Příspěvky do rozpočtu EU",
+      itemSchools:"Soukromé a církevní školy",itemOther:"Všechno ostatní",blocksFixed:"Ze 100 čtverců výdajů bez peněz z EU",mapTitle:"Na sociální dávky jde 37 ze 100 korun",mapIntro:"Dávky včetně důchodů jsou největší oblastí srpnového návrhu. Větší plocha znamená více peněz, červená růst proti roku 2026 a modrá pokles. Vyberte oblast a změňte její částku.",lower:"Méně než 2026",flat:"Změna do 1 %",higher:"Více než 2026",
+      proposal2027:"Návrh 2027",change2026:"Změna proti 2026",allAreas:"Zobrazit všech 26 oblastí",changed:"změněno oblastí",shareOfSpending:"výdajů",adjustment:"Změna proti návrhu",exactAdjustment:"Přesná částka",match2026:"Nastavit na úroveň 2026",
+      clearItem:"Zrušit změnu",scenarioResult:"Váš výsledek",revenueAssumption:"Změna příjmů",exactRevenue:"Přesná částka příjmů",inYourBudget:"ve vašem rozpočtu",newArea:"v roce 2026 nic",impactTitle:"Vaše změny",impactIntro:"Pruh je váš rozpočet, černá čára srpnový návrh. Zelený pruh je pod návrhem, červený nad ním.",
+      changeLog:"Počet změn",resetAll:"Zrušit všechny změny",copyScenario:"Kopírovat odkaz",downloadCsv:"Stáhnout CSV",showTable:"Všech 26 oblastí v tabulce",tableNote:"mld. Kč v běžných cenách; na osobu v Kč. Rok 2026 je schválený rozpočet, ne skutečnost.",function:"Oblast",yourScenario:"Váš rozpočet",
+      difference:"Vaše změna",perPersonColumn:"Váš rozpočet na osobu, Kč",division:"oddíl",deficitBetter:"nižší schodek",deficitWorse:"vyšší schodek",unchanged:"beze změny",noChanges:"Zatím jste nic nezměnili. Začněte nahoře tlačítky + a −, nebo vyberte oblast v mapě.",remove:"Odstranit",
+      linkCopied:"Odkaz na váš rozpočet je zkopírovaný.",copyFailed:"Odkaz se nepodařilo zkopírovat. Zkopírujte adresu z prohlížeče.",csvName:"rozpocet-2027-scenar.csv",surplus:"Přebytek",methodTitle:"Co plánovač počítá a co ne",methodIntro:"Schodek = výdaje − příjmy. Miliarda navíc ve výdajích zvýší schodek o miliardu, miliarda navíc v příjmech ho o miliardu sníží.",methodEffectsTitle:"Bez dopadů na ekonomiku",methodEffectsCopy:"Skutečný škrt nebo vyšší daň může změnit růst, zaměstnanost, ceny, výběr daní i úroky z dluhu. Nic z toho tu nepočítáme, takže skutečný dopad na schodek může být menší i větší.",
+      methodScopeTitle:"Jen státní rozpočet",methodScopeCopy:"Chybí tu vlastní hospodaření krajů, obcí a zdravotních pojišťoven. Navržený schodek státu odpovídá 4,1 % HDP, tedy výkonu ekonomiky (389,0 z 9 531 mld. Kč, vlastní výpočet). Za celé veřejné finance ministerstvo pro rok 2027 čeká schodek 3,5 % HDP, po evropské výjimce na obranu 2,8 %. Čísla se liší rozsahem i způsobem účtování.",methodPersonTitle:"Přepočet na osobu",methodPersonCopy:"Částku dělíme 10 915 839 obyvateli k 31. prosinci 2025. Jedna miliarda je tak asi 92 Kč na osobu. Jde o měřítko, ne o to, kolik kdo zaplatí na daních.",methodCompareTitle:"Srovnání s rokem 2026",methodCompareCopy:"Srovnáváme srpnový návrh na rok 2027 se schváleným rozpočtem na rok 2026, ne se skutečnými výdaji. Částky jsou v běžných cenách, neočištěné o inflaci.",methodClassTitle:"Oblasti, ne ministerstva",methodClassCopy:"Používáme 26 oblastí odvětvového třídění a každou korunu počítáme jednou. Jiné tabulky vymezují oblasti jinak: obrana má tady 176,6 mld. Kč, v seznamu výdajů daných zákonem 184,6 mld. Kč.",
+      methodLimitTitle:"Meze úprav",methodLimitCopy:"Oblast lze snížit až na nulu a zvýšit nejvýš o její vlastní velikost, u malých oblastí o 50 mld. Kč. Příjmy lze změnit o 400 mld. Kč oběma směry. Nejde o odhad toho, co je možné.",stageTitle:"Srpnový návrh a schválený rozpočet",stageCopy:"Sněmovna schválila rozpočet 2. prosince 2026; jako zákon č. 295/2026 Sb. platí od 1. ledna 2027. Plánovač dál vychází z návrhu, protože schválený rozpočet zatím nemáme rozdělený na stejných 26 oblastí.",stage2026:"Schválený 2026",stageProposal:"Návrh 2027",stageApproved:"Schválený 2027",sources:"Zdroje",
+      sourceProposal:"Ministerstvo financí, návrh rozpočtu 2027 a prognóza veřejných financí ↗",sourceFiles:"tabulka 2 Výdaje odvětvově, příloha 1 Mandatorní výdaje včetně HDP; staženo 1. 9. 2026",sourceApproved:"schválený rozpočet 2027 ↗",sourceLaw:"zákon č. 295/2026 Sb. ↗",sourcePopulation:"Český statistický úřad, počet obyvatel ↗",
     },
     en: {
-      eyebrow:"Report / Budget planner",titleLead:"A budget is not a table.",titleEm:"It is a decision.",intro:"Explore the proposed 2027 Czech state budget, change individual functions and see what your choices do to total spending and the deficit.",stageLabel:"Document stage",stageValue:"MF proposal",published:"Published",release:"Release",stageWarning:"This is not an enacted budget. The government and Chamber of Deputies may change the amounts.",
-      snapshotNav:"Balance",mapNav:"Where it goes",plannerNav:"Planner",impactNav:"Impact",methodNav:"Method",snapshotKicker:"Official proposal",snapshotTitle:"Starting balance",snapshotIntro:"Revenue and expenditure are the cash-basis state budget. The deficit is their difference; it is not the balance of the full general-government sector.",proposal:"2027 proposal",proposalNote:"Ministry of Finance · published 31 August 2026",futureStages:"Later stages",futureNote:"Government · Chamber of Deputies · enacted budget",revenue:"Revenue",expenditure:"Expenditure",deficit:"Deficit",
-      mapKicker:"Functional classification",mapTitle:"Where the budget goes",mapIntro:"Tile area represents the amount. Color shows the change from the approved 2026 budget. Select a function and adjust it in the planner.",mapContext:"Expenditure by function",lower:"Lower",flat:"About flat",higher:"Higher",proposal2027:"2027 proposal",share:"Share of expenditure",yearChange:"Change 2027/26",editSelection:"Edit this function ↓",
-      plannerKicker:"Your scenario",plannerTitle:"Change one thing. See everything.",plannerIntro:"Every edit is written to exactly one functional category. Totals recalculate automatically, so the same money cannot be counted twice.",adjustment:"Adjustment from proposal",exactAdjustment:"Exact adjustment in CZK bn",billions:"CZK bn",match2026:"Match the 2026 level",clearItem:"Clear adjustment",liveIdentity:"Live budget identity",scenarioResult:"Scenario result",revenueAssumption:"Revenue assumption adjustment",exactRevenue:"Exact revenue adjustment",
-      impactKicker:"What changed",impactTitle:"Your budget beside the proposal",impactIntro:"The black marker is the ministry proposal. The colored bar is your scenario. The log below keeps an exact record of every intervention.",changeLog:"Changes made",resetAll:"Restore MF proposal",copyScenario:"Copy scenario link",downloadCsv:"Download CSV",showTable:"Show the complete scenario table",function:"Function",yourScenario:"Your scenario",difference:"Difference",
-      methodKicker:"How the planner calculates",methodTitle:"One classification. No double counting.",methodIntro:"The planner changes divisions in the state budget's functional classification. Ministry chapters and economic types are different views of the same money, so this version does not edit them simultaneously.",methodStageTitle:"Budget stage",methodStageCopy:"The starting point is the Ministry of Finance proposal published on 31 August 2026, not an enacted budget.",methodIdentityTitle:"Budget identity",methodIdentityCopy:"Revenue minus expenditure always equals the balance. Higher expenditure without new revenue automatically increases the deficit.",methodScopeTitle:"Fiscal scope",methodScopeCopy:"This is the cash-basis state budget. We therefore do not derive a general-government balance-to-GDP ratio by simple division.",source:"Source",retrieved:"retrieved 1 September 2026",
-      compared2026:"from the approved 2026 budget",editedAreas:"edited functions",openPlanner:"Open in planner",scenario:"Scenario",official:"MF proposal",scenarioVsProposal:"from the MF proposal",deficitBetter:"the deficit is lower",deficitWorse:"the deficit is higher",unchanged:"unchanged",identity:"Revenue − expenditure = balance",baselineDeficit:"MF proposal",spendingChoices:"Spending choices",revenueChoice:"Revenue assumption",yourResult:"Your result",noChanges:"The scenario still matches the MF proposal. Select a tile and change its amount.",remove:"Remove",linkCopied:"The scenario link has been copied.",copyFailed:"The link could not be copied. Copy the address from your browser.",csvName:"czech-budget-2027-scenario.csv",setTo:"Your scenario sets",newArea:"new item",surplus:"Surplus",total:"Total"
+      title:"2027 budget planner: close the CZK 389bn gap",startsFrom:"Starts from the Ministry of Finance proposal of 31 August 2026. The approved budget, in force from 1 January 2027, has a deficit of CZK 386.0bn.",labDeficit:"Deficit, Czech state budget 2027",labSurplus:"Surplus, Czech state budget 2027",labControls:"Change revenue or spending, CZK bn",blockBorrowed:"Borrowed, 1 block = CZK 1bn",blockClosed:"Closed by you",blockAdded:"Added by you",
+      blockTarget:"2026 deficit",blockSurplus:"Surplus",blocksHidden:"more blocks not drawn",blocksLabel:"blocks of deficit, each CZK 1bn; the proposal has",sameAsProposal:"same as the proposal",againstProposal:"against the proposal",against2026:"vs 2026",less:"CZK 5bn less",
+      more:"CZK 5bn more",startAgain:"Start again",showAllFunctions:"Show all areas",showFewer:"Show fewer",exactAmounts:"Exact amounts ↓",identityDeficit:"deficit",perPerson:"per person",billionPerPerson:"CZK 1bn = CZK 92 per person",
+      morePerPerson:"more than the proposal",lessPerPerson:"less than the proposal",arithmeticNote:"Simple adding and subtracting, with no effects on economic growth or how people behave.",arithmeticLink:"What the planner leaves out",fixedNav:"Fixed by law",mapHint:"Some areas have no name on the map. Point at them, or open the table below.",mapNav:"Where it goes",impactNav:"Your changes",methodNav:"Method",
+      revenue:"Revenue",expenditure:"Expenditure",deficit:"Deficit",fixedTitle:"Law already fixes 63% of spending",fixedIntro:"The state must pay pensions, benefits and interest on its debt until a law changes. The ministry lists another 19% as almost as fixed, mainly pay. The other 18% is not on its list.",fixedCaption:"Largest items, 2027 proposal, without EU money",fixedItem:"Item",billions:"CZK bn",
+      fixedShare:"Share",fixedNote:"Shares are of CZK 2,470.4bn in spending without EU money; the planner uses total spending of CZK 2,578.2bn. The list is split differently from the planner’s areas, so we do not show a fixed part for each area. The ministry has listed defence as spending set by law since 2024.",source:"Source",ministry:"Czech Ministry of Finance ↗",fixedFile:"budget documentation, annex 1 on mandatory spending (in Czech)",fixedLaw:"Set by law",fixedCommitted:"Other nearly fixed",fixedOther:"Not on the list",
+      itemPensions:"Pensions",itemBenefits:"Other benefits and social spending",itemDefence:"Defence without social benefits",itemHealth:"Health insurance paid by the state",itemDebt:"Interest and fees on debt",itemOtherLaw:"Other set by law",itemPay:"Pay in state offices and organisations, without defence",itemEu:"Contributions to the EU budget",
+      itemSchools:"Private and church schools",itemOther:"Everything else",blocksFixed:"Of 100 blocks of spending without EU money",mapTitle:"Social benefits take CZK 37 of every 100",mapIntro:"Benefits, including pensions, are the largest area in the August proposal. A larger tile is more money; red grew since 2026 and blue shrank. Select an area to change its amount.",lower:"Less than 2026",flat:"Change under 1%",higher:"More than 2026",
+      proposal2027:"2027 proposal",change2026:"Change vs 2026",allAreas:"Show all 26 areas",changed:"areas changed",shareOfSpending:"of spending",adjustment:"Change from the proposal",exactAdjustment:"Exact amount",match2026:"Match the 2026 level",
+      clearItem:"Clear change",scenarioResult:"Your result",revenueAssumption:"Change in revenue",exactRevenue:"Exact revenue amount",inYourBudget:"in your budget",newArea:"nothing in 2026",impactTitle:"Your changes",impactIntro:"The bar is your budget and the black line is the August proposal. A green bar is below the proposal, a red one above it.",
+      changeLog:"Number of changes",resetAll:"Undo all changes",copyScenario:"Copy link",downloadCsv:"Download CSV",showTable:"All 26 areas in a table",tableNote:"CZK bn in current prices; per person in CZK. 2026 is the approved budget, not actual spending.",function:"Area",yourScenario:"Your budget",
+      difference:"Your change",perPersonColumn:"Your budget per person, CZK",division:"division",deficitBetter:"lower deficit",deficitWorse:"higher deficit",unchanged:"unchanged",noChanges:"You have not changed anything yet. Use the + and − buttons at the top, or select an area on the map.",remove:"Remove",
+      linkCopied:"The link to your budget has been copied.",copyFailed:"The link could not be copied. Copy the address from your browser.",csvName:"czech-budget-2027-scenario.csv",surplus:"Surplus",methodTitle:"What the planner counts and leaves out",methodIntro:"Deficit = expenditure − revenue. One more billion of spending raises the deficit by a billion; one more billion of revenue lowers it by a billion.",methodEffectsTitle:"No effects on the economy",methodEffectsCopy:"A real cut or tax rise can change growth, jobs, prices, tax receipts and interest on the debt. None of that is calculated here, so the real effect on the deficit may be smaller or larger.",
+      methodScopeTitle:"State budget only",methodScopeCopy:"The own finances of regions, municipalities and health insurers are not included. The proposed state deficit equals 4.1% of GDP, the size of the economy (389.0 of CZK 9,531bn, our calculation). For all public finances, the ministry expects a 2027 deficit of 3.5% of GDP, or 2.8% after the EU exemption for defence. The figures differ in what they cover and how they are accounted for.",methodPersonTitle:"Amounts per person",methodPersonCopy:"We divide by 10,915,839 residents on 31 December 2025, so CZK 1bn is about CZK 92 per person. This gives a sense of scale. It is not what anyone pays in tax.",methodCompareTitle:"Comparison with 2026",methodCompareCopy:"We compare the August proposal for 2027 with the approved budget for 2026, not with actual spending. Amounts are in current prices, not adjusted for inflation.",methodClassTitle:"Areas, not ministries",methodClassCopy:"We use the 26 areas of the official functional classification and count every crown once. Other tables draw the lines differently: defence is CZK 176.6bn here and CZK 184.6bn in the list of spending set by law.",
+      methodLimitTitle:"Limits on changes",methodLimitCopy:"An area can be cut to zero and raised by up to its own size, or by CZK 50bn if it is small. Revenue can change by CZK 400bn either way. These limits do not say what is realistic.",stageTitle:"The August proposal and the approved budget",stageCopy:"The Chamber approved the budget on 2 December 2026; it applies from 1 January 2027 as Act No. 295/2026. The planner still starts from the proposal because we do not yet have the approved budget split into the same 26 areas.",stage2026:"Approved 2026",stageProposal:"Proposal 2027",stageApproved:"Approved 2027",sources:"Sources",
+      sourceProposal:"Ministry of Finance, 2027 budget proposal and public finance forecast ↗",sourceFiles:"table 2 on spending by function, annex 1 on mandatory spending and GDP; retrieved 1 September 2026",sourceApproved:"approved 2027 budget ↗",sourceLaw:"Act No. 295/2026 ↗",sourcePopulation:"Czech Statistical Office, population ↗",
     }
   }[lang];
 
@@ -103,10 +178,15 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "'":"&#39;", '"':"&quot;" }[character]));
   const locale = lang === "cs" ? "cs-CZ" : "en-GB";
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits:1, maximumFractionDigits:1 });
-  const percent = new Intl.NumberFormat(locale, { style:"percent", maximumFractionDigits:1, signDisplay:"exceptZero" });
-  const money = (value) => lang === "cs" ? `${number.format(value)} mld. Kč` : `CZK ${number.format(value)}bn`;
-  const signedMoney = (value) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${money(Math.abs(value))}`;
-  const pct = (value) => Number.isFinite(value) ? percent.format(value) : "—";
+  const percent = new Intl.NumberFormat(locale, { style:"percent", minimumFractionDigits:1, maximumFractionDigits:1, signDisplay:"exceptZero" });
+  const money = (value) => lang === "cs" ? `${number.format(value)}\u00a0mld.\u00a0Kč` : `CZK\u00a0${number.format(value)}bn`;
+  const shareOf = new Intl.NumberFormat(locale, { style:"percent", minimumFractionDigits:1, maximumFractionDigits:1 });
+  const sign = (value) => Math.abs(value) < 0.05 ? "" : value > 0 ? "+" : "−";
+  const signedMoney = (value) => `${sign(value)}${money(Math.abs(value))}`;
+  const signedNumber = (value) => `${sign(value)}${number.format(Math.abs(value))}`;
+  const pct = (value) => Number.isFinite(value) ? percent.format(value).replace("-", "−") : "—";
+  const whole = new Intl.NumberFormat(locale, { maximumFractionDigits:0 });
+  const crowns = (value) => lang === "cs" ? `${whole.format(value)}\u00a0Kč` : `CZK\u00a0${whole.format(value)}`;
   const label = (item) => item[lang === "cs" ? "label_cs" : "label_en"];
 
   document.querySelectorAll("[data-budget-copy]").forEach((node) => {
@@ -119,7 +199,9 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
     data: null,
     selectedId: params.get("item") || "41",
     adjustments: decodeScenario(params.get("plan")),
-    revenueAdjustment: Number(params.get("rev")) || 0,
+    revenueAdjustment: clampRevenue(params.get("rev")),
+    showAll: false,
+    mapAll: false,
   };
 
   function itemById(id = state.selectedId) {
@@ -144,14 +226,18 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
     return Math.max(0, item.amount_2027 + Number(state.adjustments.get(item.id) || 0));
   }
 
-  function renderOfficial() {
+  function renderFixed() {
+    const names = { law:copy.fixedLaw, committed:copy.fixedCommitted, other:copy.fixedOther };
+    const groups = Object.keys(names).map((id) => ({ id, share:fixedShare(id) }));
+    const counts = groups.map(({ id, share }) => `${names[id]}: ${Math.round(share * 100)}`).join(", ");
+    $("#fixed-blocks").innerHTML = `<div role="img" aria-label="${escapeHTML(`${copy.blocksFixed}: ${counts}`)}">${groups.map(({ id, share }) => `<i class="${id}"></i>`.repeat(Math.round(share * 100))).join("")}</div>`;
+    $("#fixed-legend").innerHTML = groups.map(({ id, share }) => `<li><i class="${id}"></i><b>${escapeHTML(names[id])}</b><span>${escapeHTML(shareOf.format(share))} · ${escapeHTML(money(share * FIXED_2027.total))}</span></li>`).join("");
+    $("#fixed-table").innerHTML = FIXED_2027.items.map(({ key, group, amount }) => `<tr><th scope="row"><i class="${group}"></i><span>${escapeHTML(copy[key])}</span></th><td>${number.format(amount)}</td><td>${shareOf.format(amount / FIXED_2027.total)}</td></tr>`).join("");
+  }
+
+  function renderStages() {
     const h = state.data.headline;
-    $("#official-revenue").textContent = money(h.revenue_2027);
-    $("#official-expenditure").textContent = money(h.expenditure_2027);
-    $("#official-deficit").textContent = money(h.deficit_2027);
-    $("#official-revenue-change").textContent = `${pct(h.revenue_2027 / h.revenue_2026 - 1)} ${copy.compared2026}`;
-    $("#official-expenditure-change").textContent = `${pct(h.expenditure_2027 / h.expenditure_2026 - 1)} ${copy.compared2026}`;
-    $("#official-deficit-change").textContent = `${signedMoney(h.deficit_2027 - h.deficit_2026)} ${copy.compared2026}`;
+    $("#stage-table").innerHTML = ["revenue", "expenditure", "deficit"].map((key) => `<tr><th scope="row">${escapeHTML(copy[key])}</th><td>${number.format(h[`${key}_2026`])}</td><td>${number.format(h[`${key}_2027`])}</td><td>${number.format(APPROVED_2027[key])}</td></tr>`).join("");
   }
 
   function budgetColor(change) {
@@ -162,45 +248,92 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
     return `rgb(${neutral.map((value, index) => Math.round(value + (target[index] - value) * intensity)).join(",")})`;
   }
 
+  // A tile shows its name only when every word fits, so no name is cut off.
+  const pen = document.createElement("canvas").getContext("2d");
+  function nameFits(name, width, height) {
+    pen.font = "700 12px Arial, sans-serif";
+    const words = name.split(" ");
+    if (words.some((word) => pen.measureText(word).width > width)) return false;
+    let lines = 1;
+    let line = "";
+    words.forEach((word) => {
+      const next = line ? `${line} ${word}` : word;
+      if (pen.measureText(next).width <= width) line = next;
+      else { lines += 1; line = word; }
+    });
+    return lines * 14 <= height;
+  }
+
   function renderTreemap() {
     const host = $("#budget-treemap");
     const viewport = host.parentElement;
     const width = Math.max(320, Math.round(viewport.clientWidth || 1100));
-    const height = width < 430 ? 820 : width < 760 ? 760 : 720;
-    host.style.height = `${height}px`;
     const scenario = calculateScenario(state.data, state.adjustments, state.revenueAdjustment);
     const scenarioMap = new Map(scenario.items.map((item) => [item.id, item]));
+    $("#budget-map-context").textContent = `${copy.expenditure}: ${money(scenario.expenditure)}${state.adjustments.size ? ` · ${copy.changed}:\u00a0${state.adjustments.size}` : ""}`;
+    host.classList.toggle("ranked", width < 640);
+    if (width < 640) { renderRanking(host, scenario); return; }
+    const height = 760;
+    host.style.height = `${height}px`;
     const groups = state.data.groups.map((group) => {
-      const items = group.items.map((item) => ({ ...scenarioMap.get(item.id), weight: Math.max(scenarioMap.get(item.id).scenario, 0.003) }));
-      return { ...group, items, weight: items.reduce((sum, item) => sum + item.weight, 0) };
+      const items = group.items.map((item) => ({ ...scenarioMap.get(item.id), weight: Math.max(scenarioMap.get(item.id).scenario, 0.003), base: Math.max(item.amount_2027, 0.003) }));
+      return { ...group, items, weight: items.reduce((sum, item) => sum + item.weight, 0), base: items.reduce((sum, item) => sum + item.base, 0) };
     });
     const groupTiles = binaryTreemap(groups, { x:0, y:0, w:width, h:height });
     host.innerHTML = groupTiles.map((group) => {
       const { x, y, w, h } = group.rect;
-      const header = Math.max(22, Math.min(30, h * 0.12));
-      const itemTiles = binaryTreemap(group.items, { x:2, y:header, w:Math.max(0, w - 4), h:Math.max(0, h - header - 2) });
+      const inner = (rect) => {
+        const header = Math.max(22, Math.min(30, rect.h * 0.12));
+        return { x:2, y:header, w:Math.max(0, rect.w - 4), h:Math.max(0, rect.h - header - 2) };
+      };
+      const itemTiles = binaryTreemap(group.items, inner(group.rect), inner(group.baseRect));
       const tiles = itemTiles.map((item) => {
         const rect = item.rect;
         const change = officialChange(item.scenario, item.amount_2026);
-        const compact = rect.w < 104 || rect.h < 74;
-        const tiny = rect.w < 58 || rect.h < 45;
+        const nameLines = Math.ceil(label(item).length * 7.6 / Math.max(1, rect.w - 14));
+        const compact = rect.w < 104 || rect.h < 64 + nameLines * 15;
+        const tiny = !nameFits(label(item), rect.w - 12, rect.h - 12);
         const edited = Math.abs(item.adjustment) >= 0.0005;
-        const aria = `${label(item)}. ${copy.scenario}: ${money(item.scenario)}. ${copy.yearChange}: ${pct(change)}.`;
-        return `<button type="button" class="budget-treemap-tile${compact ? " compact" : ""}${tiny ? " tiny" : ""}${edited ? " edited" : ""}${item.id === state.selectedId ? " selected" : ""}" data-budget-item="${escapeHTML(item.id)}" style="left:${rect.x.toFixed(2)}px;top:${rect.y.toFixed(2)}px;width:${Math.max(0,rect.w).toFixed(2)}px;height:${Math.max(0,rect.h).toFixed(2)}px;background:${budgetColor(change)}" aria-label="${escapeHTML(aria)}"><b>${escapeHTML(item.id)}</b><span>${escapeHTML(label(item))}</span><strong>${escapeHTML(money(item.scenario))}</strong><small>${escapeHTML(pct(change))} · 2026</small></button>`;
+        const aria = `${label(item)}. ${money(item.scenario)}. ${copy.change2026}: ${pct(change)}.`;
+        return `<button type="button" class="budget-treemap-tile${compact ? " compact" : ""}${tiny ? " tiny" : ""}${edited ? " edited" : ""}${item.id === state.selectedId ? " selected" : ""}" data-budget-item="${escapeHTML(item.id)}" style="left:${rect.x.toFixed(2)}px;top:${rect.y.toFixed(2)}px;width:${Math.max(0,rect.w).toFixed(2)}px;height:${Math.max(0,rect.h).toFixed(2)}px;background:${budgetColor(change)}" aria-label="${escapeHTML(aria)}"><span>${escapeHTML(label(item))}</span><strong>${escapeHTML(money(item.scenario))}</strong><small>${escapeHTML(`${pct(change)} ${copy.against2026}`)}</small></button>`;
       }).join("");
       return `<section class="budget-treemap-group" style="left:${(x + 1).toFixed(2)}px;top:${(y + 1).toFixed(2)}px;width:${Math.max(0,w - 2).toFixed(2)}px;height:${Math.max(0,h - 2).toFixed(2)}px"><div class="budget-treemap-group-title"><span>${escapeHTML(group[lang === "cs" ? "label_cs" : "label_en"])}</span><b>${escapeHTML(money(group.weight))}</b></div>${tiles}</section>`;
     }).join("");
-    $("#budget-map-context").textContent = `${money(scenario.expenditure)} · ${state.adjustments.size} ${copy.editedAreas}`;
     host.querySelectorAll("[data-budget-item]").forEach((button) => {
-      const select = () => { state.selectedId = button.dataset.budgetItem; updateURL(); renderTreemap(); renderSelection(); renderEditor(); };
-      const show = (event) => showTooltip(event, scenarioMap.get(button.dataset.budgetItem));
-      button.addEventListener("click", select);
+            const show = (event) => showTooltip(event, scenarioMap.get(button.dataset.budgetItem));
+      button.addEventListener("click", () => selectItem(button.dataset.budgetItem));
       button.addEventListener("pointerenter", show);
       button.addEventListener("pointermove", show);
       button.addEventListener("pointerleave", hideTooltip);
       button.addEventListener("focus", show);
       button.addEventListener("blur", hideTooltip);
     });
+  }
+
+  function selectItem(id) {
+    state.selectedId = id;
+    updateURL();
+    renderTreemap();
+    renderEditor();
+    // Beside the map on wide screens; below it on narrow ones.
+    const top = $("#planner").getBoundingClientRect().top;
+    if (top > innerHeight * 0.6 || top < 0) $("#planner").scrollIntoView({ behavior:"smooth", block:"start" });
+    $("#budget-treemap").querySelector(`[data-budget-item="${CSS.escape(id)}"]`)?.focus({ preventScroll:true });
+    hideTooltip();
+  }
+
+  // Tiles are too small to name on a phone, so the same areas become a ranked list.
+  function renderRanking(host, scenario) {
+    host.style.height = "";
+    const items = [...scenario.items].sort((a, b) => b.amount_2027 - a.amount_2027);
+    const max = Math.max(...items.map((item) => item.scenario), 1);
+    const shown = items.filter((item, index) => state.mapAll || index < 10 || item.id === state.selectedId);
+    host.innerHTML = `${shown.map((item) => {
+      const change = officialChange(item.scenario, item.amount_2026);
+      return `<button type="button" class="budget-rank-row${item.id === state.selectedId ? " selected" : ""}" data-budget-item="${escapeHTML(item.id)}"><span>${escapeHTML(label(item))}</span><strong>${escapeHTML(money(item.scenario))}</strong><i><em style="width:${(item.scenario / max * 100).toFixed(2)}%;background:${budgetColor(change)}"></em></i><small>${escapeHTML(Number.isFinite(change) ? `${pct(change)} ${copy.against2026}` : copy.newArea)}</small></button>`;
+    }).join("")}<button type="button" class="budget-rank-all" aria-expanded="${state.mapAll}">${escapeHTML(state.mapAll ? copy.showFewer : copy.allAreas)}</button>`;
+    host.querySelectorAll("[data-budget-item]").forEach((button) => button.addEventListener("click", () => selectItem(button.dataset.budgetItem)));
+    host.querySelector(".budget-rank-all").addEventListener("click", () => { state.mapAll = !state.mapAll; renderTreemap(); });
   }
 
   function showTooltip(event, item) {
@@ -212,7 +345,8 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
     const x = event.clientX || targetRect.left + targetRect.width / 2;
     const y = event.clientY || targetRect.top + targetRect.height / 2;
     const change = officialChange(item.scenario, item.amount_2026);
-    tooltip.innerHTML = `<header><b>${escapeHTML(item.id)} · ${escapeHTML(item[lang === "cs" ? "group_label_cs" : "group_label_en"])}</b><span>${escapeHTML(label(item))}</span></header><dl><div><dt>${escapeHTML(copy.proposal2027)}</dt><dd>${escapeHTML(money(item.amount_2027))}</dd></div><div><dt>${escapeHTML(copy.scenario)}</dt><dd>${escapeHTML(money(item.scenario))}</dd></div><div><dt>${escapeHTML(copy.yearChange)}</dt><dd>${escapeHTML(pct(change))}</dd></div></dl><small>${escapeHTML(copy.openPlanner)} →</small>`;
+    const row = (term, value) => `<div><dt>${escapeHTML(term)}</dt><dd>${escapeHTML(value)}</dd></div>`;
+    tooltip.innerHTML = `<b>${escapeHTML(label(item))}</b><dl>${row(copy.proposal2027, money(item.amount_2027))}${Math.abs(item.adjustment) >= 0.0005 ? row(copy.yourScenario, money(item.scenario)) : ""}${row(copy.change2026, pct(change))}${row(copy.perPerson, crowns(perPerson(item.scenario)))}</dl>`;
     tooltip.hidden = false;
     tooltip.style.left = `${Math.max(12, Math.min(shell.clientWidth - 304, x - shellRect.left + 14))}px`;
     tooltip.style.top = `${Math.max(72, Math.min(shell.clientHeight - 188, y - shellRect.top + 14))}px`;
@@ -220,102 +354,116 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
 
   function hideTooltip() { $("#budget-map-tooltip").hidden = true; }
 
-  function renderSelection() {
-    const item = itemById();
-    const group = state.data.groups.find((entry) => entry.id === item.group_id);
-    const current = scenarioAmount(item);
-    $("#selection-group").textContent = `${item.id} · ${group[lang === "cs" ? "label_cs" : "label_en"]}`;
-    $("#selection-name").textContent = label(item);
-    $("#selection-proposal").textContent = money(item.amount_2027);
-    $("#selection-share").textContent = pct(current / calculateScenario(state.data, state.adjustments, state.revenueAdjustment).expenditure);
-    $("#selection-change").textContent = pct(officialChange(current, item.amount_2026));
-  }
-
-  function commitItemAdjustment(value) {
-    const item = itemById();
-    const adjustment = Math.max(-item.amount_2027, Number(value) || 0);
+  function setAdjustment(item, value) {
+    const adjustment = clampAdjustment(item.amount_2027, value);
     if (Math.abs(adjustment) < 0.0005) state.adjustments.delete(item.id);
     else state.adjustments.set(item.id, adjustment);
     renderAll();
   }
 
+  const commitItemAdjustment = (value) => setAdjustment(itemById(), value);
+
+  function setRevenue(value) {
+    state.revenueAdjustment = clampRevenue(value);
+    renderAll();
+  }
+
+  function resetScenario() {
+    state.adjustments.clear();
+    setRevenue(0);
+  }
+
+  function buildLabRows() {
+    const items = flattenBudget(state.data).sort((a, b) => b.amount_2027 - a.amount_2027);
+    const rows = [{ id:"revenue", name:copy.revenue }, ...items.map((item) => ({ id:item.id, name:label(item) }))];
+    $("#lab-rows").innerHTML = rows.map(({ id, name }) => `<div class="budget-lab-row" data-lab-row="${escapeHTML(id)}"><div><b>${escapeHTML(name)}</b><small></small></div><button type="button" data-step="-5" aria-label="${escapeHTML(`${name}: ${copy.less}`)}">−</button><output></output><button type="button" data-step="5" aria-label="${escapeHTML(`${name}: ${copy.more}`)}">+</button></div>`).join("");
+    $("#lab-rows").querySelectorAll("button").forEach((button) => button.addEventListener("click", () => {
+      const id = button.closest("[data-lab-row]").dataset.labRow;
+      const step = Number(button.dataset.step);
+      if (id === "revenue") { setRevenue(state.revenueAdjustment + step); return; }
+      state.selectedId = id;
+      setAdjustment(itemById(id), Number(state.adjustments.get(id) || 0) + step);
+    }));
+  }
+
+  function renderBlocks(host, scenario) {
+    const base = state.data.headline.deficit_2027;
+    const target = Math.round(state.data.headline.deficit_2026);
+    const { blocks, hidden } = deficitBlocks(base, scenario.deficit);
+    const summary = `${Math.max(0, Math.round(scenario.deficit))} ${copy.blocksLabel} ${Math.round(base)}`;
+    host.innerHTML = `<div role="img" aria-label="${escapeHTML(summary)}">${blocks.map((kind, index) => `<i class="${kind}${index + 1 === target ? " target" : ""}"></i>`).join("")}</div>${hidden ? `<small>+ ${hidden} ${escapeHTML(copy.blocksHidden)}</small>` : ""}`;
+  }
+
+  function renderLab() {
+    const scenario = calculateScenario(state.data, state.adjustments, state.revenueAdjustment);
+    const surplus = scenario.deficit < 0;
+    const unchanged = Math.abs(scenario.deficitAdjustment) < 0.05;
+    const total = money(Math.abs(scenario.deficit));
+    $("#lab-result-title").textContent = surplus ? copy.labSurplus : copy.labDeficit;
+    const setBars = (name, value) => document.querySelectorAll(`[data-bar="${name}"]`).forEach((node) => { node.textContent = value; });
+    setBars("label", surplus ? copy.surplus : copy.deficit);
+    setBars("deficit", total);
+    setBars("delta", unchanged ? "" : signedNumber(scenario.deficitAdjustment));
+    $("#lab-deficit").textContent = total;
+    $("#lab-delta").textContent = unchanged ? copy.sameAsProposal : `${signedMoney(scenario.deficitAdjustment)} ${copy.againstProposal}`;
+    const personal = perPerson(scenario.deficitAdjustment);
+    const personalChange = unchanged ? copy.billionPerPerson : `${crowns(Math.abs(personal))} ${personal > 0 ? copy.morePerPerson : copy.lessPerPerson}`;
+    $("#lab-person").innerHTML = `<b>${escapeHTML(crowns(Math.abs(perPerson(scenario.deficit))))} ${escapeHTML(copy.perPerson)}</b> · ${escapeHTML(personalChange)}`;
+    $("#lab-target").textContent = `${copy.blockTarget}: ${money(state.data.headline.deficit_2026)}`;
+    $("#lab-identity").textContent = `${copy.expenditure} ${number.format(scenario.expenditure)} − ${copy.revenue.toLowerCase()} ${number.format(scenario.revenue)} = ${surplus ? copy.surplus.toLowerCase() : copy.identityDeficit} ${number.format(Math.abs(scenario.deficit))}`;
+    renderBlocks($("#lab-blocks"), scenario);
+    const items = new Map(scenario.items.map((item) => [item.id, item]));
+    const h = state.data.headline;
+    document.querySelectorAll("[data-lab-row]").forEach((row, index) => {
+      const item = items.get(row.dataset.labRow);
+      const amount = item ? item.scenario : scenario.revenue;
+      const adjustment = item ? item.adjustment : scenario.revenueAdjustment;
+      const change = officialChange(amount, item ? item.amount_2026 : h.revenue_2026);
+      row.querySelector("small").textContent = `${number.format(amount)}${Number.isFinite(change) ? ` · ${pct(change)} ${copy.against2026}` : ""}`;
+      row.querySelector("output").textContent = signedNumber(adjustment);
+      const effect = item ? adjustment : -adjustment;
+      row.classList.toggle("worse", effect >= 0.0005);
+      row.classList.toggle("better", effect <= -0.0005);
+      row.hidden = !(state.showAll || index < 8 || Math.abs(adjustment) >= 0.0005);
+    });
+    $("#lab-all").textContent = state.showAll ? copy.showFewer : copy.showAllFunctions;
+    $("#lab-all").setAttribute("aria-expanded", String(state.showAll));
+  }
+
   function renderEditor() {
     const item = itemById();
     state.selectedId = item.id;
-    const group = state.data.groups.find((entry) => entry.id === item.group_id);
     const adjustment = Number(state.adjustments.get(item.id) || 0);
     const current = item.amount_2027 + adjustment;
-    $("#editor-code").textContent = `§ ${item.id}`;
-    $("#editor-group").textContent = group[lang === "cs" ? "label_cs" : "label_en"];
     $("#editor-title").textContent = label(item);
-    $("#editor-2026").textContent = money(item.amount_2026);
-    $("#editor-2027").textContent = money(item.amount_2027);
-    $("#editor-compare-bar").style.width = `${Math.min(100, item.amount_2026 / Math.max(item.amount_2026, item.amount_2027, 0.001) * 100)}%`;
+    $("#editor-facts").innerHTML = `${escapeHTML(copy.proposal2027)}: <b>${escapeHTML(money(item.amount_2027))}</b>, ${escapeHTML(shareOf.format(item.amount_2027 / state.data.headline.expenditure_2027))} ${escapeHTML(copy.shareOfSpending)}<br>2026: ${escapeHTML(money(item.amount_2026))}`;
     const range = $("#budget-adjustment");
-    range.min = String(-item.amount_2027);
-    range.max = String(Math.max(50, item.amount_2027 * 0.5));
+    // Both ends sit on the 0.1 step, so an unchanged function rests at exactly zero.
+    const roundUp = (value) => String(Math.ceil(value * 10) / 10);
+    range.min = `-${roundUp(item.amount_2027)}`;
+    range.max = roundUp(Math.max(50, item.amount_2027));
     range.value = String(adjustment);
-    $("#budget-adjustment-number").min = String(-item.amount_2027);
+    $("#budget-adjustment-number").min = range.min;
+    $("#budget-adjustment-number").max = range.max;
     $("#budget-adjustment-number").value = adjustment.toFixed(1);
     $("#budget-adjustment-output").textContent = signedMoney(adjustment);
     const versus2026 = officialChange(current, item.amount_2026);
-    $("#editor-result").textContent = `${copy.setTo} ${label(item)} ${money(current)} · ${signedMoney(adjustment)} ${copy.scenarioVsProposal} · ${item.amount_2026 ? pct(versus2026) : copy.newArea} 2027/26.`;
+    $("#editor-result").textContent = `${money(current)} ${copy.inYourBudget} · ${crowns(perPerson(current))} ${copy.perPerson} · ${item.amount_2026 ? `${pct(versus2026)} ${copy.against2026}` : copy.newArea}`;
   }
 
   function renderLedger() {
     const scenario = calculateScenario(state.data, state.adjustments, state.revenueAdjustment);
     $("#scenario-revenue").textContent = money(scenario.revenue);
     $("#scenario-expenditure").textContent = money(scenario.expenditure);
-    $("#scenario-deficit").previousElementSibling.textContent = scenario.deficit >= 0 ? copy.deficit : copy.surplus;
+    $("#scenario-deficit-label").textContent = scenario.deficit >= 0 ? copy.deficit : copy.surplus;
     $("#scenario-deficit").textContent = scenario.deficit >= 0 ? money(scenario.deficit) : money(Math.abs(scenario.deficit));
-    $("#scenario-revenue-delta").textContent = `${signedMoney(scenario.revenueAdjustment)} ${copy.scenarioVsProposal}`;
-    $("#scenario-expenditure-delta").textContent = `${signedMoney(scenario.spendingAdjustment)} ${copy.scenarioVsProposal}`;
+    $("#scenario-revenue-delta").textContent = `${signedNumber(scenario.revenueAdjustment)} ${copy.againstProposal}`;
+    $("#scenario-expenditure-delta").textContent = `${signedNumber(scenario.spendingAdjustment)} ${copy.againstProposal}`;
     const deficitDirection = Math.abs(scenario.deficitAdjustment) < 0.05 ? copy.unchanged : scenario.deficitAdjustment < 0 ? copy.deficitBetter : copy.deficitWorse;
-    $("#scenario-deficit-delta").textContent = `${signedMoney(scenario.deficitAdjustment)} · ${deficitDirection}`;
-    $("#revenue-adjustment").value = String(Math.max(-200, Math.min(200, state.revenueAdjustment)));
+    $("#scenario-deficit-delta").textContent = `${signedNumber(scenario.deficitAdjustment)} · ${deficitDirection}`;
+    $("#revenue-adjustment").value = String(state.revenueAdjustment);
     $("#revenue-adjustment-number").value = state.revenueAdjustment.toFixed(1);
     $("#revenue-adjustment-output").textContent = signedMoney(state.revenueAdjustment);
-    $("#budget-identity").textContent = `${copy.identity}: ${money(scenario.revenue)} − ${money(scenario.expenditure)} = ${scenario.balance >= 0 ? "+" : "−"}${money(Math.abs(scenario.balance))}`;
-    renderWaterfall(scenario);
-  }
-
-  function renderWaterfall(scenario) {
-    const host = $("#budget-waterfall");
-    const width = Math.max(320, Math.round(host.clientWidth || 620));
-    const height = 250;
-    const margin = { top:22, right:12, bottom:54, left:48 };
-    const plotH = height - margin.top - margin.bottom;
-    const base = state.data.headline.deficit_2027;
-    const afterSpending = base + scenario.spendingAdjustment;
-    const final = scenario.deficit;
-    const values = [0, base, afterSpending, final];
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const padding = Math.max(40, (max - min) * 0.12);
-    const domainMin = Math.min(0, min - padding);
-    const domainMax = Math.max(0, max + padding);
-    const y = (value) => margin.top + (domainMax - value) / (domainMax - domainMin || 1) * plotH;
-    const xStep = (width - margin.left - margin.right) / 4;
-    const barW = Math.min(72, xStep * 0.58);
-    const stages = [
-      { label:copy.baselineDeficit, start:0, end:base, total:true },
-      { label:copy.spendingChoices, start:base, end:afterSpending, total:false },
-      { label:copy.revenueChoice, start:afterSpending, end:final, total:false },
-      { label:copy.yourResult, start:0, end:final, total:true },
-    ];
-    const ticks = Array.from({ length:5 }, (_, index) => domainMin + (domainMax - domainMin) * index / 4);
-    const grid = ticks.map((value) => `<line class="grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y(value)}" y2="${y(value)}"/><text class="axis-label" x="${margin.left - 7}" y="${y(value) + 3}" text-anchor="end">${escapeHTML(number.format(value))}</text>`).join("");
-    const bars = stages.map((stage, index) => {
-      const x = margin.left + xStep * index + (xStep - barW) / 2;
-      const top = y(Math.max(stage.start, stage.end));
-      const bottom = y(Math.min(stage.start, stage.end));
-      const effect = stage.end - stage.start;
-      const className = stage.total ? (index === stages.length - 1 && stage.end < 0 ? "improve" : "total") : effect <= 0 ? "improve" : "worsen";
-      const displayValue = stage.total ? stage.end : effect;
-      const connector = index < stages.length - 1 ? `<line class="connector" x1="${x + barW}" x2="${margin.left + xStep * (index + 1) + (xStep - barW) / 2}" y1="${y(stage.end)}" y2="${y(stage.end)}"/>` : "";
-      return `<rect class="bar ${className}" x="${x}" y="${top}" width="${barW}" height="${Math.max(2,bottom - top)}"/><text class="value" x="${x + barW / 2}" y="${Math.max(12,top - 6)}" text-anchor="middle">${escapeHTML(signedMoney(displayValue))}</text><text class="category" x="${x + barW / 2}" y="${height - 26}" text-anchor="middle"><tspan x="${x + barW / 2}">${escapeHTML(stage.label.split(" ")[0])}</tspan><tspan x="${x + barW / 2}" dy="12">${escapeHTML(stage.label.split(" ").slice(1).join(" "))}</tspan></text>${connector}`;
-    }).join("");
-    host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHTML(`${copy.deficit}: ${money(base)}; ${copy.yourResult}: ${final >= 0 ? copy.deficit : copy.surplus} ${money(Math.abs(final))}`)}">${grid}<line class="grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y(0)}" y2="${y(0)}"/>${bars}</svg>`;
   }
 
   function renderGroupComparison() {
@@ -327,30 +475,34 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
       return { group, official, current, delta:current - official };
     });
     const max = Math.max(...rows.flatMap((row) => [row.official,row.current]), 1);
-    $("#budget-group-comparison").innerHTML = rows.map((row) => `<div class="budget-group-row${Math.abs(row.delta) >= 0.0005 ? " changed" : ""}"><div><b>${escapeHTML(row.group[lang === "cs" ? "label_cs" : "label_en"])}</b><small>${escapeHTML(pct(row.current / scenario.expenditure))} ${escapeHTML(copy.share.toLowerCase())}</small></div><div class="budget-group-track"><span class="scenario" style="width:${Math.max(0,row.current / max * 100).toFixed(2)}%"></span><i class="official" style="left:${Math.max(0,row.official / max * 100).toFixed(2)}%" aria-hidden="true"></i></div><strong>${escapeHTML(money(row.current))}<small>${escapeHTML(signedMoney(row.delta))}</small></strong></div>`).join("");
+    $("#budget-group-comparison").innerHTML = rows.map((row) => `<div class="budget-group-row${row.delta >= 0.0005 ? " worse" : row.delta <= -0.0005 ? " better" : ""}"><div><b>${escapeHTML(row.group[lang === "cs" ? "label_cs" : "label_en"])}</b><small>${escapeHTML(shareOf.format(row.current / scenario.expenditure))} ${escapeHTML(copy.shareOfSpending)}</small></div><div class="budget-group-track"><span class="scenario" style="width:${Math.max(0,row.current / max * 100).toFixed(2)}%"></span><i class="official" style="left:${Math.max(0,row.official / max * 100).toFixed(2)}%" aria-hidden="true"></i></div><strong>${escapeHTML(money(row.current))}<small>${escapeHTML(Math.abs(row.delta) < 0.0005 ? copy.unchanged : signedNumber(row.delta))}</small></strong></div>`).join("");
   }
 
   function renderChangeLog() {
     const rows = flattenBudget(state.data).filter((item) => Math.abs(Number(state.adjustments.get(item.id) || 0)) >= 0.0005);
     const count = rows.length + (Math.abs(state.revenueAdjustment) >= 0.0005 ? 1 : 0);
     $("#change-count").textContent = String(count);
-    const entries = rows.map((item) => `<div class="budget-change-row"><div><b>${escapeHTML(label(item))}</b><small>§ ${escapeHTML(item.id)} · ${escapeHTML(money(scenarioAmount(item)))}</small></div><strong>${escapeHTML(signedMoney(state.adjustments.get(item.id)))}</strong><button type="button" data-remove-item="${escapeHTML(item.id)}" aria-label="${escapeHTML(`${copy.remove}: ${label(item)}`)}">×</button></div>`);
+    const entries = rows.map((item) => `<div class="budget-change-row"><div><b>${escapeHTML(label(item))}</b><small>${escapeHTML(money(scenarioAmount(item)))}</small></div><strong>${escapeHTML(signedMoney(state.adjustments.get(item.id)))}</strong><button type="button" data-remove-item="${escapeHTML(item.id)}" aria-label="${escapeHTML(`${copy.remove}: ${label(item)}`)}">×</button></div>`);
     if (Math.abs(state.revenueAdjustment) >= 0.0005) entries.unshift(`<div class="budget-change-row"><div><b>${escapeHTML(copy.revenueAssumption)}</b><small>${escapeHTML(money(state.data.headline.revenue_2027 + state.revenueAdjustment))}</small></div><strong>${escapeHTML(signedMoney(state.revenueAdjustment))}</strong><button type="button" data-remove-revenue aria-label="${escapeHTML(copy.remove)}">×</button></div>`);
     $("#budget-change-list").innerHTML = entries.length ? entries.join("") : `<p class="budget-change-empty">${escapeHTML(copy.noChanges)}</p>`;
     document.querySelectorAll("[data-remove-item]").forEach((button) => button.addEventListener("click", () => { state.adjustments.delete(button.dataset.removeItem); renderAll(); }));
-    $("[data-remove-revenue]")?.addEventListener("click", () => { state.revenueAdjustment = 0; renderAll(); });
+    $("[data-remove-revenue]")?.addEventListener("click", () => setRevenue(0));
   }
 
   function renderTable() {
     const scenario = calculateScenario(state.data, state.adjustments, state.revenueAdjustment);
-    $("#budget-table-body").innerHTML = scenario.items.map((item) => `<tr class="${Math.abs(item.adjustment) >= 0.0005 ? "changed" : ""}"><td><button type="button" data-table-item="${escapeHTML(item.id)}">${escapeHTML(label(item))}</button><br><small>§ ${escapeHTML(item.id)}</small></td><td>${escapeHTML(money(item.amount_2026))}</td><td>${escapeHTML(money(item.amount_2027))}</td><td>${escapeHTML(money(item.scenario))}</td><td>${escapeHTML(signedMoney(item.adjustment))}</td></tr>`).join("");
-    document.querySelectorAll("[data-table-item]").forEach((button) => button.addEventListener("click", () => { state.selectedId = button.dataset.tableItem; updateURL(); renderTreemap(); renderSelection(); renderEditor(); $("#planner").scrollIntoView({ behavior:"smooth", block:"start" }); }));
+    const h = state.data.headline;
+    const cells = (values, adjustment, person) => `${values.map((value) => `<td>${number.format(value)}</td>`).join("")}<td>${signedNumber(adjustment)}</td><td>${whole.format(perPerson(person))}</td>`;
+    $("#budget-table-body").innerHTML = scenario.items.map((item) => `<tr class="${Math.abs(item.adjustment) >= 0.0005 ? "changed" : ""}"><th scope="row"><button type="button" data-table-item="${escapeHTML(item.id)}">${escapeHTML(label(item))}</button> <small>${escapeHTML(copy.division)}\u00a0${escapeHTML(item.id.replace("-", "–"))}</small></th>${cells([item.amount_2026, item.amount_2027, item.scenario], item.adjustment, item.scenario)}</tr>`).join("");
+    const totals = [["expenditure", scenario.spendingAdjustment], ["revenue", scenario.revenueAdjustment], ["deficit", scenario.deficitAdjustment]];
+    $("#budget-table-foot").innerHTML = totals.map(([key, adjustment]) => `<tr><th scope="row">${escapeHTML(copy[key])}</th>${cells([h[`${key}_2026`], h[`${key}_2027`], scenario[key]], adjustment, scenario[key])}</tr>`).join("");
+    document.querySelectorAll("[data-table-item]").forEach((button) => button.addEventListener("click", () => { selectItem(button.dataset.tableItem); $("#planner").scrollIntoView({ behavior:"smooth", block:"start" }); }));
   }
 
   function renderAll() {
     updateURL();
+    renderLab();
     renderTreemap();
-    renderSelection();
     renderEditor();
     renderLedger();
     renderGroupComparison();
@@ -358,13 +510,17 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
     renderTable();
   }
 
+  // Sums carry floating-point noise; the source has nine decimals.
+  const csvAmount = (value) => Number(value.toFixed(9));
+
   function csvCell(value) { return `"${String(value ?? "").replaceAll('"','""')}"`; }
 
   function downloadCSV() {
     const scenario = calculateScenario(state.data, state.adjustments, state.revenueAdjustment);
-    const rows = [[copy.function,"code","2026_CZK_bn","2027_proposal_CZK_bn","scenario_CZK_bn","adjustment_CZK_bn"], ...scenario.items.map((item) => [label(item),item.id,item.amount_2026,item.amount_2027,item.scenario,item.adjustment])];
-    rows.push([copy.revenue,"revenue",state.data.headline.revenue_2026,state.data.headline.revenue_2027,scenario.revenue,scenario.revenueAdjustment]);
-    rows.push([copy.deficit,"deficit",state.data.headline.deficit_2026,state.data.headline.deficit_2027,scenario.deficit,scenario.deficitAdjustment]);
+    const rows = [[copy.function,"code","2026_CZK_bn","2027_proposal_CZK_bn","scenario_CZK_bn","adjustment_CZK_bn"], ...scenario.items.map((item) => [label(item),item.id,item.amount_2026,item.amount_2027,csvAmount(item.scenario),csvAmount(item.adjustment)])];
+    rows.push([copy.expenditure,"expenditure",state.data.headline.expenditure_2026,state.data.headline.expenditure_2027,csvAmount(scenario.expenditure),csvAmount(scenario.spendingAdjustment)]);
+    rows.push([copy.revenue,"revenue",state.data.headline.revenue_2026,state.data.headline.revenue_2027,csvAmount(scenario.revenue),csvAmount(scenario.revenueAdjustment)]);
+    rows.push([copy.deficit,"deficit",state.data.headline.deficit_2026,state.data.headline.deficit_2027,csvAmount(scenario.deficit),csvAmount(scenario.deficitAdjustment)]);
     const blob = new Blob(["\ufeff", rows.map((row) => row.map(csvCell).join(",")).join("\n")], { type:"text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -379,18 +535,27 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
   }
 
   function bindControls() {
-    $("#edit-selection").addEventListener("click", () => $("#planner").scrollIntoView({ behavior:"smooth", block:"start" }));
     $("#budget-adjustment").addEventListener("input", (event) => commitItemAdjustment(event.target.value));
     $("#budget-adjustment-number").addEventListener("change", (event) => commitItemAdjustment(event.target.value));
     $("#match-2026").addEventListener("click", () => { const item = itemById(); commitItemAdjustment(item.amount_2026 - item.amount_2027); });
     $("#clear-item").addEventListener("click", () => commitItemAdjustment(0));
-    $("#revenue-adjustment").addEventListener("input", (event) => { state.revenueAdjustment = Number(event.target.value) || 0; renderAll(); });
-    $("#revenue-adjustment-number").addEventListener("change", (event) => { state.revenueAdjustment = Number(event.target.value) || 0; renderAll(); });
-    $("#reset-scenario").addEventListener("click", () => { state.adjustments.clear(); state.revenueAdjustment = 0; renderAll(); });
+    $("#revenue-adjustment").addEventListener("input", (event) => setRevenue(event.target.value));
+    $("#revenue-adjustment-number").addEventListener("change", (event) => setRevenue(event.target.value));
+    $(".budget-map-hint a").addEventListener("click", () => { $("#all-areas").open = true; });
+    $("#reset-scenario").addEventListener("click", resetScenario);
+    $("#lab-reset").addEventListener("click", resetScenario);
+    $("#lab-all").addEventListener("click", () => { state.showAll = !state.showAll; renderLab(); });
     $("#copy-scenario").addEventListener("click", copyScenarioLink);
     $("#download-scenario").addEventListener("click", downloadCSV);
+    // Sticky bars on phones sit right under the shared header, whatever its height.
+    const header = document.querySelector("psd-site-header")?.firstElementChild;
+    const placeBars = () => {
+      if (header.offsetHeight) document.body.style.setProperty("--planner-header", `${header.offsetHeight}px`);
+      document.body.style.setProperty("--planner-rail", `${$(".budget-planner-rail").offsetHeight}px`);
+    };
+    if (header) { placeBars(); new ResizeObserver(placeBars).observe(header); }
     let resizeTimer;
-    addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderTreemap(); renderWaterfall(calculateScenario(state.data, state.adjustments, state.revenueAdjustment)); }, 120); });
+    addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderTreemap, 120); });
   }
 
   async function init() {
@@ -401,8 +566,10 @@ if (typeof document !== "undefined" && document.querySelector(".budget-planner-p
       state.data = await response.json();
       const ids = new Set(flattenBudget(state.data).map((item) => item.id));
       if (!ids.has(state.selectedId)) state.selectedId = "41";
-      state.adjustments = new Map([...state.adjustments].filter(([id]) => ids.has(id)));
-      renderOfficial();
+      state.adjustments = new Map([...state.adjustments].filter(([id]) => ids.has(id)).map(([id, value]) => [id, clampAdjustment(itemById(id).amount_2027, value)]));
+      renderFixed();
+      renderStages();
+      buildLabRows();
       bindControls();
       requestAnimationFrame(renderAll);
     } catch (error) {
