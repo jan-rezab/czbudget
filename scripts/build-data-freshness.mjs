@@ -1,7 +1,12 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { readDataJSON } from "./lib/static-asset-source.mjs";
 
 const root = new URL("../", import.meta.url);
-const read = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
+// Datasets that are not in Git are read from the published packs.
+const read = (path) => readDataJSON(path, { root:fileURLToPath(root) });
+// The address the migration report loads. A new Eurostat edition gets a new address.
+const MIGRATION = "data/countries/profiles/eu-migration-2026-11.v1.json";
 const currentYear = new Date().getUTCFullYear();
 
 const [
@@ -40,7 +45,7 @@ const [
   read("data/country-demography.v1.json"),
   read("data/economy/economy-deep-dive.v1.json"),
   read("data/defense-deep-dive.v1.json"),
-  read("data/eu-migration.v1.json"),
+  read(MIGRATION),
   read("data/eu-capital-budgets.v1.json"),
   read("data/state-owned-enterprises.v1.json"),
   read("lib/data/sovereign-benchmark.v1.json"),
@@ -455,7 +460,10 @@ for (const country of defense.countries) {
 }
 
 for (const country of migration.countries) {
-  const years = country.rows.map((row) => row.year);
+  // Only years with a published count. The file keeps empty years, and the United Kingdom stops in 2019.
+  const reported = country.rows.filter((row) => row.immigration !== null || row.emigration !== null);
+  const years = reported.map((row) => row.year);
+  const balance = reported.some((row) => row.net !== null);
   addRecord({
     country_code: country.iso3,
     module: "migration",
@@ -463,10 +471,11 @@ for (const country of migration.countries) {
     latest_year: maxOrNull(years),
     // Eurostat observed immigration, emigration and population counts.
     vintage_type: "actual",
-    coverage_cs: "Přistěhování, vystěhování, saldo a populace",
-    coverage_en: "Immigration, emigration, balance and population",
-    row_count: country.rows.length,
-    artifact: "data/eu-migration.v1.json",
+    coverage_status: balance ? "full" : "partial",
+    coverage_cs: balance ? "Přistěhování, vystěhování, saldo a populace" : "Přistěhování a populace; vystěhování Eurostat neuvádí",
+    coverage_en: balance ? "Immigration, emigration, balance and population" : "Immigration and population; Eurostat has no emigration figures",
+    row_count: reported.length,
+    artifact: MIGRATION,
     artifact_generated_at: migration.generated_at,
     source_url: migration.sources?.metadata_url,
     view_url: "/deep-dives/migration/",
