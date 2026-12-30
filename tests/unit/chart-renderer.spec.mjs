@@ -256,3 +256,18 @@ test('unit blocks draw whole units and one narrower remainder, never a block for
   assert.equal(charts.unitBlocks(5e9, 1e9, 1e-9).length, 1, 'too narrow for blocks: one solid bar');
   assert.deepEqual(charts.unitBlocks(0, 1e9, 10e-9), []);
 });
+
+test('map lines keep one linear scale and never vanish or overflow it', () => {
+  const full = charts.flowWidth(100, 100);
+  assert.ok(Math.abs(charts.flowWidth(50, 100) - full / 2) < 1e-9);
+  assert.ok(charts.flowWidth(400, 100) <= full * 1.5);
+  assert.ok(charts.flowWidth(0.001, 100) > 0);
+});
+test('world map shapes convert back to degrees and anchor inside the largest land area', () => {
+  const world = JSON.parse(readFileSync(new URL('../../data/world-map.v1.json', import.meta.url), 'utf8'));
+  const at = id => { const { x, y } = charts.mapAnchor(world.locations.find(place => place.id === id).path); return charts.mapDegrees(x, y); };
+  for (const [id, lon, lat] of [['kz', 67, 48], ['us', -99, 40], ['fr', 2, 47]]) {
+    const [x, y] = at(id);
+    assert.ok(Math.abs(x - lon) < 3 && Math.abs(y - lat) < 3, `${id}: ${x}, ${y}`);
+  }
+});

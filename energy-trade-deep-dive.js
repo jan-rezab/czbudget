@@ -3,9 +3,9 @@ const lang = document.documentElement.lang === "en" ? "en" : "cs";
 const tr = (cs, en) => lang === "en" ? en : cs;
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const PRODUCTS = [
-  { id: "petroleum", code: "270900", cs: "Surová ropa", en: "Crude oil", tabCs: "Surová ropa", tabEn: "Crude oil", inCs: "ropy", forCs: "ropu", inEn: "crude oil", importedCs: "dovážené ropy", askCs: "Odkud má vaše země ropu?", askEn: "Where does your country get its oil?", color: "#b36b36", bright: "#dc8a4e" },
-  { id: "lng", code: "271111", cs: "LNG", en: "LNG", tabCs: "LNG (zkapalněný plyn)", tabEn: "LNG (shipped gas)", inCs: "LNG", forCs: "LNG", inEn: "LNG", importedCs: "dováženého LNG", askCs: "Odkud má vaše země LNG?", askEn: "Where does your country get its LNG?", color: "#a8b63f", bright: "#bccb4d" },
-  { id: "gas", code: "271121", cs: "Zemní plyn", en: "Natural gas", tabCs: "Zemní plyn", tabEn: "Natural gas", inCs: "zemního plynu", forCs: "zemní plyn", inEn: "natural gas", importedCs: "dováženého zemního plynu", askCs: "Odkud má vaše země zemní plyn?", askEn: "Where does your country get its natural gas?", color: "#58717c", bright: "#8fbacb" },
+  { id: "petroleum", code: "270900", cs: "Surová ropa", en: "Crude oil", tabCs: "Surová ropa", tabEn: "Crude oil", inCs: "ropy", forCs: "ropu", inEn: "crude oil", importedCs: "dovážené ropy", askCs: "Odkud má vaše země ropu?", askEn: "Where does your country get its oil?", color: "#b36b36", line: "#a35f2c", bright: "#dc8a4e" },
+  { id: "lng", code: "271111", cs: "LNG", en: "LNG", tabCs: "LNG (zkapalněný plyn)", tabEn: "LNG (shipped gas)", inCs: "LNG", forCs: "LNG", inEn: "LNG", importedCs: "dováženého LNG", askCs: "Odkud má vaše země LNG?", askEn: "Where does your country get its LNG?", color: "#a8b63f", line: "#6b7a1a", bright: "#bccb4d" },
+  { id: "gas", code: "271121", cs: "Zemní plyn", en: "Natural gas", tabCs: "Zemní plyn", tabEn: "Natural gas", inCs: "zemního plynu", forCs: "zemní plyn", inEn: "natural gas", importedCs: "dováženého zemního plynu", askCs: "Odkud má vaše země zemní plyn?", askEn: "Where does your country get its natural gas?", color: "#58717c", line: "#58717c", bright: "#8fbacb" },
 ];
 // Customs codes that name no country: unspecified areas, special categories, bunkers, free zones.
 const UNSTATED = /^(_X|XX|X1|X2)\s*$/;
@@ -118,22 +118,29 @@ function fillPeriods() {
   renderPlayback();
 }
 
+// The shared map stage: one drawing that glides between periods, and one set of controls.
+let player = null, flowMap = null;
+const mapReady = window.PSDPlotReady.then((plot) => {
+  player = plot.mapPlayer($("#energy-trade-flow-map"), {
+    words: { play: tr("▶ Přehrát", "▶ Play"), pause: tr("Ⅱ Pozastavit", "Ⅱ Pause") },
+    onToggle: togglePlayback, onStep: stepPeriod,
+    onSelect: (index) => { const period = periods()[index]?.period; if (period) { clearTimeout(timelineTimer); timelineTimer = setTimeout(() => changePeriod(period), 200); } },
+  });
+  renderPlayback();
+  return plot;
+});
+
 function renderPlayback() {
-  const rows = state.metadata ? periods() : [];
+  const rows = state.metadata ? periods() : [], monthly = state.frequency === "M";
   const index = rows.findIndex((item) => item.period === state.period);
-  const play = $("#energy-play");
-  play.textContent = state.playing ? tr("Ⅱ Pozastavit", "Ⅱ Pause") : tr("▶ Přehrát", "▶ Play");
-  play.setAttribute("aria-pressed", String(state.playing));
-  play.disabled = rows.length < 2 || (state.loading && !state.playing);
-  $("#energy-previous").disabled = state.loading || index <= 0;
-  $("#energy-next").disabled = state.loading || index < 0 || index >= rows.length - 1;
-  const timeline = $("#energy-timeline");
-  timeline.max = Math.max(0, rows.length - 1);
-  timeline.value = Math.max(0, index);
-  timeline.disabled = state.loading || rows.length < 2;
-  timeline.setAttribute("aria-valuetext", state.period ? periodLabel(state.period) : tr("Bez dat", "No data"));
-  $("#energy-playback-label").textContent = state.frequency === "M" ? tr("Měsíc po měsíci", "Month by month") : tr("Rok po roku", "Year by year");
+  player?.update({
+    periods: rows.map((item) => ({ label: periodLabel(item.period), short: monthly && item.period.endsWith("01") ? item.period.slice(0, 4) : "" })),
+    index, playing: state.playing, ready: !state.loading || state.playing,
+  });
+  flowMap?.setPlaying(state.playing);
+  $("#energy-playback-label").textContent = monthly ? tr("Měsíc po měsíci", "Month by month") : tr("Rok po roku", "Year by year");
   $("#energy-playback-period").textContent = state.period ? periodLabel(state.period) : "—";
+  $("#energy-playback-what").textContent = state.metadata ? tr(`Dovoz ${product().inCs}${state.country === "ALL" ? "" : `: ${selectedName()}`}`, `${product().tabEn} imports${state.country === "ALL" ? "" : `: ${selectedName()}`}`) : "";
 }
 
 function pausePlayback() {
@@ -149,7 +156,8 @@ function schedulePlayback() {
   const rows = periods();
   const index = rows.findIndex((item) => item.period === state.period);
   if (index < 0 || index >= rows.length - 1) { pausePlayback(); return; }
-  // Wait after each completed frame; slow requests never overlap or skip a cut.
+  // Fetch the next frame while this one is read. Slow requests never overlap or skip a cut.
+  getFlows(state.product, state.frequency, rows[index + 1].period).catch(() => {});
   state.playTimer = setTimeout(() => changePeriod(rows[index + 1].period, true), 1400);
 }
 
@@ -159,6 +167,11 @@ function changePeriod(period, autoplay = false) {
   // Rebuild the options so the shared custom dropdown reflects playback too.
   fillPeriods();
   return loadFlows();
+}
+
+function stepPeriod(step) {
+  const rows = periods(), next = rows[rows.findIndex((item) => item.period === state.period) + step];
+  if (next) changePeriod(next.period);
 }
 
 function togglePlayback() {
@@ -304,104 +317,51 @@ function renderRankings() {
     : tr(`${productName()}, ${longPeriod(state.period)}. První seznam: podíl na dovozu země, druhý seznam: podíl na jejích vykázaných prodejích.`, `${productName()}, ${longPeriod(state.period)}. First list: share of the country’s own ${item.inEn} imports. Second list: share of its reported sales.`);
 }
 
-// Anchor each country at the centre of its largest land area, so the United States is not
-// pulled into Canada by Alaska, nor France towards its overseas departments.
-const anchors = new Map();
-function anchor(location) {
-  if (anchors.has(location.id)) return anchors.get(location.id);
-  let best = null, x = 0, y = 0;
-  for (const part of location.path.split("m").slice(1)) {
-    const values = (part.match(/-?\d*\.?\d+/g) || []).map(Number);
-    x += values[0]; y += values[1];
-    const points = [[x, y]];
-    for (let index = 2; index + 1 < values.length; index += 2) points.push([points.at(-1)[0] + values[index], points.at(-1)[1] + values[index + 1]]);
-    let area = 0, cx = 0, cy = 0;
-    points.forEach(([ax, ay], index) => { const [bx, by] = points[(index + 1) % points.length], cross = ax * by - bx * ay; area += cross; cx += (ax + bx) * cross; cy += (ay + by) * cross; });
-    if (!best || Math.abs(area) > best.area) best = area ? { area: Math.abs(area), x: cx / (3 * area), y: cy / (3 * area) } : { area: 0, x, y };
-  }
-  anchors.set(location.id, best);
-  return best;
-}
-
-const bendOf = (a, b) => Math.min(95, Math.max(22, Math.hypot(b.x - a.x, b.y - a.y) * .18));
-function routePath(a, b) {
-  return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${((a.x + b.x) / 2).toFixed(1)},${((a.y + b.y) / 2 - bendOf(a, b)).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
-}
-function pointOn(a, b, t) {
-  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - bendOf(a, b), u = 1 - t;
-  return { x: u * u * a.x + 2 * u * t * mx + t * t * b.x, y: u * u * a.y + 2 * u * t * my + t * t * b.y };
-}
-
 const LEADING = 10;
+// Line widths keep one scale while the reader moves through time: the largest route on
+// screen first, allowing for the years in which more was traded.
+const widthScale = { key: "", max: 1 };
+function routeScale(top) {
+  const key = `${state.product}|${state.frequency}|${state.country}`;
+  if (widthScale.key !== key && top) {
+    const largest = Math.max(...periods().map((item) => item.observed_value_usd || 0)), now = selectedMeta()?.observed_value_usd || largest;
+    Object.assign(widthScale, { key, max: top * Math.max(1, largest / (now || 1)) });
+  }
+  return widthScale.max;
+}
+
 function renderMap() {
-  const routes = scopedRoutes(), map = $("#energy-map"), bright = product().bright;
-  const shapes = new Map(state.geometry.locations.map((location) => [location.id, location]));
-  const key = (area) => area.iso2?.toLowerCase();
-  const involved = new Map();
-  for (const route of routes) for (const area of [route.origin, route.market]) if (area.iso2) involved.set(key(area), area.code);
-  const drawn = routes.filter((route) => route.origin.code !== route.market.code && shapes.has(key(route.origin)) && shapes.has(key(route.market))).sort((a, b) => b.value_usd - a.value_usd).slice(0, 70);
-  const max = drawn[0]?.value_usd || 1, leading = drawn.slice(0, LEADING).filter((route) => route.value_usd >= max * .001);
-  const at = (area) => anchor(shapes.get(key(area)));
-  const label = (route) => `${nameOf(route.origin)} → ${nameOf(route.market)}: ${money(route.value_usd)}`;
-  const line = (route, index) => {
-    const a = at(route.origin), b = at(route.market), top = index < leading.length, width = top ? 1.2 + Math.sqrt(route.value_usd / max) * 7 : .5 + Math.sqrt(route.value_usd / max) * 4;
-    return `<g class="energy-route-group${top ? " is-leading" : ""}" data-route="${index}" tabindex="0" role="button" aria-label="${esc(label(route))}"><path class="energy-route" d="${routePath(a, b)}" stroke="${top ? bright : "#8d9189"}" stroke-width="${width.toFixed(2)}"></path><path class="energy-route-hit" d="${routePath(a, b)}" stroke-width="${Math.max(9, width).toFixed(2)}"></path></g>`;
+  const routes = scopedRoutes(), color = product().line;
+  const shapes = new Set(state.geometry.locations.map((location) => location.id));
+  const iso2 = (area) => area.iso2?.toLowerCase();
+  const drawn = routes.filter((route) => route.origin.code !== route.market.code && shapes.has(iso2(route.origin)) && shapes.has(iso2(route.market))).sort((a, b) => b.value_usd - a.value_usd).slice(0, 70);
+  const max = routeScale(drawn[0]?.value_usd), leading = drawn.slice(0, LEADING).filter((route) => route.value_usd >= drawn[0].value_usd * .001);
+  const label = (route) => {
+    const weight = plausibleWeight(route, state.flows.routes) ? ` · ${number(route.net_weight_kg / 1e9, 1)} ${tr("mil. tun", "million tonnes")}` : "";
+    return `${nameOf(route.origin)} → ${nameOf(route.market)}: ${money(route.value_usd)}${weight}${route.net_weight_is_estimated ? ` · ${tr("hmotnost obsahuje odhad", "weight includes estimates")}` : ""}`;
   };
-  // Largest routes last, so they sit on top of the grey ones.
-  const lines = drawn.map(line).reverse().join("");
-  const areas = new Map(), named = new Map();
-  drawn.forEach((route, index) => { for (const area of [route.origin, route.market]) { areas.set(key(area), area); if (index < leading.length) named.set(key(area), area); } });
-  const taken = [], free = (box) => !taken.some((other) => box.x < other.x + other.w && other.x < box.x + box.w && box.y < other.y + other.h && other.y < box.y + box.h);
-  for (const area of named.values()) { const p = at(area); taken.push({ x: p.x - 4, y: p.y - 4, w: 8, h: 8 }); }
-  const size = Math.max(11.5, Math.min(17, 14 * 1010 / Math.max(700, map.clientWidth || 1200)));
-  const badges = leading.map((route, index) => {
-    const a = at(route.origin), b = at(route.market), r = size * .72;
-    const spots = [.5, .42, .58, .34, .66, .26, .74, .18, .82].map((t) => pointOn(a, b, t));
-    const spot = spots.find((p) => free({ x: p.x - r, y: p.y - r, w: r * 2, h: r * 2 })) || spots[0];
-    taken.push({ x: spot.x - r, y: spot.y - r, w: r * 2, h: r * 2 });
-    return `<g class="energy-badge"><circle cx="${spot.x.toFixed(1)}" cy="${spot.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${bright}"/><text x="${spot.x.toFixed(1)}" y="${(spot.y + size * .33).toFixed(1)}" font-size="${(size * .9).toFixed(1)}" text-anchor="middle">${index + 1}</text></g>`;
-  }).join("");
-  const labels = [...named.values()].map((area) => {
-    const p = at(area), text = nameOf(area), w = text.length * size * .56, h = size * 1.15;
-    const spots = [[8, -h / 2], [-w - 8, -h / 2], [-w / 2, 7], [-w / 2, -h - 7], [8, 5], [8, -h - 5], [-w - 8, 5], [-w - 8, -h - 5], [-w / 2, 20], [-w / 2, -h - 20], [16, 18], [-w - 16, 18]].map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy, w, h }));
-    const box = spots.find((spot) => spot.x > 2 && spot.x + w < 1008 && free(spot));
-    if (!box) return "";
-    taken.push(box);
-    return `<text class="energy-place" x="${box.x.toFixed(1)}" y="${(box.y + h * .78).toFixed(1)}" font-size="${size.toFixed(1)}">${esc(text)}</text>`;
-  }).join("");
-  const nodes = [...areas].map(([id, area]) => { const p = at(area); return `<circle class="energy-node" data-code="${esc(area.code)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${named.has(id) ? 3.6 : 2.2}" fill="${named.has(id) ? bright : "#8d9189"}"/>`; }).join("");
-  map.innerHTML = `<svg viewBox="0,70,1010,530" role="group" aria-label="${esc(productName())} · ${esc(periodLabel(state.period))}"><g class="energy-countries">${state.geometry.locations.map((location) => `<path class="energy-country ${involved.has(location.id) ? "has-flow" : ""} ${involved.get(location.id) === state.country ? "is-selected" : ""}" data-code="${esc(involved.get(location.id) || "")}" d="${location.path}"></path>`).join("")}</g><g class="energy-routes">${lines}</g><g class="energy-nodes">${nodes}</g><g class="energy-labels">${badges}${labels}</g></svg><div class="energy-map-tip" hidden></div>`;
+  const areas = new Map();
+  drawn.forEach((route, index) => { for (const area of [route.origin, route.market]) if (!areas.has(area.code)) areas.set(area.code, { id: area.code, iso2: area.iso2, label: nameOf(area), quiet: index >= leading.length }); });
+  const frame = {
+    title: `${productName()} · ${periodLabel(state.period)}`, maxValue: max, selected: state.country === "ALL" ? null : state.country, nodes: [...areas.values()],
+    note: drawn.length ? tr("Klepněte na zemi nebo na trasu", "Click a country or a route") : "",
+    edges: drawn.map((route, index) => ({ from: route.origin.code, to: route.market.code, value: route.value_usd, leading: index < leading.length, rank: index < leading.length ? index + 1 : null, color: index < leading.length ? color : "#74776d", label: label(route) })),
+  };
+  mapReady.then((plot) => {
+    if (!state.flows) return;
+    flowMap ||= plot.flowMap($("#energy-map"), { geometry: state.geometry, onPlace: (code) => selectCountry(code === state.country ? "ALL" : code) });
+    flowMap.update(frame);
+    plot.rankList($("#energy-top-routes"), leading.map((route, index) => ({ key: `${route.origin.code}>${route.market.code}`, rank: index + 1, label: `${nameOf(route.origin)} → ${nameOf(route.market)}`, value: money(route.value_usd), share: route.value_usd / max, color })));
+  }).catch((error) => { console.error("energy trade map", error); $("#energy-map").innerHTML = `<p>${esc(tr("Mapu se nepodařilo načíst.", "The map could not be loaded."))}</p>`; });
 
   $("#energy-map-title").textContent = state.country === "ALL"
     ? tr(`Deset největších tras dovozu ${product().inCs}, ${longPeriod(state.period)}`, `The ten largest ${product().inEn} routes, ${longPeriod(state.period)}`)
     : tr(`${selectedName()}: největší trasy dovozu ${product().inCs}, ${longPeriod(state.period)}`, `Largest ${product().inEn} routes for ${selectedName()}, ${longPeriod(state.period)}`);
-  $("#energy-top-routes").innerHTML = leading.map((route) => `<li><span>${esc(nameOf(route.origin))} → ${esc(nameOf(route.market))}</span><i><b style="width:${(route.value_usd / max * 100).toFixed(1)}%"></b></i><strong>${money(route.value_usd)}</strong></li>`).join("");
   const detail = $("#energy-map-detail"), unstated = routes.filter((route) => isUnstated(route.origin) || isUnstated(route.market)).sort((a, b) => b.value_usd - a.value_usd), share = sum(unstated) / (sum(routes) || 1) * 100;
   const hiddenCopy = share < .1 ? "" : tr(`Mezi trasami není ${money(sum(unstated))} (${percent(share)}) bez uvedené země původu. Největší část vykázalo ${nameOf(unstated[0].market)}: ${money(unstated[0].value_usd)}.`, `Not shown as a route: ${money(sum(unstated))} (${percent(share)}) with no stated origin. The largest part, ${money(unstated[0].value_usd)}, was reported by ${nameOf(unstated[0].market)}.`);
   const others = drawn.length - leading.length;
   detail.classList.toggle("only-grey", routes.length > 0 && !hiddenCopy);
   detail.innerHTML = routes.length ? `${others > 0 ? `<span class="energy-grey-note">${esc(tr(`Šedě: další největší trasy (${others}).`, `In grey: the next ${others} largest routes.`))}</span> ` : ""}${esc(hiddenCopy)}`.trim() : esc(noCountryData());
-
-  const svg = map.querySelector("svg"), tip = map.querySelector(".energy-map-tip");
-  const place = (x, y) => { const box = map.getBoundingClientRect(); tip.style.left = `${Math.max(0, Math.min(x - box.left + 14, box.width - tip.offsetWidth - 4))}px`; tip.style.top = `${Math.max(0, y - box.top - tip.offsetHeight - 12)}px`; };
-  svg.querySelectorAll(".energy-route-group").forEach((group) => {
-    const show = (event) => {
-      const route = drawn[Number(group.dataset.route)], weight = !plausibleWeight(route, state.flows.routes) ? "" : ` · ${number(route.net_weight_kg / 1e9, 1)} ${tr("mil. tun", "million tonnes")}`;
-      tip.innerHTML = `<strong>${esc(nameOf(route.origin))} → ${esc(nameOf(route.market))}</strong><span>${money(route.value_usd)}${weight}${route.net_weight_is_estimated ? ` · ${tr("hmotnost obsahuje odhad", "weight includes estimates")}` : ""}</span>`;
-      tip.hidden = false;
-      const box = group.getBoundingClientRect();
-      if (event.clientX) place(event.clientX, event.clientY); else place(box.left + box.width / 2, box.top + box.height / 2);
-    };
-    const hide = () => { tip.hidden = true; };
-    group.addEventListener("pointerenter", show); group.addEventListener("pointermove", show); group.addEventListener("focus", show); group.addEventListener("click", show);
-    group.addEventListener("pointerleave", hide); group.addEventListener("blur", hide);
-  });
-  svg.querySelectorAll(".energy-country.has-flow").forEach((path) => {
-    const name = nameOf(state.knownCountries.get(path.dataset.code) || { code: path.dataset.code, name: path.dataset.code });
-    path.setAttribute("tabindex", "0"); path.setAttribute("role", "button"); path.setAttribute("aria-label", name);
-    path.addEventListener("click", () => selectCountry(path.dataset.code));
-    path.addEventListener("keydown", (event) => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); selectCountry(path.dataset.code); } });
-  });
 }
 
 // ---- Price and quantity ----
@@ -537,7 +497,7 @@ async function renderMissing() {
 function renderLeads() {
   const routes = scopedRoutes(), total = sum(routes), all = state.country === "ALL";
   const top = [...routes].filter((route) => !isUnstated(route.origin) && !isUnstated(route.market) && route.origin.code !== route.market.code).sort((a, b) => b.value_usd - a.value_usd)[0];
-  $("#energy-map-lead").innerHTML = top ? `${esc(tr(`Největší obchod: ${nameOf(top.origin)} → ${nameOf(top.market)}, ${money(top.value_usd)}, ${percent(top.value_usd / total * 100)} ${all ? "vykázaného dovozu" : "obchodu této země"}. Trasa je zapsaná dodavatel → kupující.`, `The largest trade is from ${withArticle(top.origin)} to ${withArticle(top.market)}: ${money(top.value_usd)}, ${percent(top.value_usd / total * 100)} of ${all ? "reported imports" : "this country’s trade"}. Each route is named supplier → buyer.`))} <span class="energy-grey-note">${esc(tr("Silnější čára znamená více peněz. Kliknutím na zemi uvidíte jen její trasy.", "A thicker line means more money. Click a country to see only its routes."))}</span>` : "";
+  $("#energy-map-lead").innerHTML = top ? `${esc(tr(`Největší obchod: ${nameOf(top.origin)} → ${nameOf(top.market)}, ${money(top.value_usd)}, ${percent(top.value_usd / total * 100)} ${all ? "vykázaného dovozu" : "obchodu této země"}. Trasa je zapsaná dodavatel → kupující.`, `The largest trade is from ${withArticle(top.origin)} to ${withArticle(top.market)}: ${money(top.value_usd)}, ${percent(top.value_usd / total * 100)} of ${all ? "reported imports" : "this country’s trade"}. Each route is named supplier → buyer.`))} <span class="energy-grey-note">${esc(tr("Širší čára znamená více peněz, široký konec je u kupujícího. Kliknutím na zemi uvidíte jen její trasy.", "A wider line means more money, and the wide end is the buyer. Click a country to see only its routes."))}</span>` : "";
   const buyers = aggregate("market", state.flows.routes).filter((row) => !isUnstated(row)).slice(0, 3), share = buyers.reduce((value, row) => value + row.value, 0) / sum(state.flows.routes) * 100;
   $("#energy-rankings-lead").textContent = all
     ? buyers.length === 3 ? tr(`Tři největší kupující: ${buyers.map(nameOf).join(", ")}. Dohromady ${percent(share)} vykázaného dovozu. Vyberte zemi a uvidíte, od koho kupuje a komu prodává.`, `${withArticle(buyers[0]).replace(/^the/, "The")}, ${withArticle(buyers[1])} and ${withArticle(buyers[2])} account for ${percent(share)} of reported imports. Choose a country to see whom it buys from and sells to.`) : ""
@@ -693,7 +653,8 @@ async function loadFlows() {
   $("#energy-status").classList.remove("partial"); $("#energy-status").textContent = `${tr("Načítám obchodní toky", "Loading trade flows")} · ${periodLabel(state.period)}…`;
   try {
     const flows = await getFlows(state.product, state.frequency, state.period);
-    if (request !== state.request) return; state.flows = flows; renderAll();
+    if (request !== state.request) return; state.flows = flows; await mapReady.catch(() => {}); if (request !== state.request) return;
+    if (player) player.hold(renderAll); else renderAll();
   } catch (error) {
     console.error("energy trade flows", error); if (request !== state.request) return;
     state.flows = null; clearFlowView(); pausePlayback(); $("#energy-status").textContent = tr("Obchodní toky se nepodařilo načíst.", "Trade flows could not be loaded."); $("#energy-map").innerHTML = `<p>${esc(tr("Data jsou dočasně nedostupná.", "Data are temporarily unavailable."))}</p>`;
@@ -720,10 +681,6 @@ function bind() {
   // A menu link can jump past the first of these, so each one starts the yearly data.
   for (const id of ["rankings", "price", "history"]) yearly.observe($(`#${id}`));
   $("#energy-download").addEventListener("click", downloadTable);
-  $("#energy-play").addEventListener("click", togglePlayback);
-  $("#energy-previous").addEventListener("click", () => { const rows = periods(), index = rows.findIndex((item) => item.period === state.period); if (index > 0) changePeriod(rows[index - 1].period); });
-  $("#energy-next").addEventListener("click", () => { const rows = periods(), index = rows.findIndex((item) => item.period === state.period); if (index >= 0 && index < rows.length - 1) changePeriod(rows[index + 1].period); });
-  $("#energy-timeline").addEventListener("input", (event) => { const period = periods()[Number(event.target.value)]?.period; if(period){clearTimeout(timelineTimer);timelineTimer=setTimeout(()=>changePeriod(period),200);} });
   window.addEventListener("pagehide", pausePlayback);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pausePlayback(); });
 }

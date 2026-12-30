@@ -40,10 +40,10 @@ test("energy map defaults to petroleum and filters annual, monthly and country r
   await page.goto("/deep-dives/energy-trade/?lang=en");
   await expect(page).toHaveTitle("World oil and gas trade — Public Spending Data");
   await expect(page.locator('[data-product="petroleum"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".energy-route-group")).toHaveCount(3);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(3);
   await expect(page.locator("#energy-status")).toContainText("Crude oil");
   await page.locator("#energy-country").selectOption("NOR");
-  await expect(page.locator(".energy-route-group")).toHaveCount(2);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(2);
   await page.locator('[data-product="lng"]').click();
   await expect(page).toHaveURL(/product=lng/);
   await expect(page.locator('[data-product="lng"]')).toHaveAttribute("aria-pressed", "true");
@@ -90,7 +90,7 @@ test("imports without a country of origin are disclosed, kept out of the headlin
   await expect(page.locator("h1")).toHaveText("Two countries supply half of the world’s imported crude oil");
   await expect(page.locator("#energy-leaders")).toContainText(/Origin not stated\s*50\.0%/);
   await expect(page.locator("#energy-map-detail")).toContainText("US$180 (50.0%) with no stated origin");
-  await expect(page.locator(".energy-route-group")).toHaveCount(3);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(3);
   await expect(page.locator("#energy-country")).not.toContainText("Origin not stated");
   await expect(page.locator("main")).not.toContainText("Areas, nes");
 });
@@ -133,7 +133,7 @@ test("an unavailable monthly gas series clears the previous product without a fa
   const invalidRequests = [];
   page.on("request", request => { if (request.url().includes("period=null")) invalidRequests.push(request.url()); });
   await page.goto("/deep-dives/energy-trade/?lang=en");
-  await expect(page.locator(".energy-route-group")).toHaveCount(3);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(3);
   await page.locator("#energy-country").selectOption("NOR");
   await page.locator('[data-product="gas"]').click();
   await expect(page.locator("#energy-status")).toContainText("Natural gas");
@@ -152,7 +152,7 @@ test("an unavailable monthly gas series clears the previous product without a fa
 test("yearly playback restarts at the beginning, keeps the country and stops at the end", async ({ page }) => {
   await page.clock.install();
   await page.goto("/deep-dives/energy-trade/?lang=en&country=NOR");
-  await expect(page.locator(".energy-route-group")).toHaveCount(2);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(2);
   await page.locator("#energy-play").click();
   await expect(page.locator("#energy-period")).toHaveValue("2024");
   await expect(page.getByRole("button", { name: "Period", exact: true })).toContainText("2024");
@@ -163,7 +163,7 @@ test("yearly playback restarts at the beginning, keeps the country and stops at 
   await expect(page.getByRole("button", { name: "Period", exact: true })).toContainText("2025");
   await expect(page.locator("#energy-play")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("#energy-country")).toHaveValue("NOR");
-  await expect(page.locator(".energy-route-group")).toHaveCount(2);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(2);
   await page.getByRole("button", { name: "Previous period", exact: true }).click();
   await expect(page.locator("#energy-period")).toHaveValue("2024");
   await expect(page.locator("#energy-map")).toHaveAttribute("aria-busy", "false");
@@ -180,7 +180,7 @@ test("monthly playback can pause and scrub without discarding a country missing 
     return route.fulfill({ contentType: "application/json", body: JSON.stringify(response) });
   });
   await page.goto("/deep-dives/energy-trade/?lang=en&frequency=M&period=202601&country=CZE");
-  await expect(page.locator(".energy-route-group")).toHaveCount(1);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(1);
   await page.locator("#energy-play").click();
   await page.clock.runFor(1500);
   await expect(page.locator("#energy-status")).toContainText("no reported routes");
@@ -192,7 +192,7 @@ test("monthly playback can pause and scrub without discarding a country missing 
   await page.locator("#energy-play").click();
   await page.clock.runFor(1500);
   await expect(page.locator("#energy-period")).toHaveValue("202603");
-  await expect(page.locator(".energy-route-group")).toHaveCount(1);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(1);
   await expect(page.locator("#energy-play")).toHaveAttribute("aria-pressed", "false");
   await page.locator("#energy-timeline").focus();
   await page.keyboard.press("Home");
@@ -216,13 +216,13 @@ test("playback waits for a slow frame and ignores its response after a product c
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(flows(url)) });
   });
   await page.goto("/deep-dives/energy-trade/?lang=en&frequency=M&period=202601&country=NOR");
-  await expect(page.locator(".energy-route-group")).toHaveCount(2);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(2);
   await page.locator("#energy-play").click();
   await page.clock.runFor(1500);
   await expect(page.locator("#energy-map")).toHaveAttribute("aria-busy", "true");
   await page.clock.runFor(5000);
   expect(requested).not.toContain("202603");
-  await expect(page.locator(".energy-route-group")).toHaveCount(2);
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(2);
   await page.locator('[data-product="lng"]').click();
   await expect(page.locator("#energy-status")).toContainText("LNG");
   releaseFrame();
@@ -304,4 +304,25 @@ test("the table marks weights and every route can be downloaded", async ({ page 
   expect(lines[0]).toContain("value_usd_current,net_weight_kg,weight_estimated_by_un_comtrade,weight_consistent_with_value");
   expect(lines[1].split(",")).toEqual(["2025", "270900", "NOR", "Norway", "DEU", "Germany", String(600e6), String(1e9), "no", "yes"]);
   expect(lines[2].split(",").slice(5)).toEqual(["Mexico", String(100e6), String(5e12), "no", "no"]);
+});
+
+test("the map keeps its lines while they change, and the player stays above it on a laptop", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones get the numbered list");
+  await page.setViewportSize({ width: 1440, height: 780 });
+  await page.route("**/api/v1/trade/energy/flows?*", (route) => {
+    const url = new URL(route.request().url()), response = flows(url);
+    if (url.searchParams.get("period") === "2024") response.data.routes[1].value_usd = 5;
+    return route.fulfill({ contentType: "application/json", body: JSON.stringify(response) });
+  });
+  await page.goto("/deep-dives/energy-trade/?lang=en&period=2024");
+  await expect(page.locator("#energy-map [data-edge]")).toHaveCount(3);
+  await page.evaluate(() => { window.firstLine = document.querySelector("#energy-map [data-edge='0']"); window.mapSvg = document.querySelector("#energy-map svg"); });
+  await page.locator("#energy-play").click();
+  await expect(page.locator("#energy-playback-period")).toHaveText("2025");
+  await expect(page.locator("#energy-play")).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => window.firstLine.isConnected && window.mapSvg.isConnected)).toBe(true);
+  // Pressing Play brings the whole stage into view, clear of the header and the section bar.
+  await expect.poll(() => page.evaluate(() => { const box = document.querySelector(".psd-map-stage").getBoundingClientRect(); return box.top >= 100 && box.bottom <= innerHeight; })).toBe(true);
+  const order = await page.evaluate(() => [document.querySelector("#energy-play").getBoundingClientRect().bottom, document.querySelector("#energy-map").getBoundingClientRect().top]);
+  expect(order[0]).toBeLessThan(order[1]);
 });
