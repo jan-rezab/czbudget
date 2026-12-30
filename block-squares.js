@@ -24,9 +24,10 @@
         }
       }
       const stops = runs.map(({ tone, left, right }) => `var(--square-${tone}) ${round(left / width * 100)}% ${round(right / width * 100)}%`);
-      // The bands touch each other, so every edge you see is cut by the mask and none falls inside a gap.
-      const top = rows === 1 ? 0 : round((rows - 1 - row) / (rows - 1) * 100);
-      return `linear-gradient(90deg,${stops.join(",")}) 0 ${top}%/100% ${round(100 / rows)}% no-repeat`;
+      // Each band covers its squares and the gaps on both sides. Browsers round bands to whole pixels,
+      // and bands that only touch would leave a line where the hatched ground shows through.
+      const tall = SIZE + 2 * GAP, top = round(((rows - 1 - row) * STEP - GAP) / (height - tall) * 100);
+      return `linear-gradient(90deg,${stops.join(",")}) 0 ${top}%/100% ${round(tall / height * 100)}% no-repeat`;
     });
     const lines = (angle, length) => `repeating-linear-gradient(${angle}deg,#000 0 ${round(SIZE / length * 100)}%,transparent ${round(SIZE / length * 100)}% ${round(STEP / length * 100)}%)`;
     const mask = `${lines(90, width)},${lines(0, height)}`;

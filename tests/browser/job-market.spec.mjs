@@ -118,3 +118,24 @@ test('squares show the drawn colour in every filled square and the ground in eve
   },image);
   expect(colours).toEqual({seen:['168,182,63'],empty:['51,54,47'],gaps:['0,0,0']});
 });
+
+test('no line of the hatched pattern crosses the empty squares at any size', async ({ page }) => {
+  await page.route('**/api/v1/job-market/2024', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(payload)}));
+  await page.goto('/deep-dives/job-market/?lang=en&country=USA');
+  await page.waitForFunction(() => window.PSDSquares);
+  // The pattern is pure red here and shows through wherever two rows of squares fail to meet.
+  await page.evaluate(() => {document.body.innerHTML='<div id="probe"></div>';document.body.style.cssText='margin:0;background:#000;--square-ground:linear-gradient(#f00,#f00);--square-national:transparent;--square-empty:#00f';});
+  const lines=[];
+  for(const [width,top] of [[63.7,.53125],[71.1,.53125],[86,.3125],[100.7,0],[115.33,.03125],[151,.53125],[156,.3125],[208.7,.53125]]){
+    await page.evaluate(([w,t]) => {const probe=document.querySelector('#probe');probe.style.cssText=`position:fixed;z-index:2147483647;left:10px;top:${10+t}px;width:${w}px`;probe.innerHTML=window.PSDSquares.draw([[24.2,'national']],{hatched:true});},[width,top]);
+    const image=(await page.screenshot({clip:{x:0,y:0,width:240,height:Math.floor(10+top+width*.69)}})).toString('base64');
+    const red=await page.evaluate(async png => {
+      const picture=await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob()), canvas=document.createElement('canvas');
+      canvas.width=picture.width;canvas.height=picture.height;
+      const context=canvas.getContext('2d');context.drawImage(picture,0,0);
+      return context.getImageData(0,0,canvas.width,canvas.height).data.filter((value,index) => index%4===0 && value>30).length;
+    },image);
+    if(red)lines.push(width);
+  }
+  expect(lines).toEqual([]);
+});
