@@ -24,6 +24,9 @@ test('first-response shells carry the requested country and language', () => {
     for(const entry of manifest.routes) {
       const html=readFileSync(path.join(output,entry.englishFile),'utf8');
       assert.match(html,/<html lang="en"/);
+      // Gaps between tags stay empty. An empty label in one report once filled them on every page.
+      assert.match(html,/^\s*<!doctype html>\s*<html\b[^>]*>\s*<head\b[^>]*>\s*</i,`Stray text before the page: ${entry.route}`);
+      assert.match(html,/<\/head>\s*<body\b[^>]*>\s*</i,`Stray text in the page: ${entry.route}`);
       assert.ok(html.includes(`rel="canonical" href="https://publicspendingdata.org${entry.route}?lang=en"`),entry.route);
       for(const language of ['cs','en']) assert.ok(html.includes(`hreflang="${language}" href="https://publicspendingdata.org${entry.route}?lang=${language}"`),entry.route);
       assert.ok(nginx.includes(`"${entry.route}:en" /${entry.englishFile};`), `Unrouted shell: ${entry.route}`);

@@ -204,7 +204,8 @@ const literalCopy = {};
 for (const adapter of [...Object.values(reportAdapters).filter(Boolean), ['health-budget.js','','T'], ['trade-services.js',''], ['municipalities.js','','C'], ['municipalities-czechia.js','','C'], ['eu-capitals.js','','I'], ['map-view.js','']]) {
   const [file,,name='copy'] = adapter, source=await read(file);
   const cs=extractCopy(source,name,'cs'), en=extractCopy(source,name,'en');
-  for(const [key,value] of Object.entries(cs)) if(typeof value==='string' && typeof en[key]==='string') literalCopy[value]=en[key];
+  // An empty label must not become a translation: it would match every gap between tags.
+  for(const [key,value] of Object.entries(cs)) if(typeof value==='string' && value.trim() && typeof en[key]==='string') literalCopy[value]=en[key];
 }
 for(const names of Object.values(countries)) literalCopy[names[0]]=names[1];
 Object.assign(literalCopy, JSON.parse(await read('scripts/localized-shell-literals.json')));
