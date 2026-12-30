@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="/language-bootstrap.js?v=20260822-no-language-flash"></script><script src="../../country-routes.js?v=20260824-readable-country-routes" defer></script><link rel="stylesheet" href="../../site-header.css?v=20260824-header-lockup" data-psd-site-header>
+<head><script src="/language-bootstrap.js?v=20261230-defense-nato"></script><script src="../../country-routes.js?v=20260824-readable-country-routes" defer></script><link rel="stylesheet" href="../../site-header.css?v=20260824-header-lockup" data-psd-site-header>
   <script src="../../global-nav.js?v=20260919-reports-regional" defer></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Defense spending — Public Spending Data</title>
-  <meta name="description" content="Military spending of all 32 NATO members next to Russia, China and Ukraine, in dollars and as a share of GDP, with historical data from 1990 and a 2026 comparison.">
+  <title>Výdaje na obranu v zemích NATO 1990–2026 — Public Spending Data</title>
+  <meta name="description" content="Kolik na obranu vydává každý z 32 členů NATO, rok po roku od roku 1990, vedle Ruska, Číny a Ukrajiny: v dolarech, v podílu na HDP a v podílu na celém NATO.">
   <link rel="canonical" href="https://publicspendingdata.org/deep-dives/defense/">
   <link rel="alternate" hreflang="cs" href="https://publicspendingdata.org/deep-dives/defense/?lang=cs"><link rel="alternate" hreflang="en" href="https://publicspendingdata.org/deep-dives/defense/?lang=en">
-  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../defense-deep-dive.css?v=11780ef8c2dde63668bd695e26881b4f437657f05d6a451f309fd3e279bcf08f">
-  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script><script src="../../defense-deep-dive.js?v=d2a8fd0389337a3d226073bf3390068a6239b6e7e6b21bc2faff69a8b0190c18" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../styles.css?v=20260822-section-rail"><link rel="stylesheet" href="../../styles-v2.css?v=20260822-brand"><link rel="stylesheet" href="../../chart-system.css?v=20260822-deep-dives"><link rel="stylesheet" href="../../deep-dives.css?v=20260919-reports-regional"><link rel="stylesheet" href="../../defense-deep-dive.css?v=063a8ef918e66aa8ae5f8d688e714de9fb4f169256f8e0b5739cd6305cf91db0">
+  <script src="../../deep-dives.js?v=e3589416fcd5eade0ed4eab8778add284bfda0a1f5253f9bbe30b495ae51fc39" defer></script><script src="../../lib/area-circle-model.js?v=2ce5a52ebefe408ff8b8ba00a9fd3e6bf20a66da8ea75e13bda78176e6b4bd65" defer></script><script src="../../defense-deep-dive.js?v=655d290d1287778ab2b416e5ca427bbf65c76f4ae477b48ac60b692f90042ea4" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png"><meta name="twitter:card" content="summary_large_image">
   <style>html[lang="en"] [data-report-lang="cs"], html:not([lang="en"]) [data-report-lang="en"] { display: none; }</style>
 </head>
@@ -16,7 +16,7 @@
   <psd-site-header></psd-site-header>
   <main id="top">
     <section class="deep-hero deep-topic-hero defense-hero" id="overview"><div><h1><span data-defense-copy="titleLead">Výdaje</span> <em data-defense-copy="titleEm">na obranu</em></h1><p data-defense-copy="intro">Všech 32 členů NATO vedle Ruska, Číny a Ukrajiny. V dolarech, v podílu na HDP a v čase od roku 1990.</p></div><div class="deep-hero-aside deep-filter-panel"><label><span data-defense-copy="countryLabel">Země</span><select id="deep-dive-country" data-country-codes="USA,BEL,CAN,DNK,FRA,ISL,ITA,LUX,NLD,NOR,PRT,GBR,GRC,TUR,DEU,ESP,CZE,HUN,POL,BGR,EST,LVA,LTU,ROU,SVK,SVN,ALB,HRV,MNE,MKD,FIN,SWE,RUS,CHN,UKR,JPN,BRA,CHE"></select></label><div class="deep-country-readout"><b id="deep-dive-country-code">USA</b><strong id="deep-dive-country-name">Spojené státy</strong><a id="deep-dive-country-profile" href="/countries/united-states?lang=cs" data-defense-copy="countryProfile">Otevřít celý profil země</a></div></div></section>
-    <nav class="deep-topic-rail" aria-label="Defense sections" data-sticky-filter="#deep-dive-country" data-sticky-filter-kind="country"><a href="#blocks" data-defense-copy="blocksNav">Bloky</a><a href="#us-share" data-defense-copy="shareNav">Podíl USA</a><a href="#ranking" data-defense-copy="compareNav">Žebříček</a><a href="#trajectory" data-defense-copy="trajectoryNav">Vývoj</a><a href="#country-detail" data-defense-copy="detailNav">Detail země</a><a href="#budget-lines" data-defense-copy="linesNav">Rozpočet</a><a href="#method" data-defense-copy="methodNav">Metodika</a></nav>
+    <nav class="deep-topic-rail" aria-label="Defense sections" data-sticky-filter="#deep-dive-country" data-sticky-filter-kind="country"><a href="#blocks" data-defense-copy="blocksNav">Bloky</a><a href="#nato-over-time" data-defense-copy="natoNav">NATO</a><a href="#us-share" data-defense-copy="shareNav">Podíl USA</a><a href="#ranking" data-defense-copy="compareNav">Žebříček</a><a href="#trajectory" data-defense-copy="trajectoryNav">Vývoj</a><a href="#country-detail" data-defense-copy="detailNav">Detail země</a><a href="#budget-lines" data-defense-copy="linesNav">Rozpočet</a><a href="#method" data-defense-copy="methodNav">Metodika</a></nav>
 
     <section class="defense-section defense-blocks-section" id="blocks">
       <header class="defense-section-heading"><div><span data-defense-copy="blocksKicker">Kolik to je</span><h2 id="blocks-title" data-defense-copy="blocksTitle">Jeden blok je jedna miliarda dolarů</h2></div><p data-defense-copy="blocksIntro">Vojenské výdaje za zvolený rok v běžných cenách a tržních kurzech. Uvnitř NATO je vidět každý členský stát jako vlastní úsek.</p></header>
@@ -33,6 +33,28 @@
         <div class="defense-blocks" id="defense-blocks"></div>
         <div class="defense-legend" id="blocks-legend"></div>
         <p class="defense-chart-note" id="blocks-note"></p>
+      </div>
+    </section>
+
+    <section class="defense-section defense-nato-section" id="nato-over-time">
+      <header class="defense-section-heading"><div><span data-defense-copy="natoKicker">NATO v čase</span><h2 id="nato-title" data-defense-copy="natoTitle">Kdo platí výdaje členů NATO na obranu</h2></div><p id="nato-intro" data-defense-copy="natoIntro">Kruh jsou veškeré výdaje dnešních 32 členů NATO na obranu za jeden rok. Každé pole je jedna země a jeho plocha je její podíl. Posuňte rok nebo přehrajte celé období.</p></header>
+      <div class="defense-chart-card">
+        <div class="defense-chart-meta" id="nato-meta"></div>
+        <dl class="defense-basis" id="nato-basis"></dl>
+        <div class="defense-toolbar">
+          <label class="defense-year-control"><span data-defense-copy="yearLabel">Rok</span><input id="nato-year" type="range" min="1990" max="2025" step="1" value="2025"><output id="nato-year-value">2025</output></label>
+          <button id="nato-play" type="button" class="defense-play" aria-pressed="false"><span data-defense-copy="playLabel">Přehrát roky</span></button>
+        </div>
+        <div class="nato-stage">
+          <div class="nato-circle" id="nato-circle"></div>
+          <aside class="nato-side">
+            <ul class="nato-keys"><li class="rest" data-defense-copy="natoEurope">Evropa a Kanada</li><li class="later" id="nato-later-key" data-defense-copy="natoLater">Tehdy ještě mimo NATO</li><li class="american" data-defense-copy="usSpendLabel">Spojené státy</li></ul>
+            <h3 data-defense-copy="natoGrew">Kdo a kdy vstoupil</h3>
+            <div class="nato-joined" id="nato-joined"></div>
+          </aside>
+        </div>
+        <details class="nato-table"><summary id="nato-table-title"></summary><div class="nato-table-wrap" tabindex="0" role="region" aria-labelledby="nato-table-title"><table><thead><tr><th scope="col" data-defense-copy="countryLabel">Země</th><th scope="col" data-defense-copy="natoSince">V NATO od</th><th scope="col" data-defense-copy="natoAmount">Výdaje</th><th scope="col" data-defense-copy="natoShare">Podíl na NATO</th><th scope="col" data-defense-copy="mGdp">% HDP</th></tr></thead><tbody id="nato-table-body"></tbody></table></div></details>
+        <p class="defense-chart-note" id="nato-note"></p>
       </div>
     </section>
 

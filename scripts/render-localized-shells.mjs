@@ -4,7 +4,7 @@ import { readFile, mkdir, writeFile, readdir, rename } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import vm from 'node:vm';
-import { extractCopy, translateMarked, localizeMetadata } from './localized-shell-copy.mjs';
+import { extractCopy, translateMarked, localizeMetadata, reportMetadata } from './localized-shell-copy.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const output = path.resolve(process.argv[3] || root);
@@ -217,13 +217,26 @@ function translateLiterals(html) {
   });
 }
 const routes = [];
-async function publishPair(file, english, title, description) {
+// Report titles and descriptions have one owner: the dictionary the browser applies. A search
+// engine or a link preview then reads the same words in the first response as a visitor does.
+const languageBootstrap = await read('language-bootstrap.js');
+const pageMetadata = { cs: extractCopy(languageBootstrap,'metadata','cs'), en: extractCopy(languageBootstrap,'metadata','en') };
+// Reports the dictionary does not list, where the menu name alone says too little in a search result.
+const searchTitles = { education: 'Education spending in Czechia: from ministry to school' };
+async function publishPair(file, english, title, description, report) {
   const route = '/' + file.replace(/index\.html$/,'');
   const original = await read(file);
   const csTitle = original.match(/<title>([\s\S]*?)<\/title>/)?.[1];
   const sourceLanguage = original.match(/<html[^>]*lang="([^"]+)"/)?.[1] || 'cs';
-  const cs = localizeMetadata(original,{language:sourceLanguage,route,title:csTitle});
-  const en = localizeMetadata(translateLiterals(english),{language:'en',route,title,description});
+  const isReport = route.startsWith('/deep-dives/');
+  const [ownTitle, ownDescription] = isReport && pageMetadata[sourceLanguage]?.[route] || [];
+  const [enTitle, enDescription] = isReport && pageMetadata.en[route] || [];
+  let cs = localizeMetadata(original,{language:sourceLanguage,route,title:ownTitle || csTitle,description:ownDescription});
+  let en = localizeMetadata(translateLiterals(english),{language:'en',route,title:enTitle || title,description:enDescription || description});
+  if (report) {
+    cs = reportMetadata(cs,{language:sourceLanguage,route,name:report.title[sourceLanguage]});
+    en = reportMetadata(en,{language:'en',route,name:report.title.en});
+  }
   const englishFile = file.replace(/\.html$/,'.en.html');
   await write(file,cs); await write(englishFile,en);
   routes.push({route,file,englishFile});
@@ -238,7 +251,7 @@ for (const report of JSON.parse(await read('deep-dives/reports.json')).reports) 
   if(report.slug==='plzen-contracts') html = await applyAdapter(html,['plzen-contracts-2026.js','data-cy-copy']);
   // data-en is the browser adapter's own literal translation (already escaped).
   html = html.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-en="([^"]*)"[^>]*>)[\s\S]*?(<\/\2\s*>)/gi,(_,opening,tag,value,closing)=>opening+value+closing);
-  await publishPair(file,html,`${report.title.en} — Public Spending Data`,report.card.en);
+  await publishPair(file,html,`${searchTitles[report.slug] || report.title.en} — Public Spending Data`,report.card.en,report);
 }
 for (const [file,adapter,title,description] of [
   ['comparison.html',['homepage-v2.js','data-i18n','I'],'Compare public finances — Public Spending Data','Compare countries using consistent fiscal measures and visible accounting boundaries.'],

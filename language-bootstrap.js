@@ -160,8 +160,8 @@
       en: ["Where did the money go? United States — Public Spending Data", "US money supply, purchasing power and Federal Reserve interventions in one sourced report."],
     },
     "/deep-dives/defense/": {
-      cs: ["Výdaje na obranu — Public Spending Data", "Vojenské výdaje všech 32 členů NATO vedle Ruska, Číny a Ukrajiny, v dolarech i v podílu na HDP, od roku 1990."],
-      en: ["Defense spending — Public Spending Data", "Military spending of all 32 NATO members next to Russia, China and Ukraine, in dollars and as a share of GDP, from 1990."],
+      cs: ["Výdaje na obranu v zemích NATO 1990–2026 — Public Spending Data", "Kolik na obranu vydává každý z 32 členů NATO, rok po roku od roku 1990, vedle Ruska, Číny a Ukrajiny: v dolarech, v podílu na HDP a v podílu na celém NATO."],
+      en: ["NATO defense spending by country, 1990–2026 — Public Spending Data", "How much each of the 32 NATO members spends on defense, year by year since 1990, next to Russia, China and Ukraine: in dollars, as a share of GDP and as a share of NATO."],
     },
     "/deep-dives/tax-burden/": {
       cs: ["Daňové zatížení — Public Spending Data", "Daňový klín domácností, firemní sazby, cena uhlíku a místní daňová pravomoc podle OECD."],
@@ -208,6 +208,7 @@
     ? "https://publicspendingdata.org/assets/og-budget.png"
     : (location.pathname.endsWith("/cesko.html") || location.pathname.includes("/state-owned-enterprises/"))
       ? "https://publicspendingdata.org/assets/og-cesko.png"
+      : location.pathname === "/deep-dives/defense/" ? "https://publicspendingdata.org/assets/og-defense.png"
       : "https://publicspendingdata.org/assets/og.png";
   const ensureMeta = (selector, attributes) => {
     let node = document.head.querySelector(selector);

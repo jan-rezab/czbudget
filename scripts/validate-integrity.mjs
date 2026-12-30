@@ -583,14 +583,19 @@ if (!dataOnly) {
   const czechSourcePages = existsSync(path.join(root, "czech-sources.html")) ? 1 : 0;
   const cityvizorPages = existsSync(path.join(root, "cityvizor/index.html")) ? 1 : 0;
   const deficitsPages = existsSync(path.join(root, "deep-dives/deficits/index.html")) ? 1 : 0;
+  // Every report the Reports page or Stories lists belongs in the sitemap; the ones below came in after the constants.
+  const listedReports = JSON.parse(await readFile("deep-dives/reports.json", "utf8")).reports.filter((report) => report.listing !== "hidden").map((report) => report.navPath.split("?")[0]);
+  const laterReports = ["automotive", "economic-flows", "economy", "energy-trade", "european-politics", "funding", "job-market", "rosling", "russia-trade", "water-resilience", "money/cze", "money/usa"]
+    .filter((slug) => listedReports.includes(`deep-dives/${slug}/`)).length;
   const moneyFlowPages = existsSync(path.join(root, "money-flow.html")) ? 1 : 0;
   const processLogPages = existsSync(path.join(root, "process/log/index.html")) ? 1 : 0;
-  const expectedSitemapUrls = municipalities.length + 1 + municipalityCountryPaths.length + 15 + 6 + 6 + benchmarkMunicipalities.length + 4 + countryPaths.length + expansionProfiles.length + 7 + municipalSpecialPages + productMarketPages + accountabilityPages + industryPages + czechSourcePages + cityvizorPages + moneyFlowPages + processLogPages + deficitsPages;
+  const expectedSitemapUrls = municipalities.length + 1 + municipalityCountryPaths.length + 15 + 6 + 6 + benchmarkMunicipalities.length + 4 + countryPaths.length + expansionProfiles.length + 7 + municipalSpecialPages + productMarketPages + accountabilityPages + industryPages + czechSourcePages + cityvizorPages + moneyFlowPages + processLogPages + deficitsPages + laterReports;
   assert(locations.length === expectedSitemapUrls, `Expected ${expectedSitemapUrls.toLocaleString("en-US")} sitemap URLs, received ${locations.length}`);
   assert(new Set(locations).size === locations.length, "Duplicate sitemap URLs");
   for (const publicPath of ["/", "/money-flow.html", "/process/log/", "/czech-sources.html", "/cityvizor/", "/cesko.html", "/cesky-rozpocet.html", "/eu-capitals.html", ...countryPaths, "/municipalities/", ...municipalityCountryPaths, "/deep-dives/", "/deep-dives/eu-budget/", "/deep-dives/education/", "/deep-dives/transportation/", "/deep-dives/health/", "/deep-dives/state-owned-enterprises/", "/deep-dives/capital-cities/", "/deep-dives/revenue/", "/deep-dives/ageing/", "/deep-dives/migration/", "/deep-dives/defense/", "/deep-dives/tax-burden/", "/deep-dives/redistribution/", "/deep-dives/trade/", "/deep-dives/product-markets/", "/deep-dives/industry/", "/deep-dives/industry/diagnostics/", "/deep-dives/budget-planner/", "/deep-dives/plzen-contracts/", "/deep-dives/digital-spillover/", "/deep-dives/public-employment/", "/cz/municipalities/", "/cz/mesta/", "/cz/kraje/", "/cz/kraje/accountability/"]) {
     assert(locations.includes(`https://publicspendingdata.org${publicPath}`), `Sitemap missing ${publicPath}`);
   }
+  for (const page of listedReports) assert(locations.includes(`https://publicspendingdata.org/${page}`), `Sitemap missing report ${page}`);
   for (const entity of municipalities) assert(locations.some((url) => url.endsWith(entity.seo.path)), `Sitemap missing ${entity.seo.path}`);
   for (const entity of expansionProfiles) assert(locations.includes(`https://publicspendingdata.org${entity.url}`), `Sitemap missing ${entity.url}`);
   for (const entity of benchmarkMunicipalities) assert(locations.some((url) => url.endsWith(entity.url)), `Sitemap missing ${entity.url}`);

@@ -21,6 +21,15 @@ test('first-response shells carry the requested country and language', () => {
     for(const report of registry.reports) {
       const route='/'+report.navPath.split('?')[0];
       assert.ok(manifest.routes.some(entry=>entry.route===route), `Missing report shell: ${route}`);
+      const files=manifest.routes.find(entry=>entry.route===route);
+      for(const file of [files.file,files.englishFile]) {
+        const html=readFileSync(path.join(output,file),'utf8');
+        for(const field of ['meta property="og:title"','meta property="og:description"','meta property="og:image"','meta property="og:image:alt"','meta name="twitter:image"','meta name="description"','rel="canonical"']) {
+          assert.equal(html.split(field).length,2,`${file}: ${field}`);
+        }
+        for(const [,json] of html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(json);
+        assert.match(html,/application\/ld\+json/,`No structured data: ${file}`);
+      }
     }
     // Gaps between tags stay empty. An empty label in one report once filled them on every page.
     for(const file of manifest.files.filter(name=>name.endsWith('.html')))
@@ -34,6 +43,11 @@ test('first-response shells carry the requested country and language', () => {
       assert.match(html,/<h1\b/);
       assert.doesNotMatch(html,/<title>[^<]*(?:Rozpočet|Výdaje|Mapa|Srovnání|Provozní)/);
     }
+    // A search engine reads the same title in the first response as a visitor sees after the scripts run.
+    const defense=file=>readFileSync(path.join(output,'deep-dives/defense',file),'utf8');
+    assert.match(defense('index.html'),/<title>Výdaje na obranu v zemích NATO 1990–2026/);
+    assert.match(defense('index.en.html'),/<title>NATO defense spending by country, 1990–2026/);
+    assert.match(defense('index.en.html'),/og:image" content="https:\/\/publicspendingdata\.org\/assets\/og-defense\.png"/);
     const budget=readFileSync(path.join(output,'cesky-rozpocet.en.html'),'utf8');
     const originalBudget=readFileSync(path.join(root,'cesky-rozpocet.html'),'utf8');
     assert.match(budget,/data-rendered-language="en"/);

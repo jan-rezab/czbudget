@@ -178,7 +178,7 @@ test("the share chart splits the alliance budget between the US and the rest", a
   await expect(section).toHaveCount(1);
   // The split of the alliance total follows the blocks that draw the same total; the method closes the page.
   expect(await page.locator("main > section").evaluateAll(nodes => nodes.map(node => node.id)))
-    .toEqual(["overview", "blocks", "us-share", "ranking", "trajectory", "country-detail", "budget-lines", "method"]);
+    .toEqual(["overview", "blocks", "nato-over-time", "us-share", "ranking", "trajectory", "country-detail", "budget-lines", "method"]);
   await expect(page.locator("#share-title")).toHaveText("The United States made up 60.4% of NATO members' military spending in 2025, down from 66.3% in 2024");
   await expect(section.locator(".share-area.us")).toHaveCount(1);
   await expect(section.locator(".share-area.others")).toHaveCount(1);
@@ -217,7 +217,7 @@ test("axis labels sit on whole values and budget totals are printed in billions"
     ["JPN", ["0%", "1%", "2%", "3%", "4%"], "9,920", "JPY bn"],
   ]) {
     await page.goto(`/deep-dives/defense/?lang=en&code=${code}`, { waitUntil: "networkidle" });
-    await expect(page.locator('#defense-trend text[text-anchor="end"]')).toHaveText(axis);
+    await expect(page.locator('#defense-trend text[text-anchor="end"]:not(.trend-value)')).toHaveText(axis);
     await expect(page.locator("#defense-kpis article").nth(4)).toContainText(total);
     await expect(page.locator("#defense-kpis article").nth(4)).toContainText(unit);
   }
@@ -335,4 +335,59 @@ test("the budget is grouped before its lines are listed", async ({ page }) => {
   await page.goto("/deep-dives/defense/?lang=en&code=POL", { waitUntil: "networkidle" });
   await expect(page.locator("#budget-groups")).toContainText("Obrona narodowa (National defence), 109.2 PLN bn");
   await expect(page.locator("#lines-details")).toBeHidden();
+});
+
+test("the NATO circle gives every member its share of the year, back to 1990", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/deep-dives/defense/?lang=en&code=CZE", { waitUntil: "networkidle" });
+  const section = page.locator("#nato-over-time");
+  const pick = year => section.locator("#nato-year").evaluate((input, value) => {
+    input.value = String(value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }, year);
+  await expect(section.locator("#nato-title")).toHaveText("In 2025, Europe and Canada made up 39.6% of military spending by today's NATO members, the United States 60.4%");
+  await expect(section.locator("#nato-joined button")).toHaveCount(7);
+  await expect(section.locator("#nato-table-body tr")).toHaveCount(31);
+  await pick(1990);
+  await expect(section.locator("#nato-title")).toContainText("the United States 61.4%");
+  await expect(section.locator("#nato-meta div").last()).toContainText("16");
+  await expect(section.locator("#nato-note")).toContainText("No figure for 1990: ");
+  await expect(section.locator("#nato-later-key")).toBeVisible();
+  await page.waitForTimeout(700);
+  // The drawn area of a field is its share of the total, for the large and the small alike.
+  const shares = await section.evaluate(node => {
+    const area = id => {
+      const points = node.querySelector(`.nato-field[data-id="${id}"]`).getAttribute("d").slice(1, -1).split("L").map(pair => pair.split(",").map(Number));
+      return Math.abs(points.reduce((sum, [x, y], index) => { const [a, b] = points[(index + 1) % points.length]; return sum + x * b - a * y; }, 0)) / 2;
+    };
+    const radius = Number(node.querySelector(".nato-rim").getAttribute("r"));
+    return Object.fromEntries(["USA", "DEU", "FRA", "GRC"].map(id => [id, area(id) / (Math.PI * radius * radius) * 100]));
+  });
+  const row = name => section.locator("#nato-table-body tr", { hasText: name }).locator("td").nth(2).textContent();
+  for (const [code, name] of [["USA", "United States"], ["DEU", "Germany"], ["FRA", "France"], ["GRC", "Greece"]]) {
+    expect(Math.abs(shares[code] - Number.parseFloat(await row(name)))).toBeLessThan(.3);
+  }
+  await section.locator("#nato-joined button", { hasText: "2004" }).click();
+  await expect(section.locator("#nato-year-value")).toHaveText("2004");
+  await expect(section.locator("#nato-meta div").last()).toContainText("26");
+  await section.locator(".nato-circle-svg").press("ArrowRight");
+  await expect(page.locator("#defense-tooltip")).toContainText("United States");
+  await section.locator(".nato-circle-svg").press("ArrowRight");
+  await section.locator(".nato-circle-svg").press("Enter");
+  await expect(page).toHaveURL(/code=GBR/);
+  expect(errors).toEqual([]);
+});
+
+test("the NATO circle fits a phone and speaks Czech", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/deep-dives/defense/?lang=cs&code=CZE", { waitUntil: "networkidle" });
+  await expect(page.locator("#nato-title")).toHaveText("V roce 2025 tvořily Evropa a Kanada 39,6\u00a0% vojenských výdajů dnešních členů NATO, Spojené státy 60,4\u00a0%");
+  const fit = await page.evaluate(() => {
+    const circle = document.querySelector(".nato-circle-svg").getBoundingClientRect();
+    return { page: document.documentElement.scrollWidth, left: circle.left, right: circle.right };
+  });
+  expect(fit.page).toBe(390);
+  expect(fit.left).toBeGreaterThanOrEqual(0);
+  expect(fit.right).toBeLessThanOrEqual(390);
 });

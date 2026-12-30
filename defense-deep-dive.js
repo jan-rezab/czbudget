@@ -20,7 +20,7 @@
       seriesTitle:"Který graf používá který zdroj",definitionSipri:"SIPRI: definice a metody ↗",definitionNato:"NATO: definice a závazky ↗",
       blocksKicker:"Kolik to je",blocksTitle:"Jeden blok je jedna miliarda dolarů",blocksIntro:"Každý čtvereček je jedna miliarda dolarů. Porovnejte velikost čtyř skupin nebo změňte rok. Najetím nebo klepnutím na čtvereček zjistíte, které zemi patří.",yearLabel:"Rok",playLabel:"Přehrát roky",pauseLabel:"Zastavit",includeUS:"Počítat i Spojené státy",
       blocksNote:"Jeden blok odpovídá miliardě dolarů v běžných cenách a tržních kurzech daného roku. Odstíny modré oddělují sousední země, identitu nese popisek a legenda. Počty bloků jsou zaokrouhlené na celé miliardy.",exchangeNote:"Tržní kurzy podhodnocují nákupní sílu zemí s nižšími cenami. Ruské a čínské výdaje by v paritě kupní síly byly výrazně vyšší; SIPRI takový přepočet nezveřejňuje.",
-      natoLabel:"NATO",allNato:"Všichni členové NATO",natoNoUS:"Členové NATO bez USA",natoNoUSShort:"NATO bez USA",shareNav:"Podíl USA",shareKicker:"Podíl USA",shareTitle:"Kolik z výdajů NATO připadá na Spojené státy",shareIntro:"Ze sta dolarů, které členové NATO dohromady vydají na armádu, kolik jich vydají Spojené státy? Tmavá plocha jsou USA, světlá všichni ostatní.",usShareLabel:"Podíl USA",usSpendLabel:"Spojené státy",othersLabel:"Ostatní členové",shareHigh:"Nejvyšší podíl",shareNote:"Běžné ceny a tržní kurzy. Součet je vždy sto procent výdajů aliance v daném roce; osa proto vede od nuly do sta.",ofNato:"z NATO",blockUnit:"bloků",otherMembers:"Ostatní členové",underOneBlock:"pod jednu miliardu dolarů",memberStates:"členských států",legendTitle:"Členské státy NATO, od největšího",legendTitleNoUS:"Členské státy NATO bez USA, od největšího",selectedCountry:"Vybraná země",
+      natoLabel:"NATO",allNato:"Všichni členové NATO",natoNoUS:"Členové NATO bez USA",natoNoUSShort:"NATO bez USA",natoNav:"NATO",natoKicker:"NATO v čase",natoTitle:"Kdo platí výdaje členů NATO na obranu",natoIntro:"Kruh jsou veškeré výdaje dnešních 32 členů NATO na obranu za jeden rok. Každé pole je jedna země a jeho plocha je její podíl. Posuňte rok nebo přehrajte celé období.",natoEurope:"Evropa a Kanada",natoLater:"Tehdy ještě mimo NATO",natoGrew:"Kdo a kdy vstoupil",natoTopic:"výdaje na obranu podle členských zemí; plocha odpovídá částce",pNato:"běžné dolary a tržní kurzy daného roku; podíly proto mění i pohyb kurzů",sNatoOutlook:"NATO, červenec 2026, odhad za rok 2026",natoSameSize:"Kruh je v každém roce stejně velký: ukazuje podíly, ne růst. Celková částka je nahoře.",natoSourceBreak:"Rok 2026 je z jiného zdroje než roky předtím.",natoSince:"V NATO od",natoShare:"Podíl na NATO",natoAmount:"Výdaje",shareNav:"Podíl USA",shareKicker:"Podíl USA",shareTitle:"Kolik z výdajů NATO připadá na Spojené státy",shareIntro:"Ze sta dolarů, které členové NATO dohromady vydají na armádu, kolik jich vydají Spojené státy? Tmavá plocha jsou USA, světlá všichni ostatní.",usShareLabel:"Podíl USA",usSpendLabel:"Spojené státy",othersLabel:"Ostatní členové",shareHigh:"Nejvyšší podíl",shareNote:"Běžné ceny a tržní kurzy. Součet je vždy sto procent výdajů aliance v daném roce; osa proto vede od nuly do sta.",ofNato:"z NATO",blockUnit:"bloků",otherMembers:"Ostatní členové",underOneBlock:"pod jednu miliardu dolarů",memberStates:"členských států",legendTitle:"Členské státy NATO, od největšího",legendTitleNoUS:"Členské státy NATO bez USA, od největšího",selectedCountry:"Vybraná země",
       compareKicker:"Žebříček zemí",compareTitle:"Všech 32 členů NATO a šest zemí mimo alianci",compareIntro:"Výdaje lze porovnat v dolarech, na obyvatele nebo jako podíl na HDP či výdajích státu.",
       trajectoryKicker:"Od roku 1990",trajectoryTitle:"NATO, Rusko, Čína a Ukrajina v čase",trajectoryIntro:"Stálé ceny roku 2024 odstraňují inflaci i pohyb kurzů, takže roky jsou srovnatelné mezi sebou. Vybraná země se přidá jako samostatná linka.",trajectoryNote:"Agregáty NATO počítají dnešních 32 členů zpětně.",completeFrom:"Všech 32 zemí vykazuje od roku",hiddenSeries:"Vypnuto v legendě, aby ostatní linky zůstaly čitelné:",mConst:"Stálé ceny",
       detailKicker:"Detail země",detailTitle:"v čase a v rozpočtu",trendKicker:"Historie",trendTitle:"Vojenské výdaje jako % HDP",trendNote:"Změna v čase používá jednu harmonizovanou řadu. Mezery nejsou nuly.",
@@ -59,7 +59,7 @@
       seriesTitle:"Which chart uses which source",definitionSipri:"SIPRI: definition and methods ↗",definitionNato:"NATO: definition and commitments ↗",
       blocksKicker:"The size of it",blocksTitle:"One block is one billion dollars",blocksIntro:"Each square is one billion dollars. Compare the size of the four groups, or change the year. Point at a square or tap it to see which country it belongs to.",yearLabel:"Year",playLabel:"Play the years",pauseLabel:"Stop",includeUS:"Count the United States",
       blocksNote:"One block is a billion dollars at the prices and market exchange rates of that year. The blue steps separate neighbouring countries; identity comes from the labels and the legend. Block counts are rounded to whole billions.",exchangeNote:"Market exchange rates understate what a dollar buys in cheaper economies. Russian and Chinese spending would be markedly higher at purchasing-power parity, which SIPRI does not publish.",
-      natoLabel:"NATO",allNato:"All NATO members",natoNoUS:"NATO members without the US",natoNoUSShort:"NATO without the US",shareNav:"US share",shareKicker:"The American share",shareTitle:"How much of NATO spending is the United States",shareIntro:"Of every hundred dollars NATO members together spend on the military, how many does the United States spend? The dark area is the US, the light area everyone else.",usShareLabel:"US share",usSpendLabel:"United States",othersLabel:"Other members",shareHigh:"Highest share",shareNote:"Current prices and market exchange rates. The two bands always sum to the whole alliance budget for that year, which is why the axis runs from zero to a hundred.",ofNato:"of NATO",blockUnit:"blocks",otherMembers:"Other members",underOneBlock:"under one billion dollars",memberStates:"member states",legendTitle:"NATO member states, largest first",legendTitleNoUS:"NATO member states without the US, largest first",selectedCountry:"Selected country",
+      natoLabel:"NATO",allNato:"All NATO members",natoNoUS:"NATO members without the US",natoNoUSShort:"NATO without the US",natoNav:"NATO",natoKicker:"NATO over time",natoTitle:"Who does the defense spending in NATO",natoIntro:"The circle is all defense spending by today's 32 NATO members in one year. Each field is one country, and its area is its share. Move the year or play the whole period.",natoEurope:"Europe and Canada",natoLater:"Not yet in NATO that year",natoGrew:"Who joined and when",natoTopic:"defense spending by member country; area matches the amount",pNato:"current dollars at that year's market exchange rates, so currency moves also shift the shares",sNatoOutlook:"NATO, July 2026, estimate for 2026",natoSameSize:"The circle is the same size in every year: it shows shares, not growth. The total is printed at the top.",natoSourceBreak:"The figures for 2026 come from another source than the years before.",natoSince:"In NATO since",natoShare:"Share of NATO",natoAmount:"Spending",shareNav:"US share",shareKicker:"The American share",shareTitle:"How much of NATO spending is the United States",shareIntro:"Of every hundred dollars NATO members together spend on the military, how many does the United States spend? The dark area is the US, the light area everyone else.",usShareLabel:"US share",usSpendLabel:"United States",othersLabel:"Other members",shareHigh:"Highest share",shareNote:"Current prices and market exchange rates. The two bands always sum to the whole alliance budget for that year, which is why the axis runs from zero to a hundred.",ofNato:"of NATO",blockUnit:"blocks",otherMembers:"Other members",underOneBlock:"under one billion dollars",memberStates:"member states",legendTitle:"NATO member states, largest first",legendTitleNoUS:"NATO member states without the US, largest first",selectedCountry:"Selected country",
       compareKicker:"Country ranking",compareTitle:"All 32 NATO members and six countries outside the alliance",compareIntro:"Compare spending in dollars, per person, or as a share of GDP or government spending.",
       trajectoryKicker:"Since 1990",trajectoryTitle:"NATO, Russia, China and Ukraine over time",trajectoryIntro:"Constant 2024 prices strip out inflation and exchange-rate moves, so the years can be compared with each other. The selected country joins as its own line.",trajectoryNote:"NATO aggregates apply today's 32 members backwards.",completeFrom:"All 32 report from",hiddenSeries:"Switched off in the legend so the other lines stay readable:",mConst:"Constant prices",
       detailKicker:"Country detail",detailTitle:"over time and in the budget",trendKicker:"History",trendTitle:"Military expenditure as % of GDP",trendNote:"The time series uses one harmonised measure. Gaps are not zeroes.",
@@ -349,7 +349,7 @@
         ? runs.reduce((best, run) => run.blocks > (best?.blocks ?? 0) ? run : best, null) : null;
       if (widest && widest.blocks >= rows * 4) {
         const caption = `${widest.label} ${readoutFor("current_usd", widest)}`;
-        const captionWidth = caption.length * 6.1;          // 10px monospace
+        const captionWidth = caption.length * 6.7;          // 11px monospace
         const bandStart = Math.floor(widest.start / rows) * cell;
         const bandEnd = Math.ceil(widest.end / rows) * cell;
         if (captionWidth <= bandEnd - bandStart) {
@@ -516,6 +516,348 @@
       if (state.year >= viewYears.at(-1)) return togglePlay();
       setYear(state.year + 1);
     }, 420);
+  }
+
+  /* ------------------------------------------------------- NATO over time */
+  // One circle is all defense spending of today's 32 members in one year. A straight line cuts
+  // off the United States; every other field is a country, and its area is its part of the total.
+  // Shapes come from lib/area-circle-model.js. The two small groups hold members too small to name.
+  const NATO_FILL = {member:"#a8b63f", later:"#dbe0ae", USA:US_COLOUR};
+  const NATO_TILT = 22.5 * Math.PI / 180;
+  const NATO_NORMAL = [Math.sin(NATO_TILT), -Math.cos(NATO_TILT)];
+  const NATO_SEEDS = {TUR:[-.69,-.56], CAN:[-.35,-.77], ITA:[-.44,-.47], NLD:[-.11,-.84], GBR:[-.07,-.45], PRT:[.05,-.96], NOR:[.07,-.79],
+    DNK:[.21,-.9], ESP:[.34,-.77], BEL:[.56,-.74], GRC:[.16,-.65], SWE:[.26,-.52], DEU:[.63,-.38], POL:[.43,-.08], FRA:[.81,.02],
+    ROU:[.02,-.17], CZE:[.17,-.1], FIN:[.92,.21], others:[.23,-.26], later:[.3,-.33]};
+  const SHORT_NAME = {GBR:say("UK", "Británie"), NLD:say("Netherlands", "Nizozemsko")};
+  const natoView = {years:new Map(), nodes:null, size:0, frame:0, playing:null, year:null, drawn:null};
+
+  function natoYear(year) {
+    const entries = aggregate("nato_total").members.map(byCode)
+      .map(item => ({item, code:item.code, ...observation(item, "current_usd", year)}))
+      .filter(entry => entry.value > 0 && !entry.fallback).sort((a, b) => b.value - a.value);
+    const total = entries.reduce((sum, entry) => sum + entry.value, 0);
+    const american = entries.find(entry => entry.code === "USA")?.value ?? 0;
+    const groups = new Map();
+    for (const entry of entries) {
+      if (entry.code === "USA") continue;
+      const joined = entry.item.nato_since <= year;
+      const id = NATO_SEEDS[entry.code] ? entry.code : joined ? "others" : "later";
+      if (!groups.has(id)) groups.set(id, {id, value:0, joined, entries:[]});
+      const group = groups.get(id);
+      group.value += entry.value;
+      group.entries.push(entry);
+    }
+    const missing = aggregate("nato_total").members.filter(code => !entries.some(entry => entry.code === code))
+      .map(byCode).filter(item => item.code !== "ISL");
+    return {year, entries, total, american, rest:total - american, groups:[...groups.values()].sort((a, b) => b.value - a.value), missing};
+  }
+
+  // Years are solved from the newest back, each from its neighbour, so a country keeps its place
+  // and the same year always looks the same however the reader got there.
+  function solveNato() {
+    let previous = Object.fromEntries(Object.entries(NATO_SEEDS).map(([id, [x, y]]) => [id, {id, x, y, w:0}]));
+    for (const year of [...viewYears].reverse()) {
+      const data = natoYear(year);
+      if (!(data.rest > 0) || !(data.american > 0)) continue;
+      const offset = PSDAreaCircle.chordOffset(data.rest / data.total, NATO_NORMAL);
+      const region = PSDAreaCircle.split(offset, NATO_NORMAL).far;
+      const {sites} = PSDAreaCircle.solve(region, data.groups.map(group => previous[group.id]), data.groups.map(group => group.value), {settle:natoView.years.size ? 25 : 60});
+      previous = {...previous, ...Object.fromEntries(sites.map(site => [site.id, site]))};
+      natoView.years.set(year, {...data, offset, sites:Object.fromEntries(sites.map(site => [site.id, site]))});
+    }
+  }
+
+  const svgNode = (tag, attributes = {}) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  };
+  const measure = document.createElement("canvas").getContext("2d");
+  const textWidth = (text, weight) => { measure.font = `${weight} 100px Arial, sans-serif`; return measure.measureText(text).width / 100; };
+  const natoLabel = group => group.id === "USA" ? {name:name(byCode("USA")), flag:"us"}
+    : group.entries.length === 1 && NATO_SEEDS[group.id] && group.id.length === 3 ? {name:SHORT_NAME[group.id] || name(group.entries[0].item), flag:group.entries[0].item.flag}
+    : {name:say(`${group.entries.length} ${group.entries.length === 1 ? "other" : "others"}`, group.entries.length === 1 ? "1 další" : `${group.entries.length} dalších`), flag:null};
+
+  // Name and amount at the largest size the field holds; a flag joins when it does not cost much size.
+  function natoLabels(layout, radius) {
+    if (layout.labels?.radius === radius) return layout.labels;
+    const {far, near} = PSDAreaCircle.split(layout.offset, NATO_NORMAL);
+    const ids = Object.keys(layout.sites);
+    const polygons = PSDAreaCircle.cells(far, ids.map(id => layout.sites[id]));
+    const labels = {radius};
+    const place = (group, polygon, cap) => {
+      const {name:words, flag} = natoLabel(group), amount = usd(group.value);
+      const width = Math.max(textWidth(words, 600), textWidth(amount, 700) * .95) * 1.1;
+      const fit = (w, h, limit) => { const box = PSDAreaCircle.fitBox(polygon, w / radius, h / radius, limit); return box || {scale:0}; };
+      const plain = fit(width, 2.35, cap), flagged = flag ? fit(Math.max(width, 1.7), 3.6, cap) : {scale:0};
+      if (flagged.scale >= 12 && flagged.scale >= plain.scale * .68) return {...flagged, words, amount, flag, text:true};
+      if (plain.scale >= 9.5) return {...plain, words, amount, text:true};
+      const alone = flag ? fit(1.7, 1.2, 16) : {scale:0};
+      return alone.scale >= 8 ? {...alone, flag} : null;
+    };
+    ids.forEach((id, index) => { labels[id] = place(layout.groups.find(group => group.id === id), polygons[index], radius * .085); });
+    labels.USA = place({id:"USA", value:layout.american, entries:[]}, near, radius * .15);
+    return (layout.labels = labels);
+  }
+
+  function buildNatoCircle() {
+    const host = $("#nato-circle");
+    const size = Math.min(720, innerWidthOf(host)), narrow = size < 520;
+    const ring = narrow ? 14 : 20, margin = narrow ? 27 : 40, radius = size / 2 - margin;
+    const svg = svgNode("svg", {viewBox:`0 0 ${size} ${size}`, width:size, height:size, class:"nato-circle-svg", role:"img", tabindex:"0"});
+    const defs = svgNode("defs");
+    const field = svgNode("g", {transform:`translate(${size / 2} ${size / 2})`});
+    const nodes = {svg, field, radius, ring:radius + (narrow ? 13 : 20), ringSize:ring, cells:{}, labels:{}};
+    const shapes = svgNode("g"), words = svgNode("g", {class:"nato-labels"});
+    for (const id of [...Object.keys(NATO_SEEDS), "USA"]) {
+      const path = svgNode("path", {class:"nato-field", "data-id":id});
+      shapes.append(path);
+      const label_ = svgNode("g", {class:`nato-label${id === "USA" ? " light" : ""}`});
+      const image = svgNode("image", {x:-.69, y:-2, width:1.38, height:1.035, preserveAspectRatio:"xMidYMid slice"});
+      const border = svgNode("rect", {x:-.69, y:-2, width:1.38, height:1.035});
+      const title = svgNode("text", {y:0, "font-size":1, "font-weight":600});
+      const amount = svgNode("text", {y:1.06, "font-size":.95, "font-weight":700});
+      label_.append(image, border, title, amount);
+      words.append(label_);
+      nodes.cells[id] = path;
+      nodes.labels[id] = {group:label_, image, border, title, amount};
+    }
+    nodes.chord = svgNode("line", {class:"nato-chord"});
+    nodes.selected = svgNode("path", {class:"nato-selected"});
+    nodes.rings = ["rest", "american"].map(key => {
+      const line = svgNode("path", {class:`nato-ring ${key}`});
+      const track = svgNode("path", {id:`nato-ring-${key}`, fill:"none"});
+      const text = svgNode("text", {class:"nato-ring-text", "font-size":ring});
+      const along = svgNode("textPath", {href:`#nato-ring-${key}`, startOffset:"50%", "text-anchor":"middle"});
+      const title = svgNode("tspan"), share = svgNode("tspan", {"font-weight":700, "font-size":ring * 1.25, dx:ring * .35});
+      along.append(title, share); text.append(along); defs.append(track);
+      return {key, line, track, text, title, share};
+    });
+    field.append(shapes, nodes.chord, svgNode("circle", {class:"nato-rim", r:radius}), nodes.selected, words, ...nodes.rings.flatMap(row => [row.line, row.text]));
+    svg.append(defs, field);
+    host.replaceChildren(svg);
+    natoView.nodes = nodes;
+    natoView.size = size;
+    bindNatoFields(svg);
+  }
+
+  function drawNatoRing(offset, layout) {
+    const {rings, ring, ringSize} = natoView.nodes;
+    const axis = Math.atan2(NATO_NORMAL[1], NATO_NORMAL[0]), half = Math.acos(Math.max(-1, Math.min(1, offset)));
+    const at = (angle, r) => `${(Math.cos(angle) * r).toFixed(1)},${(Math.sin(angle) * r).toFixed(1)}`;
+    const arc = (from, to, r) => `M${at(from, r)}A${r},${r} 0 ${Math.abs(to - from) > Math.PI ? 1 : 0} ${to > from ? 1 : 0} ${at(to, r)}`;
+    for (const row of rings) {
+      const top = row.key === "rest", centre = top ? axis : axis + Math.PI, reach = (top ? half : Math.PI - half) - .035;
+      const words = top ? copy.natoEurope : copy.usSpendLabel, share = percent((top ? layout.rest : layout.american) / layout.total * 100, 1);
+      row.title.textContent = words; row.share.textContent = share;
+      const room = ((textWidth(words, 600) + textWidth(share, 700) * 1.25 + .35) * ringSize / 2 + 9) / ring;
+      const tick = angle => `M${at(angle, ring)}L${at(angle, ring - 7)}`;
+      row.line.setAttribute("d", `${tick(centre - reach)}${arc(centre - reach, centre - room, ring)}${arc(centre + room, centre + reach, ring)}${tick(centre + reach)}`);
+      // The lower text runs the other way round, so both read from left to right.
+      row.track.setAttribute("d", top ? arc(centre - 1.5, centre + 1.5, ring - ringSize * .38) : arc(centre + 1.5, centre - 1.5, ring + ringSize * .38));
+    }
+  }
+
+  // t runs from the year on screen (0) to the chosen year (1). Halfway shapes are drawn from
+  // halfway positions, so the fields always fill the circle without gaps.
+  function drawNato(from, to, t) {
+    const {nodes} = natoView, {radius} = nodes, mix = (a, b) => a + (b - a) * t;
+    const offset = mix(from.offset, to.offset), {far, near} = PSDAreaCircle.split(offset, NATO_NORMAL);
+    const ids = Object.keys(t < 1 ? {...from.sites, ...to.sites} : to.sites);
+    const sites = ids.map(id => {
+      const a = from.sites[id] || {...to.sites[id], w:to.sites[id].w - .12}, b = to.sites[id] || {...from.sites[id], w:from.sites[id].w - .12};
+      return {id, x:mix(a.x, b.x), y:mix(a.y, b.y), w:mix(a.w, b.w)};
+    });
+    const polygons = PSDAreaCircle.cells(far, sites);
+    const path = polygon => polygon.length ? `M${polygon.map(([x, y]) => `${(x * radius).toFixed(1)},${(y * radius).toFixed(1)}`).join("L")}Z` : "";
+    const before = natoLabels(from, radius), after = natoLabels(to, radius);
+    for (const id of [...Object.keys(NATO_SEEDS), "USA"]) {
+      const shape = id === "USA" ? near : polygons[ids.indexOf(id)] || [];
+      const cell = nodes.cells[id], group = to.groups.find(row => row.id === id);
+      cell.setAttribute("d", path(shape));
+      cell.setAttribute("fill", id === "USA" ? NATO_FILL.USA : (group ? group.joined : id !== "later") ? NATO_FILL.member : NATO_FILL.later);
+      const label_ = nodes.labels[id], b = after[id], shown = b || before[id];
+      // A label that changes from a flag to words starts at its new size instead of growing into it.
+      const a = b && before[id] && Boolean(b.text) !== Boolean(before[id].text) ? b : before[id];
+      label_.group.style.opacity = a && b ? 1 : b ? t : a ? 1 - t : 0;
+      if (!shown) continue;
+      const box = {x:mix((a || b).x, (b || a).x), y:mix((a || b).y, (b || a).y), scale:mix((a || b).scale, (b || a).scale)};
+      // The block is centred on its box: a flag lifts the middle, a flag alone is the middle.
+      const lift = shown.text ? (shown.flag ? .35 : -.17) : 1.48;
+      label_.group.setAttribute("transform", `translate(${(box.x * radius).toFixed(1)} ${(box.y * radius).toFixed(1)}) scale(${box.scale.toFixed(2)}) translate(0 ${lift})`);
+      label_.title.textContent = shown.text ? shown.words : ""; label_.amount.textContent = shown.text ? shown.amount : "";
+      label_.image.style.display = label_.border.style.display = shown.flag ? "" : "none";
+      if (shown.flag && !label_.image.hasAttribute("href")) label_.image.setAttribute("href", `../../assets/flags/${shown.flag}.svg`);
+    }
+    const half = Math.sqrt(1 - offset * offset), [nx, ny] = NATO_NORMAL;
+    for (const [key, sign] of [["1", -1], ["2", 1]]) {
+      nodes.chord.setAttribute(`x${key}`, ((nx * offset - ny * half * sign) * radius).toFixed(1));
+      nodes.chord.setAttribute(`y${key}`, ((ny * offset + nx * half * sign) * radius).toFixed(1));
+    }
+    drawNatoRing(offset, to);
+    markNatoCountry();
+  }
+
+  function markNatoCountry() {
+    if (!natoView.nodes) return;
+    const layout = natoView.years.get(natoView.year);
+    const group = layout?.groups.find(row => row.entries.some(entry => entry.code === state.code));
+    const cell = natoView.nodes.cells[state.code === "USA" ? "USA" : group?.id];
+    natoView.nodes.selected.setAttribute("d", cell?.getAttribute("d") || "");
+  }
+
+  function showNatoYear(year, animate = true) {
+    const layout = natoView.years.get(year);
+    if (!layout) return;
+    const from = natoView.drawn || layout;
+    cancelAnimationFrame(natoView.frame);
+    natoView.year = year;
+    renderNatoText(layout);
+    const still = !animate || from === layout || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { drawNato(layout, layout, 1); natoView.drawn = layout; return; }
+    const begin = performance.now(), length = natoView.playing ? 620 : 420;
+    const step = now => {
+      const t = Math.min(1, Math.max(0, (now - begin) / length));
+      drawNato(from, layout, t < 1 ? t * t * (3 - 2 * t) : 1);
+      if (t < 1) natoView.frame = requestAnimationFrame(step); else natoView.drawn = layout;
+    };
+    // A year skipped mid-way continues from the last finished one; the shapes stay whole either way.
+    natoView.frame = requestAnimationFrame(step);
+  }
+
+  function renderNatoText(layout) {
+    const {year, total, american, rest, entries, missing} = layout, current = isOutlook(year);
+    const part = value => percent(value / total * 100, 1);
+    const joined = comparison.countries.filter(item => item.nato_member && item.nato_since <= year).length;
+    $("#nato-year").value = String(year);
+    $("#nato-year-value").textContent = String(year);
+    $("#nato-title").textContent = (current
+      ? say(`Europe and Canada make up ${part(rest)} of NATO members' defense spending in ${year}, the United States ${part(american)}`,
+        `Evropa a Kanada tvoří v roce ${year} ${part(rest)} výdajů členů NATO na obranu, Spojené státy ${part(american)}`)
+      : say(`In ${year}, Europe and Canada made up ${part(rest)} of military spending by today's NATO members, the United States ${part(american)}`,
+        `V roce ${year} tvořily Evropa a Kanada ${part(rest)} vojenských výdajů dnešních členů NATO, Spojené státy ${part(american)}`)).replaceAll(" %", "\u00a0%");
+    $("#nato-meta").replaceChildren(...[
+      {value:usd(total), label:`${say("All 32 members", "Všech 32 členů")} · ${year}`},
+      {value:usd(rest), label:copy.natoEurope}, {value:usd(american), label:copy.usSpendLabel},
+      {value:String(joined), label:say("Countries in NATO that year", "Zemí v NATO v tom roce")},
+    ].map(cell => {
+      const box = document.createElement("div");
+      const value = document.createElement("strong"); value.textContent = cell.value;
+      const text = document.createElement("span"); text.textContent = cell.label;
+      box.append(value, text);
+      return box;
+    }));
+    renderBasis("#nato-basis", copy.natoTopic, current ? copy.pCurrent2026 : copy.pNato, current ? copy.sNatoOutlook : copy.sSipri);
+    natoView.nodes.svg.setAttribute("aria-label", `${$("#nato-title").textContent}. ${say("Arrow keys read the countries one by one.", "Šipkami projdete země jednu po druhé.")}`);
+    $("#nato-joined").querySelectorAll("button").forEach(button => {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.year) === year));
+      button.classList.toggle("ahead", Number(button.dataset.year) > year);
+    });
+    $("#nato-later-key").hidden = !layout.groups.some(group => !group.joined);
+    $("#nato-table-title").textContent = say(`All members in ${year} as a table`, `Všichni členové v roce ${year} v tabulce`);
+    $("#nato-table-body").replaceChildren(...entries.map(entry => {
+      const row = document.createElement("tr");
+      const gdp = observation(entry.item, "gdp_share", year);
+      const cells = [name(entry.item), String(entry.item.nato_since), usd(entry.value), percent(entry.value / total * 100, entry.value / total < .01 ? 2 : 1), gdp.fallback ? "—" : readoutFor("gdp_share", gdp)];
+      cells.forEach((text, index) => {
+        const cell = document.createElement(index ? "td" : "th");
+        if (!index) cell.scope = "row";
+        cell.textContent = text;
+        row.append(cell);
+      });
+      return row;
+    }));
+    const gaps = missing.length ? say(`No figure for ${year}: ${missing.map(name).join(", ")}.`, `Za rok ${year} chybí údaj: ${missing.map(name).join(", ")}.`) : "";
+    $("#nato-note").textContent = [copy.natoSameSize, gaps, `${copy.icelandOut}.`, current ? $("#blocks-source-break").textContent.replace(/^[^.]*\.\s*/, `${copy.natoSourceBreak} `) : "", copy.wholeUs].filter(Boolean).join(" ");
+  }
+
+  function natoTip(id) {
+    const layout = natoView.years.get(natoView.year);
+    const share = value => percent(value / layout.total * 100, value / layout.total < .01 ? 2 : 1);
+    const group = id === "USA" ? {id, entries:layout.entries.filter(entry => entry.code === "USA")} : layout.groups.find(row => row.id === id);
+    if (!group) return null;
+    if (group.entries.length === 1) {
+      const [entry] = group.entries, gdp = observation(entry.item, "gdp_share", layout.year);
+      const before = entry.item.nato_since > layout.year;
+      return [{head:true, label:`${name(entry.item)} · ${layout.year}`, value:""},
+        {label:entry.note || MEASURE_LABEL.current_usd, value:usd(entry.value)},
+        {label:copy.ofNato, value:share(entry.value)},
+        ...(gdp.value == null || gdp.fallback ? [] : [{label:MEASURE_LABEL.gdp_share, value:readoutFor("gdp_share", gdp)}]),
+        {label:before ? say("joins NATO in", "do NATO vstoupí") : copy.since, value:String(entry.item.nato_since)}];
+    }
+    return [{head:true, label:`${natoLabel(group).name} · ${layout.year}`, value:usd(group.value)}, {label:copy.ofNato, value:share(group.value)},
+      ...group.entries.map(entry => ({label:name(entry.item), value:usd(entry.value)}))];
+  }
+
+  function bindNatoFields(svg) {
+    let index = -1;
+    const mark = id => Object.entries(natoView.nodes.cells).forEach(([key, cell]) => cell.classList.toggle("dimmed", Boolean(id) && key !== id));
+    const clear = () => { mark(null); hideTooltip(); };
+    const read = event => {
+      const id = event.target.closest?.("[data-id]")?.dataset.id, rows = id && natoTip(id);
+      if (!rows) return clear();
+      mark(id); showTooltip(event, rows);
+    };
+    svg.addEventListener("pointermove", read);
+    svg.addEventListener("pointerdown", read);
+    svg.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") clear(); });
+    svg.addEventListener("blur", clear);
+    const pick = id => { if (byCode(id)) selectCountry(id, true); };
+    svg.addEventListener("click", event => pick(event.target.closest?.("[data-id]")?.dataset.id));
+    svg.addEventListener("keydown", event => {
+      if (event.key === "Escape") return clear();
+      const ids = ["USA", ...natoView.years.get(natoView.year).groups.map(group => group.id)];
+      if (event.key === "Enter" && ids[index]) return pick(ids[index]);
+      const next = {ArrowRight:index + 1, ArrowDown:index + 1, ArrowLeft:index - 1, ArrowUp:index - 1, Home:0, End:ids.length - 1}[event.key];
+      if (next == null) return;
+      event.preventDefault();
+      index = Math.min(Math.max(next, 0), ids.length - 1);
+      const box = natoView.nodes.cells[ids[index]].getBoundingClientRect();
+      mark(ids[index]); showTooltip({clientX:box.left + box.width / 2, clientY:box.top + box.height / 2}, natoTip(ids[index]));
+    });
+  }
+
+  function toggleNatoPlay() {
+    const button = $("#nato-play"), last = viewYears.at(-1);
+    const stop = () => { clearInterval(natoView.playing); natoView.playing = null; button.setAttribute("aria-pressed", "false"); button.firstElementChild.textContent = copy.playLabel; };
+    if (natoView.playing) return stop();
+    if (natoView.year >= last) showNatoYear(viewYears[0]);
+    button.setAttribute("aria-pressed", "true");
+    button.firstElementChild.textContent = copy.pauseLabel;
+    natoView.playing = setInterval(() => {
+      showNatoYear(natoView.year + 1);
+      if (natoView.year >= last) stop();
+    }, 850);
+  }
+
+  function setupNato() {
+    solveNato();
+    const input = $("#nato-year");
+    input.min = String(viewYears[0]); input.max = String(viewYears.at(-1));
+    input.addEventListener("input", () => { if (natoView.playing) toggleNatoPlay(); showNatoYear(Number(input.value)); });
+    $("#nato-play").addEventListener("click", toggleNatoPlay);
+    const joins = new Map();
+    for (const item of comparison.countries) if (item.nato_member && item.nato_since >= viewYears[0]) joins.set(item.nato_since, [...(joins.get(item.nato_since) || []), name(item)]);
+    $("#nato-joined").replaceChildren(...[...joins].sort((a, b) => a[0] - b[0]).map(([year, names]) => {
+      const button = document.createElement("button");
+      button.type = "button"; button.dataset.year = String(year);
+      const when = document.createElement("strong"); when.textContent = String(year);
+      const who = document.createElement("span"); who.textContent = names.sort((a, b) => a.localeCompare(b, locale)).join(", ");
+      button.append(when, who);
+      button.addEventListener("click", () => { if (natoView.playing) toggleNatoPlay(); showNatoYear(year); });
+      return button;
+    }));
+    const shares = comparison.years.map(year => natoView.years.get(year)).filter(Boolean);
+    const top = shares.reduce((best, row) => row.american / row.total > best.american / best.total ? row : best, shares[0]);
+    $("#nato-intro").textContent = `${copy.natoIntro} ${say(`The American part was largest in ${top.year}, at ${percent(top.american / top.total * 100, 1)}.`, `Největší byl americký díl v roce ${top.year}: ${percent(top.american / top.total * 100, 1)}.`)}`.replaceAll(" %", "\u00a0%");
+    buildNatoCircle();
+    showNatoYear(viewYears.at(-1), false);
+  }
+  function resizeNato() {
+    if (Math.min(720, innerWidthOf($("#nato-circle"))) === natoView.size) return;
+    cancelAnimationFrame(natoView.frame);
+    buildNatoCircle();
+    showNatoYear(natoView.year, false);
   }
 
   /* --------------------------------------------------------------- ranking */
@@ -769,11 +1111,13 @@
     const W = innerWidthOf(host), narrow = W < 620;
     const H = narrow ? 300 : 380, pad = {l:state.trajectory === "gdp_share" ? 46 : lang === "en" ? 66 : 84, r:narrow ? 14 : 168, t:22, b:34};
     const peak = Math.max(...visible.flatMap(line => line.values.filter(Number.isFinite)), 1);
-    const gridValues = axisTicks(peak);
-    const maxY = gridValues.at(-1);
+    // A last gridline far above the highest line would leave an empty band, so the axis ends just over the peak.
+    const allTicks = axisTicks(peak), roomy = allTicks.at(-1) > peak * 1.12;
+    const gridValues = roomy ? allTicks.slice(0, -1) : allTicks;
+    const maxY = roomy ? Math.max(peak * 1.04, gridValues.at(-1)) : allTicks.at(-1);
     const x = year => pad.l + (year - years[0]) / (years.at(-1) - years[0]) * (W - pad.l - pad.r);
     const y = value => pad.t + (maxY - value) / maxY * (H - pad.t - pad.b);
-    const axisLabel = value => state.trajectory === "gdp_share" ? percent(value, 0) : usd(value);
+    const axisLabel = value => state.trajectory === "gdp_share" ? percent(value, 0) : value === 0 ? say("$0", "0 $") : usd(value);
 
     const parts = [];
     for (const value of gridValues) {
@@ -898,6 +1242,12 @@
     }
     parts.push(`<text class="share-name" x="${pad.l + 16}" y="${(y(62.5) + 5).toFixed(1)}">${esc(copy.usSpendLabel)}</text>`,
       `<text class="share-name dark" x="${pad.l + 16}" y="${(y(12.5) + 5).toFixed(1)}">${esc(copy.othersLabel)}</text>`);
+    // The two readings people look for are printed on the line: the highest year and the latest one.
+    const high = rows.reduce((best, row) => row.share > best.share ? row : best, rows[0]);
+    for (const row of new Set([high, rows.at(-1)])) {
+      parts.push(`<circle class="share-point" cx="${x(row.year).toFixed(1)}" cy="${y(seam(row)).toFixed(1)}" r="4.5"></circle>`,
+        `<text class="share-value" x="${(x(row.year) - (row === high ? 0 : 5)).toFixed(1)}" y="${(y(seam(row)) - 12).toFixed(1)}" text-anchor="end">${narrow ? "" : `${row.year}: `}${esc(percent(row.share, 1))}</text>`);
+    }
     parts.push(`<g class="traj-cursor off"><line y1="${pad.t}" y2="${H - pad.b}"></line></g>`);
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="defense-share-svg" role="img" aria-label="${esc(copy.shareTitle)}">${parts.join("")}</svg>`;
 
@@ -917,7 +1267,7 @@
         {head:true, label:String(row.year), value:""},
         {colour:US_COLOUR, label:copy.usShareLabel, value:percent(row.share, 1)},
         {colour:US_COLOUR, label:copy.usSpendLabel, value:usd(row.american)},
-        {colour:NATO_RAMP[1], label:copy.othersLabel, value:usd(row.others)},
+        {colour:NATO_FILL.member, label:copy.othersLabel, value:usd(row.others)},
         {label:copy.natoLabel, value:usd(row.total)},
       ]);
     }, () => { cursor.classList.add("off"); hideTooltip(); });
@@ -938,7 +1288,7 @@
     }));
     $("#share-legend").replaceChildren(...[
       [US_COLOUR, copy.usSpendLabel, usd(latest.american)],
-      ["#74a7cf", copy.othersLabel, usd(latest.others)],
+      [NATO_FILL.member, copy.othersLabel, usd(latest.others)],
     ].map(([colour, text, value]) => {
       const key = document.createElement("div");
       key.className = "share-key";
@@ -978,13 +1328,22 @@
     }).join("");
     const goals = !item.nato_member ? "" : [
       [comparison.commitments.legacy_nato_floor_pct_gdp, copy.oldTarget, "old"], [comparison.commitments.nato_core_pct_gdp_2035, copy.newGoal, "goal"],
-    ].map(([value, text, kind]) => `<line class="trend-goal ${kind}" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"></line><text class="trend-goal-label" x="${pad.l + 6}" y="${(y(value) - 5).toFixed(1)}">${esc(percent(value, value % 1 ? 1 : 0))} ${esc(text)}</text>`).join("");
+    ].map(([value, text, kind]) => ({value, kind, words:`${text[0].toUpperCase() + text.slice(1)}: ${percent(value, value % 1 ? 1 : 0)}`})).map(({value, kind, words}) => {
+      // The label sits over its line where the country's own line is furthest away.
+      const width = textWidth(words, 700) * 12, base = y(value) - 9;
+      const clear = left => Math.min(...points.filter(([year]) => x(year) > left - 14 && x(year) < left + width + 14).map(point => Math.abs(y(point[1]) - base)), 99);
+      const spots = Array.from({length:12}, (_, index) => pad.l + 6 + index / 11 * (W - pad.r - pad.l - width - 60));
+      const left = spots.reduce((best, spot) => clear(spot) > clear(best) + 1 ? spot : best);
+      return {value, kind, words, left};
+    }).map(({value, kind, words, left}) => `<line class="trend-goal ${kind}" x1="${pad.l}" x2="${W - pad.r}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"></line><text class="trend-goal-label" x="${left.toFixed(1)}" y="${(y(value) - 5).toFixed(1)}">${esc(words)}</text>`).join("");
     const ticks = [points[0][0], 2000, 2010, 2020, points.at(-1)[0]]
       .filter((value, index, all) => value >= points[0][0] && value <= points.at(-1)[0] && all.indexOf(value) === index)
       .map(value => `<text x="${x(value)}" y="${H - 10}" text-anchor="middle">${value}</text>`).join("");
     const dots = points.map(([year, value]) =>
       `<circle class="trend-dot" cx="${x(year).toFixed(1)}" cy="${y(value).toFixed(1)}" r="9" data-year="${year}" data-value="${value}"></circle>`).join("");
-    return `<svg class="defense-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name(item))} · ${esc(copy.gdpShare)}"><path class="area" d="${area}"></path>${grid}<path class="line" d="${line}"></path>${goals}${ticks}${dots}</svg>`;
+    const [endYear, endValue] = points.at(-1);
+    const end = `<circle class="trend-end" cx="${x(endYear).toFixed(1)}" cy="${y(endValue).toFixed(1)}" r="4.5"></circle><text class="trend-value" x="${x(endYear) + 6}" y="${(y(endValue) - 12).toFixed(1)}" text-anchor="end">${esc(percent(endValue, 1))}</text>`;
+    return `<svg class="defense-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name(item))} · ${esc(copy.gdpShare)}"><path class="area" d="${area}"></path>${grid}<path class="line" d="${line}"></path>${goals}${ticks}${end}${dots}</svg>`;
   }
 
   function renderLines(item) {
@@ -1093,6 +1452,7 @@
     const record = detail.countries.find(row => row.code === state.code);
     const budget = record?.budget;
     const latestYear = item.latest_year;
+    markNatoCountry();
     $("#detail-country-name").textContent = name(item);
     if (!budget) { $("#detail-scope").textContent = copy.noBudget; $("#coverage-note").textContent = ""; }
 
@@ -1189,12 +1549,12 @@
       "Armáda, ministerstva obrany, polovojenské a kosmické jednotky, penze, vojenská pomoc; ne civilní ochrana a dávky veteránům");
     const rows = [
       [say("Chart", "Graf"), say("Source", "Zdroj"), say("What counts", "Co se počítá"), say("Prices", "Ceny"), say("Years", "Roky")],
-      [say("Squares and ranking, NATO members", "Čtverečky a žebříček, členové NATO"), say("NATO, July 2026", "NATO, červenec 2026"),
+      [say("Squares, NATO circle and ranking, NATO members", "Čtverečky, kruh NATO a žebříček, členové NATO"), say("NATO, July 2026", "NATO, červenec 2026"),
         say("Payments of the national government for its own forces, allies and NATO, pensions included; not civil defense", "Platby vlády na vlastní síly, spojence a NATO včetně penzí; ne civilní ochrana"),
         say("Current dollars; share of GDP at 2021 prices", "Běžné dolary; podíl na HDP v cenách roku 2021"), say("2026, estimate", "2026, odhad")],
       [say("Squares and ranking, countries outside NATO", "Čtverečky a žebříček, země mimo NATO"), say("National budgets; SIPRI estimate for Russia; SIPRI 2025 for China", "Národní rozpočty; pro Rusko odhad SIPRI; pro Čínu SIPRI 2025"),
         say("Each country's own scope, so compare with care", "Rozsah podle každé země, srovnávejte opatrně"), say("Current, converted at the IMF April 2026 rate", "Běžné, přepočet kurzem z dubnové predikce MMF 2026"), "2026"],
-      [say("Squares, ranking and US share", "Čtverečky, žebříček a podíl USA"), say("SIPRI, April 2026", "SIPRI, duben 2026"), sipri, say("Current dollars; per person in 2024 dollars", "Běžné dolary; na obyvatele v dolarech roku 2024"), "1990–2025"],
+      [say("Squares, NATO circle, ranking and US share", "Čtverečky, kruh NATO, žebříček a podíl USA"), say("SIPRI, April 2026", "SIPRI, duben 2026"), sipri, say("Current dollars; per person in 2024 dollars", "Běžné dolary; na obyvatele v dolarech roku 2024"), "1990–2025"],
       [say("Over time and country history", "Vývoj a historie země"), say("SIPRI, April 2026", "SIPRI, duben 2026"), sipri, say("Constant 2024 dollars, or share of GDP", "Stálé dolary roku 2024, nebo podíl na HDP"), "1990–2025"],
       [say("National budget", "Národní rozpočet"), say("National budget documents", "Národní rozpočtové dokumenty"), say("The country's own budget rules", "Rozpočtová pravidla dané země"), say("Current, national currency", "Běžné, národní měna"), say("shown with each country", "uvedeno u každé země")],
     ];
@@ -1301,10 +1661,11 @@
     renderCaveats();
     renderSeriesTable();
     renderBlocks();
+    setupNato();
     renderUsShare();
     renderCountry();
     let width = innerWidth;
-    addEventListener("resize", () => { if (Math.abs(innerWidth - width) < 60) return; width = innerWidth; renderBlocks(); renderUsShare(); renderCountry(); });
+    addEventListener("resize", () => { if (Math.abs(innerWidth - width) < 60) return; width = innerWidth; renderBlocks(); resizeNato(); renderUsShare(); renderCountry(); });
     more.addEventListener("click", () => { state.rankingOpen = !state.rankingOpen; renderRanking(); more.focus({preventScroll:true}); });
     $("#ranking-csv").addEventListener("click", downloadRanking);
     document.addEventListener("pointerdown", event => { if (!event.target.closest("svg, .defense-rank-row")) hideTooltip(); });

@@ -56,3 +56,39 @@ export function localizeMetadata(html, {language, title, description, route}) {
     `<link id="alternate-default" rel="alternate" hreflang="x-default" href="${base}">\n`;
   return html.replace('</head>',links+'</head>');
 }
+/** The picture a shared link shows. language-bootstrap.js makes the same choice in the browser. */
+export const socialImage = route => `https://publicspendingdata.org/assets/${
+  route.includes('/state-owned-enterprises/') ? 'og-cesko' : route === '/deep-dives/defense/' ? 'og-defense' : 'og'}.png`;
+/** Link-preview fields and structured data for a report, built from the title and description already on the page. */
+export function reportMetadata(html, {language, route, name}) {
+  const content = (type,key) => html.match(new RegExp(`<meta\\b(?=[^>]*\\b${type}="${key}")[^>]*\\bcontent="([^"]*)"`, 'i'))?.[1];
+  const set = (type,key,value) => {
+    const pattern = new RegExp(`<meta\\b(?=[^>]*\\b${type}="${key}")[^>]*>`, 'i');
+    const tag = `<meta ${type}="${key}" content="${escapeHtml(value)}">`;
+    html = pattern.test(html) ? html.replace(pattern,() => tag) : html.replace('</head>',() => `  ${tag}\n</head>`);
+  };
+  const decode = value => value.replace(/&(amp|lt|gt|quot|#39);/g,(_,key) => ({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[key]));
+  const image = socialImage(route), description = decode(content('name','description') || '');
+  set('property','og:description',description);
+  set('name','twitter:description',description);
+  set('property','og:type','website');
+  set('property','og:site_name','Public Spending Data');
+  set('property','og:image',image);
+  set('property','og:image:width','1200');
+  set('property','og:image:height','630');
+  set('property','og:image:alt',language === 'en' ? 'Public Spending Data editorial data visualisation' : 'Datová vizualizace Public Spending Data');
+  set('name','twitter:card','summary_large_image');
+  set('name','twitter:image',image);
+  if (/application\/ld\+json/.test(html)) return html;
+  const site = 'https://publicspendingdata.org', url = `${site}${route}?lang=${language}`;
+  const publisher = {'@type':'Organization',name:'Public Spending Data',url:`${site}/`};
+  const step = (position,label,item) => ({'@type':'ListItem',position,name:label,item});
+  const graph = {'@context':'https://schema.org','@graph':[
+    {'@type':'Report','@id':`${url}#report`,name,headline:name,description,url,inLanguage:language,image,publisher,isAccessibleForFree:true},
+    {'@type':'BreadcrumbList',itemListElement:[
+      step(1,'Public Spending Data',`${site}/?lang=${language}`),
+      step(2,language === 'en' ? 'Reports' : 'Reporty',`${site}/deep-dives/?lang=${language}`),
+      step(3,name,url)]},
+  ]};
+  return html.replace('</head>',() => `<script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script>\n</head>`);
+}
