@@ -100,7 +100,9 @@ for (const [name, path] of routes) {
     const profile = name === "municipality";
     let style, populationReference;
     if (profile) page.on("response", response => {
-      if (new URL(response.url()).pathname === "/public-data/municipal-reference") populationReference = response;
+      const ref = new URL(response.url());
+      if (ref.pathname === "/public-data/municipal-reference" &&
+          ref.searchParams.get("country") === "CZE" && ref.searchParams.get("year") === "2025") populationReference = response;
       if (response.request().resourceType() === "stylesheet" && new URL(response.url()).pathname === "/cz-budget.css") style = response;
     });
     const response = await page.goto(path, { waitUntil: profile ? "load" : "networkidle" });

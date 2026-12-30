@@ -176,7 +176,12 @@ test("Prague boroughs link to their own budgets, CityVizor years and payer contr
     profile(4, PRAHA.ico, "magistrat", [2024, 2025]), profile(5, "00063410", "praha1", [2024, 2025]), profile(28, null, "praha14", [2025]),
   ] } }));
   await open(page, "/praha-budget.html?lang=cs#boroughs");
+  // data-ready is the shell. The directory, selected year and charts finish
+  // asynchronously and can move the fragment target as the page lays out.
+  await expect(page.locator("#budget-app")).toHaveAttribute("data-loaded", "true", { timeout: 15_000 });
   const section = page.locator("#boroughs");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByRole("heading")).toBeVisible({ timeout: 15_000 });
   const rows = section.locator("tbody tr");
   await expect(rows).toHaveCount(3);
   await expect(section.getByRole("heading")).toHaveText("Městské části Prahy");
