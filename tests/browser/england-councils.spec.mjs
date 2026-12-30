@@ -57,3 +57,39 @@ test("England separates actual spending from the three English budget rankings",
   await expect(page.locator("#uk-budget")).toContainText("£52,000");
   await expect(page.locator("#uk-list")).toContainText("£1,512.40");
 });
+
+test("authority groups filter actuals and lead to a readable council comparison", async ({page}) => {
+  await page.goto("/municipalities/england/?lang=en");
+  const overview=page.locator("#uk-overviews");
+  await expect(overview.locator("tbody tr")).toHaveCount(7);
+  await expect(overview.locator("tbody tr").first()).toContainText("293");
+  await overview.getByRole("button",{name:"District councils",exact:true}).click();
+  await expect(page.locator("#uk-reporting")).toContainText("143 submitted returns");
+  await overview.getByRole("searchbox").fill("Burnley");
+  await expect(overview.locator(".uk-actuals a")).toHaveCount(1);
+  await overview.locator(".uk-actuals a").click();
+  const summary=page.locator(".uk-comparison");
+  await expect(summary.locator("dd")).toHaveText(["£20,658,000","£20,206,000","+£452,000"]);
+  await expect(summary).toContainText("59 of 59");
+  await expect(page.locator("#metric")).not.toContainText("RS_");
+  await expect(page.locator("#part")).toBeHidden();
+  await expect(page.locator("#unit")).toBeHidden();
+  await page.locator("#b").selectOption("all");
+  await expect(summary).toContainText("142 of 142");
+  await page.locator("#b").selectOption({label:"Cambridge"});
+  await page.locator("#metric").selectOption({label:"Housing"});
+  await expect(summary.locator("dd")).toHaveText(["£2,068,000","£15,965,000","-£13,897,000"]);
+  await page.reload();
+  await expect(summary.locator(".current")).toContainText("Housing");
+  await expect(summary).toContainText("Cambridge");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Czech council details keep the comparison and service chart accessible",async({page})=>{
+  await page.goto("/municipal-compare.html?country=GBR&detail=1&a=E07000117&lang=cs");
+  await expect(page.locator(".uk-comparison")).toContainText("Čisté výdaje na služby");
+  await page.locator(".uk-methods > summary").click();
+  await expect(page.locator("#comparison-plot svg").first()).toBeVisible();
+  await expect(page.locator("#municipal-peers .mp-row").first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

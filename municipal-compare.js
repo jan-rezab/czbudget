@@ -117,7 +117,7 @@ const scopes = {
   POL:t("Pouze souhrny Rb-NDS. Výdaje podle služeb jsou v samostatném zdroji OECD.","Rb-NDS headlines only. Select the OECD source for service spending."),
   DNK:t("Výdaje UE v DKK. Provoz a investice jsou dranst 1 a 3. Funkce nesčítáme.","UE spending in DKK. Current and capital use dranst 1 and 3. Functions are not added together."),
   IRL:t("Hrubé běžné výdaje před úpravou příspěvků mezi samosprávami.","Gross current expenditure before inter-authority adjustments."),
-  GBR:t("Čisté výdaje v GBP. Jen odevzdané výkazy stejného typu samosprávy.","Net expenditure in GBP. Submitted returns within one council subclass only."),
+  GBR:t("Čisté výdaje v GBP. Jen odevzdané výkazy stejného typu samosprávy.","Figures are in pounds and cover only authorities that reported spending. We compare authorities of the same type."),
   SVN:t("Ekonomické třídění. Nadřazené položky a jejich části nesčítáme.","Economic classification. Parent items and their components are separate."),
   NOR:t("Funkce KOSTRA uvádějí hrubé běžné výdaje. Longyearbyen je samostatně.","KOSTRA functions report gross current spending. Longyearbyen is separate."),
   NLD:t("Iv3 podle oblastí. Poslední roky výkazů se liší.","Iv3 task fields. Latest reporting years vary."),
@@ -136,7 +136,7 @@ const serviceLabels={
 };
 const nl={"7.3":["Odpady","Waste"],"5.7":["Veřejná zeleň","Green spaces"],"4.1":["Veřejné základní školy","Public primary education"],
   "4.2":["Školní budovy","School buildings"],"5.2":["Sportoviště","Sports facilities"],"5.1":["Sportovní politika","Sport policy"]};
-const eng={totsx:["Čisté výdaje na služby","Net service expenditure"],edu:["Školství","Education"],trans:["Doprava","Transport"],csc:["Péče o děti","Children’s social care"],
+const eng={totsx:["Čisté výdaje na služby","Net spending on services"],edu:["Školství","Education"],trans:["Doprava","Transport"],csc:["Péče o děti","Children’s social care"],
   asc:["Péče o dospělé","Adult social care"],phs:["Veřejné zdraví","Public health"],hous:["Bydlení","Housing"],cul:["Kultura","Culture"],env:["Životní prostředí","Environment"],plan:["Plánování","Planning"],cen:["Centrální služby","Central services"]};
 function label(key,cell) {
   if (key==="expenditure" && ["SWE","UKR"].includes(iso) && id==="directory") return accountLabel(iso,lang);
@@ -145,6 +145,7 @@ function label(key,cell) {
   const pair=serviceLabels[key] || (iso==="NLD" && nl[key]) || (iso==="GBR" && eng[key.split("_")[1]]);
   const group=/^GF[0-9]{4,}$/.test(key) && serviceLabels[key.slice(0,4)];
   const title=Array.isArray(pair)?t(...pair):cell?.label || (group?t(...group)+" · "+t("podskupina","subgroup"):"");
+  if (iso==="GBR" && title) return title;
   return title && title!==key ? key+" · "+title : key;
 }
 
@@ -231,6 +232,11 @@ async function chooseSource(initial=false) {
   $("#fetch").replaceChildren();
   const source=$("#dataset").value;
   id=source==="poland-ytd"?native.POL:source;
+  const england=iso==="GBR" && id===native.GBR;
+  $("#compare").classList.toggle("english",england);
+  $("#country-options").open=!england;
+  $("#compare h1").textContent=england?t("Výdaje anglických samospráv","Compare council spending"):heading;
+  document.title=$("#compare h1").textContent+" — Public Spending Data";
   if (!initial) for (const k of ["a","b","item","part","unit"]) params.delete(k);
   q("country",iso); q("source",source); sync();
   rows=[];
@@ -280,16 +286,97 @@ async function chooseSource(initial=false) {
         pickRows();
       } catch { if (!active.aborted) { error(active); retry(); } }
     };
-    if (iso==="GBR" && params.get("detail")==="1" && id===native.GBR && params.has("a") &&
+    if (england &&
         contract.list.reduce((sum,f)=>sum+f.bytes,0)<3000000) $("#download").click();
   } catch { if (!signal.aborted) { error(signal); retry(); } }
 }
 
 const fold=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 function scopeLabel(row) {
+  if (iso==="GBR") return ({
+    "shire district":t("Okresy","District councils"),"shire county":t("Hrabství","County councils"),
+    "met district":t("Metropolitní okresy","Metropolitan districts"),"london":t("Londýnské samosprávy","London councils"),
+    "unitary authority":t("Jednostupňové samosprávy","Unitary authorities"),gla:"Greater London Authority"
+  })[row.scope.toLowerCase()]||row.scope;
   return row.scope==="standalone_municipality · FY" ? t("Samostatná obec","Standalone municipality") :
     row.scope==="municipal_general_budget · FY" ? t("Obecní rozpočet","Municipal budget") : row.scope;
 }
+const councilName=row=>row.scope.toLowerCase()==="shire county"?row.name.replace(/ CC$/," County Council"):row.name;
+function englishPicker(a,missing) {
+  const choices=list=>list.map(r=>[r.code,councilName(r)]);
+  const placeholder=t("Vyberte samosprávu","Choose a council");
+  $("#controls").innerHTML=`<div class="fields">
+    ${select("a",t("Samospráva","Council"),[["",placeholder],...choices(rows)],missing?"":a.code)}
+    ${select("b",t("Porovnat s","Compare with"),[],null)}
+    </div><div id="metrics"></div><div id="scope"></div>`;
+  function choose(initial=false) {
+    const row=rows.find(r=>r.code===$("#a").value);
+    const second=$("#b");
+    second.disabled=!row;
+    if(!row) {
+      resetResults();
+      q("a",null); q("b",null); sync();
+      second.replaceChildren();
+      $("#scope").replaceChildren();
+      $("#metrics").replaceChildren();
+      feedback(t("Vyberte samosprávu s dostupným výkazem za rok 2025/26.","Choose a council that reported spending in 2025/26."));
+      return;
+    }
+    membership=rows.filter(v=>v.code!==row.code && comparable(row,v));
+    const groups=membership.length?[
+      ["",t("Podobné výdaje","Similar spending")],
+      ["all",t("Všechny stejného typu","All of the same type")]
+    ]:[["",t("Bez srovnání","No matching authorities")]];
+    second.innerHTML=options([...groups,...choices(membership)],initial?params.get("b"):"");
+    second.disabled=!membership.length;
+    $("#scope").innerHTML=`<span>${esc(scopeLabel(row))} · ${t("Skutečné čisté výdaje","Actual net spending")} · 2025/26</span>`+
+      (/^E(?:06|07|08|09|10)[0-9]{6}$/.test(row.code)?
+        `<a href="/municipalities/england/?lang=${lang}&amp;council=${row.code}#payments">${t("Rozpočet a platby","Budget and payments")} →</a>`:"");
+    selectPair();
+  }
+  $("#a").onchange=()=>choose();
+  $("#b").onchange=()=>selectPair();
+  choose(true);
+}
+
+function englishSummary(key,national,similar) {
+  const [a,b]=pair;
+  const narrow=$("#b").value==="";
+  const group=narrow?similar:national;
+  const pounds=new Intl.NumberFormat(locale,{style:"currency",currency:"GBP",trailingZeroDisplay:"stripIfInteger"});
+  const amount=n=>Number.isFinite(n)?pounds.format(n):"—";
+  const value=(row,k)=>row.metrics.get(k)?.total;
+  const one=value(a,key),two=b?value(b,key):group.median;
+  const gap=Number.isFinite(one)&&Number.isFinite(two)?one-two:null;
+  const other=b?councilName(b):t("Medián skupiny","Group median");
+  const rule=!narrow?t("všechny ostatní samosprávy stejného typu","all other authorities of the same type"):
+    group.rule==="nearestSpend"?t("až deset samospráv stejného typu s nejbližšími výdaji","the closest spenders of the same type (up to ten)"):
+    t("samosprávy stejného typu s celkovými čistými výdaji v rozmezí ±20 %","authorities of the same type with total net spending within 20% of this council’s");
+  const description=b?"":!membership.length?t("V tomto výkazu chybí další samospráva stejného typu.","No other authority of this type reported spending."):
+    t("Srovnáváme "+rule+". Údaj vykázalo "+fmt(group.n)+" z "+fmt(group.eligible)+".",
+      "We compare "+rule+". "+fmt(group.n)+" of "+fmt(group.eligible)+" reported this figure.");
+  const comparisonName=b?councilName(b):"the median";
+  const difference=gap===null?"":gap===0?t("Obě částky jsou stejné.","The two amounts are the same."):
+    t("Částka za "+councilName(a)+" je o "+amount(Math.abs(gap))+(gap>0?" vyšší.":" nižší."),
+      councilName(a)+" reported "+amount(Math.abs(gap))+(gap>0?" more than ":" less than ")+comparisonName+".");
+  const columns=[[councilName(a),one],[other,two],[t("Rozdíl","Difference"),gap]];
+  const breakdown=Object.keys(eng).map(k=>"RS_"+k+"_net_exp").map(k=>{
+    const ref=b?value(b,k):stats(rows,a,k,"total",false,narrow).median;
+    return [k,value(a,k),ref];
+  });
+  return `<div class="uk-comparison">
+    <h2>${esc(label(key))}</h2>
+    <dl>${columns.map(([name,v],i)=>`<div><dt>${esc(name)}</dt><dd>${i===2 && v>0?"+":""}${amount(v)}</dd></div>`).join("")}</dl>
+    <p aria-live="polite">${esc(difference)} ${description} ${!b && membership.length>0 && !Number.isFinite(two)?t("Pro medián potřebujeme alespoň tři údaje.","A median needs at least three reported figures."):""}</p>
+    <table><caption>${t("Čisté výdaje podle služeb","Net spending by service")}</caption>
+      <thead><tr><th scope="col">${t("Služba","Service")}</th><th scope="col">${esc(councilName(a))}</th><th scope="col">${esc(other)}</th></tr></thead>
+      <tbody>${breakdown.map(([k,v,w])=>`<tr class="${k===key?"current":""}"><th scope="row">${esc(label(k))}</th>
+        <td>${amount(v)}</td><td>${amount(w)}</td></tr>`).join("")}</tbody>
+    </table>
+    <small>${t("Pomlčka označuje chybějící údaj. Celková částka zahrnuje i další služby.","A dash means no figure is available. The total includes other services too.")}</small>
+  </div>`;
+}
+
 function pickRows() {
   if (!rows.length) throw Error("No records");
   feedback("");
@@ -299,6 +386,7 @@ function pickRows() {
   const first=params.get("a") || (iso==="CZE" && id==="directory"?"00303038":null);
   const a=rows.find(r=>r.code===first) || rows.find(r=>r.metrics.size) || rows[0];
   const initialMissing=params.has("a") && a.code!==first;
+  if (iso==="GBR") return englishPicker(a,initialMissing);
   $("#controls").innerHTML=`<div class="fields">${["a","b"].map((k,i)=>`<div>
     <label>${i?t("Druhá obec","Second municipality"):t("První obec","First municipality")}
       <input id="find-${k}" type="search" placeholder="${t("Hledat název nebo kód","Search by name or code")}"></label>
@@ -329,14 +417,8 @@ function pickRows() {
     if (!r.metrics.size || initial && params.get("detail")==="1" && !params.has("b")) second=null;
     $("#find-b").value="";
     show("b",membership,second);
-    $("#scope").textContent=[nameOf(iso),iso==="GBR"?"2025/26":r.year,stages[r.stage] || r.stage,
+    $("#scope").textContent=[nameOf(iso),r.year,stages[r.stage] || r.stage,
       scopeLabel(r),fmt(membership.length+1)+" "+t("samospráv ve skupině","units in scope"),t("V nabídce je prvních 100 shod. Hledejte v celém souboru.","First 100 matches shown. Search covers all records.")].filter(Boolean).join(" · ");
-    if (iso==="GBR" && /^E(?:06|07|08|09|10)[0-9]{6}$/.test(r.code)) {
-      const payments=document.createElement("a");
-      payments.href="/municipalities/england/?lang="+lang+"&council="+r.code+"#payments";
-      payments.textContent=t("Rozpočet a jednotlivé platby","Budget and individual payments");
-      $("#scope").append(" · ",payments);
-    }
     return selectPair();
   };
   show("a",rows,a);
@@ -417,10 +499,15 @@ function configure(detailed=false) {
   if (!keys.length) {feedback(pair[0].name+" · "+sourceNote+" · "+t("Pro tuto obec nejsou ve zdroji částky.","This return has no amounts for the selected municipality."));return;}
   const defaultKey=["expenditure","RS_totsx_net_exp","202:AGD10","7.3","32201"].find(k=>all.has(k)) || keys[0][0];
   const drill=!detailed && id==="directory" && ["FRA","PER","CZE","GEO","BRA","ITA"].includes(iso);
-  $("#metrics").innerHTML=`<div class="fields">${select("metric",t("Služba nebo ukazatel","Service or metric"),keys,all.has(params.get("item"))?params.get("item"):defaultKey)}
+  $("#metrics").innerHTML=`<div class="fields">${select("metric",iso==="GBR"?t("Služba","Service"):t("Služba nebo ukazatel","Service or metric"),keys,all.has(params.get("item"))?params.get("item"):defaultKey)}
     ${select("part",t("Členění","Component"),[],null)}</div>
     <div class="tools">${select("unit",t("Jednotka","Unit"),[["resident",t("Na obyvatele","Per resident")],["amount",t("Částka","Amount")]],params.get("unit") || (pair.every(r=>r.people)?"resident":"amount"))}
     ${drill?`<button id="detail">${iso==="CZE"?t("Ověřit provoz a investice","Check current and capital"):t("Načíst podrobné položky","Load line items")}</button>`:""}</div>`;
+  if(iso==="GBR") {
+    $("#part").parentElement.hidden=true;
+    $("#unit").closest(".tools").hidden=true;
+    $("#unit").value="amount";
+  }
   const choose=()=>{
     const k=$("#metric").value;
     const available=Object.entries(parts).filter(([part])=>pair.some(r=>Number.isFinite(r.metrics.get(k)?.[part])));
@@ -529,7 +616,7 @@ function calculate(adjustment=entered) {
   const displayed=pair.map((r,i)=>per?resident(values[i],people[i]):values[i]);
   const a=pair[0];
   const unit=a.currency+(per?t(" na obyvatele"," per resident"):"");
-  const title=$("#metric").selectedOptions[0].textContent+" · "+parts[part];
+  const title=$("#metric").selectedOptions[0].textContent+(iso==="GBR"?"":" · "+parts[part]);
   const national=stats(rows,a,key,part,per);
   const similar=stats(rows,a,key,part,per,true);
   const peerName={
@@ -540,7 +627,7 @@ function calculate(adjustment=entered) {
   }[similar.rule];
   const groupName=id==="directory" && iso==="UKR" ?
     (similar.rule==="nearestSpend"?t("Nejbližší podle částky","Closest by amount"):t("Částka ±20 %","Amount ±20%")) : peerName;
-  const countryName=t("Celá skupina","All in scope");
+  const countryName=iso==="GBR"?t("Stejný typ samosprávy","Same authority type"):t("Celá skupina","All in scope");
   const cohortLabel=iso==="GBR"?"2025/26":String(a.year);
   const summary=pair.map((r,i)=>[r.name,displayed[i],unit]);
   if (allocation) summary.push([pair[allocation.target].name+" + "+t("odhad","estimate"),allocation.combined,unit]);
@@ -556,13 +643,15 @@ function calculate(adjustment=entered) {
   const tails=[[low,national.low],[high,national.high]];
   const note=t("Medián","Median");
   clear();
-  output.innerHTML=`<h2>${esc(title)}</h2>
+  const england=iso==="GBR" && !adjustment;
+  output.innerHTML=`${england?englishSummary(key,national,similar):`<h2>${esc(title)}</h2>`}
+    ${england?`<details class="uk-methods"><summary>${t("Podrobné srovnání, graf a přepočet na obyvatele","Detailed comparison, chart and per-person estimates")}</summary>`:""}
     ${pair.length===1 && !adjustment ? `<section id="municipal-peers"></section>` : ""}
     <p>${esc([nameOf(iso),cohortLabel,stages[a.stage] || a.stage,scopeLabel(a),unit].filter(Boolean).join(" · "))}</p>
-    ${cards(summary)}
+    ${england?"":cards(summary)}
     ${adjustment?`<p>${t("Vlastní vstupy","User inputs")} · ${esc(adjustment.citation)}.
       ${allocation?`${fmt(allocation.local)} + (${fmt(allocation.cost)} − ${fmt(allocation.out)}) ÷ ${fmt(allocation.n)} = ${fmt(allocation.combined)} ${esc(unit)}. ${t("Přidělený podíl","Allocated share")} ${fmt(allocation.assigned)} ${esc(a.currency)}.`:""}</p>`:""}
-    ${people.some(n=>!n)?`<p>${t("Bez počtu obyvatel nelze spočítat částku na osobu. Doplňte ho níže nebo zvolte částky.","Per-resident spending requires a population. Enter it below or use amounts.")}</p>`:""}
+    ${!england && people.some(n=>!n)?`<p>${t("Bez počtu obyvatel nelze spočítat částku na osobu. Doplňte ho níže nebo zvolte částky.","Per-resident spending requires a population. Enter it below or use amounts.")}</p>`:""}
     ${manualForm(key)}
     ${plotContainer}
     ${table(a.currency+" · "+t("Zdrojové částky a přepočet","Reported amounts and calculation"),
@@ -576,6 +665,7 @@ function calculate(adjustment=entered) {
     ${series.length?`<details><summary>${t("Celkové výdaje v čase","Total spending over time")}</summary>
       ${table(t("Souhrny podle výkazu","Reported headlines")+" · "+a.currency,[t("Obec","Municipality"),t("Rok","Year"),headings.expenditure,parts.current,parts.capital,t("Obyvatelé","Population"),t("Na osobu","Per capita")],series)}
       <p>${t("Historické částky používají jen populaci vykázanou pro příslušný rok. Fáze rozpočtu se v jednotlivých letech mohou lišit.","Historical amounts use only population reported for the corresponding year. Budget stages can vary by year.")}</p></details>`:""}
+    ${england?"</details>":""}
     <h3>${t("Zdroj a rozsah","Source and scope")}</h3>
     <p>${esc(sourceNote)} ${t("Údaje s různou působností nejsou plně srovnatelné. Výdaje neměří kvalitu služeb.","Responsibilities may differ. Spending does not measure service quality.")}</p>
     <div class="sources">${link(url,$("#dataset").selectedOptions[0].textContent)}${sourceUrls.join("")}${(referenceData||[]).filter(ref=>ref.year===a.year).map(ref=>link(ref.url,t("Obyvatelé","Population")+" · "+ref.date)).join("")}</div>`;
@@ -600,10 +690,16 @@ function calculate(adjustment=entered) {
   const points=[...pair.map((r,i)=>({label:r.name,v0:displayed[i]})),
     ...(allocation?[{label:pair[allocation.target].name+" + "+t("odhad","estimate"),v0:allocation.combined}]:[]),
     ...benchmarks.map(([name,r])=>({label:note+" · "+name,v0:r.median}))].filter(r=>Number.isFinite(r.v0));
-  if (points.length>1) plot(title+" · "+cohortLabel,points,[title],unit,{
+  const draw=()=>plot(title+" · "+cohortLabel,points,[title],unit,{
     url,name:$("#dataset").selectedOptions[0].textContent,edition:cohortLabel,table:key,
     definition:title+" · "+unit,caveat:adjustment?t("Vlastní vstupy platí pouze pro vybrané obce.","Custom inputs apply only to the chosen municipalities."):sourceNote,
   });
+  if(points.length>1) {
+    if(england) {
+      const details=output.querySelector(".uk-methods");
+      details.ontoggle=()=>{if(details.open && !chart) draw();};
+    } else draw();
+  }
 }
 
 const isWorked=!params.has("country");
@@ -612,6 +708,7 @@ document.title=heading+" — Public Spending Data";
 $("meta[name=description]").content=t("Porovnejte výdaje obcí podle služeb, počtu obyvatel a roku.","Compare municipal spending by service, population and year.");
 $("#compare h1").textContent=heading;
 $("#compare-nav").innerHTML=`<a href="/municipalities/?lang=${lang}">← ${t("Obce","Municipalities")}</a>
+  <a class="england-back" href="/municipalities/england/?lang=${lang}">← ${t("Přehled Anglie","England overview")}</a>
   <a href="?lang=${lang}" ${isWorked?'aria-current="page"':""}>Mohelnice × Praha 2</a>
   <a href="?country=CZE&amp;lang=${lang}" ${!isWorked?'aria-current="page"':""}>${t("Vybrat obce","Choose municipalities")}</a>
   <button id="print">${t("Tisk / PDF","Print / PDF")}</button>`;
@@ -624,8 +721,8 @@ if (isWorked) {
   };
   worked();
 } else {
-  picker.innerHTML=`${coverage()}<div class="fields">${select("country",t("Země","Country"),countries,params.get("country"))}
-    ${select("dataset",t("Zdroj","Source"),[],null)}</div><div id="fetch"></div><div id="controls"></div>`;
+  picker.innerHTML=`<details id="country-options" open><summary>${t("Změnit zemi nebo zdroj","Change country or source")}</summary>${coverage()}<div class="fields">${select("country",t("Země","Country"),countries,params.get("country"))}
+    ${select("dataset",t("Zdroj","Source"),[],null)}</div></details><div id="fetch"></div><div id="controls"></div>`;
   $("#country").onchange=()=>chooseCountry();
   $("#dataset").onchange=()=>chooseSource();
   if (Object.hasOwn(iso2,params.get("country"))) chooseCountry(true);

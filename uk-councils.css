@@ -153,3 +153,50 @@
   #payments a.uk-row { grid-template-columns:minmax(0,1fr) 16px }
   #payments .uk-row span:not(:first-child) { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between }
 }
+
+[data-country-slug="england"] .municipal-hero { min-height:0; padding-block:24px; gap:20px }
+[data-country-slug="england"] .municipal-hero h1 { font-size:clamp(36px,4.6vw,68px); margin:0 0 12px }
+[data-country-slug="england"] :is(.municipal-hero .eyebrow,.section-heading .kicker) { display:none }
+[data-country-slug="england"] .municipal-hero-stat { padding-block:0 }
+[data-country-slug="england"] .municipal-rail a { text-transform:none; letter-spacing:0; font-size:15px; font-weight:600 }
+#uk-overviews { padding:32px 0 20px; border-bottom:1px solid #bac1b8; scroll-margin-top:90px; font-variant-numeric:tabular-nums }
+.uk-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,70px) }
+.uk-split h2 { font-size:clamp(28px,2.6vw,40px); line-height:1.13; margin:0 0 14px; letter-spacing:-.04em }
+.uk-split p { font-size:16px; line-height:1.5; margin:0 0 20px; color:#414c48 }
+.uk-split table { width:100%; border-collapse:collapse; color:#15201d; font-size:16px }
+.uk-split :is(td,th) { text-align:right; padding:10px; border-bottom:1px solid #bac1b8 }
+.uk-split th:first-child { text-align:left }
+.uk-split thead, .uk-scope-note { font-size:14px; color:#43534c; font-weight:600 }
+.uk-split tbody th { padding:0 }
+.uk-split button { background:none; color:#155844; font:inherit; font-weight:600; text-align:left; border:none; padding:12px 10px; min-height:46px; cursor:pointer }
+.uk-split th button { width:100% }
+.uk-split tr:has([aria-pressed=true]) { background:#173d34; color:white }
+.uk-split [aria-pressed=true] { color:white }
+.uk-split button:hover, .uk-actuals a:hover span { text-decoration:underline }
+.uk-split input { width:100%; font:inherit; min-height:44px; padding:10px 14px; background:#fffdf7; color:#15201d; border:1px solid #78867f; border-radius:5px }
+.uk-scope-note { padding:10px 0; border-bottom:1px solid #bac1b8 }
+.uk-actuals a { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#155844; text-decoration:none; padding:8px 4px; font-weight:600; border-bottom:1px solid #c8cfc7 }
+.uk-actuals a:hover { background:#eef1de }
+.uk-actuals strong { color:#15201d; white-space:nowrap }
+.uk-actuals small { display:block; font-size:13px; font-weight:400; color:#45534c }
+.uk-split .uk-expand { text-decoration:underline; padding-left:4px }
+#budget-rankings .uk-budget-sum { display:block; font-size:30px; letter-spacing:-.04em; margin:8px 0 }
+@media(max-width:860px) {
+  .uk-split { grid-template-columns:minmax(0,1fr) }
+  .uk-split :is(td,th,button) { padding-inline:5px; font-size:14px }
+  .uk-split table { overflow-wrap:anywhere }
+  .uk-split td:last-child { white-space:nowrap }
+}
+[data-country-slug="england"] main .municipal-hero h1 { font-size:clamp(34px,4.35vw,64px)!important }
+.uk-split table { font-family:inherit }
+.uk-split thead th { white-space:nowrap }
+.uk-split tbody td:last-child { font-weight:650 }
+@media(max-width:680px) {
+  #uk-overviews { scroll-margin-top:145px; padding-top:20px }
+  [data-country-slug="england"] .municipal-hero { padding:12px 0 16px; gap:12px }
+  [data-country-slug="england"] .municipal-hero-stat { display:flex; flex-direction:row; flex-wrap:wrap; gap:4px 8px; min-height:0; border:0 }
+  [data-country-slug="england"] .municipal-hero-stat strong { order:-1; font-size:22px }
+  [data-country-slug="england"] .municipal-hero-stat :is(small,span) { align-self:center; font-size:11px; letter-spacing:0 }
+  [data-country-slug="england"] .municipal-rail { display:flex; flex-wrap:nowrap; gap:18px; overflow-x:auto }
+  [data-country-slug="england"] .municipal-rail a { white-space:nowrap }
+}

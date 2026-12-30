@@ -47,8 +47,8 @@
       ($("scope").value === "UK" || c.nation === "ENG") &&
       (!$("only").checked || count(c)) &&
       [c.name,c.code,c.previous].some(v=>String(v||"").toLowerCase().includes(q)));
-    const revenue=t("Revenue expenditure","Běžné výdaje");
-    const capital=t("Capital forecast","Plán investic");
+    const revenue=t("Day-to-day spending","Běžné výdaje");
+    const capital=t("Planned investment","Plán investic");
     const payments=t("Payment records","Počet položek");
     const records=matches.reduce((sum,c)=>sum+count(c),0);
     $("matches").textContent=matches.length
@@ -99,7 +99,7 @@
     };
     const labels={
       service_expenditure_forecast:t("Total service expenditure","Celkové výdaje na služby"),
-      revenue_expenditure_forecast:t("Revenue expenditure","Běžné výdaje"),
+      revenue_expenditure_forecast:t("Day-to-day spending","Běžné výdaje"),
       local_net_service_expenditure:t("Net service expenditure","Čisté výdaje na služby"),
       local_budget_requirement:t("Budget requirement","Rozpočtová potřeba"),
       local_gross_service_expenditure:t("Gross service expenditure","Hrubé výdaje na služby")
@@ -123,9 +123,9 @@
   function renderBudget() {
     const b=council.budget;
     const items=[
-      ["revenue", t("Revenue expenditure","Běžné výdaje")],
+      ["revenue", t("Day-to-day spending","Běžné výdaje")],
       ["services", t("Total service expenditure","Celkové výdaje na služby")],
-      ["capital", t("Capital forecast","Plán investic")],
+      ["capital", t("Planned investment","Plán investic")],
       ["net", t("Estimated net service costs","Odhad čistých výdajů na služby")]
     ];
     $("title").textContent=council.name;
@@ -306,15 +306,89 @@
     const values=rows.map(row=>row.metrics.get("RS_"+key+"_net_exp")?.total).filter(Number.isFinite);
     return {amount:values.length?values.reduce((sum,n)=>sum+n,0):null,count:values.length};
   }
+  const summaries=document.createElement("section");
+  summaries.id="uk-overviews";
+  summaries.hidden=true;
+  document.getElementById("insights").before(summaries);
+  const summaryLink=document.createElement("a");
+  summaryLink.href="#uk-overviews";
+  document.querySelector(".municipal-rail").prepend(summaryLink);
+  summaryLink.hidden=true;
+
+  function renderSummaries(rows,types,scopes,select,source) {
+    const name=scope=>types[scope.toLowerCase()]||scope;
+    const total=row=>row.metrics.get("RS_totsx_net_exp")?.total;
+    const groups=["",...scopes].map(scope=>({
+      scope,...aggregate(rows.filter(row=>!scope||row.scope===scope),"totsx")
+    }));
+    groups.sort((a,b)=>b.amount-a.amount);
+    const councilName=r=>r.scope.toLowerCase()==="shire county"?r.name.replace(/ CC$/," County Council"):r.name;
+    const previous=summaries.querySelector("input")?.value||"";
+    const detail=r=>"/municipal-compare.html?country=GBR&amp;detail=1&amp;a="+encodeURIComponent(r.code)+"&amp;lang="+t("en","cs");
+    summaryLink.hidden=summaries.hidden=false;
+    summaryLink.textContent=t("Overview","Přehled");
+    summaries.innerHTML=`
+      <div class="uk-split">
+        <div>
+          <h2>${t("Local authorities","Místní samosprávy")}</h2>
+          <p>${t("Net spending on services in 2025/26. Select a row to see the authorities that reported it.",
+            "Čisté výdaje na služby v roce 2025/26. Vyberte typ samosprávy pro přehled obcí a služeb.")}</p>
+          <table aria-label="${t("Net spending by authority type","Čisté výdaje podle typu samosprávy")}">
+            <thead><tr><th scope="col">${t("Type","Typ")}</th><th scope="col">${t("Count","Počet")}</th><th scope="col">${t("Spent","Výdaje")}</th></tr></thead>
+            <tbody>${groups.map(g=>`<tr><th scope="row"><button type="button" value="${esc(g.scope)}">${esc(name(g.scope))}</button></th>
+              <td>${fmt(g.count)}</td><td title="${money(g.amount)}">${compact(g.amount)}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+        <div id="uk-council-overview">
+          <h2>${t("Council spending","Výdaje samospráv")}</h2>
+          <label><input type="search" aria-label="${t("Search councils","Hledat samosprávu")}" placeholder="${t("Search by council name or code","Hledat podle názvu nebo kódu")}"></label>
+          <div class="uk-scope-note" role="status"></div>
+          <div class="uk-actuals"></div>
+          <button type="button" class="uk-expand">${t("Show all","Zobrazit vše")}</button>
+        </div>
+      </div>
+      <p class="uk-method">${safeLink(source.landing_url,"MHCLG · Revenue Outturn 2025/26")} ·
+        ${t("We add up the net service spending each authority reported. Councils provide different services, so compare councils of the same type. Select a name to compare.",
+          "Sčítáme vykázané čisté výdaje na služby. Samosprávy mají různé povinnosti. Kliknutím na název je porovnáte se samosprávami stejného typu.")}</p>`;
+    const search=summaries.querySelector("input");
+    const more=summaries.querySelector(".uk-expand");
+    const buttons=summaries.querySelectorAll("th button");
+    search.value=previous;
+    let expanded=false;
+    function list() {
+      const term=search.value.trim().toLowerCase();
+      const matches=rows.filter(r=>(!select.value||r.scope===select.value) &&
+        (r.name+" "+councilName(r)+" "+r.code).toLowerCase().includes(term)).sort((a,b)=>
+          (total(b)??-Infinity)-(total(a)??-Infinity)||a.name.localeCompare(b.name));
+      for(const button of buttons) button.setAttribute("aria-pressed",String(select.value===button.value));
+      summaries.querySelector(".uk-scope-note").textContent=name(select.value)+" · "+t(fmt(matches.length)+(matches.length===1?" result":" results"),"Počet výsledků: "+fmt(matches.length))+" · 2025/26";
+      summaries.querySelector(".uk-actuals").innerHTML=matches.length ?
+        (expanded?matches:matches.slice(0,6)).map(r=>`<a href="${detail(r)}"><span>${esc(councilName(r))}
+          ${r.name===name(r.scope)?"":`<small>${esc(name(r.scope))}</small>`}</span><strong title="${money(total(r))}">${compact(total(r))}</strong></a>`).join("") :
+        t("No matches. Try another name or authority type.","Nic nenalezeno. Zkuste jiný název nebo typ.");
+      more.hidden=matches.length<=6;
+      more.textContent=expanded?t("Show fewer","Zobrazit méně"):t("Show all","Zobrazit vše")+" ("+fmt(matches.length)+")";
+      more.setAttribute("aria-expanded",String(expanded));
+    }
+    for(const button of buttons) button.onclick=()=>{
+      select.value=button.value;
+      search.value="";
+      select.dispatchEvent(new Event("change"));
+      if(matchMedia("(max-width: 860px)").matches) search.scrollIntoView({block:"center"});
+    };
+    search.oninput=()=>{expanded=false;list();};
+    more.onclick=()=>{expanded=!expanded;list();summaries.querySelectorAll(".uk-actuals a")[expanded?6:0]?.focus();};
+    return ()=>{expanded=false;list();};
+  }
   function renderOverview() {
     const {rows,source}=outturn;
     const types={
       "":t("All authorities","Všechny samosprávy"),
       "unitary authority":t("Unitary authorities","Jednostupňové samosprávy"),
-      "shire district":t("Shire districts","Okresy"),
+      "shire district":t("District councils","Okresy"),
       "met district":t("Metropolitan districts","Metropolitní okresy"),
       london:t("London councils","Londýnské samosprávy"),
-      "shire county":t("Shire counties","Hrabství"),gla:"Greater London Authority"
+      "shire county":t("County councils","Hrabství"),gla:"Greater London Authority"
     };
     const previous=overview.querySelector("select")?.value;
     const scopes=[...new Set(rows.map(r=>r.scope))].sort();
@@ -332,6 +406,7 @@
              "Součty pouze za odevzdané výkazy. Celková částka pochází z výkazů a zahrnuje i služby mimo graf.")}</p>`;
     const select=overview.querySelector("select");
     select.value=previous||"";
+    const refresh=renderSummaries(rows,types,scopes,select,source);
     function update() {
       const group=rows.filter(r=>!select.value||r.scope===select.value);
       const series=[
@@ -366,8 +441,8 @@
           table:"Revenue Outturn · RS · 2025/26",definition:title,
           caveat:t("Missing returns excluded.","Chybějící výkazy nejsou zahrnuty.")}});
     }
-    select.onchange=update;
-    update();
+    select.onchange=()=>{refresh();update();};
+    select.onchange();
   }
   async function loadOverview() {
     overview.textContent=t("Loading spending by service…","Načítám výdaje podle služeb…");
@@ -399,17 +474,18 @@
   function renderRankings() {
     const councils=index.councils.filter(c=>c.nation==="ENG");
     const groups=[
-      ["revenue","Revenue expenditure","Běžné výdaje"],
+      ["revenue","Day-to-day spending","Běžné výdaje"],
       ["services","Service expenditure","Výdaje na služby"],
-      ["capital","Capital forecast","Plán investic"]
+      ["capital","Planned investment","Plán investic"]
     ];
     const cards=groups.map(([field,english,czech])=>{
       const sorted=councils.filter(c=>c.budget[field]!=null && String(c.budget[field]).trim() && Number.isFinite(Number(c.budget[field])))
         .sort((a,b)=>b.budget[field]-a.budget[field]);
       if(!sorted.length) return "";
+      const sum=sorted.reduce((n,c)=>n+Math.round(Number(c.budget[field])*100),0)/100;
       const maximum=Math.max(1,sorted[0].budget[field]);
       return `<article class="municipal-ranking-card"><header><span>${t(english,czech)}</span>
-        <small>${t("Councils reporting","Počet samospráv")} · ${fmt(sorted.length)}</small></header>
+        <strong class="uk-budget-sum" title="${money(sum)}">${compact(sum)}</strong><small>${t("Councils reporting","Počet samospráv")} · ${fmt(sorted.length)}</small></header>
         <ol>${sorted.slice(0,5).map((c,i)=>{
           const amount=Number(c.budget[field]);
           return `<li><a href="${esc(href(c))}" data-code="${esc(c.code)}">
@@ -420,10 +496,12 @@
         }).join("")}</ol></article>`;
     }).join("");
     rankings.hidden=!cards;
-    rankings.innerHTML=`<div class="section-heading"><h2>${t("Largest council budgets","Největší rozpočty")} · 2026/27</h2>
-      <p>${t("Each column ranks English councils by a different budget measure. The figures overlap. Select a council for its budget and payments.",
-        "Každý sloupec řadí anglické samosprávy podle jiného ukazatele. Částky se překrývají. Výběrem zobrazíte rozpočet i platby.")}</p></div>
+    rankings.innerHTML=`<div class="section-heading"><h2>${t("Council budgets","Rozpočty samospráv")} · 2026/27</h2>
+      <p>${t("Each column shows the total for reporting councils and the five largest plans. The measures overlap, so keep the totals separate.",
+        "Každý sloupec ukazuje součet vykázaných plánů a pět největších rozpočtů. Ukazatele se překrývají, proto částky nesčítejte.")}</p></div>
       <div class="municipal-ranking-grid">${cards}</div>`;
+    const sources=(index.sources.ENG||[]).map(([title,url])=>safeLink(url,title)).filter(Boolean);
+    if(sources.length) rankings.insertAdjacentHTML("beforeend",`<details class="uk-method"><summary>${t("Budget sources","Zdroje rozpočtů")}</summary>${sources.join("<br>")}</details>`);
     rankings.onclick=openLink;
     rankLink.hidden=!cards;
     rankLink.textContent=t("Budget rankings","Žebříčky rozpočtů");
