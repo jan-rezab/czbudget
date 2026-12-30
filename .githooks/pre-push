@@ -42,6 +42,14 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+# The production trigger lists the files that start a build. Say early, and again at the
+# end, when none of the pushed files is on that list.
+build_notice=
+if [ "$push_to_main" = 1 ]; then
+  build_notice=$(python3 -B scripts/build-admission.py notice "$main_base" "$main_oid")
+  printf '%s\n' "$build_notice"
+fi
+
 # Keep local work source-only. Full data integrity and browser integration run
 # once in the cloud; never restore datasets to this Mac to push a chart edit.
 echo "pre-push: shared component and source contracts"
@@ -92,4 +100,5 @@ fi
 # Mandatory cloud admission receipt is published only after the source gates pass.
 if [ "$push_to_main" = 1 ]; then
   python3 scripts/build-admission.py register
+  printf '%s\n' "$build_notice"
 fi

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { strayText } from '../release/html-attributes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -21,12 +22,12 @@ test('first-response shells carry the requested country and language', () => {
       const route='/'+report.navPath.split('?')[0];
       assert.ok(manifest.routes.some(entry=>entry.route===route), `Missing report shell: ${route}`);
     }
+    // Gaps between tags stay empty. An empty label in one report once filled them on every page.
+    for(const file of manifest.files.filter(name=>name.endsWith('.html')))
+      assert.deepEqual(strayText(readFileSync(path.join(output,file),'utf8')),[],`Stray text: ${file}`);
     for(const entry of manifest.routes) {
       const html=readFileSync(path.join(output,entry.englishFile),'utf8');
       assert.match(html,/<html lang="en"/);
-      // Gaps between tags stay empty. An empty label in one report once filled them on every page.
-      assert.match(html,/^\s*<!doctype html>\s*<html\b[^>]*>\s*<head\b[^>]*>\s*</i,`Stray text before the page: ${entry.route}`);
-      assert.match(html,/<\/head>\s*<body\b[^>]*>\s*</i,`Stray text in the page: ${entry.route}`);
       assert.ok(html.includes(`rel="canonical" href="https://publicspendingdata.org${entry.route}?lang=en"`),entry.route);
       for(const language of ['cs','en']) assert.ok(html.includes(`hreflang="${language}" href="https://publicspendingdata.org${entry.route}?lang=${language}"`),entry.route);
       assert.ok(nginx.includes(`"${entry.route}:en" /${entry.englishFile};`), `Unrouted shell: ${entry.route}`);
@@ -134,4 +135,12 @@ test('thin countries are pre-rendered with only the sections that hold data', ()
     assert.doesNotMatch(germany, /data-profile-hidden|country-basic-index/);
     assert.match(shell('tur.en.html'), /<h1 id="country-name">Türkiye<\/h1>/);
   } finally { rmSync(output, { recursive: true, force: true }); }
+});
+
+test('the stray text check finds text in gaps and accepts ordinary pages', () => {
+  const page='<!doctype html>\n<html lang="en"><head><title>A > b</title><script>if(a<b)x="<p>"</script></head>\n<body><p>One <b>two</b></p><!-- note --><ul>\n <li>Item<br></ul><svg><path d=""/><text>5</text></svg></body></html>';
+  assert.deepEqual(strayText(page),[]);
+  assert.deepEqual(strayText(page.replace('<ul>\n','<ul>USD bn')),['ul: USD bn']);
+  assert.deepEqual(strayText(page.replace('</head>\n','</head>USD bn')),['html: USD bn']);
+  assert.deepEqual(strayText('USD bn'+page),['page: USD bn']);
 });

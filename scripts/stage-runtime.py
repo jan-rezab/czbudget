@@ -44,7 +44,9 @@ def version_runtime_references(root, output, inventory):
         updated = original
         for relative, digest in versions.items():
             basename = Path(relative).name
-            updated = re.sub(re.escape(basename) + r'(?:\?v=[A-Za-z0-9._-]+)?', basename + '?v=' + digest, updated)
+            # Whole file names only: trade-deep-dive.js is also the end of energy-trade-deep-dive.js.
+            updated = re.sub(r'(?<![\w.-])' + re.escape(basename) + r'(?![\w-])(?:\?v=[A-Za-z0-9._-]+)?',
+                             basename + '?v=' + digest, updated)
         if updated != original:
             # Targets can be hard-linked to source; unlink before writing so staging
             # can never mutate the checkout it is assembling.

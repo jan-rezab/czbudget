@@ -18,6 +18,7 @@ PROJECT = 'czbudget-janrezab'
 BUCKET = PROJECT + '-public-snapshots'
 PREFIX = 'build-admission/'
 REGION = 'europe-west1'
+TRIGGER = 'czbudget-public-main'
 TERMINAL = {'SUCCESS', 'FAILURE', 'INTERNAL_ERROR', 'TIMEOUT', 'CANCELLED', 'EXPIRED'}
 FAILED = TERMINAL - {'SUCCESS'}
 POLICY = {'schema': 1, 'budget_czk': 150, 'max_attempts': 6,
@@ -169,9 +170,37 @@ def register(api,args):
     print('Registered candidate '+commit+' for task '+task)
 
 
+def builds(trigger, files):
+    # Cloud Build globs: ** crosses folders, * does not. An ignored file never starts a build.
+    def matches(patterns, name):
+        return any(re.fullmatch(re.escape(p).replace(r'\*\*','.*').replace(r'\*','[^/]*'), name) for p in patterns)
+    included=trigger.get('includedFiles')
+    return [f for f in files if (not included or matches(included,f)) and not matches(trigger.get('ignoredFiles') or [],f)]
+
+
+def notice(api,base,head):
+    """Tell the person pushing whether production will build. Advice only, it never blocks."""
+    try:
+        files=git('diff','--no-renames','--name-only',base,head).splitlines()
+        trigger=api().request(f'https://cloudbuild.googleapis.com/v1/projects/{PROJECT}/locations/{REGION}/triggers/{TRIGGER}')
+        if trigger.get('name')!=TRIGGER:raise ValueError('unexpected trigger')
+    except Exception as error:
+        return 'pre-push: could not check whether this push starts a build ('+type(error).__name__+'). Check Cloud Build after pushing.'
+    if trigger.get('disabled'):
+        return 'pre-push: WARNING: THIS PUSH WILL START NO BUILD. The production trigger is switched off.'
+    if builds(trigger,files):return 'pre-push: this push starts a production build'
+    return ('pre-push: WARNING: THIS PUSH WILL START NO BUILD, so nothing will be deployed.\n'
+            f'None of the {len(files)} changed files is in the file list of {TRIGGER}:\n'
+            +''.join('  '+f+'\n' for f in files[:10])+(f'  and {len(files)-10} more\n' if len(files)>10 else '')
+            +'To deploy this commit, run that trigger once by hand for it.')
+
+
 def main():
+    if sys.argv[1:2]==['notice']:
+        print(notice(API,*[valid(v,r'[a-f0-9]{40}','commit SHA') for v in sys.argv[2:4]]))
+        return
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['register','admit'])
+    parser.add_argument('mode',choices=['register','admit'],help='or: notice BASE HEAD')
     parser.add_argument('--task');parser.add_argument('--correction-command');parser.add_argument('--diagnosis')
     args=parser.parse_args();api=API()
     if args.mode=='register':register(api,args)

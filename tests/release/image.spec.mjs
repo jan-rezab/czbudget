@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { htmlIds, sectionIds } from './html-attributes.mjs';
+import { htmlIds, sectionIds, strayText } from './html-attributes.mjs';
 
 test('candidate image serves navigation and the published story',async({page})=>{
   await page.goto('/stories/?lang=en');
@@ -57,6 +57,7 @@ for(const {label,route} of localizedRoutes) {
       expect(response.headers()['content-type'],route).toContain('text/html');
       const html=await response.text();
       expect(html,route).toMatch(/<html\b[^>]*\blang="en"/i);
+      expect(strayText(html),`${route}: text in gaps that must stay empty`).toEqual([]);
       const canonical=html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]+)"/i)?.[1];
       expect(canonical,route).toBe(`https://publicspendingdata.org${url.pathname}?lang=en`);
       if(url.pathname==='/cesky-rozpocet.html') {
@@ -68,5 +69,20 @@ for(const {label,route} of localizedRoutes) {
         expect(budgetIds(html)).toEqual(budgetIds(budgetSource));
       }
     } finally {await response.dispose();}
+  });
+}
+
+// The first HTML above and the page a visitor sees after the scripts ran, in a real browser.
+// Only this gate opens the pre-built English pages; the other servers send the source files.
+for(const route of ['/','/deep-dives/','/about.html','/deep-dives/european-politics/','/deep-dives/health/','/deep-dives/trade/','/deep-dives/deficits/']) {
+  test(`pre-built English page shows no stray text: ${route}`,async({page})=>{
+    const response=await page.goto(`${route}?lang=en`,{waitUntil:'domcontentloaded'});
+    expect(response.status()).toBe(200);
+    expect(strayText(await response.text())).toEqual([]);
+    await expect(page.locator('.global-nav')).toBeVisible();
+    await expect(page.locator('h1').first()).toBeVisible();
+    const stray=await page.evaluate(()=>[...document.querySelectorAll('html,head,body,main,ul,ol,dl,table,thead,tbody,tfoot,tr')].flatMap(element=>
+      [...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.data.trim()).map(node=>`${element.localName}: ${node.data.trim().slice(0,60)}`)));
+    expect(stray).toEqual([]);
   });
 }

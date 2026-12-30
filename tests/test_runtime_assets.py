@@ -122,6 +122,22 @@ class RuntimeAssetsTest(unittest.TestCase):
             self.assertIn('example.js?v=old', source.read_text())
             self.assertIn('asset-versions.json', inventory)
 
+    def test_versioning_leaves_longer_names_that_contain_an_adapter_name(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'chart-components.json').write_text(
+                json.dumps({'release': {'content_versioned_adapters': ['trade.js']}}))
+            (root / 'trade.js').write_text('1;\n')
+            public = root / 'staged/public'
+            public.mkdir(parents=True)
+            kept = ('<script src="/energy-trade.js?v=own"></script><script src="/energy.trade.js"></script>'
+                    '<script src="/trade.js-map"></script>')
+            (public / 'index.html').write_text(kept + '<script src="../trade.js?v=old"></script><script src="trade.js"></script>')
+            runtime.version_runtime_references(root, root / 'staged', {})
+            version = 'trade.js?v=' + hashlib.sha256(b'1;\n').hexdigest()
+            self.assertEqual((public / 'index.html').read_text(),
+                             kept + f'<script src="../{version}"></script><script src="{version}"></script>')
+
 
 if __name__ == '__main__':
     unittest.main()

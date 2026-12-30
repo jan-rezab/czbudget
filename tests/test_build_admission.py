@@ -87,6 +87,26 @@ class AdmissionTests(unittest.TestCase):
                 if key.endswith('ledger.json'):raise urllib.error.HTTPError('',412,'CAS lost',{},None)
         with patch.object(a,'assert_current_main'):
             with self.assertRaisesRegex(ValueError,'in-flight'):a.admit(Fake(),COMMIT,'new',TREE)
+    def test_push_that_matches_no_trigger_path_is_announced(self):
+        trigger={'name':a.TRIGGER,'includedFiles':['server/**','*.html','tests/unit/a.spec.mjs']}
+        self.assertEqual(a.builds(trigger,['server/x/y.mjs','index.html','deep-dives/index.html','tests/unit/a.spec.mjs','tests/browser/a.spec.mjs']),
+                         ['server/x/y.mjs','index.html','tests/unit/a.spec.mjs'])
+        self.assertEqual(a.builds(dict(trigger,ignoredFiles=['server/**']),['server/a.mjs']),[])
+        self.assertEqual(a.builds({'name':a.TRIGGER},['anything']),['anything'])
+        def say(files,answer=trigger):
+            class Fake:
+                def request(self,_):
+                    if isinstance(answer,Exception):raise answer
+                    return answer
+            with patch.object(a,'git',return_value='\n'.join(files)):return a.notice(Fake,COMMIT,TREE)
+        quiet=say(['tests/browser/rosling-tribute.spec.mjs'])
+        self.assertIn('WILL START NO BUILD',quiet);self.assertIn('tests/browser/rosling-tribute.spec.mjs',quiet)
+        self.assertNotIn('NO BUILD',say(['tests/browser/a.spec.mjs','index.html']))
+        self.assertIn('switched off',say(['index.html'],dict(trigger,disabled=True)))
+        for unknown in (TimeoutError('slow'),{'name':'other'}):self.assertIn('could not check',say(['index.html'],unknown))
+        hook=(Path(__file__).parents[1]/'.githooks/pre-push').read_text()
+        self.assertLess(hook.index('build-admission.py notice'),hook.index('build-chart-assets.mjs'))
+        self.assertGreater(hook.rindex('"$build_notice"'),hook.index('build-admission.py register'))
     def test_every_root_step_waits_for_admission_and_final_gate_remains(self):
         config=(Path(__file__).parents[1]/'cloudbuild.yaml').read_text()
         steps=config.split('\n  - id: ')[1:]
