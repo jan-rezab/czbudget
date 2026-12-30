@@ -145,6 +145,19 @@
       ]
     },
     {
+      "id": "english-council-spending",
+      "adapter": "uk-councils.js",
+      "families": ["bar"],
+      "tests": ["tests/browser/england-councils.spec.mjs"],
+      "routes": ["/municipalities/england/"],
+      "change_paths": [
+        "uk-councils.js",
+        "uk-councils.css",
+        "municipalities/england/index.html",
+        "lib/municipal-releases.mjs"
+      ]
+    },
+    {
       "id": "czech-municipality-history",
       "adapter": "municipalities-czechia.js",
       "families": [
@@ -609,6 +622,7 @@
       "municipal-expanded-profile.css",
       "cz-history.js",
       "municipalities-czechia.js",
+      "uk-councils.js",
       "stories/tariff-charts.js",
       "stories/chart-rails.js",
       "stories/oil-pivot.js",

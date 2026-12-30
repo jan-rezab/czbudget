@@ -99,7 +99,7 @@ createServer(async (request, response) => {
       const rows=Array.from({length:24},(_,i)=>["2026-04-04",i?"invoice":"payment",i?"-14.56":"1512.40",
         i?"Example Limited":"Sample PLC","Transport","net",false,0,String(i+1)]);
       const index={release,sources:{ENG:[["Sample","https://example.org/budget"]]},councils:[
-        {code,name:"Adur (test)",nation:"ENG",budget:{revenue:"52000",capital:"3000"},months:{[month]:24,"2026-03":1}},
+        {code,name:"Adur (test)",nation:"ENG",budget:{revenue:"52000",services:"42000",capital:"3000"},months:{[month]:24,"2026-03":1}},
         {code:"E07000032",name:"Amber Valley (test)",nation:"ENG",budget:{capital:"5000"},months:{},
           observations:[{period:"2026-27",metric:"service_expenditure_forecast",stage:"q2_forecast",
             amount_gbp:"6321",url:"https://example.org/forecast",source:"Sample Q2",locator:"Annual_forecast_and_service_expenditure!H2"},

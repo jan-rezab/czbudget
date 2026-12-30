@@ -1,43 +1,41 @@
-/* England uses the council list as its starting point. */
-[data-country-slug="england"] .municipal-hero {
-  display:block;
-  min-height:0;
-  padding:30px 0 20px;
+/* Use the national hero, history and rankings from the municipal navigator. */
+[data-country-slug="england"] .municipal-section { scroll-margin-top:80px }
+[data-country-slug="england"] .municipal-rail { flex-wrap:wrap; gap:12px 24px; position:static }
+[data-country-slug="england"] .municipal-rail a { flex:none }
+[data-country-slug="england"] .section-heading p { color:#505d56 }
+[data-country-slug="england"] #insights-title { font:500 clamp(36px,4.6vw,66px)/1 Georgia,serif; letter-spacing:-.05em }
+@media(max-width:1000px) {
+  [data-country-slug="england"] .municipal-rail { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px }
+  [data-country-slug="england"] .municipal-rail a { white-space:normal; font-size:12px; letter-spacing:.03em }
+  [data-country-slug="england"] .section-heading { gap:8px; margin-bottom:22px }
 }
-[data-country-slug="england"] .municipal-hero :is(.eyebrow,.municipal-hero-stat),
-[data-country-slug="england"] .section-heading .kicker { display:none }
-[data-country-slug="england"] #country-title {
-  font-size:clamp(29px,4vw,54px) !important;
-  line-height:1.04 !important;
-  letter-spacing:-.04em !important;
-  margin:0;
+.uk-overview .municipal-history-toolbar { grid-template-columns:minmax(320px, .7fr) 1fr }
+.uk-overview .municipal-history-toolbar select { min-width:0; background:#fffdf7; color:#15201d; padding:6px; font-size:15px }
+.uk-overview .municipal-history-kpis article:nth-child(3) { border-color:#287158 }
+.uk-overview .municipal-history-kpis :is(span,small), .uk-overview .municipal-history-toolbar label span,
+#budget-rankings .municipal-ranking-card header small { color:#505d56 }
+#uk-spending { margin:22px 0 }
+.uk-method { font-size:14px; line-height:1.55; color:#414c48 }
+.uk-method a { color:#1b614e }
+#budget-rankings { margin-inline:-36px; padding-inline:36px }
+#budget-rankings .municipal-ranking-card li em { grid-column:3; grid-row:1; font-size:13px }
+#budget-rankings .municipal-ranking-card li i { grid-row:2 }
+#budget-rankings .municipal-ranking-card:nth-child(2) header { border-top-color:#287158 }
+#budget-rankings .municipal-ranking-card:nth-child(2) i b { background:#287158 }
+#budget-rankings .municipal-ranking-card:nth-child(3) header { border-top-color:#a8b63f }
+#budget-rankings .municipal-ranking-card:nth-child(3) i b { background:#85942c }
+#budget-rankings .municipal-ranking-card li a { grid-template-columns:22px minmax(0,1fr) auto; padding:7px 0 }
+#budget-rankings .municipal-rank-name strong { white-space:normal; overflow-wrap:anywhere }
+#payments h2 { margin:0; font-size:clamp(24px,2.2vw,32px) !important; letter-spacing:-.03em; line-height:1.15 }
+@media(max-width:650px) {
+  #budget-rankings { margin-inline:-18px; padding-inline:18px }
 }
-[data-country-slug="england"] #country-intro { display:none }
-[data-country-slug="england"] .municipal-rail {
-  position:static;
-  gap:8px 26px;
-  flex-wrap:wrap;
-  align-items:center;
-  padding:10px 0;
+@media(max-width:760px) {
+  .uk-overview .municipal-history-toolbar { grid-template-columns:1fr }
+  .uk-overview .municipal-history-kpis { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .uk-overview .municipal-history-kpis article { padding:12px; min-height:116px }
+  .uk-overview .municipal-history-kpis strong { font-size:clamp(18px,5.6vw,26px) }
 }
-[data-country-slug="england"] .municipal-rail a {
-  text-transform:none;
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:0;
-  padding:4px 0;
-}
-[data-country-slug="england"] .municipal-rail a:hover { text-decoration:underline }
-[data-country-slug="england"] .municipal-section { padding:32px 0; scroll-margin-top:78px }
-[data-country-slug="england"] .section-heading { align-items:center; gap:8px; margin-bottom:12px }
-[data-country-slug="england"] .section-heading h2, #payments h2 {
-  margin:0;
-  font-size:clamp(24px,2.2vw,32px) !important;
-  letter-spacing:-.03em;
-  line-height:1.15;
-}
-[data-country-slug="england"] .section-heading p { margin:0 }
-[data-country-slug="england"] #country-insight-grid { display:block; font-weight:650 }
 [data-country-slug="england"] #country-municipality-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) }
 [data-country-slug="england"] .municipality-card { min-height:0 !important; padding:16px }
 [data-country-slug="england"] .municipality-card h3 { margin:0 0 8px; font-size:18px }
@@ -134,12 +132,9 @@
   #payments .uk-row span:last-child { grid-column:1/-1; display:flex; align-items:center; gap:10px; font-size:14px }
 }
 @media(max-width:680px){
-  [data-country-slug="england"] .municipal-hero { padding:18px 0 14px }
-  [data-country-slug="england"] .municipal-rail { gap:2px 14px; padding:6px 0 }
   #payments { padding-top:16px }
   #payments .uk-head { margin:14px 0 6px }
   #payments p { font-size:14px }
-  [data-country-slug="england"] .municipal-rail a { font-size:13px }
   #payments .uk-filters { padding:14px; margin-bottom:20px }
   #payments .uk-fields { gap:10px }
   #payments summary { grid-template-columns:12px 1fr auto; gap:8px; padding:12px 0; font-size:14px }

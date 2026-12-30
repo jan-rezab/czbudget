@@ -7,7 +7,7 @@ const pages={
   denmark:{code:"DNK",title:"Danish municipalities",description:"Budgets, final accounts and a searchable directory of all 98 Danish municipalities."},
   france:{code:"FRA",title:"French municipalities",description:"2025 revenue, expenditure, surplus and deficit rankings with a budget-sized directory of all 34,875 French communes."},
   sweden:{code:"SWE",title:"Swedish municipalities",description:"Costs, income, balance sheets and a searchable directory of all 290 Swedish municipalities."},
-  england:{code:"GBR",title:"Council budgets and payments",description:"Search council budgets and published payments across the UK and explore annual returns for England."},
+  england:{code:"GBR",title:"Budgets of English councils",description:"Explore English council spending by service, the largest budgets, published payments and annual returns."},
   ukraine:{code:"UKR",title:"Ukrainian municipalities",description:"Complete 2024–2025 coverage and a searchable directory of 1,467 Ukrainian territorial communities."},
   norway:{code:"NOR",title:"Norwegian municipalities",description:"Official municipal accounts and a searchable directory of Norwegian municipalities."},
   netherlands:{code:"NLD",title:"Dutch municipalities",description:"Official budget data and a searchable directory of Dutch municipalities."},
@@ -56,9 +56,12 @@ for(const [slug,page] of selectedPages){
   <link rel="stylesheet" href="../../municipalities-navigator.css?v=20260909-country-spending-splits">
   <link rel="stylesheet" href="../../oecd-charts.css?v=20261226-more-countries">
   <script src="../../municipality-country-picker.js?v=20260902-searchable-picker" defer></script>
-  <script src="../../municipalities-country.js?v=437e03c1d0d67b50b7f0b49c286e9940a28dbf85ee1b43dfa5d77bc835659f07" defer></script>
-${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=fb5ea43ca2b64dd13d008773216ca3f11476a0a076c5cc4d070b4b976a5d1de7">
-  <script src="../../uk-councils.js?v=3b0a8d4bdabc1bff9b44627967961692e1cfc041a5c41d27a86004cbe36fb283" defer></script>
+  <script src="../../municipalities-country.js?v=fe25b05c433bbcbe4a90dc07cb31f5378e4cd925a14ba2da97762ae677d44b69" defer></script>
+${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=9c19333649b7c0780869b3e870b5d5fbad93f3258508f1442cd3b12c1a0366f5">
+  <link rel="stylesheet" href="../../psd-chart.css?v=20260830-chart-object-b">
+  <script src="../../chart-runtime.js?v=20260921-shared" defer></script>
+  <script src="../../psd-chart.js?v=20260919-history-state" defer></script>
+  <script src="../../uk-councils.js?v=83aaabab1003c64db3fe8c7e7c0e450d8c15b3bdd9e2bda3bda128863bf2f6e5" defer></script>
 `:''}  <script src="../../oecd-charts.js?v=20261226-more-countries" defer></script>
   <meta property="og:image" content="https://publicspendingdata.org/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -73,12 +76,13 @@ ${slug==='england'?`  <link rel="stylesheet" href="../../uk-councils.css?v=fb5ea
     <nav class="municipality-switch" aria-label="Municipality views"><a href="../?lang=cs" data-view-link="europe" data-copy="viewEurope">Evropa</a><label class="active"><span data-copy="countryHomepage">Stránka země</span><select id="municipality-country-switch" aria-label="Stránka obcí podle země"></select></label></nav>
     <section class="municipal-hero${france?' france-hero':''}"><div><span class="eyebrow"><i class="live-dot"></i><span id="country-eyebrow">—</span></span><h1 id="country-title">—</h1><p id="country-intro">—</p></div><div class="municipal-hero-stat"><span data-copy="covered">Pokryté místní jednotky</span><strong id="country-total">—</strong><small id="country-coverage">—</small></div></section>
     <nav class="municipal-rail"><a href="#insights" data-copy="navInsights">Co data říkají</a>${rankingNav}<a id="spending-mix-nav" href="#spending-mix" data-copy="navSpendingMix" hidden>Provoz vs. investice</a><a id="budget-structure-nav" href="#budget-structure" data-copy="navStructure" hidden>Struktura rozpočtu</a><a id="tax-autonomy-nav" href="#tax-autonomy" data-copy="taxAutonomy">OECD · daňová pravomoc</a><a href="#directory" data-copy="navDirectory">Adresář</a><a href="#context" data-copy="navContext">Kontext a zdroj</a></nav>
-${slug==='england'?`    <section class="municipal-section" id="payments" aria-label="UK"></section>
-`:''}    <section id="insights" class="municipal-section${france?' france-national-summary':''}"><div class="section-heading"><div><span class="kicker" data-copy="insightsKicker">Datový profil</span><h2 id="insights-title">—</h2></div><p id="insights-copy">—</p></div><div id="country-insight-grid" class="insight-grid"></div></section>
+    <section id="insights" class="municipal-section${france?' france-national-summary':slug==='england'?' municipal-national-history':''}"><div class="section-heading"><div><span class="kicker" data-copy="insightsKicker">Datový profil</span><h2 id="insights-title">—</h2></div><p id="insights-copy">—</p></div><div id="country-insight-grid" class="${slug==='england'?'uk-overview':'insight-grid'}"></div></section>
 ${rankingSection}
     <section id="spending-mix" class="municipal-section municipal-spending-mix" aria-labelledby="spending-mix-title" hidden><div class="section-heading"><div><span id="spending-mix-kicker" class="kicker" data-copy="spendingMixKicker">Struktura výdajů</span><h2 id="spending-mix-title" data-copy="spendingMixTitle">Provozní versus investiční výdaje</h2></div><p id="spending-mix-copy" data-copy="spendingMixCopy">Národní účetní členění zachováváme podle definice zdroje.</p></div><div id="country-spending-mix" aria-live="polite"><p class="benchmark-loading" data-copy="loadingSpendingMix">Načítám strukturu výdajů…</p></div></section>
     <section id="budget-structure" class="municipal-section municipal-budget-structure" hidden><div class="section-heading"><div><span class="kicker" data-copy="structureKicker">Průměrný místní rozpočet</span><h2 data-copy="structureTitle">Složení průměrného místního rozpočtu</h2></div><p data-copy="structureCopy">Každý místní rozpočet má stejnou váhu, takže největší města nepřehluší okresní a menší obecní rozpočty.</p></div><div id="budget-structure-content"></div></section>
-    <section id="tax-autonomy" class="municipal-section" hidden><div data-oecd-chart="autonomy_spectrum" data-hide-when-missing="true"></div></section>
+${slug==='england'?`    <section id="budget-rankings" class="municipal-section municipal-budget-rankings" hidden></section>
+    <section class="municipal-section" id="payments" aria-label="UK"></section>
+`:''}    <section id="tax-autonomy" class="municipal-section" hidden><div data-oecd-chart="autonomy_spectrum" data-hide-when-missing="true"></div></section>
     <section id="directory" class="municipal-section${france?' france-directory':''}"><div class="section-heading"><div><span class="kicker" data-copy="directoryKicker">${france?'Všech 34 875 obcí':'Místní úroveň'}</span><h2 data-copy="directoryTitle">Najděte obec</h2></div>${france?'<div class="france-directory-intro"><p data-copy="directoryIntro">Hledejte podle názvu, regionu nebo kódu INSEE. Každý výsledek vede na úplný finanční profil obce.</p><strong id="country-directory-count">—</strong></div>':'<p id="country-directory-count">—</p>'}</div>${directoryControls}<div id="country-municipality-grid" class="municipality-grid"></div><button id="country-load-more" class="load-more" type="button" data-copy="more">Načíst další</button></section>
     <section id="context" class="municipal-section"><div class="section-heading"><div><span class="kicker" data-copy="contextKicker">Co je uvnitř</span><h2 data-copy="contextTitle">Zdroj a rozsah dat</h2></div><p data-copy="contextCopy">U každého čísla uvádíme národní zdroj a účetní hranici.</p></div><div id="country-context-grid" class="country-context-grid"></div></section>
   </main>

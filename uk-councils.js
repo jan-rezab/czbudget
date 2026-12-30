@@ -288,8 +288,155 @@
       footer.prepend(link);
     }
   }
+  const overview=document.getElementById("country-insight-grid");
+  const rankings=document.getElementById("budget-rankings");
+  const rankLink=document.createElement("a");
+  rankLink.href="#budget-rankings";
   const nav=document.createElement("a");
   nav.href="#payments";
+  let outturn, plot;
+  function compact(n) {
+    if(!Number.isFinite(n)) return "—";
+    const scale=Math.abs(n)>=1e9?1e9:Math.abs(n)>=1e6?1e6:1;
+    if(scale===1) return money(n);
+    const value=(n/scale).toLocaleString(t("en-GB","cs-CZ"),{maximumFractionDigits:1});
+    return t("£"+value+(scale===1e9?"bn":"m"),value+(scale===1e9?" mld.":" mil.")+" £");
+  }
+  function aggregate(rows,key) {
+    const values=rows.map(row=>row.metrics.get("RS_"+key+"_net_exp")?.total).filter(Number.isFinite);
+    return {amount:values.length?values.reduce((sum,n)=>sum+n,0):null,count:values.length};
+  }
+  function renderOverview() {
+    const {rows,source}=outturn;
+    const types={
+      "":t("All authorities","Všechny samosprávy"),
+      "unitary authority":t("Unitary authorities","Jednostupňové samosprávy"),
+      "shire district":t("Shire districts","Okresy"),
+      "met district":t("Metropolitan districts","Metropolitní okresy"),
+      london:t("London councils","Londýnské samosprávy"),
+      "shire county":t("Shire counties","Hrabství"),gla:"Greater London Authority"
+    };
+    const previous=overview.querySelector("select")?.value;
+    const scopes=[...new Set(rows.map(r=>r.scope))].sort();
+    overview.innerHTML=`
+      <div class="municipal-history-toolbar">
+        <label><span>${t("Authority type","Typ samosprávy")}</span>
+          <select id="uk-authority" data-custom-select="true">${["",...scopes].map(s=>option(s,types[s.toLowerCase()]||s)).join("")}</select>
+        </label>
+        <p id="uk-reporting" role="status"></p>
+      </div>
+      <div class="municipal-history-kpis"></div>
+      <div id="uk-spending"></div>
+      <p class="uk-method">${safeLink(source.landing_url,"MHCLG · Revenue Outturn 2025/26")} ·
+        ${t("Sums of submitted returns only. The service total comes from the reported total, including services outside the chart.",
+             "Součty pouze za odevzdané výkazy. Celková částka pochází z výkazů a zahrnuje i služby mimo graf.")}</p>`;
+    const select=overview.querySelector("select");
+    select.value=previous||"";
+    function update() {
+      const group=rows.filter(r=>!select.value||r.scope===select.value);
+      const series=[
+        ["totsx","Net service spending","Čisté výdaje na služby"],
+        ["edu","Education","Školství"],["asc","Adult social care","Péče o dospělé"],
+        ["csc","Children’s social care","Péče o děti"],["trans","Transport","Doprava"],
+        ["phs","Public health","Veřejné zdraví"],["hous","Housing","Bydlení"],
+        ["cul","Culture","Kultura"],["env","Environment","Životní prostředí"],
+        ["plan","Planning","Plánování"],["cen","Central services","Centrální služby"]
+      ].map(([key,english,czech])=>({label:t(english,czech),...aggregate(group,key)}));
+      const scope=select.selectedOptions[0].textContent;
+      overview.querySelector("#uk-reporting").textContent="2025/26 · "+t("Actual spending","Skutečné výdaje")+" · "+
+        t(group.length===1?"1 submitted return":fmt(group.length)+" submitted returns","Počet výkazů: "+fmt(group.length));
+      overview.querySelector(".municipal-history-kpis").innerHTML=series.slice(0,4).map(s=>
+        `<article><span>${s.label}</span><strong title="${money(s.amount)}">${compact(s.amount)}</strong>
+          <small>${t(s.count===1?"1 authority":fmt(s.count)+" authorities","Počet samospráv: "+fmt(s.count))}</small></article>`).join("");
+      plot?.destroy?.();
+      const host=document.createElement("div");
+      host.className="municipal-history-chart";
+      host.innerHTML="<div></div>";
+      overview.querySelector("#uk-spending").replaceChildren(host);
+      const title=t("Net spending by service","Čisté výdaje podle služeb")+" · "+scope+" · 2025/26";
+      const services=series.slice(1).filter(s=>s.count).sort((a,b)=>b.amount-a.amount);
+      plot=window.PSDPlot.render(host.firstElementChild,{
+        type:"bar",title,locale:t("en-GB","cs-CZ"),rows:services,unit:"GBP",
+        fields:[{key:"amount",label:t("Net spending","Čisté výdaje"),color:"#47735c",format:money}],
+        valueLabels:true,valueLabelFormat:compact,axisFormat:compact,animate:false,
+        tableColumns:[{key:"label",label:t("Service","Služba")},{key:"amount",label:"GBP",numeric:true},
+          {key:"count",label:t("Authorities","Samosprávy"),numeric:true}]
+      });
+      window.PSDChart.register({el:host,slug:"english-council-spending",title,accessor:plot.accessor,
+        embeddable:false,exports:["csv","png"],source:{name:source.publisher,url:source.landing_url,
+          table:"Revenue Outturn · RS · 2025/26",definition:title,
+          caveat:t("Missing returns excluded.","Chybějící výkazy nejsou zahrnuty.")}});
+    }
+    select.onchange=update;
+    update();
+  }
+  async function loadOverview() {
+    overview.textContent=t("Loading spending by service…","Načítám výdaje podle služeb…");
+    try {
+      const {native,indexURL,files,readRelease}=await import("/lib/municipal-releases.mjs?v=a4d880cb6cfba95f1db6468ff8f184e30c83b8d39d56e64b3cc26cee73e2ecd1");
+      const id=native.GBR;
+      const response=await fetch(indexURL(id));
+      if(!response.ok) throw Error();
+      const meta=await response.json();
+      const rows=await readRelease("GBR",id,files(meta,"GBR",id),undefined,()=>{});
+      const control=meta.coverage.control_totals;
+      for(const key of ["totsx","edu"]) {
+        const {amount,count}=aggregate(rows,key);
+        const col="RS_"+key+"_net_exp";
+        if(count!==control.available_returns[col] || amount!==Number(control.sums_gbp_thousands[col])*1000)
+          throw Error("Outturn total mismatch");
+      }
+      await window.PSDPlotReady;
+      outturn={rows,source:meta.source};
+      renderOverview();
+      if(location.hash==="#payments" && index && window.scrollY>0) panel.scrollIntoView();
+    } catch {
+      outturn=null;
+      overview.innerHTML=`<p>${t("Service figures are temporarily unavailable.","Výdaje podle služeb nyní nejsou dostupné.")}</p>
+        <button type="button">${t("Retry","Zkusit znovu")}</button>`;
+      overview.querySelector("button").onclick=loadOverview;
+    }
+  }
+  function renderRankings() {
+    const councils=index.councils.filter(c=>c.nation==="ENG");
+    const groups=[
+      ["revenue","Revenue expenditure","Běžné výdaje"],
+      ["services","Service expenditure","Výdaje na služby"],
+      ["capital","Capital forecast","Plán investic"]
+    ];
+    const cards=groups.map(([field,english,czech])=>{
+      const sorted=councils.filter(c=>c.budget[field]!=null && String(c.budget[field]).trim() && Number.isFinite(Number(c.budget[field])))
+        .sort((a,b)=>b.budget[field]-a.budget[field]);
+      if(!sorted.length) return "";
+      const maximum=Math.max(1,sorted[0].budget[field]);
+      return `<article class="municipal-ranking-card"><header><span>${t(english,czech)}</span>
+        <small>${t("Councils reporting","Počet samospráv")} · ${fmt(sorted.length)}</small></header>
+        <ol>${sorted.slice(0,5).map((c,i)=>{
+          const amount=Number(c.budget[field]);
+          return `<li><a href="${esc(href(c))}" data-code="${esc(c.code)}">
+            <span class="municipal-rank-number">${String(i+1).padStart(2,"0")}</span>
+            <span class="municipal-rank-name"><strong>${esc(c.name)}</strong></span>
+            <i><b style="width:${Math.max(0,amount)/maximum*100}%"></b></i>
+            <em title="${money(amount)}">${compact(amount)}</em></a></li>`;
+        }).join("")}</ol></article>`;
+    }).join("");
+    rankings.hidden=!cards;
+    rankings.innerHTML=`<div class="section-heading"><h2>${t("Largest council budgets","Největší rozpočty")} · 2026/27</h2>
+      <p>${t("Each column ranks English councils by a different budget measure. The figures overlap. Select a council for its budget and payments.",
+        "Každý sloupec řadí anglické samosprávy podle jiného ukazatele. Částky se překrývají. Výběrem zobrazíte rozpočet i platby.")}</p></div>
+      <div class="municipal-ranking-grid">${cards}</div>`;
+    rankings.onclick=openLink;
+    rankLink.hidden=!cards;
+    rankLink.textContent=t("Budget rankings","Žebříčky rozpočtů");
+    nav.textContent=t("Find a council","Hledat samosprávu");
+    document.querySelector('.municipal-rail a[href="#insights"]').after(rankLink,nav);
+  }
+  nav.onclick=e=>{
+    if(!council||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    showDirectory();
+    $("find").focus();
+  };
   const grid=document.getElementById("country-municipality-grid");
   async function start(){
     try {
@@ -298,8 +445,7 @@
       const doc=await response.json();
       if(!doc.councils?.length) throw Error();
       index=doc;
-      nav.textContent=t("Councils","Samosprávy");
-      document.querySelector(".municipal-rail").prepend(nav);
+      renderRankings();
       render();linkCards();
       if(location.hash==="#payments") panel.scrollIntoView();
     }catch{
@@ -309,11 +455,13 @@
   }
   new MutationObserver(()=>{if(index)linkCards();}).observe(grid,{childList:true});
   new MutationObserver(()=>{
+    if(outturn) renderOverview();
     if(!index) return;
-    nav.textContent=t("Councils","Samosprávy");
+    renderRankings();
     render();
     if(council) sync();
   })
     .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  loadOverview();
   start();
 })();
