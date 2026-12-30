@@ -32,9 +32,13 @@ test("product-partner query is partition-pruned and constrained to a chapter", (
 });
 
 test("annual services use source World totals and one EBOPS classification per year", () => {
-  assert.match(TRADE_SERVICES_SQL, /period_start BETWEEN DATE '2000-01-01' AND DATE '2024-12-31'/);
+  assert.match(TRADE_SERVICES_SQL, /period_start BETWEEN DATE '2000-01-01' AND DATE '2025-12-31'/);
   assert.match(TRADE_SERVICES_SQL, /product_type = 'S' AND frequency = 'A'/);
-  assert.match(TRADE_SERVICES_SQL, /partner_area_code = 0 AND product_code = 'S'/);
+  // The total is coded S in EB10S and 200 in EB10 and EB02; reading only S hid most countries.
+  assert.match(TRADE_SERVICES_SQL, /IF\(classification_code = 'EB10S', 'S', '200'\) AS is_total/);
+  assert.match(TRADE_SERVICES_SQL, /classification_code IN \('EB10S', 'EB10', 'EB02'\)/);
+  assert.match(TRADE_SERVICES_SQL, /NOT \(reporter_iso3 = 'EUR' AND classification_code = 'EB02'\)/);
+  assert.match(TRADE_SERVICES_SQL, /partner_area_code = 0 AND is_total/);
   assert.match(TRADE_SERVICES_SQL, /aggregation_level = 2/);
   assert.match(TRADE_SERVICES_SQL, /NOT is_group/);
   assert.doesNotMatch(TRADE_SERVICES_SQL, /SUM\(primary_value_usd\)/);
@@ -57,6 +61,15 @@ test("services response preserves missing years and source precision without add
   assert.equal(result.partners.length, 1);
   assert.deepEqual(result.available_years, [2024]);
   assert.equal(result.missing_years.length, 24);
+});
+
+test("services response says when a total includes trade between EU members and follows the latest year", async () => {
+  const store = new TradeStore({ tokenProvider: async () => "unused" });
+  store.query = async () => [{row_kind:'total',ref_year:'2025',flow_code:'X',classification_code:'EB10S',value_usd:'12'}];
+  const eu = await store.services('EUR');
+  assert.match(eu.note, /include trade between member states/);
+  assert.equal(eu.missing_years.length, 25);
+  assert.doesNotMatch((await store.services('CZE')).note, /member states/);
 });
 
 test("reports-only services use the verified snapshot and never start a warehouse query", async () => {

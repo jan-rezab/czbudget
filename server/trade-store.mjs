@@ -162,12 +162,19 @@ export const TRADE_SERVICES_SQL = `
 WITH scoped AS (
   SELECT period_start, ref_year, flow_code, partner_area_code, partner_iso3,
     partner_name, classification_code, product_code, product_name,
-    aggregation_level, primary_value_usd, source_last_released, retrieved_at
+    primary_value_usd, source_last_released, retrieved_at,
+    product_code = IF(classification_code = 'EB10S', 'S', '200') AS is_total,
+    CASE classification_code
+      WHEN 'EB10S' THEN aggregation_level = 2
+      WHEN 'EB10' THEN REGEXP_CONTAINS(product_code, r'^([1-9]|1[0-2])$')
+      ELSE product_code IN ('205', '236', '245', '249', '253', '260', '262', '266', '268', '287', '291')
+    END AS is_main_group
   FROM \`czbudget-janrezab.budget_detail.trade_observations\`
-  WHERE period_start BETWEEN DATE '2000-01-01' AND DATE '2024-12-31'
+  WHERE period_start BETWEEN DATE '2000-01-01' AND DATE '2025-12-31'
     AND reporter_iso3 = @reporter_iso3
     AND product_type = 'S' AND frequency = 'A'
-    AND classification_code IN ('EB10S', 'EB02')
+    AND classification_code IN ('EB10S', 'EB10', 'EB02')
+    AND NOT (reporter_iso3 = 'EUR' AND classification_code = 'EB02')
     AND flow_code IN ('M', 'X')
     AND (customs_code IS NULL OR customs_code = 'C00')
     AND (mode_of_transport_code IS NULL OR mode_of_transport_code = 0)
@@ -177,7 +184,7 @@ preferred AS (
   SELECT ref_year, flow_code,
     ARRAY_AGG(DISTINCT classification_code ORDER BY classification_code DESC LIMIT 1)[OFFSET(0)] AS classification_code
   FROM scoped
-  WHERE partner_area_code = 0 AND product_code = 'S'
+  WHERE partner_area_code = 0 AND is_total
   GROUP BY ref_year, flow_code
 ),
 selected AS (
@@ -187,7 +194,7 @@ totals AS (
   SELECT 'total' AS row_kind, ref_year, flow_code, classification_code,
     CAST(NULL AS STRING) AS code, CAST(NULL AS STRING) AS name,
     primary_value_usd AS value_usd, source_last_released, retrieved_at
-  FROM selected WHERE partner_area_code = 0 AND product_code = 'S'
+  FROM selected WHERE partner_area_code = 0 AND is_total
 ),
 latest AS (SELECT MAX(ref_year) AS ref_year FROM totals),
 categories AS (
@@ -195,7 +202,7 @@ categories AS (
     product_code AS code, product_name AS name, primary_value_usd AS value_usd,
     source_last_released, retrieved_at
   FROM selected WHERE ref_year = (SELECT ref_year FROM latest)
-    AND partner_area_code = 0 AND aggregation_level = 2
+    AND partner_area_code = 0 AND is_main_group
 ),
 partners AS (
   SELECT 'partner' AS row_kind, ref_year, flow_code, classification_code,
@@ -203,7 +210,7 @@ partners AS (
     partner_name AS name, primary_value_usd AS value_usd,
     source_last_released, retrieved_at
   FROM selected WHERE ref_year = (SELECT ref_year FROM latest)
-    AND product_code = 'S' AND partner_area_code != 0
+    AND is_total AND partner_area_code != 0
     AND partner_area_code IN (
       SELECT area_code FROM \`czbudget-janrezab.budget_detail.trade_areas\`
       WHERE is_partner AND NOT is_group
@@ -479,12 +486,13 @@ export class TradeStore {
       const value = {
         schema_version: 'trade-services.v1', country: code, frequency: 'A',
         latest_year: years.at(-1) || null, available_years: years,
-        missing_years: Array.from({ length: 25 }, (_, index) => 2000 + index).filter((year) => !years.includes(year)),
+        missing_years: Array.from({ length: Math.max(2024, years.at(-1) || 0) - 1999 }, (_, index) => 2000 + index).filter((year) => !years.includes(year)),
         totals: mapped.filter((row) => row.kind === 'total'),
         categories: mapped.filter((row) => row.kind === 'category'),
         partners: mapped.filter((row) => row.kind === 'partner'),
         source: { title: 'United Nations Comtrade Database', url: 'https://comtrade.un.org/', table: 'budget_detail.trade_observations', classification: 'EBOPS' },
-        note: 'World totals are source observations, not sums of bilateral partners. EBOPS categories are hierarchical. Missing years and directions remain missing.',
+        note: 'World totals are source observations, not sums of bilateral partners. EBOPS categories are hierarchical. Missing years and directions remain missing.'
+          + (code === 'EUR' ? ' European Union totals include trade between member states, unlike the goods totals.' : ''),
       };
       if (this.reportsEnabled && this.servicesSource?.manifest)
         value.source = {...value.source, published_release: this.servicesSource.manifest.release_id, snapshot_as_of: this.servicesSource.manifest.snapshot_as_of};

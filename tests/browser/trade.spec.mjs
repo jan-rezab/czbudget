@@ -28,6 +28,24 @@ test("annual services use the shared accessible plot and preserve exact missing-
   await expect(page.locator("#trade-services-categories")).toContainText("No reported observations");
 });
 
+test("services name source groups in every classification and explain the EU total", async ({ page }) => {
+  const total = (year, flow, value_usd, classification) => ({ year, flow, value_usd, source_value_usd: String(value_usd), classification });
+  const body = (country) => ({ data: { country, latest_year: 2022, available_years: [2009, 2010, 2022],
+    totals: [total(2009, "export", 80, "EB02"), total(2010, "export", 90, "EB10"), total(2022, "export", 120, "EB10"), total(2022, "import", 100, "EB10")],
+    categories: [{ year: 2022, flow: "export", code: "3", name: "3 Transport", value_usd: 40 }], partners: [] } });
+  await page.route("**/api/v1/trade/services?country=*", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify(body(new URL(route.request().url()).searchParams.get("country"))) }));
+  await page.goto("/deep-dives/trade/?code=CZE&lang=en");
+  await expect(page.locator("#trade-services-categories")).toContainText("Transport");
+  await expect(page.locator("#trade-services-categories")).not.toContainText("3 Transport");
+  await expect(page.locator("#trade-services-coverage")).toContainText("grouped differently before 2010");
+  await expect(page.locator("#trade-services-kpis > div")).toHaveCount(3);
+  await expect(page.locator("#trade-services-scope")).toBeHidden();
+  await page.locator("#trade-country").evaluate((select) => { select.add(new Option("European Union", "EUR")); select.value = "EUR"; select.dispatchEvent(new Event("change", { bubbles: true })); });
+  await expect(page.locator("#trade-services-scope")).toContainText("trade between member states");
+  await expect(page.locator("#trade-services-kpis > div")).toHaveCount(2);
+  await expect(page.locator("#trade-services-headline")).toBeHidden();
+});
+
 test("the headline states the annual finding and stays on that year when the trend is monthly", async ({ page }) => {
   await page.goto("/deep-dives/trade/?code=CZE&lang=en");
   await expect(page.locator("#overview h1")).toHaveText("Czechia imported $25.0 more goods than it exported in 2025");
