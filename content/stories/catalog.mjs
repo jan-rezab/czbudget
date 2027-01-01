@@ -58,6 +58,19 @@ export default [
     "takeawayCs": "Prozkoumejte předpoklady a citlivost odděleně od pozorovaných ekonomických dat."
   },
   {
+    slug:'governments-run-deficits-in-good-years-too',status:'published',format:'story',
+    title:'Governments run deficits in good years too',
+    titleCs:'Vlády hospodaří se schodkem i v dobrých letech',
+    description:'Since 1950, three of every four yearly budgets in 40 countries have ended in deficit. Even when the economy grew well, it was more than two in three.',
+    descriptionCs:'Od roku 1950 skončily ve 40 zemích schodkem tři roční rozpočty ze čtyř. I když ekonomika rostla dobře, byly to více než dva ze tří.',
+    date:'2027-01-01',updated:'2027-01-01',minutes:4,topic:'Public budgets',author:'Public Spending Data',language:'en',featured:true,
+    takeaway:'Italy had 76 deficits in 76 years. Norway had seven.',
+    takeawayCs:'Itálie měla 76 schodků za 76 let. Norsko sedm.',
+    edition:'IMF data for 1950–2025, read on 27 December 2026. 2025 is partly an estimate. Not updated automatically.',
+    editionCs:'Data MMF za roky 1950–2025, načtena 27. prosince 2026. Rok 2025 je zčásti odhad. Neaktualizuje se automaticky.',
+    cover:{eyebrow:'40 COUNTRIES, 1950–2025',title:'3 in 4 budgets ended in deficit',note:'In good years: more than 2 in 3.',detail:'3,026 yearly budgets. IMF data; 2025 is partly an estimate.'},
+  },
+  {
     slug:'where-did-usaid-money-go',status:'published',format:'story',
     title:'Where did USAID money actually go? Five years of data behind a viral chart.',
     description:'Three viral charts name Ukraine, Jordan and Israel as #1. Five fiscal years of USAspending and U.S. Treasury records show why none of them measure the same thing.',
@@ -101,7 +114,7 @@ export default [
   {
     slug:'the-great-oil-pivot',status:'published',format:'interactive',
     title:'The great oil pivot.',description:'By 2025, China and India remain the major buyers of Russian crude in this comparison. Follow the shift from Europe on one globe.',
-    date:'2026-09-26',updated:'2026-12-04',minutes:4,topic:'Energy & trade',author:'Public Spending Data',language:'en',featured:true,
+    date:'2026-09-26',updated:'2026-12-04',minutes:4,topic:'Energy & trade',author:'Public Spending Data',language:'en',featured:false,
     takeaway:'The pivot holds in 2025: China and India lead, while the EU’s reported subtotal falls again.',
     edition:'Updated 4 December 2026 · Annual: 2020–2025 · EU-27 reported subtotal · Monthly India: October 2025–August 2026.',
     cover:{eyebrow:'THE WORLD, IN MOTION',title:'The great oil pivot.',note:'Europe. China. India.',detail:'Annual through 2025. Monthly India through August 2026.'},
