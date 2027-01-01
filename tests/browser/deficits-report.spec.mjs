@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { fixture } from '../fixtures/government-deficits.mjs';
-const route = '/deep-dives/deficits/', data = '**/data/countries/profiles/government-deficits.v1.json';
+const route = '/deep-dives/deficits/', data = '**/data/countries/profiles/government-deficits.v2.json';
 const ready = page => expect(page.locator('main')).toHaveAttribute('data-ready', 'true');
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
@@ -44,6 +44,9 @@ test('deficits report keeps the chosen country in the address', async ({ page })
   await expect(page.locator('#dr-strip i')).toHaveCount(76);
   await expect(page.locator('#dr-strip .is-empty')).toHaveCount(45);
   await expect(page.locator('#dr-strip-note')).toContainText('No data before 1995');
+  await page.locator('#dr-country').selectOption('USA');
+  await expect(page.locator('#dr-country-summary')).toContainText('1960–2025');
+  await expect(page.locator('#dr-strip-note')).toContainText('Years before 1960 are left out');
   await page.locator('#dr-country').selectOption('JPN');
   await expect(page).toHaveURL(/country=JPN/);
   await expect(page.locator('#dr-country-summary')).toContainText('Japan, 1950–2025');

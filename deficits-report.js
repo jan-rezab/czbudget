@@ -2,7 +2,7 @@
  * plotted chart, and each number comes from the published dataset. */
 (function () {
   'use strict';
-  const DATA = '/data/countries/profiles/government-deficits.v1.json';
+  const DATA = '/data/countries/profiles/government-deficits.v2.json';
   const COLOR = { deep: '#6e1216', deficit: '#c93237', surplus: '#a8b63f', neutral: '#8b8d83', ink: '#171918' };
   const SHOWN = ['IND', 'GRC', 'ITA', 'PAK', 'PRT', 'BEL', 'IRL', 'TUR', 'ZAF', 'JPN', 'GBR', 'USA', 'ESP', 'FRA', 'CAN', 'DEU', 'AUS', 'CHE'];
   const ESTIMATE = 2025;   // The data load marks this year as partly an IMF estimate.
@@ -29,7 +29,7 @@
     name: tr('International Monetary Fund', 'Mezinárodní měnový fond'), url: OUTLOOK, table: 'GGXCNL_NGDP; Public Finances in Modern History',
     edition: tr('World Economic Outlook October 2026; long-run history December 2025', 'World Economic Outlook říjen 2026; dlouhá řada prosinec 2025'), extracted: (data.generated_at || '').slice(0, 10) || null,
     definition: tr('General government net lending or borrowing, % of GDP. A negative value is a deficit.', 'Čisté půjčky nebo výpůjčky sektoru vládních institucí, % HDP. Záporná hodnota je schodek.'),
-    caveat: tr('For early years and some poorer countries the figures can cover central government only. 2025 is partly an IMF estimate.', 'U starších let a některých chudších zemí mohou údaje pokrývat jen ústřední vládu. Rok 2025 je zčásti odhad MMF.'), ...extra });
+    caveat: tr('For early years and some poorer countries the figures can cover central government only. The United States is left out before 1960. 2025 is partly an IMF estimate.', 'U starších let a některých chudších zemí mohou údaje pokrývat jen ústřední vládu. Spojené státy před rokem 1960 vynecháváme. Rok 2025 je zčásti odhad MMF.'), ...extra });
 
   // Every chart gets a fresh element, so a language change replaces the rail with it.
   function mount(id) {
@@ -143,7 +143,7 @@
     // The strip shares the wall's columns: one cell a year, an outline where the country has no data.
     const strip = document.querySelector('#dr-strip');
     strip.innerHTML = data.grid.map(([year]) => { const value = values[year - start]; return `<i class="${!finite(value) ? 'is-empty' : value < -5 ? 'is-deep' : value < 0 ? 'is-deficit' : 'is-surplus'}${year === ESTIMATE ? ' is-estimate' : ''}"></i>`; }).join('');
-    document.querySelector('#dr-strip-note').textContent = [start > first && tr(`No data before ${start}.`, `Data začínají rokem ${start}.`), data.members && !data.members.includes(code) && tr(`${name(code)} is not one of the 40 countries above.`, `${name(code)} mezi 40 zeměmi nahoře není.`), tr(`${ESTIMATE}, striped, is partly an estimate.`, `Rok ${ESTIMATE}, šrafovaný, je zčásti odhad.`)].filter(Boolean).join(' ');
+    document.querySelector('#dr-strip-note').textContent = [start > first && (data.excluded.some(item => item.code === code && item.before === start) ? tr(`Years before ${start} are left out because their revenue and spending do not cover the same governments.`, `Roky před ${start} vynecháváme, protože jejich příjmy a výdaje nepokrývají stejné úrovně vlády.`) : tr(`No data before ${start}.`, `Data začínají rokem ${start}.`)), data.members && !data.members.includes(code) && tr(`${name(code)} is not one of the 40 countries above.`, `${name(code)} mezi 40 zeměmi nahoře není.`), tr(`${ESTIMATE}, striped, is partly an estimate.`, `Rok ${ESTIMATE}, šrafovaný, je zčásti odhad.`)].filter(Boolean).join(' ');
     document.querySelector('#dr-country-title').innerHTML = [['cs', 'roční saldo a součet schodků'], ['en', 'yearly balance and deficits added up']].map(([lang, text]) => `<span data-lang-copy="${lang}">${esc(name(code))}: ${text}</span>`).join('');
     const format = value => pct(value), axisFormat = value => pct(value, Number.isInteger(value) ? 0 : 1), balance = tr('Yearly balance', 'Roční saldo'), added = tr('Deficits added up', 'Sečtené schodky');
     chart('country', { type: 'column', rows, format, axisFormat, height: 250, unit: tr('Yearly balance, % of GDP', 'Roční saldo, % HDP'), fields: [{ key: 'balance', label: balance, color: COLOR.deficit }], rowColor: row => row.balance < 0 ? COLOR.deficit : COLOR.surplus }, { box, register: false });
@@ -215,7 +215,7 @@
       const [response] = await Promise.all([fetch(DATA), window.PSDPlotReady]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const body = await response.json();
-      if (body.contract !== 'government-deficits.v1' || body.grid?.length !== body.panel?.length) throw new Error('Unexpected data contract');
+      if (body.contract !== 'government-deficits.v2' || body.grid?.length !== body.panel?.length) throw new Error('Unexpected data contract');
       data = body; plot = window.PSDPlot;
       status.hidden = true; draw();
       document.querySelector('main').dataset.ready = 'true';

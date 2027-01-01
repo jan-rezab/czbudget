@@ -12,10 +12,10 @@ export function fixture() {
   const flow = { countries: 3, deficit: 2, other: 1 };
   const period = (from, to, share) => ({ from, to, share, n: 100, countries: 33 });
   return {
-    contract: 'government-deficits.v1', unit: 'percent_of_gdp', release_id: 'synthetic-20261227', generated_at: '2026-12-27T00:00:00Z', years: [1950, 2025], grid,
+    contract: 'government-deficits.v2', excluded: [{ code: 'USA', before: 1960, from: 1950, to: 1959, budgets: 10 }], unit: 'percent_of_gdp', release_id: 'synthetic-20261227', generated_at: '2026-12-27T00:00:00Z', years: [1950, 2025], grid,
     panel_columns: ['year', 'budgets', 'deficits', 'average', 'median', 'accumulated', 'accumulated_median', 'running_average'], panel, eras,
     decades: [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map(start => [start, -2, -1.8, 75, start - 1940]),
-    countries: Object.fromEntries(codes.map((code, i) => [code, [`Synthetic ${code}`, code === 'CZE' ? 1995 : 1950, Array.from({ length: code === 'CZE' ? 31 : 76 }, (_, n) => n % 4 ? -2 - i / 10 : 1)]])),
+    countries: Object.fromEntries(codes.map((code, i) => [code, [`Synthetic ${code}`, code === 'CZE' ? 1995 : code === 'USA' ? 1960 : 1950, Array.from({ length: code === 'CZE' ? 31 : code === 'USA' ? 66 : 76 }, (_, n) => n % 4 ? -2 - i / 10 : 1)]])),
     accumulation: codes.map((code, i) => ({ code, simple: 200 - i * 5, average: -3, today: 90 - i, deficits: 50, years: 55, debt_1969: 30, debt_2024: 80 })),
     stock_flow: { all: flow, advanced: flow, other: flow },
     cycle: [['contraction', 90], ['weaker', 80], ['stronger', 70]].map(([phase, share]) => ({ phase, share, n: 100, median: -2 })),
